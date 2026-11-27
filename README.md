@@ -34,3 +34,5 @@ make serve        # http://localhost:8000
 
 ## Built with AI assistance
 The code was drafted with AI assistance. Problem framing, assumptions, decisions and interpretation are the author's; see `deliverables/docs/contributions.md`. The critical reviews in `research/` are AI-generated, not professional validation.
+
+The two protocol commits carry a placeholder build identity from the research phase; their hashes are kept unchanged as pre-registration evidence.
