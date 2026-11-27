@@ -1,0 +1,21 @@
+case_id,policy_id,policy_order,label,family,decided_under,description,diverted,air_drill_units,air_led_units,provenance
+A,P0,0,Fixed routing,reference,fixed,Keep every decidable container on contracted routing; no air freight.,none,0,0,ASSUMED
+A,P2,1,Planner rule (days of cover),rule,rule on on-hand days of cover,Divert lowest days-of-cover boxes first (ties: cargo value) up to the truck slots; air-freight one week of demand for air-able SKUs with cover under 2 weeks.,"K1,K4,K5",200,300,ASSUMED
+A,P2+,2,Residual-exposure rule,rule,rule on plan-date residual exposure,"Divert one box at a time while plan-date shortage avoided exceeds extra cost; then air-freight the remaining peak backlog, highest penalty per kg first.","K1,K2,K5",100,450,ASSUMED
+A,P3,3,Service-protect MIP,optimiser,"plan scenario (deterministic), lexicographic service","Minimise unit-weeks short on the plan, then cost (deterministic, lexicographic).","K2,K3,K5",100,450,SIMULATED
+A,P4,4,Deterministic MIP,optimiser,plan scenario (deterministic),Minimise modelled cost on planning dates and average demand.,"K1,K3,K4",100,0,SIMULATED
+A,P5,5,Stochastic MIP (mean),optimiser,"300 scenarios seed 7, every COD accepted",Minimise mean modelled cost over 300 sampled scenarios; assumes every COD accepted.,"K1,K3,K4",203,63,SIMULATED
+A,P6,6,Risk-averse MIP (CVaR90),optimiser,"300 scenarios seed 7, every COD accepted, CVaR90",Minimise CVaR90 of modelled cost over 300 scenarios; assumes every COD accepted.,"K1,K3,K4",280,180,SIMULATED
+A,"P5r(0.3,independent)",7,"Refusal-aware stochastic MIP (0.3, independent)",optimiser,"300 scenarios seed 7, independent refusal q=0.3",As P5 but each COD request may be refused with probability q.,"K1,K4,K5",269,95,SIMULATED
+A,"P6r(0.3,independent)",8,"Refusal-aware risk-averse MIP (0.3, independent)",optimiser,"300 scenarios seed 7, independent refusal q=0.3, CVaR90",As P6 but each COD request may be refused with probability q.,"K1,K4,K5",400,0,SIMULATED
+A,"P5r(0.3,correlated)",9,"Refusal-aware stochastic MIP (0.3, correlated)",optimiser,"300 scenarios seed 7, correlated refusal q=0.3",As P5 but each COD request may be refused with probability q.,"K3,K4,K5",400,0,SIMULATED
+B,P0,0,Fixed routing,reference,fixed,Keep every decidable container on contracted routing; no air freight.,none,0,0,ASSUMED
+B,P2,1,Planner rule (days of cover),rule,rule on on-hand days of cover,Divert lowest days-of-cover boxes first (ties: cargo value) up to the truck slots; air-freight one week of demand for air-able SKUs with cover under 2 weeks.,"K1,K5",200,300,ASSUMED
+B,P2+,2,Residual-exposure rule,rule,rule on plan-date residual exposure,"Divert one box at a time while plan-date shortage avoided exceeds extra cost; then air-freight the remaining peak backlog, highest penalty per kg first.","K2,K5",100,200,ASSUMED
+B,P3,3,Service-protect MIP,optimiser,"plan scenario (deterministic), lexicographic service","Minimise unit-weeks short on the plan, then cost (deterministic, lexicographic).","K3,K5",100,200,SIMULATED
+B,P4,4,Deterministic MIP,optimiser,plan scenario (deterministic),Minimise modelled cost on planning dates and average demand.,"K3,K5",100,0,SIMULATED
+B,P5,5,Stochastic MIP (mean),optimiser,"300 scenarios seed 7, every COD accepted",Minimise mean modelled cost over 300 sampled scenarios; assumes every COD accepted.,"K3,K5",226,0,SIMULATED
+B,P6,6,Risk-averse MIP (CVaR90),optimiser,"300 scenarios seed 7, every COD accepted, CVaR90",Minimise CVaR90 of modelled cost over 300 scenarios; assumes every COD accepted.,"K1,K4",260,0,SIMULATED
+B,"P5r(0.3,independent)",7,"Refusal-aware stochastic MIP (0.3, independent)",optimiser,"300 scenarios seed 7, independent refusal q=0.3",As P5 but each COD request may be refused with probability q.,"K2,K5",307,0,SIMULATED
+B,"P6r(0.3,independent)",8,"Refusal-aware risk-averse MIP (0.3, independent)",optimiser,"300 scenarios seed 7, independent refusal q=0.3, CVaR90",As P6 but each COD request may be refused with probability q.,"K4,K5",400,0,SIMULATED
+B,"P5r(0.3,correlated)",9,"Refusal-aware stochastic MIP (0.3, correlated)",optimiser,"300 scenarios seed 7, correlated refusal q=0.3",As P5 but each COD request may be refused with probability q.,"K3,K5",319,0,SIMULATED

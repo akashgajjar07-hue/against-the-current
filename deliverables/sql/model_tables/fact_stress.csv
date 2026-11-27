@@ -1,0 +1,81 @@
+case_id,stress_id,stress_label,policy_id,mean_aed,cvar95_aed,fill,provenance
+A,S1,"Khor Fakkan congestion: KF arrival {3:.2,4:.4,5:.3,6:.1}",P0,232144,544151,0.5015,SIMULATED
+A,S1,"Khor Fakkan congestion: KF arrival {3:.2,4:.4,5:.3,6:.1}",P2,111410,197742,0.636,SIMULATED
+A,S1,"Khor Fakkan congestion: KF arrival {3:.2,4:.4,5:.3,6:.1}",P2+,112562,218624,0.6853,SIMULATED
+A,S1,"Khor Fakkan congestion: KF arrival {3:.2,4:.4,5:.3,6:.1}",P3,129319,287485,0.7197,SIMULATED
+A,S1,"Khor Fakkan congestion: KF arrival {3:.2,4:.4,5:.3,6:.1}",P4,107636,235281,0.6489,SIMULATED
+A,S1,"Khor Fakkan congestion: KF arrival {3:.2,4:.4,5:.3,6:.1}",P5,99731,207704,0.6692,SIMULATED
+A,S1,"Khor Fakkan congestion: KF arrival {3:.2,4:.4,5:.3,6:.1}",P6,96826,189123,0.6911,SIMULATED
+A,S1,"Khor Fakkan congestion: KF arrival {3:.2,4:.4,5:.3,6:.1}","P5r(0.3,independent)",109534,193688,0.6195,SIMULATED
+A,S1,"Khor Fakkan congestion: KF arrival {3:.2,4:.4,5:.3,6:.1}","P6r(0.3,independent)",111625,185535,0.614,SIMULATED
+A,S1,"Khor Fakkan congestion: KF arrival {3:.2,4:.4,5:.3,6:.1}","P5r(0.3,correlated)",104060,199870,0.6767,SIMULATED
+A,S2,"Longer closure: WAIT arrival {6:.2,7:.3,8:.3,9:.2}",P0,365087,597349,0.3534,SIMULATED
+A,S2,"Longer closure: WAIT arrival {6:.2,7:.3,8:.3,9:.2}",P2,113467,168512,0.5813,SIMULATED
+A,S2,"Longer closure: WAIT arrival {6:.2,7:.3,8:.3,9:.2}",P2+,110929,189908,0.6554,SIMULATED
+A,S2,"Longer closure: WAIT arrival {6:.2,7:.3,8:.3,9:.2}",P3,157242,297572,0.7359,SIMULATED
+A,S2,"Longer closure: WAIT arrival {6:.2,7:.3,8:.3,9:.2}",P4,104437,209074,0.635,SIMULATED
+A,S2,"Longer closure: WAIT arrival {6:.2,7:.3,8:.3,9:.2}",P5,97821,184573,0.6558,SIMULATED
+A,S2,"Longer closure: WAIT arrival {6:.2,7:.3,8:.3,9:.2}",P6,96157,168733,0.6781,SIMULATED
+A,S2,"Longer closure: WAIT arrival {6:.2,7:.3,8:.3,9:.2}","P5r(0.3,independent)",112067,166069,0.5662,SIMULATED
+A,S2,"Longer closure: WAIT arrival {6:.2,7:.3,8:.3,9:.2}","P6r(0.3,independent)",117161,166768,0.5578,SIMULATED
+A,S2,"Longer closure: WAIT arrival {6:.2,7:.3,8:.3,9:.2}","P5r(0.3,correlated)",109249,195195,0.6717,SIMULATED
+A,S3,Demand CV 0.5,P0,247859,585347,0.4929,SIMULATED
+A,S3,Demand CV 0.5,P2,108480,198250,0.6501,SIMULATED
+A,S3,Demand CV 0.5,P2+,107545,219428,0.7204,SIMULATED
+A,S3,Demand CV 0.5,P3,128978,314676,0.7588,SIMULATED
+A,S3,Demand CV 0.5,P4,101130,239246,0.6947,SIMULATED
+A,S3,Demand CV 0.5,P5,96536,212915,0.7112,SIMULATED
+A,S3,Demand CV 0.5,P6,96074,195675,0.7289,SIMULATED
+A,S3,Demand CV 0.5,"P5r(0.3,independent)",106260,192865,0.6368,SIMULATED
+A,S3,Demand CV 0.5,"P6r(0.3,independent)",109250,189069,0.6323,SIMULATED
+A,S3,Demand CV 0.5,"P5r(0.3,correlated)",102394,215318,0.7198,SIMULATED
+A,S4,Correlated (vessel-group) refusal q=0.3,P0,232144,544151,0.5015,SIMULATED
+A,S4,Correlated (vessel-group) refusal q=0.3,P2,117508,316303,0.6415,SIMULATED
+A,S4,Correlated (vessel-group) refusal q=0.3,P2+,123970,367993,0.693,SIMULATED
+A,S4,Correlated (vessel-group) refusal q=0.3,P3,137474,366000,0.721,SIMULATED
+A,S4,Correlated (vessel-group) refusal q=0.3,P4,120570,339787,0.6603,SIMULATED
+A,S4,Correlated (vessel-group) refusal q=0.3,P5,113282,308841,0.6777,SIMULATED
+A,S4,Correlated (vessel-group) refusal q=0.3,P6,110525,286313,0.6965,SIMULATED
+A,S4,Correlated (vessel-group) refusal q=0.3,"P5r(0.3,independent)",114984,304809,0.6239,SIMULATED
+A,S4,Correlated (vessel-group) refusal q=0.3,"P6r(0.3,independent)",115947,282105,0.6161,SIMULATED
+A,S4,Correlated (vessel-group) refusal q=0.3,"P5r(0.3,correlated)",108829,270505,0.6867,SIMULATED
+B,S1,"Khor Fakkan congestion: KF arrival {3:.2,4:.4,5:.3,6:.1}",P0,162669,412596,0.6748,SIMULATED
+B,S1,"Khor Fakkan congestion: KF arrival {3:.2,4:.4,5:.3,6:.1}",P2,94219,170235,0.7789,SIMULATED
+B,S1,"Khor Fakkan congestion: KF arrival {3:.2,4:.4,5:.3,6:.1}",P2+,94413,217784,0.8349,SIMULATED
+B,S1,"Khor Fakkan congestion: KF arrival {3:.2,4:.4,5:.3,6:.1}",P3,94413,217784,0.8349,SIMULATED
+B,S1,"Khor Fakkan congestion: KF arrival {3:.2,4:.4,5:.3,6:.1}",P4,93427,225006,0.8112,SIMULATED
+B,S1,"Khor Fakkan congestion: KF arrival {3:.2,4:.4,5:.3,6:.1}",P5,85330,193145,0.8231,SIMULATED
+B,S1,"Khor Fakkan congestion: KF arrival {3:.2,4:.4,5:.3,6:.1}",P6,86236,162286,0.7619,SIMULATED
+B,S1,"Khor Fakkan congestion: KF arrival {3:.2,4:.4,5:.3,6:.1}","P5r(0.3,independent)",83390,177001,0.8289,SIMULATED
+B,S1,"Khor Fakkan congestion: KF arrival {3:.2,4:.4,5:.3,6:.1}","P6r(0.3,independent)",91015,165035,0.7645,SIMULATED
+B,S1,"Khor Fakkan congestion: KF arrival {3:.2,4:.4,5:.3,6:.1}","P5r(0.3,correlated)",83300,174871,0.8297,SIMULATED
+B,S2,"Longer closure: WAIT arrival {6:.2,7:.3,8:.3,9:.2}",P0,246457,451122,0.5245,SIMULATED
+B,S2,"Longer closure: WAIT arrival {6:.2,7:.3,8:.3,9:.2}",P2,99262,156800,0.6862,SIMULATED
+B,S2,"Longer closure: WAIT arrival {6:.2,7:.3,8:.3,9:.2}",P2+,105578,219654,0.7962,SIMULATED
+B,S2,"Longer closure: WAIT arrival {6:.2,7:.3,8:.3,9:.2}",P3,105578,219654,0.7962,SIMULATED
+B,S2,"Longer closure: WAIT arrival {6:.2,7:.3,8:.3,9:.2}",P4,105250,225904,0.7711,SIMULATED
+B,S2,"Longer closure: WAIT arrival {6:.2,7:.3,8:.3,9:.2}",P5,94665,194807,0.784,SIMULATED
+B,S2,"Longer closure: WAIT arrival {6:.2,7:.3,8:.3,9:.2}",P6,90078,145122,0.6837,SIMULATED
+B,S2,"Longer closure: WAIT arrival {6:.2,7:.3,8:.3,9:.2}","P5r(0.3,independent)",91595,179995,0.7903,SIMULATED
+B,S2,"Longer closure: WAIT arrival {6:.2,7:.3,8:.3,9:.2}","P6r(0.3,independent)",101461,169609,0.684,SIMULATED
+B,S2,"Longer closure: WAIT arrival {6:.2,7:.3,8:.3,9:.2}","P5r(0.3,correlated)",91346,178090,0.7911,SIMULATED
+B,S3,Demand CV 0.5,P0,164944,442057,0.6584,SIMULATED
+B,S3,Demand CV 0.5,P2,92003,172608,0.765,SIMULATED
+B,S3,Demand CV 0.5,P2+,92075,236250,0.831,SIMULATED
+B,S3,Demand CV 0.5,P3,92075,236250,0.831,SIMULATED
+B,S3,Demand CV 0.5,P4,89448,240008,0.8136,SIMULATED
+B,S3,Demand CV 0.5,P5,84329,207915,0.8239,SIMULATED
+B,S3,Demand CV 0.5,P6,84482,163924,0.7558,SIMULATED
+B,S3,Demand CV 0.5,"P5r(0.3,independent)",83962,192185,0.8285,SIMULATED
+B,S3,Demand CV 0.5,"P6r(0.3,independent)",91967,180766,0.7583,SIMULATED
+B,S3,Demand CV 0.5,"P5r(0.3,correlated)",84065,190194,0.829,SIMULATED
+B,S4,Correlated (vessel-group) refusal q=0.3,P0,150770,397826,0.6878,SIMULATED
+B,S4,Correlated (vessel-group) refusal q=0.3,P2,93831,245360,0.7828,SIMULATED
+B,S4,Correlated (vessel-group) refusal q=0.3,P2+,93766,263753,0.8331,SIMULATED
+B,S4,Correlated (vessel-group) refusal q=0.3,P3,93766,263753,0.8331,SIMULATED
+B,S4,Correlated (vessel-group) refusal q=0.3,P4,92116,271494,0.812,SIMULATED
+B,S4,Correlated (vessel-group) refusal q=0.3,P5,86108,240153,0.8219,SIMULATED
+B,S4,Correlated (vessel-group) refusal q=0.3,P6,87782,217928,0.7653,SIMULATED
+B,S4,Correlated (vessel-group) refusal q=0.3,"P5r(0.3,independent)",85164,223838,0.8264,SIMULATED
+B,S4,Correlated (vessel-group) refusal q=0.3,"P6r(0.3,independent)",88298,194819,0.777,SIMULATED
+B,S4,Correlated (vessel-group) refusal q=0.3,"P5r(0.3,correlated)",85177,221672,0.827,SIMULATED

@@ -1,0 +1,7 @@
+case_id,sku_id,name,weekly_demand,on_hand,unit_value_aed,penalty_aed,holding_aed,air_kg_per_unit,air_able,provenance
+A,A_drill,Cordless drill kit,200,300,250,60,1.0,3.0,True,ASSUMED
+A,B_adhes,Tile adhesive (bag),1000,2500,20,4,0.08,,False,ASSUMED
+A,C_LED,LED panel,400,600,60,15,0.24,2.0,True,ASSUMED
+B,A_drill,Cordless drill kit,200,300,250,60,1.0,3.0,True,ASSUMED
+B,B_adhes,Tile adhesive (bag),1000,2500,20,4,0.08,,False,ASSUMED
+B,C_LED,LED panel,400,600,60,15,0.24,2.0,True,ASSUMED

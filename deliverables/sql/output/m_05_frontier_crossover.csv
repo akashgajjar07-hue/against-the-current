@@ -1,0 +1,11 @@
+case_id,refusal_model,q,prev_label,label,best_heuristic,rel_advantage,p5r_minus_best_aed,ci95_half,q_star_grid,q_star_interp,n_points_not_material,provenance
+A,correlated,0.0,,optimiser_material,P2+,0.1248,-11362,139,,,0,SIMULATED
+A,independent,0.0,,optimiser_material,P2+,0.1248,-11362,139,0.2,0.1884,3,SIMULATED
+A,independent,0.2,optimiser_material,no_material_difference,P2,0.0131,-1348,495,0.2,0.1884,3,SIMULATED
+A,independent,0.5,no_material_difference,optimiser_material,P2,0.0224,-2790,198,0.2,0.1884,3,SIMULATED
+B,correlated,0.0,,optimiser_material,P2+,0.0748,-5782,156,,,0,SIMULATED
+B,independent,0.0,,optimiser_material,P2+,0.0748,-5782,156,0.4,0.3822,2,SIMULATED
+B,independent,0.4,optimiser_material,no_material_difference,P2,0.0174,-1590,437,0.4,0.3822,2,SIMULATED
+B,independent,0.5,no_material_difference,optimiser_material,P2,0.0261,-2475,106,0.4,0.3822,2,SIMULATED
+B,independent,0.6,optimiser_material,no_material_difference,P2,0.0181,-1792,438,0.4,0.3822,2,SIMULATED
+B,independent,0.7,no_material_difference,optimiser_material,P2,0.0274,-2858,422,0.4,0.3822,2,SIMULATED

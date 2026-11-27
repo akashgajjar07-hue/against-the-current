@@ -1,0 +1,13 @@
+case_id,container_id,carrier,vessel,refusal_group,eligibility_state,state_label,options_allowed,decidable,refusal_applies,cost_wait_aed,cost_kf_aed,provenance
+A,K1,CARRIER-N,VSL-N1,VSL-N1,E2,Vessel waiting outside the strait,WAIT|KF,True,True,4456,5800,ASSUMED
+A,K2,CARRIER-S,VSL-S1,VSL-S1,E1,Loaded; vessel not yet in the Gulf of Oman,WAIT|KF,True,True,4456,5800,ASSUMED
+A,K3,CARRIER-S,VSL-S1,VSL-S1,E1,Loaded; vessel not yet in the Gulf of Oman,WAIT|KF,True,True,4456,5800,ASSUMED
+A,K4,CARRIER-S,VSL-S2,VSL-S2,E2,Vessel waiting outside the strait,WAIT|KF,True,True,4456,5800,ASSUMED
+A,K5,CARRIER-N,VSL-N1,VSL-N1,E2,Vessel waiting outside the strait,WAIT|KF,True,True,4456,5800,ASSUMED
+B,K1,CARRIER-N,VSL-N1,VSL-N1,E2,Vessel waiting outside the strait,WAIT|KF,True,True,4456,5800,ASSUMED
+B,K2,CARRIER-S,VSL-S1,VSL-S1,E1,Loaded; vessel not yet in the Gulf of Oman,WAIT|KF,True,True,4456,5800,ASSUMED
+B,K3,CARRIER-S,VSL-S1,VSL-S1,E1,Loaded; vessel not yet in the Gulf of Oman,WAIT|KF,True,True,4456,5800,ASSUMED
+B,K4,CARRIER-S,VSL-S2,VSL-S2,E2,Vessel waiting outside the strait,WAIT|KF,True,True,4456,5800,ASSUMED
+B,K5,CARRIER-N,VSL-N1,VSL-N1,E2,Vessel waiting outside the strait,WAIT|KF,True,True,4456,5800,ASSUMED
+B,K6,CARRIER-S,VSL-S3,VSL-S3,E4,"Inside the Gulf, en route to contracted port",WAIT,False,False,600,,ASSUMED
+B,K7,CARRIER-N,VSL-N2,VSL-N2,E3,Carrier-imposed discharge at an east-coast port,KF,False,False,,4000,ASSUMED

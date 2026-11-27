@@ -1,0 +1,21 @@
+case_id,rank_by_mean,rank_by_cvar95,policy_id,label,family,diverted,air_drill_units,air_led_units,mean_aed,cvar95_aed,fill,diff_vs_p2_aed,diff_vs_p2_ci95_half,provenance
+A,1,5,P5,Stochastic MIP (mean),optimiser,"K1,K3,K4",203,63,79656,157196,0.7405,-15399,220,SIMULATED
+A,2,1,P6,Risk-averse MIP (CVaR90),optimiser,"K1,K3,K4",280,180,81189,145315,0.7587,-13866,186,SIMULATED
+A,3,8,P4,Deterministic MIP,optimiser,"K1,K3,K4",100,0,82102,177499,0.7233,-12953,324,SIMULATED
+A,4,6,"P5r(0.3,correlated)","Refusal-aware stochastic MIP (0.3, correlated)",optimiser,"K3,K4,K5",400,0,88574,166676,0.7439,-6481,229,SIMULATED
+A,5,7,P2+,Residual-exposure rule,rule,"K1,K2,K5",100,450,91017,167653,0.7498,-4038,194,SIMULATED
+A,6,2,"P5r(0.3,independent)","Refusal-aware stochastic MIP (0.3, independent)",optimiser,"K1,K4,K5",269,95,93655,151723,0.6514,-1400,66,SIMULATED
+A,7,4,P2,Planner rule (days of cover),rule,"K1,K4,K5",200,300,95055,153922,0.6666,0,0,SIMULATED
+A,8,3,"P6r(0.3,independent)","Refusal-aware risk-averse MIP (0.3, independent)",optimiser,"K1,K4,K5",400,0,98749,153414,0.6431,3694,128,SIMULATED
+A,9,9,P3,Service-protect MIP,optimiser,"K2,K3,K5",100,450,110254,255263,0.7889,15199,635,SIMULATED
+A,10,10,P0,Fixed routing,reference,none,0,0,232144,544151,0.5015,137089,2101,SIMULATED
+B,1,6,P5,Stochastic MIP (mean),optimiser,"K3,K5",226,0,71523,161299,0.8673,-10470,246,SIMULATED
+B,2,5,"P5r(0.3,independent)","Refusal-aware stochastic MIP (0.3, independent)",optimiser,"K2,K5",307,0,72416,149669,0.871,-9577,196,SIMULATED
+B,3,4,"P5r(0.3,correlated)","Refusal-aware stochastic MIP (0.3, correlated)",optimiser,"K3,K5",319,0,72683,148215,0.8715,-9311,191,SIMULATED
+B,4,9,P4,Deterministic MIP,optimiser,"K3,K5",100,0,74420,186732,0.8583,-7574,393,SIMULATED
+B,5,1,P6,Risk-averse MIP (CVaR90),optimiser,"K1,K4",260,0,74960,127772,0.7867,-7033,88,SIMULATED
+B,6,7,P2+,Residual-exposure rule,rule,"K2,K5",100,200,77305,182306,0.8771,-4689,347,SIMULATED
+B,6,7,P3,Service-protect MIP,optimiser,"K3,K5",100,200,77305,182306,0.8771,-4689,347,SIMULATED
+B,8,2,P2,Planner rule (days of cover),rule,"K1,K5",200,300,81994,139241,0.7983,0,0,SIMULATED
+B,9,3,"P6r(0.3,independent)","Refusal-aware risk-averse MIP (0.3, independent)",optimiser,"K4,K5",400,0,82865,146639,0.7876,872,138,SIMULATED
+B,10,10,P0,Fixed routing,reference,none,0,0,150770,397826,0.6878,68776,1455,SIMULATED

@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Management memo - Against the Current</title>
+<style>
+@font-face { font-family: "DM Sans"; src: url("file:///Users/akashgajjar/Projects/against-the-current/site/assets/fonts/dm-sans-var.woff2") format("woff2"); font-weight: 100 1000; }
+@font-face { font-family: "Barlow Condensed"; src: url("file:///Users/akashgajjar/Projects/against-the-current/site/assets/fonts/barlow-condensed-700.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "DM Mono"; src: url("file:///Users/akashgajjar/Projects/against-the-current/site/assets/fonts/dm-mono-400.woff2") format("woff2"); font-weight: 400; }
+@page { size: A4; margin: 14mm 15mm 14mm 15mm; }
+html { font-size: 9.60pt; }
+body { font-family: "DM Sans", Arial, sans-serif; color: #181C20; background: #FFFFFF; line-height: 1.36; margin: 0; }
+h1 { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 700; font-size: 2.3rem; line-height: 1.05;
+     margin: 0 0 .5rem; border-bottom: 3px solid #FF5A1F; padding-bottom: .35rem; }
+h2 { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 700; font-size: 1.45rem; margin: .8rem 0 .25rem;
+     color: #A8320B; text-transform: uppercase; letter-spacing: .02em; }
+p { margin: .25rem 0; }
+ul, ol { margin: .2rem 0 .3rem 1.1rem; padding: 0; }
+li { margin: .12rem 0; }
+code { font-family: "DM Mono", monospace; font-size: .9em; }
+.banner { border: 1px dashed #181C20; background: #F4F2EC; padding: .4rem .55rem; margin: .45rem 0; font-size: .93rem; }
+table { border-collapse: collapse; width: 100%; margin: .3rem 0; font-size: .92rem; }
+th { background: #181C20; color: #FFFFFF; text-align: left; padding: .2rem .35rem; font-weight: 600; }
+td { border-bottom: 1px solid #A7B8C2; padding: .18rem .35rem; }
+td:nth-child(n+5), th:nth-child(n+5) { text-align: right; font-family: "DM Mono", monospace; }
+.foot { margin-top: .7rem; border-top: 1px solid #181C20; padding-top: .3rem; font-size: .8rem; color: #5E7686; }
+</style></head><body>
+<h1>Management memo: responding when the route becomes unreliable</h1>
+<p><strong>To:</strong> Head of Supply Chain, Meridian Gulf Trading LLC (fictional) · <strong>Re:</strong> Container response to the Strait of Hormuz disruption · <strong>Status:</strong> draft for review · <strong>Source of every number:</strong> <code>engine/RESULTS.md</code> (Protocol v2)</p>
+<div class="banner"><strong>Provenance.</strong> Meridian Gulf Trading LLC (KEZAD, Abu Dhabi) is a FICTIONAL importer. All its inputs (containers, stock, costs, capacities, probabilities) are ASSUMED; every result below is SIMULATED. Differences between policies are simulated cost differences on an invented case, <strong>not savings</strong>.</div>
+<h2>1. Bottom line</h2>
+<ul>
+<li><strong>With every change-of-destination (COD) request accepted</strong>, the stochastic optimiser (P5) had a mean simulated cost of AED 79,656 against AED 91,017 for the better planner rule (P2+), a gap of 12.48% (AED 11,362 +/- 139). Case A, base set.</li>
+<li><strong>Once carriers may refuse COD requests, the answer depends on how they refuse.</strong> Independent refusals: no material difference at q = 0.2-0.4 (q* = 0.2 on the grid, 0.188 interpolated). Vessel-level (correlated) refusals: the optimiser stays materially better at every q (about 6-12% in Case A, 7.5-9.2% in Case B).</li>
+<li><strong>No optimiser passed its own test.</strong> All 16 primary cells of the acceptance test registered before any result FAIL (16 of 16). We report that as the main result, not a footnote.</li>
+</ul>
+<h2>2. What we found, including what did not work</h2>
+<ul>
+<li><strong>The model reproduces the original case exactly</strong> (fixed routing P0 plan total 202,220; deterministic MIP P4 plan total 50,644). The planning workbook rebuilds both totals with live formulas.</li>
+<li><strong>A plan that looks best on planning dates is not best in simulation.</strong> P4 has the lowest plan-date total (50,644) but a simulated mean of 82,102, above P5 at 79,656. Plans should be compared across simulated delays, not on one set of dates.</li>
+<li><strong>Closest to passing:</strong> Case B P5r(0.3) under v2 passed (i) advantage 6.32%, (ii) CVaR ratio 0.821 and (iii) fill, but failed (iv) robustness: it holds in S1 and S4, not in S2 or S3.</li>
+<li><strong>Case B, 30% independent refusal:</strong> the refusal-aware plan (diverts K2,K5, flies 307 drill kits) is cheaper than P2 by AED 2,809 +/- 416 (3.2% of P2's 88,310; cheaper in 77.3% of scenarios). Small, and not robust.</li>
+<li><strong>Where the optimiser's edge comes from at high refusal:</strong> buying more drill air freight, up to the whole 1,200 kg allotment. The fixed rules do not know the refusal rate, so the right-hand side of the frontier overstates the gap against a planner who does. A refusal-aware rule was not tested.</li>
+<li><strong>Air freight depends on an accounting question.</strong> If air-freighted units are charged at purchase value, optimiser air freight drops to zero or near zero; only when air units fully replace a future purchase order does the plan come back.</li>
+<li><strong>Stability.</strong> Case A diversion (K1,K3,K4) is stable across penalties and seeds. Case B flips between K1,K4 and K3,K5 (out-of-sample 71,524-72,278, a near-tie). Air freight is a range, not a point: Case A drill 0-254 and LED 0-219 across penalty scales.</li>
+</ul>
+<h2>3. Decision rules under uncertainty (proposed for discussion)</h2>
+<ol>
+<li><strong>Ask the carrier first.</strong> Before optimising anything, find out whether a COD request for this vessel will be accepted and whether refusals are decided per vessel. That one fact decides whether the optimiser is worth running.</li>
+<li><strong>If refusals are per vessel, spread the requests.</strong> Do not put every diversion on one vessel call; in Case B the planner rule's two diversions share one vessel, so one refusal stops both.</li>
+<li><strong>Fly only what replaces a future order.</strong> Treat air freight as the hedge against refusal, but only for units that substitute a purchase order; otherwise the model does not support flying.</li>
+<li><strong>Never decide on plan dates alone.</strong> Compare plans across simulated delays and refusals; use the workbook to explain a plan, not to choose it.</li>
+<li><strong>Call near-ties near-ties.</strong> Where the model cannot separate plans (Case B), decide on what it leaves out (customer priority, carrier relationship) and write down why.</li>
+<li><strong>Re-decide weekly</strong> as the PortWatch signal and carrier answers update. The model is one decision over a fixed horizon.</li>
+</ol>
+<h2>4. Limitations</h2>
+<ul>
+<li>The importer and all its numbers are invented. Shortage penalties are proxies for lost margin and goodwill, not cash.</li>
+<li>The refusal probability, the parameter that matters most, has no data behind it. Its structure (independent or per vessel) is assumed.</li>
+<li>One decision point, no rolling re-planning; unshipped purchase orders (mode change, split, defer) are not modelled.</li>
+<li>PortWatch disruption detection is retrospective: historical publication dates of observations are unknown.</li>
+<li>The critical reviews in <code>research/</code> are AI-generated, not professional validation.</li>
+</ul>
+<h2>5. Case A policies at a glance (SIMULATED, base set)</h2>
+<table><thead>
+<tr><th>Policy</th><th>Type</th><th>Diverted</th><th>Air</th><th>Mean</th><th>CVaR95</th><th>Fill</th></tr>
+</thead><tbody>
+<tr><td>P0</td><td>reference</td><td>none</td><td>none</td><td>232,144</td><td>544,151</td><td>50.2%</td></tr>
+<tr><td>P2</td><td>rule</td><td>K1,K4,K5</td><td>drill 200, LED 300</td><td>95,055</td><td>153,922</td><td>66.7%</td></tr>
+<tr><td>P2+</td><td>rule</td><td>K1,K2,K5</td><td>drill 100, LED 450</td><td>91,017</td><td>167,653</td><td>75.0%</td></tr>
+<tr><td>P4</td><td>optimiser</td><td>K1,K3,K4</td><td>drill 100</td><td>82,102</td><td>177,499</td><td>72.3%</td></tr>
+<tr><td>P5</td><td>optimiser</td><td>K1,K3,K4</td><td>drill 203, LED 63</td><td>79,656</td><td>157,196</td><td>74.1%</td></tr>
+<tr><td>P6</td><td>optimiser</td><td>K1,K3,K4</td><td>drill 280, LED 180</td><td>81,189</td><td>145,315</td><td>75.9%</td></tr>
+<tr><td>P5r(0.3,independent)</td><td>optimiser</td><td>K1,K4,K5</td><td>drill 269, LED 95</td><td>93,655</td><td>151,723</td><td>65.1%</td></tr>
+</tbody></table>
+<p>Base set: correlated delays, every COD accepted. Mean and CVaR95 (average of the worst 5%) over 10,000 simulated scenarios, in AED. The workbook shows the plan-date (deterministic) totals. Lower is better; none of these is a saving. P5r(0.3) was decided assuming 30% refusal, so it looks worse here, where nothing is refused.</p>
+<h2>6. Proposed next steps (for the author to decide)</h2>
+<ul>
+<li>Interview practitioners, carrier refusal of COD requests first (<code>deliverables/docs/interview-guide.md</code>).</li>
+<li>If a further experiment is run, register a refusal-aware planner rule as a comparator before seeing results.</li>
+<li>Replace the most influential assumptions (refusal structure, truck slots, whether air units replace orders) with sourced values, and label them.</li>
+</ul>
+<p class="foot">Protocol v2 SHA256 83adac84678b49ce... (frozen before results; deviations in protocol/DEVIATIONS.md). Maritime context: Source: IMF PortWatch (portwatch.imf.org); computed indicators DERIVED. Importer FICTIONAL; inputs ASSUMED; outputs SIMULATED.</p>
+</body></html>
