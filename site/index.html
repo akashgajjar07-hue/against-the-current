@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Against the Current — When trade routes break, supply chains must adapt</title>
+<meta name="description" content="How should a UAE importer respond when its maritime route becomes unreliable? Real IMF PortWatch data, a fictional importer, simulated decisions and a pre-registered test that every optimiser failed.">
+<meta name="theme-color" content="#F4F2EC">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Against the Current">
+<meta property="og:description" content="When trade routes break, supply chains must adapt. Maritime disruption decision support for a fictional UAE importer: real PortWatch data, simulated decisions.">
+<meta property="og:image" content="https://akashgajjar07-hue.github.io/against-the-current/assets/img/og-image.png">
+<meta property="og:url" content="https://akashgajjar07-hue.github.io/against-the-current/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23181C20'/%3E%3Crect x='3' y='6' width='10' height='5' fill='%23FF5A1F'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/vendor/d3.min.js" defer></script>
+<script type="module" src="assets/js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="patterns" aria-hidden="true"></div>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="#00"><span class="wordmark-title">Against the Current</span><span class="wordmark-sub">Project 04 · The Intelligent Chain</span></a>
+    <span class="masthead-flag t-mono"><span class="prov prov-simulated"><span class="sr-only">Provenance: </span>Simulated</span> fictional importer</span>
+  </div>
+  <nav class="chapter-nav" aria-label="Chapters">
+    <ol>
+      <li><a href="#00" data-ch="00"><span class="num">00</span>The Breaking Point</a></li>
+      <li><a href="#01" data-ch="01"><span class="num">01</span>Port Signal</a></li>
+      <li><a href="#02" data-ch="02"><span class="num">02</span>The Domino Effect</a></li>
+      <li><a href="#03" data-ch="03"><span class="num">03</span>Response Lab</a></li>
+      <li><a href="#04" data-ch="04"><span class="num">04</span>Evidence Room</a></li>
+    </ol>
+    <span class="nav-cue" aria-hidden="true">→</span>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+<p class="load-status sr-only" aria-live="polite" id="load-status">Loading data…</p>
+
+<!-- ============================ 00 ============================ -->
+<section class="chapter ch-00" id="00" aria-labelledby="h-00" data-chapter="00">
+  <div class="hero">
+    <div class="hero-text">
+      <p class="t-kicker">00 — The Breaking Point</p>
+      <h1 id="h-00">When trade routes break, supply chains must adapt</h1>
+      <p class="t-lead">On <time data-bind="hormuz-date">—</time>, the Strait of Hormuz was <a href="#" class="evidence-link" data-event="hormuz-strikes-closure">closed to most shipping</a>. Every container bound for Jebel Ali or Khalifa Port sails through it.</p>
+    </div>
+    <figure class="hero-art">
+      <img src="assets/img/illustrations/hero-strait.svg" width="1600" height="700" alt="A container ship waits at anchor outside a closed strait, its boxes going nowhere while the queue behind it thins." fetchpriority="high">
+      <figcaption class="source-line">Illustrative, not to scale. Vessel and boxes are fictional.</figcaption>
+    </figure>
+  </div>
+
+  <div class="grid section">
+    <div class="span-major flow">
+      <h2 class="t-display-4">The question</h2>
+      <p class="t-lead">How should a UAE importer respond when its maritime route becomes unreliable: wait, divert to an east-coast port and truck the boxes in, or pay for air freight?</p>
+      <p>This publication follows one fictional importer, <strong>Meridian Gulf Trading LLC</strong> in KEZAD, Abu Dhabi, through that decision. The shipping data is real. The importer, its containers, stock and costs are assumptions. Every outcome is a simulation, not a measure of savings.</p>
+    </div>
+    <aside class="span-minor finding prov-block-simulated" aria-labelledby="h-finding">
+      <p class="sim-ribbon">Simulated scenario — not observed data</p>
+      <h3 id="h-finding">The finding</h3>
+      <p id="finding-text" class="finding-text"><span class="skeleton skeleton-line"></span></p>
+      <p class="source-line">engine/RESULTS.md · site/data/model/results_base.json, frontier.json, acceptance.json</p>
+    </aside>
+  </div>
+
+  <div class="grid section">
+    <div class="span-full">
+      <h2 class="t-display-4">What the shipping data shows</h2>
+      <div class="kpi-strip" id="kpi-00" aria-live="polite"><span class="skeleton skeleton-block"></span></div>
+    </div>
+  </div>
+
+  <div class="grid section">
+    <div class="span-wide">
+      <h2 class="t-display-4">The 60-second path</h2>
+      <ol class="path-list">
+        <li><a href="#01"><span class="num">01</span><span><strong>Port Signal.</strong> See the closure in real vessel counts, and when a simple detector would have flagged it.</span></a></li>
+        <li><a href="#02"><span class="num">02</span><span><strong>The Domino Effect.</strong> Follow one disruption through ten stages, from the strait to the shelf.</span></a></li>
+        <li><a href="#03"><span class="num">03</span><span><strong>Response Lab.</strong> Compare a planner's rules with optimisers, and watch the advantage depend on carrier refusals.</span></a></li>
+        <li><a href="#04"><span class="num">04</span><span><strong>Evidence Room.</strong> Method, assumptions, failed tests, corrections and every source.</span></a></li>
+      </ol>
+    </div>
+    <aside class="span-rail legend" aria-labelledby="h-legend">
+      <h3 id="h-legend">How to read every number</h3>
+      <dl class="legend-list">
+        <div><dt><span class="prov prov-real">Real</span></dt><dd>Observed and sourced (IMF PortWatch, dated reports).</dd></div>
+        <div><dt><span class="prov prov-derived">Derived</span></dt><dd>Computed from real data.</dd></div>
+        <div><dt><span class="prov prov-assumed">Assumed</span></dt><dd>A documented modelling assumption.</dd></div>
+        <div><dt><span class="prov prov-simulated">Simulated</span></dt><dd>A model output. Never a fact.</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================ 01 ============================ -->
+<section class="chapter ch-01" id="01" aria-labelledby="h-01" data-chapter="01">
+  <div class="grid chapter-head">
+    <div class="span-major">
+      <p class="t-kicker">01 — Port Signal</p>
+      <h2 id="h-01" class="t-display-2">The signal in the water</h2>
+      <p class="t-lead">IMF PortWatch counts ships from satellite AIS signals every day. Here are the four chokepoints and four UAE ports that matter to our importer.</p>
+    </div>
+    <div class="span-minor freshness" id="freshness"></div>
+  </div>
+
+  <div class="grid section">
+    <figure class="span-wide chart-figure" id="fig-map">
+      <figcaption><span class="fig-title">Routes into the UAE</span><span class="fig-take">Cargo from Asia reaches Jebel Ali and Khalifa through Hormuz. East-coast ports sit outside the strait.</span></figcaption>
+      <div class="chart map-chart" id="map"></div>
+      <p class="source-line">Natural Earth (public domain) · searoute 1.6.0 (schematic, not for navigation) · site/data/geo/</p>
+    </figure>
+    <aside class="span-rail flow">
+      <h3>A correction</h3>
+      <p>An early draft of this project assumed Asia–UAE cargo moved through Suez. It doesn't. It comes across the Indian Ocean and through Hormuz. Suez and the Cape matter for Europe–Gulf trade, shown here for context.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Sea routes table"><table id="route-table" class="data-table"></table></div>
+    </aside>
+  </div>
+
+  <div class="grid section">
+    <figure class="span-full chart-figure" id="fig-choke">
+      <figcaption><span class="fig-title">Daily transits at four chokepoints</span><span class="fig-take" id="choke-take">Seven-day mean of vessels crossing each chokepoint.</span></figcaption>
+      <div class="chart-controls" role="group" aria-label="Time range">
+        <button class="btn btn-secondary btn-sm" aria-pressed="true" data-range="2025-01-01">Since 2025</button>
+        <button class="btn btn-secondary btn-sm" aria-pressed="false" data-range="2019-01-01">Since 2019</button>
+      </div>
+      <div class="multiples" id="choke-multiples"></div>
+      <p class="source-line" id="choke-source"></p>
+    </figure>
+  </div>
+
+  <div class="grid section">
+    <figure class="span-full chart-figure" id="fig-ports">
+      <figcaption><span class="fig-title">Daily port calls at four UAE ports</span><span class="fig-take">Gulf-coast ports (inside the strait) against east-coast ports (outside it).</span></figcaption>
+      <div class="multiples" id="port-multiples"></div>
+      <p class="source-line" id="port-source"></p>
+    </figure>
+  </div>
+
+  <div class="grid section">
+    <div class="span-wide flow">
+      <h3>When would a detector have known?</h3>
+      <p>A robust z-score compares each day's seven-day mean with a fixed 2019–2022 seasonal baseline. Alert rule: <span class="t-mono" data-bind="alert-rule">—</span>. This is a <strong>retrospective</strong> test on data published later, not a live warning system.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Detection episodes"><table id="detection-table" class="data-table"></table></div>
+    </div>
+    <aside class="span-rail flow">
+      <h3>Five dates, not one</h3>
+      <p>Each alert keeps five dates apart: the <em>event</em>, the first <em>observation</em>, when the data became <em>available</em>, when the detector <em>fired</em>, and when a planner could <em>decide</em>. Availability is the snapshot date unless the publication history is known.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================ 02 ============================ -->
+<section class="chapter ch-02" id="02" aria-labelledby="h-02" data-chapter="02">
+  <div class="grid chapter-head">
+    <div class="span-major">
+      <p class="t-kicker">02 — The Domino Effect</p>
+      <h2 id="h-02" class="t-display-2">From strait to shelf</h2>
+      <p class="t-lead">One closure, ten stages. The first two are observed. From the third on, the chain runs through the fictional importer's assumptions and the model.</p>
+    </div>
+  </div>
+
+  <div class="grid section">
+    <div class="span-full">
+      <div class="domino-rail">
+        <img src="assets/img/illustrations/domino-chain.svg" width="1600" height="240" alt="Ten slabs in a row: the first two solid (observed), the rest dashed (simulated), each one tipping the next from the strait to the importer's response.">
+        <div class="domino-hit" id="domino-hit" role="tablist" aria-label="Domino stages"></div>
+      </div>
+      <div class="observed-modelled" aria-hidden="true"><span>Observed</span><span>Modelled</span></div>
+    </div>
+  </div>
+
+  <div class="grid section">
+    <div class="span-wide stage-panel surface-panel" id="stage-panel" role="tabpanel" aria-live="polite"></div>
+    <aside class="span-rail flow">
+      <h3>Reading a stage</h3>
+      <p>Every stage shows one value, its unit, where it comes from and the formula behind it. Open the assumptions to see each input with its source.</p>
+      <p class="t-small t-muted">Case B is the flagship case: five decidable containers, one already inside the Gulf and one the carrier has discharged at Khor Fakkan.</p>
+    </aside>
+  </div>
+
+  <div class="grid section">
+    <div class="span-full flow">
+      <h3>The manifest: what can actually be decided</h3>
+      <p>Not every box can be rerouted. A container's eligibility depends on where its vessel is and what the carrier has already done.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Case B container manifest"><table id="manifest" class="data-table manifest"></table></div>
+      <p class="source-line">site/data/model/cases.json (ASSUMED) · policies from domino.json (SIMULATED)</p>
+    </div>
+  </div>
+
+  <div class="grid section">
+    <figure class="span-full chart-figure" id="fig-inventory">
+      <figcaption><span class="fig-title">Stock on the plan dates, eight weeks</span><span class="fig-take">End-of-week net inventory per product, planner rule against the recommended plan. Below zero means orders waiting.</span></figcaption>
+      <p class="sim-ribbon">Simulated scenario — not observed data</p>
+      <div class="multiples multiples-3" id="inventory-multiples"></div>
+      <p class="source-line">site/data/model/results_base.json · deterministic trajectory on planning dates (Case B)</p>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================ 03 ============================ -->
+<section class="chapter ch-03" id="03" aria-labelledby="h-03" data-chapter="03">
+  <div class="grid chapter-head">
+    <div class="span-major">
+      <p class="t-kicker">03 — Response Lab</p>
+      <h2 id="h-03" class="t-display-2">The intervention point</h2>
+      <p class="t-lead">Each option has a price. Pick a response to see what the model says it costs across ten thousand simulated futures.</p>
+    </div>
+  </div>
+
+  <div class="grid section">
+    <figure class="span-major intervention-art">
+      <img src="assets/img/illustrations/intervention-point.svg" width="1300" height="820" alt="One container, three paths: wait at anchorage, divert to an east-coast port and truck inland, or fly the most urgent stock.">
+      <figcaption class="source-line">Illustrative, not to scale.</figcaption>
+    </figure>
+    <div class="span-minor flow">
+      <div class="choice-group" role="group" aria-label="Choose a response" id="choices"></div>
+      <div class="choice-out surface-panel" id="choice-out" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="grid section">
+    <figure class="span-full chart-figure" id="fig-frontier">
+      <figcaption><span class="fig-title">The Refusal Frontier</span><span class="fig-take" id="frontier-take">How much cheaper the optimiser is than the best planner rule, as carriers refuse more diversion requests.</span></figcaption>
+      <p class="sim-ribbon">Simulated scenario — not observed data</p>
+      <div class="chart-controls" role="group" aria-label="Case">
+        <button class="btn btn-secondary btn-sm" aria-pressed="false" data-case="A">Case A · reproduction</button>
+        <button class="btn btn-secondary btn-sm" aria-pressed="true" data-case="B">Case B · flagship</button>
+      </div>
+      <div class="frontier-panels" id="frontier"></div>
+      <p class="frontier-readout t-mono" id="frontier-readout" aria-live="polite"></p>
+      <ul class="caveats">
+        <li>The planner rules don't know the refusal rate; a refusal-aware rule was not in the protocol. The right-hand side overstates the gap against a planner who knows q.</li>
+        <li>At high refusal rates the optimiser wins mainly by buying more air freight.</li>
+        <li>Correlated refusal depends on an assumed grouping of containers by vessel.</li>
+      </ul>
+      <details class="data-toggle"><summary>View data table</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Frontier data"><table id="frontier-table" class="data-table"></table></div><p><a href="#" class="csv-link" data-csv="frontier">Download CSV</a></p></details>
+      <p class="source-line">site/data/model/frontier.json · paired difference P5r(q) − best of P2/P2+ at each q, 95% CI</p>
+    </figure>
+  </div>
+
+  <div class="grid section">
+    <figure class="span-wide chart-figure" id="fig-scatter">
+      <figcaption><span class="fig-title">Average cost against bad-week cost</span><span class="fig-take">Mean cost against CVaR95 (the average of the worst 5% of futures). Lower-left is better on both.</span></figcaption>
+      <p class="sim-ribbon">Simulated scenario — not observed data</p>
+      <div class="chart" id="scatter"></div>
+      <details class="data-toggle"><summary>View data table</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Policy results"><table id="policy-table" class="data-table"></table></div><p><a href="#" class="csv-link" data-csv="policies">Download CSV</a></p></details>
+      <p class="source-line">site/data/model/results_base.json · base set: correlated delays, every request accepted</p>
+    </figure>
+    <aside class="span-rail flow" id="policy-key"></aside>
+  </div>
+
+  <div class="grid section">
+    <figure class="span-major chart-figure" id="fig-paired">
+      <figcaption><span class="fig-title">Paired difference against the planner rule</span><span class="fig-take">Same ten thousand futures for every policy. Left of zero is cheaper than P2.</span></figcaption>
+      <div class="chart" id="paired"></div>
+      <p class="source-line">results_base.json · paired.P2 · 95% CI</p>
+    </figure>
+    <figure class="span-minor chart-figure" id="fig-fill">
+      <figcaption><span class="fig-title">Fill rate by product</span><span class="fig-take">Share of demand served over eight weeks.</span></figcaption>
+      <div class="chart" id="fill"></div>
+      <p class="source-line">results_base.json · fill_by_sku</p>
+    </figure>
+  </div>
+
+  <div class="grid section">
+    <div class="span-full flow">
+      <h2 class="t-display-4">The test it set itself</h2>
+      <p>Before any result was computed, the protocol fixed four criteria an optimiser had to pass. Here is the outcome, numbers included.</p>
+      <p id="acceptance-summary" class="t-lead"></p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Acceptance matrix"><table id="acceptance" class="data-table acceptance"></table></div>
+      <dl class="criteria" id="criteria"></dl>
+      <p class="source-line">site/data/model/acceptance.json · protocol/experiment_protocol_v2.yaml</p>
+    </div>
+  </div>
+
+  <div class="grid section">
+    <div class="span-full flow">
+      <h2 class="t-display-4">What air freight really costs</h2>
+      <p id="econ-lead">The base model charges air freight by weight only. These separate experiments add costs the base model leaves out.</p>
+      <div class="chart-controls" role="group" aria-label="Economics case">
+        <button class="btn btn-secondary btn-sm" aria-pressed="true" data-econ="A">Case A</button>
+        <button class="btn btn-secondary btn-sm" aria-pressed="false" data-econ="B">Case B</button>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Economics experiments"><table id="economics" class="data-table"></table></div>
+      <dl class="criteria" id="econ-defs"></dl>
+      <p class="source-line">site/data/model/economics.json</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 04 ============================ -->
+<section class="chapter ch-04 surface-dark" id="04" aria-labelledby="h-04" data-chapter="04">
+  <div class="grid chapter-head">
+    <div class="span-major">
+      <p class="t-kicker">04 — Evidence Room</p>
+      <h2 id="h-04" class="t-display-2">Show your working</h2>
+      <p class="t-lead">The method, every assumption, the tests that failed, the corrections, and the sources behind them.</p>
+    </div>
+  </div>
+
+  <div class="grid section">
+    <div class="span-major flow">
+      <h3>Method, in plain English</h3>
+      <p><strong>Detection.</strong> A robust z-score (median and MAD, not mean and standard deviation) flags days that sit far from a fixed 2019–2022 seasonal baseline. PELT change points are fitted afterwards and are labelled retrospective.</p>
+      <p><strong>Decisions.</strong> A mixed-integer programme chooses, for each container, whether to wait or divert to Khor Fakkan, and how many units of each product to air-freight, within the truck slots and the air allotment.</p>
+      <p><strong>Uncertainty.</strong> Sample average approximation optimises over <span data-bind="S">—</span> sampled futures (seed <span data-bind="opt-seed">—</span>). Every policy is then evaluated on the same <span data-bind="N">—</span> separate futures (seed <span data-bind="eval-seed">—</span>). A risk-averse variant minimises CVaR, the average of the worst futures.</p>
+      <p><strong>Refusals.</strong> A carrier may refuse a change-of-destination request. In the <em>independent</em> model each request is refused with probability q. In the <em>correlated</em> model all requests on one vessel share a single outcome.</p>
+      <p><strong>Materiality.</strong> A difference counts only if its 95% confidence interval excludes zero and it exceeds <span data-bind="materiality">—</span> of the comparator's cost.</p>
+    </div>
+    <aside class="span-minor flow protocol-box">
+      <h3>Pre-registration</h3>
+      <p>The experiment protocol was committed before any result was computed. Its hash:</p>
+      <p class="t-mono hash" data-bind="sha">—</p>
+      <p class="t-small">Commit <code>1480b1a</code>, "Freeze experiment protocol v2 (before results)". Deviations and clarifications, written after the results, are declared in <a href="https://github.com/akashgajjar07-hue/against-the-current/blob/main/protocol/DEVIATIONS.md">protocol/DEVIATIONS.md</a>.</p>
+    </aside>
+  </div>
+
+  <div class="grid section">
+    <div class="span-full flow">
+      <h3>Failed experiments and corrections</h3>
+      <ol class="corrections" id="corrections">
+        <li><strong>The headline shrank, then split.</strong> The first claim was an optimiser about <span data-bind="adv-p2">—</span> cheaper than the planner rule. Against the stronger residual-exposure rule it was <span data-bind="adv-p2plus">—</span>. Once carriers could refuse diversions, the advantage depended on how refusals happen.</li>
+        <li><strong>Every optimiser failed its own test.</strong> <span data-bind="acc-fail">—</span> pre-registered acceptance cells fail. They are reported as failures, not reframed.</li>
+        <li><strong>Wrong route premise.</strong> Asia–UAE cargo was first assumed to transit Suez. It transits Hormuz. The map and route table were rebuilt.</li>
+        <li><strong>The data lag claim.</strong> An early draft claimed PortWatch lagged about seven weeks. The current snapshot lags <span data-bind="lag">—</span> days. The claim was removed.</li>
+        <li><strong>Typography overlap.</strong> Display type collided with illustrations at narrow widths in an earlier layout. Display type is now kept out of drawings, and screenshots are reviewed at 390px.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="grid section">
+    <div class="span-full flow">
+      <h3>Assumptions register</h3>
+      <p>Everything about the importer is assumed. These are the inputs for Case B.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Assumptions register"><table id="assumptions" class="data-table"></table></div>
+    </div>
+  </div>
+
+  <div class="grid section">
+    <div class="span-wide flow">
+      <h3>Timeline</h3>
+      <div class="table-scroll timeline-scroll" tabindex="0" role="region" aria-label="Event timeline"><table id="timeline" class="data-table"></table></div>
+    </div>
+    <aside class="span-rail flow">
+      <h3>AI explanation evaluation</h3>
+      <div id="ai-eval"></div>
+      <h3>Who did what</h3>
+      <p>The code was drafted with AI assistance. Problem framing, assumptions, decisions and interpretation are the author's. The critical reviews in the repository are AI-generated, not professional validation. Practitioner validation is still pending.</p>
+      <p><a href="https://github.com/akashgajjar07-hue/against-the-current/blob/main/deliverables/docs/contributions.md">Contribution statement</a></p>
+    </aside>
+  </div>
+
+  <div class="grid section">
+    <div class="span-full flow">
+      <h3>Sources</h3>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Datasets"><table id="datasets" class="data-table"></table></div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Source register"><table id="sources" class="data-table"></table></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer surface-dark">
+  <div class="grid">
+    <div class="span-major flow">
+      <p class="t-display-5">Against the Current</p>
+      <p class="t-small">Project 04 of <em>The Intelligent Chain</em> by Akash Gajjar. Maritime observations: <strong>Source: IMF PortWatch (portwatch.imf.org)</strong>; indicators computed from them are labelled derived. Meridian Gulf Trading LLC is fictional; its inputs are assumed and its outcomes simulated. Nothing here is a measure of commercial savings.</p>
+    </div>
+    <div class="span-minor flow">
+      <p><a href="https://github.com/akashgajjar07-hue/against-the-current">Repository on GitHub</a></p>
+      <p class="t-small">Fonts: Barlow Condensed, DM Sans, DM Mono (SIL OFL 1.1). Map: Natural Earth. Charts: D3 v7. Code: MIT.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="drawer-scrim" id="drawer-scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+  <div class="drawer-head">
+    <h3 id="drawer-title">Assumptions</h3>
+    <button class="btn btn-secondary btn-sm drawer-close" type="button" aria-label="Close assumptions">Close</button>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+</aside>
+<div class="popover" id="popover" role="dialog" aria-modal="false" aria-labelledby="popover-title" hidden></div>
+</body>
+</html>

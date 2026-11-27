@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "id": "ai_evaluation",
+    "provenance": "SIMULATED",
+    "status": "NOT_RUN",
+    "generated_at": "2026-11-27T00:00:00Z",
+    "generator": "manual placeholder (no experiment run)",
+    "source": "research/report/research-report.md s.15; research/report/review-response.md",
+    "notes": [
+      "The explanation-only experiment (template vs grounded LLM, about 20 scenarios, evidence JSON only, schema-validated, field citations, abstention cases) has not been run.",
+      "No API key is stored in this repository or used by the site."
+    ]
+  },
+  "data": null
+}
