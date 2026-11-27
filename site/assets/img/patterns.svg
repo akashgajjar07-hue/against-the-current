@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+<!-- Port Signal provenance patterns. Inline this file's <defs> once per page
+     (external url(file#id) fills are not supported by browsers).
+     REAL: solid fill, no pattern. DERIVED: fine 45deg hatch. ASSUMED: dotted outline (stroke-dasharray 1 3) + atc-dots fill optional.
+     SIMULATED: dashed outline (6 4) + cross-hatch + text label. Always keep a solid 1px graphite edge on hatched areas. -->
+<defs>
+  <pattern id="atc-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="4" height="4" fill="none"/><path d="M0 0V4" stroke="#181C20" stroke-width="1" stroke-opacity=".45"/></pattern>
+  <pattern id="atc-crosshatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <path d="M0 0V6M0 0H6" stroke="#181C20" stroke-width="1" stroke-opacity=".4"/></pattern>
+  <pattern id="atc-dots" width="5" height="5" patternUnits="userSpaceOnUse">
+    <circle cx="2.5" cy="2.5" r=".8" fill="#181C20" fill-opacity=".45"/></pattern>
+  <pattern id="atc-nodata" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+    <path d="M0 0V8" stroke="#181C20" stroke-width="1" stroke-opacity=".18"/></pattern>
+  <pattern id="atc-hatch-inverse" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <path d="M0 0V4" stroke="#A7B8C2" stroke-width="1" stroke-opacity=".6"/></pattern>
+  <pattern id="atc-crosshatch-inverse" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <path d="M0 0V6M0 0H6" stroke="#A7B8C2" stroke-width="1" stroke-opacity=".55"/></pattern>
+  <!-- Pre-composed fills: pattern over a base colour, for areas/bars -->
+  <pattern id="atc-derived-fill" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="4" height="4" fill="#A7B8C2"/><path d="M0 0V4" stroke="#181C20" stroke-width="1" stroke-opacity=".5"/></pattern>
+  <pattern id="atc-simulated-fill" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="6" height="6" fill="#FFFFFF"/><path d="M0 0V6M0 0H6" stroke="#181C20" stroke-width="1" stroke-opacity=".4"/></pattern>
+</defs>
+</svg>

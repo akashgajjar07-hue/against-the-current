@@ -1,0 +1,26 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --all-extras --frozen
+      - name: Unit tests (engine, pipeline, deliverables)
+        run: uv run pytest tests --ignore=tests/e2e
+      - name: Engine fast run (CI mode, writes engine/results/fast only)
+        run: uv run python -m atc.experiments.run_all --fast
+      - name: Validate committed PortWatch snapshot (if present)
+        run: |
+          if ls data/snapshots/portwatch_* >/dev/null 2>&1; then uv run python -m pipeline.validate; else echo "No snapshot committed"; fi
+      - name: No secrets in site
+        run: "! grep -rIiE '(sk-ant-|api[_-]?key\\s*[:=])' site/"
+      - name: Browser tests
+        run: |
+          uv run playwright install --with-deps chromium
+          uv run pytest tests/e2e

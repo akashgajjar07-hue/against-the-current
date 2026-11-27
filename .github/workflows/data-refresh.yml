@@ -1,0 +1,19 @@
+name: Weekly PortWatch refresh (opens a PR for human review)
+on:
+  schedule: [{ cron: "17 3 * * 1" }]
+  workflow_dispatch:
+permissions: { contents: write, pull-requests: write }
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --all-extras --frozen
+      - run: uv run python -m pipeline.run --fetch
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: data/portwatch-refresh
+          title: "Data: PortWatch snapshot refresh"
+          body: "Automated fetch + validation (golden checks passed). Review the diff before merging; merging redeploys the site."
+          commit-message: "Data: refresh PortWatch snapshot"

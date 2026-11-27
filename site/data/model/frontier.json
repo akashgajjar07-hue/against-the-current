@@ -1,0 +1,5236 @@
+{
+ "meta": {
+  "id": "frontier",
+  "provenance": "SIMULATED",
+  "generated_at": "2026-11-27T12:44:26Z",
+  "generator": "engine/atc/export.py",
+  "source": "engine/atc (python -m atc.experiments.run_all); protocol/experiment_protocol_v2.yaml",
+  "notes": [
+   "Fictional importer Meridian Gulf Trading LLC (KEZAD, Abu Dhabi). All inputs ASSUMED; all outputs SIMULATED. Not evidence of achievable savings.",
+   "Refusal probability q has no public data (ATC-ASM-013); the frontier spans 0-1."
+  ],
+  "protocol_sha256": "83adac84678b49cea1430c476235da21f4d99682398510637f318fe433bc504d"
+ },
+ "data": {
+  "q_grid": [
+   0.0,
+   0.1,
+   0.2,
+   0.3,
+   0.4,
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.9,
+   1.0
+  ],
+  "materiality": 0.02,
+  "primary_case": "B",
+  "evaluation": {
+   "N": 10000,
+   "seed": 2026,
+   "delays": "correlated"
+  },
+  "optimisation": {
+   "S": 300,
+   "seed": 7
+  },
+  "labels_definition": {
+   "optimiser_material": "P5r(q) beats best heuristic: 95% CI excludes 0 and advantage >= 2% of heuristic mean",
+   "heuristic_better": "best heuristic beats P5r(q): 95% CI excludes 0",
+   "no_material_difference": "otherwise"
+  },
+  "best_heuristic_definition": "lower mean of P2 and P2+ at that (model, q)",
+  "cases": {
+   "A": {
+    "models": {
+     "independent": {
+      "points": [
+       {
+        "q": 0.0,
+        "best_heuristic": "P2+",
+        "label": "optimiser_material",
+        "rel_advantage": 0.1248,
+        "P5r": {
+         "route": {
+          "K1": "KF",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "KF",
+          "K5": "WAIT"
+         },
+         "air": {
+          "A_drill": 203,
+          "C_LED": 63
+         },
+         "diverted": "K1,K3,K4"
+        },
+        "P6r": {
+         "route": {
+          "K1": "KF",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "KF",
+          "K5": "WAIT"
+         },
+         "air": {
+          "A_drill": 280,
+          "C_LED": 180
+         },
+         "diverted": "K1,K3,K4"
+        },
+        "eval": {
+         "P2": {
+          "mean": 95055,
+          "cvar95": 153922,
+          "fill": 0.6666,
+          "fill_by_sku": {
+           "A_drill": 0.9415,
+           "B_adhes": 0.5148,
+           "C_LED": 0.9194
+          }
+         },
+         "P2+": {
+          "mean": 91017,
+          "cvar95": 167653,
+          "fill": 0.7498,
+          "fill_by_sku": {
+           "A_drill": 0.8901,
+           "B_adhes": 0.6867,
+           "C_LED": 0.8513
+          }
+         },
+         "P5": {
+          "mean": 79656,
+          "cvar95": 157196,
+          "fill": 0.7405,
+          "fill_by_sku": {
+           "A_drill": 0.9272,
+           "B_adhes": 0.6867,
+           "C_LED": 0.7971
+          }
+         },
+         "P5r": {
+          "mean": 79656,
+          "cvar95": 157196,
+          "fill": 0.7405,
+          "fill_by_sku": {
+           "A_drill": 0.9272,
+           "B_adhes": 0.6867,
+           "C_LED": 0.7971
+          }
+         },
+         "P6r": {
+          "mean": 81189,
+          "cvar95": 145315,
+          "fill": 0.7587,
+          "fill_by_sku": {
+           "A_drill": 0.9559,
+           "B_adhes": 0.6867,
+           "C_LED": 0.8539
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -11362,
+         "ci95_half": 139,
+         "ci_low": -11500,
+         "ci_high": -11223,
+         "p_better": 0.9512
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -9828,
+         "ci95_half": 191,
+         "ci_low": -10020,
+         "ci_high": -9637,
+         "p_better": 0.8224
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": -11362,
+         "ci95_half": 139,
+         "ci_low": -11500,
+         "ci_high": -11223,
+         "p_better": 0.9512
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -15399,
+         "ci95_half": 220,
+         "ci_low": -15619,
+         "ci_high": -15180,
+         "p_better": 0.9316
+        }
+       },
+       {
+        "q": 0.1,
+        "best_heuristic": "P2+",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0728,
+        "P5r": {
+         "route": {
+          "K1": "KF",
+          "K2": "KF",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "WAIT"
+         },
+         "air": {
+          "A_drill": 252,
+          "C_LED": 114
+         },
+         "diverted": "K1,K2,K4"
+        },
+        "P6r": {
+         "route": {
+          "K1": "KF",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 314,
+          "C_LED": 129
+         },
+         "diverted": "K1,K4,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 97981,
+          "cvar95": 186014,
+          "fill": 0.6609,
+          "fill_by_sku": {
+           "A_drill": 0.9277,
+           "B_adhes": 0.5148,
+           "C_LED": 0.9039
+          }
+         },
+         "P2+": {
+          "mean": 97497,
+          "cvar95": 212524,
+          "fill": 0.7325,
+          "fill_by_sku": {
+           "A_drill": 0.8715,
+           "B_adhes": 0.67,
+           "C_LED": 0.833
+          }
+         },
+         "P5": {
+          "mean": 90743,
+          "cvar95": 228455,
+          "fill": 0.7197,
+          "fill_by_sku": {
+           "A_drill": 0.9012,
+           "B_adhes": 0.6693,
+           "C_LED": 0.7703
+          }
+         },
+         "P5r": {
+          "mean": 90395,
+          "cvar95": 217529,
+          "fill": 0.7295,
+          "fill_by_sku": {
+           "A_drill": 0.9225,
+           "B_adhes": 0.67,
+           "C_LED": 0.7963
+          }
+         },
+         "P6r": {
+          "mean": 98121,
+          "cvar95": 178312,
+          "fill": 0.65,
+          "fill_by_sku": {
+           "A_drill": 0.9626,
+           "B_adhes": 0.5148,
+           "C_LED": 0.8436
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -7102,
+         "ci95_half": 438,
+         "ci_low": -7539,
+         "ci_high": -6664,
+         "p_better": 0.7912
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": 625,
+         "ci95_half": 366,
+         "ci_low": 258,
+         "ci_high": 991,
+         "p_better": 0.4082
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": -6754,
+         "ci95_half": 479,
+         "ci_low": -7233,
+         "ci_high": -6274,
+         "p_better": 0.7799
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -7586,
+         "ci95_half": 379,
+         "ci_low": -7965,
+         "ci_high": -7207,
+         "p_better": 0.7959
+        }
+       },
+       {
+        "q": 0.2,
+        "best_heuristic": "P2",
+        "label": "no_material_difference",
+        "rel_advantage": 0.0131,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "KF",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 392,
+          "C_LED": 12
+         },
+         "diverted": "K2,K4,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "KF",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 383,
+          "C_LED": 25
+         },
+         "diverted": "K1,K4,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 103084,
+          "cvar95": 228697,
+          "fill": 0.6534,
+          "fill_by_sku": {
+           "A_drill": 0.9078,
+           "B_adhes": 0.5148,
+           "C_LED": 0.8842
+          }
+         },
+         "P2+": {
+          "mean": 105775,
+          "cvar95": 263176,
+          "fill": 0.7141,
+          "fill_by_sku": {
+           "A_drill": 0.847,
+           "B_adhes": 0.652,
+           "C_LED": 0.8165
+          }
+         },
+         "P5": {
+          "mean": 102779,
+          "cvar95": 280569,
+          "fill": 0.6992,
+          "fill_by_sku": {
+           "A_drill": 0.8713,
+           "B_adhes": 0.6532,
+           "C_LED": 0.7433
+          }
+         },
+         "P5r": {
+          "mean": 101736,
+          "cvar95": 243535,
+          "fill": 0.7073,
+          "fill_by_sku": {
+           "A_drill": 0.9007,
+           "B_adhes": 0.652,
+           "C_LED": 0.7633
+          }
+         },
+         "P6r": {
+          "mean": 104649,
+          "cvar95": 214116,
+          "fill": 0.6312,
+          "fill_by_sku": {
+           "A_drill": 0.9615,
+           "B_adhes": 0.5148,
+           "C_LED": 0.77
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -1348,
+         "ci95_half": 495,
+         "ci_low": -1843,
+         "ci_high": -853,
+         "p_better": 0.5811
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": 1565,
+         "ci95_half": 219,
+         "ci_low": 1347,
+         "ci_high": 1784,
+         "p_better": 0.3036
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": -305,
+         "ci95_half": 542,
+         "ci_low": -846,
+         "ci_high": 237,
+         "p_better": 0.6646
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -1348,
+         "ci95_half": 495,
+         "ci_low": -1843,
+         "ci_high": -853,
+         "p_better": 0.5811
+        }
+       },
+       {
+        "q": 0.3,
+        "best_heuristic": "P2",
+        "label": "no_material_difference",
+        "rel_advantage": 0.0144,
+        "P5r": {
+         "route": {
+          "K1": "KF",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 269,
+          "C_LED": 95
+         },
+         "diverted": "K1,K4,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "KF",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K1,K4,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 108951,
+          "cvar95": 267320,
+          "fill": 0.6452,
+          "fill_by_sku": {
+           "A_drill": 0.8878,
+           "B_adhes": 0.5148,
+           "C_LED": 0.8617
+          }
+         },
+         "P2+": {
+          "mean": 114309,
+          "cvar95": 305677,
+          "fill": 0.696,
+          "fill_by_sku": {
+           "A_drill": 0.8232,
+           "B_adhes": 0.6347,
+           "C_LED": 0.7993
+          }
+         },
+         "P5": {
+          "mean": 114035,
+          "cvar95": 317707,
+          "fill": 0.6779,
+          "fill_by_sku": {
+           "A_drill": 0.8458,
+           "B_adhes": 0.6356,
+           "C_LED": 0.7147
+          }
+         },
+         "P5r": {
+          "mean": 107383,
+          "cvar95": 259808,
+          "fill": 0.6278,
+          "fill_by_sku": {
+           "A_drill": 0.9176,
+           "B_adhes": 0.5148,
+           "C_LED": 0.7784
+          }
+         },
+         "P6r": {
+          "mean": 110338,
+          "cvar95": 246823,
+          "fill": 0.6197,
+          "fill_by_sku": {
+           "A_drill": 0.9517,
+           "B_adhes": 0.5148,
+           "C_LED": 0.7291
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -1568,
+         "ci95_half": 123,
+         "ci_low": -1691,
+         "ci_high": -1445,
+         "p_better": 0.6202
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": 1386,
+         "ci95_half": 272,
+         "ci_low": 1114,
+         "ci_high": 1659,
+         "p_better": 0.3189
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": 5084,
+         "ci95_half": 605,
+         "ci_low": 4479,
+         "ci_high": 5689,
+         "p_better": 0.5831
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -1568,
+         "ci95_half": 123,
+         "ci_low": -1691,
+         "ci_high": -1445,
+         "p_better": 0.6202
+        }
+       },
+       {
+        "q": 0.4,
+        "best_heuristic": "P2",
+        "label": "no_material_difference",
+        "rel_advantage": 0.0169,
+        "P5r": {
+         "route": {
+          "K1": "KF",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 308,
+          "C_LED": 138
+         },
+         "diverted": "K1,K4,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "KF",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K1,K4,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 115824,
+          "cvar95": 296820,
+          "fill": 0.6359,
+          "fill_by_sku": {
+           "A_drill": 0.8652,
+           "B_adhes": 0.5148,
+           "C_LED": 0.8363
+          }
+         },
+         "P2+": {
+          "mean": 123444,
+          "cvar95": 334698,
+          "fill": 0.6776,
+          "fill_by_sku": {
+           "A_drill": 0.7968,
+           "B_adhes": 0.6173,
+           "C_LED": 0.7825
+          }
+         },
+         "P5": {
+          "mean": 125463,
+          "cvar95": 345884,
+          "fill": 0.6566,
+          "fill_by_sku": {
+           "A_drill": 0.8197,
+           "B_adhes": 0.618,
+           "C_LED": 0.6866
+          }
+         },
+         "P5r": {
+          "mean": 113863,
+          "cvar95": 280085,
+          "fill": 0.6252,
+          "fill_by_sku": {
+           "A_drill": 0.9123,
+           "B_adhes": 0.5148,
+           "C_LED": 0.7707
+          }
+         },
+         "P6r": {
+          "mean": 116106,
+          "cvar95": 273034,
+          "fill": 0.6104,
+          "fill_by_sku": {
+           "A_drill": 0.9371,
+           "B_adhes": 0.5148,
+           "C_LED": 0.6997
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -1961,
+         "ci95_half": 174,
+         "ci_low": -2136,
+         "ci_high": -1787,
+         "p_better": 0.4728
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": 282,
+         "ci95_half": 299,
+         "ci_low": -18,
+         "ci_high": 581,
+         "p_better": 0.3625
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": 9639,
+         "ci95_half": 663,
+         "ci_low": 8976,
+         "ci_high": 10302,
+         "p_better": 0.5214
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -1961,
+         "ci95_half": 174,
+         "ci_low": -2136,
+         "ci_high": -1787,
+         "p_better": 0.4728
+        }
+       },
+       {
+        "q": 0.5,
+        "best_heuristic": "P2",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0224,
+        "P5r": {
+         "route": {
+          "K1": "KF",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 316,
+          "C_LED": 126
+         },
+         "diverted": "K1,K4,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "KF",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K1,K4,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 124308,
+          "cvar95": 329720,
+          "fill": 0.6254,
+          "fill_by_sku": {
+           "A_drill": 0.8392,
+           "B_adhes": 0.5148,
+           "C_LED": 0.8074
+          }
+         },
+         "P2+": {
+          "mean": 133886,
+          "cvar95": 367393,
+          "fill": 0.6585,
+          "fill_by_sku": {
+           "A_drill": 0.7677,
+           "B_adhes": 0.5994,
+           "C_LED": 0.7649
+          }
+         },
+         "P5": {
+          "mean": 136517,
+          "cvar95": 373350,
+          "fill": 0.6357,
+          "fill_by_sku": {
+           "A_drill": 0.7944,
+           "B_adhes": 0.601,
+           "C_LED": 0.6582
+          }
+         },
+         "P5r": {
+          "mean": 121517,
+          "cvar95": 310753,
+          "fill": 0.6137,
+          "fill_by_sku": {
+           "A_drill": 0.8934,
+           "B_adhes": 0.5148,
+           "C_LED": 0.7342
+          }
+         },
+         "P6r": {
+          "mean": 123205,
+          "cvar95": 302679,
+          "fill": 0.6003,
+          "fill_by_sku": {
+           "A_drill": 0.9193,
+           "B_adhes": 0.5148,
+           "C_LED": 0.6681
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -2790,
+         "ci95_half": 198,
+         "ci_low": -2988,
+         "ci_high": -2593,
+         "p_better": 0.5112
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -1103,
+         "ci95_half": 320,
+         "ci_low": -1423,
+         "ci_high": -783,
+         "p_better": 0.4151
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": 12209,
+         "ci95_half": 691,
+         "ci_low": 11518,
+         "ci_high": 12900,
+         "p_better": 0.4736
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -2790,
+         "ci95_half": 198,
+         "ci_low": -2988,
+         "ci_high": -2593,
+         "p_better": 0.5112
+        }
+       },
+       {
+        "q": 0.6,
+        "best_heuristic": "P2",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0291,
+        "P5r": {
+         "route": {
+          "K1": "KF",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 336,
+          "C_LED": 96
+         },
+         "diverted": "K1,K4,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "KF",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K1,K4,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 133845,
+          "cvar95": 359869,
+          "fill": 0.6145,
+          "fill_by_sku": {
+           "A_drill": 0.8097,
+           "B_adhes": 0.5148,
+           "C_LED": 0.7788
+          }
+         },
+         "P2+": {
+          "mean": 145272,
+          "cvar95": 397567,
+          "fill": 0.6398,
+          "fill_by_sku": {
+           "A_drill": 0.7359,
+           "B_adhes": 0.5826,
+           "C_LED": 0.7479
+          }
+         },
+         "P5": {
+          "mean": 147297,
+          "cvar95": 395696,
+          "fill": 0.6154,
+          "fill_by_sku": {
+           "A_drill": 0.7686,
+           "B_adhes": 0.584,
+           "C_LED": 0.632
+          }
+         },
+         "P5r": {
+          "mean": 129953,
+          "cvar95": 336530,
+          "fill": 0.6003,
+          "fill_by_sku": {
+           "A_drill": 0.8763,
+           "B_adhes": 0.5148,
+           "C_LED": 0.6892
+          }
+         },
+         "P6r": {
+          "mean": 130996,
+          "cvar95": 329324,
+          "fill": 0.5901,
+          "fill_by_sku": {
+           "A_drill": 0.8981,
+           "B_adhes": 0.5148,
+           "C_LED": 0.6381
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -3892,
+         "ci95_half": 236,
+         "ci_low": -4129,
+         "ci_high": -3656,
+         "p_better": 0.5444
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -2849,
+         "ci95_half": 333,
+         "ci_low": -3182,
+         "ci_high": -2516,
+         "p_better": 0.4771
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": 13452,
+         "ci95_half": 699,
+         "ci_low": 12753,
+         "ci_high": 14151,
+         "p_better": 0.4311
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -3892,
+         "ci95_half": 236,
+         "ci_low": -4129,
+         "ci_high": -3656,
+         "p_better": 0.5444
+        }
+       },
+       {
+        "q": 0.7,
+        "best_heuristic": "P2",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0366,
+        "P5r": {
+         "route": {
+          "K1": "KF",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 348,
+          "C_LED": 78
+         },
+         "diverted": "K1,K4,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "KF",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K1,K4,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 145012,
+          "cvar95": 391693,
+          "fill": 0.602,
+          "fill_by_sku": {
+           "A_drill": 0.7772,
+           "B_adhes": 0.5148,
+           "C_LED": 0.745
+          }
+         },
+         "P2+": {
+          "mean": 157766,
+          "cvar95": 428515,
+          "fill": 0.6206,
+          "fill_by_sku": {
+           "A_drill": 0.7012,
+           "B_adhes": 0.5656,
+           "C_LED": 0.7309
+          }
+         },
+         "P5": {
+          "mean": 158596,
+          "cvar95": 418228,
+          "fill": 0.5946,
+          "fill_by_sku": {
+           "A_drill": 0.7416,
+           "B_adhes": 0.5671,
+           "C_LED": 0.6043
+          }
+         },
+         "P5r": {
+          "mean": 139703,
+          "cvar95": 364991,
+          "fill": 0.5866,
+          "fill_by_sku": {
+           "A_drill": 0.8546,
+           "B_adhes": 0.5148,
+           "C_LED": 0.6456
+          }
+         },
+         "P6r": {
+          "mean": 140222,
+          "cvar95": 358289,
+          "fill": 0.5787,
+          "fill_by_sku": {
+           "A_drill": 0.8746,
+           "B_adhes": 0.5148,
+           "C_LED": 0.6043
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -5309,
+         "ci95_half": 258,
+         "ci_low": -5567,
+         "ci_high": -5051,
+         "p_better": 0.5979
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -4790,
+         "ci95_half": 338,
+         "ci_low": -5128,
+         "ci_high": -4453,
+         "p_better": 0.5457
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": 13583,
+         "ci95_half": 684,
+         "ci_low": 12899,
+         "ci_high": 14268,
+         "p_better": 0.3864
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -5309,
+         "ci95_half": 258,
+         "ci_low": -5567,
+         "ci_high": -5051,
+         "p_better": 0.5979
+        }
+       },
+       {
+        "q": 0.8,
+        "best_heuristic": "P2",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0449,
+        "P5r": {
+         "route": {
+          "K1": "KF",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 368,
+          "C_LED": 48
+         },
+         "diverted": "K1,K4,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "KF",
+          "K2": "KF",
+          "K3": "WAIT",
+          "K4": "WAIT",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K1,K2,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 157827,
+          "cvar95": 417275,
+          "fill": 0.588,
+          "fill_by_sku": {
+           "A_drill": 0.7417,
+           "B_adhes": 0.5148,
+           "C_LED": 0.7069
+          }
+         },
+         "P2+": {
+          "mean": 171380,
+          "cvar95": 449982,
+          "fill": 0.6013,
+          "fill_by_sku": {
+           "A_drill": 0.6641,
+           "B_adhes": 0.5493,
+           "C_LED": 0.7127
+          }
+         },
+         "P5": {
+          "mean": 169774,
+          "cvar95": 439099,
+          "fill": 0.574,
+          "fill_by_sku": {
+           "A_drill": 0.7158,
+           "B_adhes": 0.5503,
+           "C_LED": 0.5764
+          }
+         },
+         "P5r": {
+          "mean": 150747,
+          "cvar95": 386419,
+          "fill": 0.5708,
+          "fill_by_sku": {
+           "A_drill": 0.8341,
+           "B_adhes": 0.5148,
+           "C_LED": 0.5928
+          }
+         },
+         "P6r": {
+          "mean": 155758,
+          "cvar95": 391110,
+          "fill": 0.5746,
+          "fill_by_sku": {
+           "A_drill": 0.8478,
+           "B_adhes": 0.5493,
+           "C_LED": 0.515
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -7080,
+         "ci95_half": 284,
+         "ci_low": -7364,
+         "ci_high": -6797,
+         "p_better": 0.6545
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -2069,
+         "ci95_half": 442,
+         "ci_low": -2511,
+         "ci_high": -1627,
+         "p_better": 0.537
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": 11947,
+         "ci95_half": 621,
+         "ci_low": 11326,
+         "ci_high": 12568,
+         "p_better": 0.3389
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -7080,
+         "ci95_half": 284,
+         "ci_low": -7364,
+         "ci_high": -6797,
+         "p_better": 0.6545
+        }
+       },
+       {
+        "q": 0.9,
+        "best_heuristic": "P2",
+        "label": "optimiser_material",
+        "rel_advantage": 0.055,
+        "P5r": {
+         "route": {
+          "K1": "KF",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 394,
+          "C_LED": 9
+         },
+         "diverted": "K1,K4,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "KF",
+          "K2": "KF",
+          "K3": "WAIT",
+          "K4": "WAIT",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K1,K2,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 172090,
+          "cvar95": 439542,
+          "fill": 0.5729,
+          "fill_by_sku": {
+           "A_drill": 0.7018,
+           "B_adhes": 0.5148,
+           "C_LED": 0.6666
+          }
+         },
+         "P2+": {
+          "mean": 186077,
+          "cvar95": 467987,
+          "fill": 0.5813,
+          "fill_by_sku": {
+           "A_drill": 0.6229,
+           "B_adhes": 0.5322,
+           "C_LED": 0.6958
+          }
+         },
+         "P5": {
+          "mean": 181631,
+          "cvar95": 457244,
+          "fill": 0.5522,
+          "fill_by_sku": {
+           "A_drill": 0.6883,
+           "B_adhes": 0.5323,
+           "C_LED": 0.5479
+          }
+         },
+         "P5r": {
+          "mean": 162630,
+          "cvar95": 404565,
+          "fill": 0.5538,
+          "fill_by_sku": {
+           "A_drill": 0.8144,
+           "B_adhes": 0.5148,
+           "C_LED": 0.5347
+          }
+         },
+         "P6r": {
+          "mean": 165339,
+          "cvar95": 407693,
+          "fill": 0.557,
+          "fill_by_sku": {
+           "A_drill": 0.8173,
+           "B_adhes": 0.5322,
+           "C_LED": 0.5026
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -9459,
+         "ci95_half": 296,
+         "ci_low": -9755,
+         "ci_high": -9163,
+         "p_better": 0.7197
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -6750,
+         "ci95_half": 380,
+         "ci_low": -7130,
+         "ci_high": -6370,
+         "p_better": 0.6563
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": 9541,
+         "ci95_half": 506,
+         "ci_low": 9036,
+         "ci_high": 10047,
+         "p_better": 0.2661
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -9459,
+         "ci95_half": 296,
+         "ci_low": -9755,
+         "ci_high": -9163,
+         "p_better": 0.7197
+        }
+       },
+       {
+        "q": 1.0,
+        "best_heuristic": "P2",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0642,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "WAIT",
+          "K5": "WAIT"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "none"
+        },
+        "P6r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "WAIT",
+          "K5": "WAIT"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "none"
+        },
+        "eval": {
+         "P2": {
+          "mean": 187338,
+          "cvar95": 458542,
+          "fill": 0.5567,
+          "fill_by_sku": {
+           "A_drill": 0.661,
+           "B_adhes": 0.5148,
+           "C_LED": 0.6219
+          }
+         },
+         "P2+": {
+          "mean": 201276,
+          "cvar95": 482732,
+          "fill": 0.5609,
+          "fill_by_sku": {
+           "A_drill": 0.5812,
+           "B_adhes": 0.5148,
+           "C_LED": 0.6786
+          }
+         },
+         "P5": {
+          "mean": 192815,
+          "cvar95": 472010,
+          "fill": 0.5309,
+          "fill_by_sku": {
+           "A_drill": 0.6632,
+           "B_adhes": 0.5148,
+           "C_LED": 0.5191
+          }
+         },
+         "P5r": {
+          "mean": 175319,
+          "cvar95": 421492,
+          "fill": 0.5389,
+          "fill_by_sku": {
+           "A_drill": 0.7857,
+           "B_adhes": 0.5148,
+           "C_LED": 0.4894
+          }
+         },
+         "P6r": {
+          "mean": 175319,
+          "cvar95": 421492,
+          "fill": 0.5389,
+          "fill_by_sku": {
+           "A_drill": 0.7857,
+           "B_adhes": 0.5148,
+           "C_LED": 0.4894
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -12019,
+         "ci95_half": 255,
+         "ci_low": -12274,
+         "ci_high": -11763,
+         "p_better": 0.8079
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -12019,
+         "ci95_half": 255,
+         "ci_low": -12274,
+         "ci_high": -11763,
+         "p_better": 0.8079
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": 5476,
+         "ci95_half": 103,
+         "ci_low": 5373,
+         "ci_high": 5580,
+         "p_better": 0.165
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -12019,
+         "ci95_half": 255,
+         "ci_low": -12274,
+         "ci_high": -11763,
+         "p_better": 0.8079
+        }
+       }
+      ],
+      "labels": [
+       "optimiser_material",
+       "optimiser_material",
+       "no_material_difference",
+       "no_material_difference",
+       "no_material_difference",
+       "optimiser_material",
+       "optimiser_material",
+       "optimiser_material",
+       "optimiser_material",
+       "optimiser_material",
+       "optimiser_material"
+      ],
+      "q_star_grid": 0.2,
+      "q_star_interp": 0.1884
+     },
+     "correlated": {
+      "points": [
+       {
+        "q": 0.0,
+        "best_heuristic": "P2+",
+        "label": "optimiser_material",
+        "rel_advantage": 0.1248,
+        "P5r": {
+         "route": {
+          "K1": "KF",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "KF",
+          "K5": "WAIT"
+         },
+         "air": {
+          "A_drill": 203,
+          "C_LED": 63
+         },
+         "diverted": "K1,K3,K4"
+        },
+        "P6r": {
+         "route": {
+          "K1": "KF",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "KF",
+          "K5": "WAIT"
+         },
+         "air": {
+          "A_drill": 280,
+          "C_LED": 180
+         },
+         "diverted": "K1,K3,K4"
+        },
+        "eval": {
+         "P2": {
+          "mean": 95055,
+          "cvar95": 153922,
+          "fill": 0.6666,
+          "fill_by_sku": {
+           "A_drill": 0.9415,
+           "B_adhes": 0.5148,
+           "C_LED": 0.9194
+          }
+         },
+         "P2+": {
+          "mean": 91017,
+          "cvar95": 167653,
+          "fill": 0.7498,
+          "fill_by_sku": {
+           "A_drill": 0.8901,
+           "B_adhes": 0.6867,
+           "C_LED": 0.8513
+          }
+         },
+         "P5": {
+          "mean": 79656,
+          "cvar95": 157196,
+          "fill": 0.7405,
+          "fill_by_sku": {
+           "A_drill": 0.9272,
+           "B_adhes": 0.6867,
+           "C_LED": 0.7971
+          }
+         },
+         "P5r": {
+          "mean": 79656,
+          "cvar95": 157196,
+          "fill": 0.7405,
+          "fill_by_sku": {
+           "A_drill": 0.9272,
+           "B_adhes": 0.6867,
+           "C_LED": 0.7971
+          }
+         },
+         "P6r": {
+          "mean": 81189,
+          "cvar95": 145315,
+          "fill": 0.7587,
+          "fill_by_sku": {
+           "A_drill": 0.9559,
+           "B_adhes": 0.6867,
+           "C_LED": 0.8539
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -11362,
+         "ci95_half": 139,
+         "ci_low": -11500,
+         "ci_high": -11223,
+         "p_better": 0.9512
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -9828,
+         "ci95_half": 191,
+         "ci_low": -10020,
+         "ci_high": -9637,
+         "p_better": 0.8224
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": -11362,
+         "ci95_half": 139,
+         "ci_low": -11500,
+         "ci_high": -11223,
+         "p_better": 0.9512
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -15399,
+         "ci95_half": 220,
+         "ci_low": -15619,
+         "ci_high": -15180,
+         "p_better": 0.9316
+        }
+       },
+       {
+        "q": 0.1,
+        "best_heuristic": "P2+",
+        "label": "optimiser_material",
+        "rel_advantage": 0.1123,
+        "P5r": {
+         "route": {
+          "K1": "KF",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "KF",
+          "K5": "WAIT"
+         },
+         "air": {
+          "A_drill": 241,
+          "C_LED": 113
+         },
+         "diverted": "K1,K3,K4"
+        },
+        "P6r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K3,K4,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 102135,
+          "cvar95": 225423,
+          "fill": 0.6589,
+          "fill_by_sku": {
+           "A_drill": 0.9128,
+           "B_adhes": 0.5148,
+           "C_LED": 0.9034
+          }
+         },
+         "P2+": {
+          "mean": 102055,
+          "cvar95": 268702,
+          "fill": 0.7314,
+          "fill_by_sku": {
+           "A_drill": 0.8584,
+           "B_adhes": 0.6706,
+           "C_LED": 0.8336
+          }
+         },
+         "P5": {
+          "mean": 90912,
+          "cvar95": 223611,
+          "fill": 0.72,
+          "fill_by_sku": {
+           "A_drill": 0.9001,
+           "B_adhes": 0.6706,
+           "C_LED": 0.7688
+          }
+         },
+         "P5r": {
+          "mean": 90599,
+          "cvar95": 215243,
+          "fill": 0.7287,
+          "fill_by_sku": {
+           "A_drill": 0.9171,
+           "B_adhes": 0.6706,
+           "C_LED": 0.7943
+          }
+         },
+         "P6r": {
+          "mean": 94693,
+          "cvar95": 202956,
+          "fill": 0.7258,
+          "fill_by_sku": {
+           "A_drill": 0.9184,
+           "B_adhes": 0.6706,
+           "C_LED": 0.7818
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -11456,
+         "ci95_half": 451,
+         "ci_low": -11907,
+         "ci_high": -11005,
+         "p_better": 0.8675
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -7362,
+         "ci95_half": 536,
+         "ci_low": -7898,
+         "ci_high": -6825,
+         "p_better": 0.5688
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": -11143,
+         "ci95_half": 427,
+         "ci_low": -11570,
+         "ci_high": -10716,
+         "p_better": 0.8812
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -11536,
+         "ci95_half": 289,
+         "ci_low": -11825,
+         "ci_high": -11247,
+         "p_better": 0.8581
+        }
+       },
+       {
+        "q": 0.2,
+        "best_heuristic": "P2",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0732,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 398,
+          "C_LED": 3
+         },
+         "diverted": "K3,K4,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K3,K4,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 109478,
+          "cvar95": 277717,
+          "fill": 0.6507,
+          "fill_by_sku": {
+           "A_drill": 0.8853,
+           "B_adhes": 0.5148,
+           "C_LED": 0.8845
+          }
+         },
+         "P2+": {
+          "mean": 112921,
+          "cvar95": 328692,
+          "fill": 0.7121,
+          "fill_by_sku": {
+           "A_drill": 0.828,
+           "B_adhes": 0.6525,
+           "C_LED": 0.8167
+          }
+         },
+         "P5": {
+          "mean": 102054,
+          "cvar95": 272667,
+          "fill": 0.6986,
+          "fill_by_sku": {
+           "A_drill": 0.874,
+           "B_adhes": 0.6525,
+           "C_LED": 0.7414
+          }
+         },
+         "P5r": {
+          "mean": 101461,
+          "cvar95": 240113,
+          "fill": 0.7066,
+          "fill_by_sku": {
+           "A_drill": 0.903,
+           "B_adhes": 0.6525,
+           "C_LED": 0.7581
+          }
+         },
+         "P6r": {
+          "mean": 101471,
+          "cvar95": 239874,
+          "fill": 0.7062,
+          "fill_by_sku": {
+           "A_drill": 0.9037,
+           "B_adhes": 0.6525,
+           "C_LED": 0.7565
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -8017,
+         "ci95_half": 397,
+         "ci_low": -8414,
+         "ci_high": -7619,
+         "p_better": 0.6801
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -8007,
+         "ci95_half": 398,
+         "ci_low": -8405,
+         "ci_high": -7608,
+         "p_better": 0.6786
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": -7423,
+         "ci95_half": 351,
+         "ci_low": -7775,
+         "ci_high": -7072,
+         "p_better": 0.7652
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -8017,
+         "ci95_half": 397,
+         "ci_low": -8414,
+         "ci_high": -7619,
+         "p_better": 0.6801
+        }
+       },
+       {
+        "q": 0.3,
+        "best_heuristic": "P2",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0739,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K3,K4,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K3,K4,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 117508,
+          "cvar95": 316303,
+          "fill": 0.6415,
+          "fill_by_sku": {
+           "A_drill": 0.8571,
+           "B_adhes": 0.5148,
+           "C_LED": 0.8622
+          }
+         },
+         "P2+": {
+          "mean": 123970,
+          "cvar95": 367993,
+          "fill": 0.693,
+          "fill_by_sku": {
+           "A_drill": 0.797,
+           "B_adhes": 0.6351,
+           "C_LED": 0.7992
+          }
+         },
+         "P5": {
+          "mean": 113282,
+          "cvar95": 308841,
+          "fill": 0.6777,
+          "fill_by_sku": {
+           "A_drill": 0.8474,
+           "B_adhes": 0.6351,
+           "C_LED": 0.7143
+          }
+         },
+         "P5r": {
+          "mean": 108829,
+          "cvar95": 270505,
+          "fill": 0.6867,
+          "fill_by_sku": {
+           "A_drill": 0.8888,
+           "B_adhes": 0.6351,
+           "C_LED": 0.7292
+          }
+         },
+         "P6r": {
+          "mean": 108829,
+          "cvar95": 270505,
+          "fill": 0.6867,
+          "fill_by_sku": {
+           "A_drill": 0.8888,
+           "B_adhes": 0.6351,
+           "C_LED": 0.7292
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -8679,
+         "ci95_half": 444,
+         "ci_low": -9123,
+         "ci_high": -8235,
+         "p_better": 0.657
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -8679,
+         "ci95_half": 444,
+         "ci_low": -9123,
+         "ci_high": -8235,
+         "p_better": 0.657
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": -4226,
+         "ci95_half": 378,
+         "ci_low": -4604,
+         "ci_high": -3848,
+         "p_better": 0.6987
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -8679,
+         "ci95_half": 444,
+         "ci_low": -9123,
+         "ci_high": -8235,
+         "p_better": 0.657
+        }
+       },
+       {
+        "q": 0.4,
+        "best_heuristic": "P2",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0736,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K3,K4,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K3,K4,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 126086,
+          "cvar95": 349340,
+          "fill": 0.6314,
+          "fill_by_sku": {
+           "A_drill": 0.8286,
+           "B_adhes": 0.5148,
+           "C_LED": 0.8366
+          }
+         },
+         "P2+": {
+          "mean": 135179,
+          "cvar95": 398773,
+          "fill": 0.6733,
+          "fill_by_sku": {
+           "A_drill": 0.7656,
+           "B_adhes": 0.617,
+           "C_LED": 0.7813
+          }
+         },
+         "P5": {
+          "mean": 124708,
+          "cvar95": 343709,
+          "fill": 0.6563,
+          "fill_by_sku": {
+           "A_drill": 0.8208,
+           "B_adhes": 0.617,
+           "C_LED": 0.6867
+          }
+         },
+         "P5r": {
+          "mean": 116811,
+          "cvar95": 301575,
+          "fill": 0.6662,
+          "fill_by_sku": {
+           "A_drill": 0.8739,
+           "B_adhes": 0.617,
+           "C_LED": 0.6998
+          }
+         },
+         "P6r": {
+          "mean": 116811,
+          "cvar95": 301575,
+          "fill": 0.6662,
+          "fill_by_sku": {
+           "A_drill": 0.8739,
+           "B_adhes": 0.617,
+           "C_LED": 0.6998
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -9274,
+         "ci95_half": 464,
+         "ci_low": -9739,
+         "ci_high": -8810,
+         "p_better": 0.6479
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -9274,
+         "ci95_half": 464,
+         "ci_low": -9739,
+         "ci_high": -8810,
+         "p_better": 0.6479
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": -1377,
+         "ci95_half": 392,
+         "ci_low": -1769,
+         "ci_high": -986,
+         "p_better": 0.6353
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -9274,
+         "ci95_half": 464,
+         "ci_low": -9739,
+         "ci_high": -8810,
+         "p_better": 0.6479
+        }
+       },
+       {
+        "q": 0.5,
+        "best_heuristic": "P2",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0716,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K3,K4,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K3,K4,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 134672,
+          "cvar95": 375451,
+          "fill": 0.6211,
+          "fill_by_sku": {
+           "A_drill": 0.8022,
+           "B_adhes": 0.5148,
+           "C_LED": 0.8088
+          }
+         },
+         "P2+": {
+          "mean": 145729,
+          "cvar95": 421307,
+          "fill": 0.6547,
+          "fill_by_sku": {
+           "A_drill": 0.7365,
+           "B_adhes": 0.5995,
+           "C_LED": 0.7649
+          }
+         },
+         "P5": {
+          "mean": 135823,
+          "cvar95": 372335,
+          "fill": 0.6352,
+          "fill_by_sku": {
+           "A_drill": 0.7957,
+           "B_adhes": 0.5995,
+           "C_LED": 0.6587
+          }
+         },
+         "P5r": {
+          "mean": 125029,
+          "cvar95": 328097,
+          "fill": 0.6458,
+          "fill_by_sku": {
+           "A_drill": 0.8596,
+           "B_adhes": 0.5995,
+           "C_LED": 0.6691
+          }
+         },
+         "P6r": {
+          "mean": 125029,
+          "cvar95": 328097,
+          "fill": 0.6458,
+          "fill_by_sku": {
+           "A_drill": 0.8596,
+           "B_adhes": 0.5995,
+           "C_LED": 0.6691
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -9643,
+         "ci95_half": 469,
+         "ci_low": -10112,
+         "ci_high": -9173,
+         "p_better": 0.6452
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -9643,
+         "ci95_half": 469,
+         "ci_low": -10112,
+         "ci_high": -9173,
+         "p_better": 0.6452
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": 1151,
+         "ci95_half": 393,
+         "ci_low": 758,
+         "ci_high": 1544,
+         "p_better": 0.5712
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -9643,
+         "ci95_half": 469,
+         "ci_low": -10112,
+         "ci_high": -9173,
+         "p_better": 0.6452
+        }
+       },
+       {
+        "q": 0.6,
+        "best_heuristic": "P2",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0716,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K3,K4,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K3,K4,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 144760,
+          "cvar95": 399434,
+          "fill": 0.6093,
+          "fill_by_sku": {
+           "A_drill": 0.7727,
+           "B_adhes": 0.5148,
+           "C_LED": 0.7761
+          }
+         },
+         "P2+": {
+          "mean": 157354,
+          "cvar95": 440612,
+          "fill": 0.6358,
+          "fill_by_sku": {
+           "A_drill": 0.7043,
+           "B_adhes": 0.5827,
+           "C_LED": 0.7472
+          }
+         },
+         "P5": {
+          "mean": 147726,
+          "cvar95": 399776,
+          "fill": 0.6141,
+          "fill_by_sku": {
+           "A_drill": 0.7683,
+           "B_adhes": 0.5827,
+           "C_LED": 0.6296
+          }
+         },
+         "P5r": {
+          "mean": 134396,
+          "cvar95": 353376,
+          "fill": 0.6249,
+          "fill_by_sku": {
+           "A_drill": 0.8443,
+           "B_adhes": 0.5827,
+           "C_LED": 0.6349
+          }
+         },
+         "P6r": {
+          "mean": 134396,
+          "cvar95": 353376,
+          "fill": 0.6249,
+          "fill_by_sku": {
+           "A_drill": 0.8443,
+           "B_adhes": 0.5827,
+           "C_LED": 0.6349
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -10364,
+         "ci95_half": 463,
+         "ci_low": -10827,
+         "ci_high": -9901,
+         "p_better": 0.6641
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -10364,
+         "ci95_half": 463,
+         "ci_low": -10827,
+         "ci_high": -9901,
+         "p_better": 0.6641
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": 2966,
+         "ci95_half": 380,
+         "ci_low": 2586,
+         "ci_high": 3346,
+         "p_better": 0.5083
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -10364,
+         "ci95_half": 463,
+         "ci_low": -10827,
+         "ci_high": -9901,
+         "p_better": 0.6641
+        }
+       },
+       {
+        "q": 0.7,
+        "best_heuristic": "P2",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0705,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K3,K4,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K3,K4,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 154674,
+          "cvar95": 416925,
+          "fill": 0.5974,
+          "fill_by_sku": {
+           "A_drill": 0.7448,
+           "B_adhes": 0.5148,
+           "C_LED": 0.7431
+          }
+         },
+         "P2+": {
+          "mean": 168387,
+          "cvar95": 453337,
+          "fill": 0.6169,
+          "fill_by_sku": {
+           "A_drill": 0.6735,
+           "B_adhes": 0.5653,
+           "C_LED": 0.7304
+          }
+         },
+         "P5": {
+          "mean": 158923,
+          "cvar95": 421228,
+          "fill": 0.5933,
+          "fill_by_sku": {
+           "A_drill": 0.7422,
+           "B_adhes": 0.5653,
+           "C_LED": 0.6029
+          }
+         },
+         "P5r": {
+          "mean": 143764,
+          "cvar95": 373818,
+          "fill": 0.604,
+          "fill_by_sku": {
+           "A_drill": 0.8297,
+           "B_adhes": 0.5653,
+           "C_LED": 0.6022
+          }
+         },
+         "P6r": {
+          "mean": 143764,
+          "cvar95": 373818,
+          "fill": 0.604,
+          "fill_by_sku": {
+           "A_drill": 0.8297,
+           "B_adhes": 0.5653,
+           "C_LED": 0.6022
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -10910,
+         "ci95_half": 444,
+         "ci_low": -11354,
+         "ci_high": -10466,
+         "p_better": 0.6859
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -10910,
+         "ci95_half": 444,
+         "ci_low": -11354,
+         "ci_high": -10466,
+         "p_better": 0.6859
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": 4249,
+         "ci95_half": 357,
+         "ci_low": 3893,
+         "ci_high": 4606,
+         "p_better": 0.4451
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -10910,
+         "ci95_half": 444,
+         "ci_low": -11354,
+         "ci_high": -10466,
+         "p_better": 0.6859
+        }
+       },
+       {
+        "q": 0.8,
+        "best_heuristic": "P2",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0686,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K3,K4,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K3,K4,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 165236,
+          "cvar95": 432167,
+          "fill": 0.5844,
+          "fill_by_sku": {
+           "A_drill": 0.7163,
+           "B_adhes": 0.5148,
+           "C_LED": 0.7054
+          }
+         },
+         "P2+": {
+          "mean": 179623,
+          "cvar95": 465595,
+          "fill": 0.5979,
+          "fill_by_sku": {
+           "A_drill": 0.6422,
+           "B_adhes": 0.5482,
+           "C_LED": 0.7129
+          }
+         },
+         "P5": {
+          "mean": 170360,
+          "cvar95": 439784,
+          "fill": 0.5722,
+          "fill_by_sku": {
+           "A_drill": 0.7153,
+           "B_adhes": 0.5482,
+           "C_LED": 0.5748
+          }
+         },
+         "P5r": {
+          "mean": 153907,
+          "cvar95": 391394,
+          "fill": 0.5824,
+          "fill_by_sku": {
+           "A_drill": 0.8146,
+           "B_adhes": 0.5482,
+           "C_LED": 0.5659
+          }
+         },
+         "P6r": {
+          "mean": 153907,
+          "cvar95": 391394,
+          "fill": 0.5824,
+          "fill_by_sku": {
+           "A_drill": 0.8146,
+           "B_adhes": 0.5482,
+           "C_LED": 0.5659
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -11329,
+         "ci95_half": 405,
+         "ci_low": -11733,
+         "ci_high": -10924,
+         "p_better": 0.716
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -11329,
+         "ci95_half": 405,
+         "ci_low": -11733,
+         "ci_high": -10924,
+         "p_better": 0.716
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": 5124,
+         "ci95_half": 311,
+         "ci_low": 4813,
+         "ci_high": 5435,
+         "p_better": 0.3652
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -11329,
+         "ci95_half": 405,
+         "ci_low": -11733,
+         "ci_high": -10924,
+         "p_better": 0.716
+        }
+       },
+       {
+        "q": 0.9,
+        "best_heuristic": "P2",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0668,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K3,K4,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "KF",
+          "K5": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K3,K4,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 176052,
+          "cvar95": 446221,
+          "fill": 0.5712,
+          "fill_by_sku": {
+           "A_drill": 0.6889,
+           "B_adhes": 0.5148,
+           "C_LED": 0.666
+          }
+         },
+         "P2+": {
+          "mean": 190453,
+          "cvar95": 475176,
+          "fill": 0.5796,
+          "fill_by_sku": {
+           "A_drill": 0.612,
+           "B_adhes": 0.5316,
+           "C_LED": 0.6962
+          }
+         },
+         "P5": {
+          "mean": 181549,
+          "cvar95": 456736,
+          "fill": 0.5519,
+          "fill_by_sku": {
+           "A_drill": 0.6896,
+           "B_adhes": 0.5316,
+           "C_LED": 0.5476
+          }
+         },
+         "P5r": {
+          "mean": 164296,
+          "cvar95": 407337,
+          "fill": 0.5612,
+          "fill_by_sku": {
+           "A_drill": 0.8004,
+           "B_adhes": 0.5316,
+           "C_LED": 0.5294
+          }
+         },
+         "P6r": {
+          "mean": 164296,
+          "cvar95": 407337,
+          "fill": 0.5612,
+          "fill_by_sku": {
+           "A_drill": 0.8004,
+           "B_adhes": 0.5316,
+           "C_LED": 0.5294
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -11756,
+         "ci95_half": 345,
+         "ci_low": -12101,
+         "ci_high": -11412,
+         "p_better": 0.759
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -11756,
+         "ci95_half": 345,
+         "ci_low": -12101,
+         "ci_high": -11412,
+         "p_better": 0.759
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": 5497,
+         "ci95_half": 243,
+         "ci_low": 5254,
+         "ci_high": 5740,
+         "p_better": 0.2742
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -11756,
+         "ci95_half": 345,
+         "ci_low": -12101,
+         "ci_high": -11412,
+         "p_better": 0.759
+        }
+       },
+       {
+        "q": 1.0,
+        "best_heuristic": "P2",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0642,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "WAIT",
+          "K5": "WAIT"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "none"
+        },
+        "P6r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "WAIT",
+          "K5": "WAIT"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "none"
+        },
+        "eval": {
+         "P2": {
+          "mean": 187338,
+          "cvar95": 458542,
+          "fill": 0.5567,
+          "fill_by_sku": {
+           "A_drill": 0.661,
+           "B_adhes": 0.5148,
+           "C_LED": 0.6219
+          }
+         },
+         "P2+": {
+          "mean": 201276,
+          "cvar95": 482732,
+          "fill": 0.5609,
+          "fill_by_sku": {
+           "A_drill": 0.5812,
+           "B_adhes": 0.5148,
+           "C_LED": 0.6786
+          }
+         },
+         "P5": {
+          "mean": 192815,
+          "cvar95": 472010,
+          "fill": 0.5309,
+          "fill_by_sku": {
+           "A_drill": 0.6632,
+           "B_adhes": 0.5148,
+           "C_LED": 0.5191
+          }
+         },
+         "P5r": {
+          "mean": 175319,
+          "cvar95": 421492,
+          "fill": 0.5389,
+          "fill_by_sku": {
+           "A_drill": 0.7857,
+           "B_adhes": 0.5148,
+           "C_LED": 0.4894
+          }
+         },
+         "P6r": {
+          "mean": 175319,
+          "cvar95": 421492,
+          "fill": 0.5389,
+          "fill_by_sku": {
+           "A_drill": 0.7857,
+           "B_adhes": 0.5148,
+           "C_LED": 0.4894
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -12019,
+         "ci95_half": 255,
+         "ci_low": -12274,
+         "ci_high": -11763,
+         "p_better": 0.8079
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -12019,
+         "ci95_half": 255,
+         "ci_low": -12274,
+         "ci_high": -11763,
+         "p_better": 0.8079
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": 5476,
+         "ci95_half": 103,
+         "ci_low": 5373,
+         "ci_high": 5580,
+         "p_better": 0.165
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -12019,
+         "ci95_half": 255,
+         "ci_low": -12274,
+         "ci_high": -11763,
+         "p_better": 0.8079
+        }
+       }
+      ],
+      "labels": [
+       "optimiser_material",
+       "optimiser_material",
+       "optimiser_material",
+       "optimiser_material",
+       "optimiser_material",
+       "optimiser_material",
+       "optimiser_material",
+       "optimiser_material",
+       "optimiser_material",
+       "optimiser_material",
+       "optimiser_material"
+      ],
+      "q_star_grid": null,
+      "q_star_interp": null
+     }
+    }
+   },
+   "B": {
+    "models": {
+     "independent": {
+      "points": [
+       {
+        "q": 0.0,
+        "best_heuristic": "P2+",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0748,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "WAIT",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 226,
+          "C_LED": 0
+         },
+         "diverted": "K3,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "KF",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "WAIT",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 260,
+          "C_LED": 0
+         },
+         "diverted": "K1,K4"
+        },
+        "eval": {
+         "P2": {
+          "mean": 81994,
+          "cvar95": 139241,
+          "fill": 0.7983,
+          "fill_by_sku": {
+           "A_drill": 0.9518,
+           "B_adhes": 0.7126,
+           "C_LED": 0.9454
+          }
+         },
+         "P2+": {
+          "mean": 77305,
+          "cvar95": 182306,
+          "fill": 0.8771,
+          "fill_by_sku": {
+           "A_drill": 0.8447,
+           "B_adhes": 0.8699,
+           "C_LED": 0.9222
+          }
+         },
+         "P5": {
+          "mean": 71523,
+          "cvar95": 161299,
+          "fill": 0.8673,
+          "fill_by_sku": {
+           "A_drill": 0.9154,
+           "B_adhes": 0.8699,
+           "C_LED": 0.8476
+          }
+         },
+         "P5r": {
+          "mean": 71523,
+          "cvar95": 161299,
+          "fill": 0.8673,
+          "fill_by_sku": {
+           "A_drill": 0.9154,
+           "B_adhes": 0.8699,
+           "C_LED": 0.8476
+          }
+         },
+         "P6r": {
+          "mean": 74960,
+          "cvar95": 127772,
+          "fill": 0.7867,
+          "fill_by_sku": {
+           "A_drill": 0.964,
+           "B_adhes": 0.7126,
+           "C_LED": 0.893
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -5782,
+         "ci95_half": 156,
+         "ci_low": -5938,
+         "ci_high": -5626,
+         "p_better": 0.6947
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -2345,
+         "ci95_half": 370,
+         "ci_low": -2715,
+         "ci_high": -1975,
+         "p_better": 0.4098
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": -5782,
+         "ci95_half": 156,
+         "ci_low": -5938,
+         "ci_high": -5626,
+         "p_better": 0.6947
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -10470,
+         "ci95_half": 246,
+         "ci_low": -10716,
+         "ci_high": -10225,
+         "p_better": 0.8979
+        }
+       },
+       {
+        "q": 0.1,
+        "best_heuristic": "P2+",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0788,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "KF",
+          "K3": "WAIT",
+          "K4": "WAIT",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 247,
+          "C_LED": 0
+         },
+         "diverted": "K2,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "KF",
+          "K3": "WAIT",
+          "K4": "WAIT",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K2,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 83350,
+          "cvar95": 154660,
+          "fill": 0.7946,
+          "fill_by_sku": {
+           "A_drill": 0.9453,
+           "B_adhes": 0.7126,
+           "C_LED": 0.934
+          }
+         },
+         "P2+": {
+          "mean": 82980,
+          "cvar95": 214540,
+          "fill": 0.8621,
+          "fill_by_sku": {
+           "A_drill": 0.8271,
+           "B_adhes": 0.8547,
+           "C_LED": 0.909
+          }
+         },
+         "P5": {
+          "mean": 76614,
+          "cvar95": 193105,
+          "fill": 0.8513,
+          "fill_by_sku": {
+           "A_drill": 0.9005,
+           "B_adhes": 0.854,
+           "C_LED": 0.8311
+          }
+         },
+         "P5r": {
+          "mean": 76440,
+          "cvar95": 188773,
+          "fill": 0.8529,
+          "fill_by_sku": {
+           "A_drill": 0.9097,
+           "B_adhes": 0.8547,
+           "C_LED": 0.8311
+          }
+         },
+         "P6r": {
+          "mean": 78954,
+          "cvar95": 166855,
+          "fill": 0.8589,
+          "fill_by_sku": {
+           "A_drill": 0.9562,
+           "B_adhes": 0.8547,
+           "C_LED": 0.8311
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -6541,
+         "ci95_half": 189,
+         "ci_low": -6730,
+         "ci_high": -6352,
+         "p_better": 0.6812
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -4026,
+         "ci95_half": 362,
+         "ci_low": -4388,
+         "ci_high": -3665,
+         "p_better": 0.4495
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": -6366,
+         "ci95_half": 195,
+         "ci_low": -6561,
+         "ci_high": -6171,
+         "p_better": 0.7024
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -6910,
+         "ci95_half": 355,
+         "ci_low": -7265,
+         "ci_high": -6555,
+         "p_better": 0.8483
+        }
+       },
+       {
+        "q": 0.2,
+        "best_heuristic": "P2",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0527,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "KF",
+          "K3": "WAIT",
+          "K4": "WAIT",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 273,
+          "C_LED": 0
+         },
+         "diverted": "K2,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K4,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 85652,
+          "cvar95": 177974,
+          "fill": 0.7903,
+          "fill_by_sku": {
+           "A_drill": 0.9338,
+           "B_adhes": 0.7126,
+           "C_LED": 0.9229
+          }
+         },
+         "P2+": {
+          "mean": 88586,
+          "cvar95": 244274,
+          "fill": 0.8465,
+          "fill_by_sku": {
+           "A_drill": 0.811,
+           "B_adhes": 0.8382,
+           "C_LED": 0.8964
+          }
+         },
+         "P5": {
+          "mean": 81479,
+          "cvar95": 220948,
+          "fill": 0.8365,
+          "fill_by_sku": {
+           "A_drill": 0.8868,
+           "B_adhes": 0.8393,
+           "C_LED": 0.8156
+          }
+         },
+         "P5r": {
+          "mean": 81134,
+          "cvar95": 212045,
+          "fill": 0.8384,
+          "fill_by_sku": {
+           "A_drill": 0.9075,
+           "B_adhes": 0.8382,
+           "C_LED": 0.8156
+          }
+         },
+         "P6r": {
+          "mean": 86393,
+          "cvar95": 179994,
+          "fill": 0.781,
+          "fill_by_sku": {
+           "A_drill": 0.9471,
+           "B_adhes": 0.7126,
+           "C_LED": 0.879
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -4518,
+         "ci95_half": 406,
+         "ci_low": -4924,
+         "ci_high": -4112,
+         "p_better": 0.8177
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": 741,
+         "ci95_half": 286,
+         "ci_low": 455,
+         "ci_high": 1026,
+         "p_better": 0.3972
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": -4173,
+         "ci95_half": 442,
+         "ci_low": -4615,
+         "ci_high": -3732,
+         "p_better": 0.8006
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -4518,
+         "ci95_half": 406,
+         "ci_low": -4924,
+         "ci_high": -4112,
+         "p_better": 0.8177
+        }
+       },
+       {
+        "q": 0.3,
+        "best_heuristic": "P2",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0318,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "KF",
+          "K3": "WAIT",
+          "K4": "WAIT",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 307,
+          "C_LED": 0
+         },
+         "diverted": "K2,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K4,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 88310,
+          "cvar95": 202425,
+          "fill": 0.786,
+          "fill_by_sku": {
+           "A_drill": 0.9215,
+           "B_adhes": 0.7126,
+           "C_LED": 0.9119
+          }
+         },
+         "P2+": {
+          "mean": 94123,
+          "cvar95": 266982,
+          "fill": 0.8315,
+          "fill_by_sku": {
+           "A_drill": 0.7944,
+           "B_adhes": 0.8225,
+           "C_LED": 0.8838
+          }
+         },
+         "P5": {
+          "mean": 86437,
+          "cvar95": 243692,
+          "fill": 0.8207,
+          "fill_by_sku": {
+           "A_drill": 0.8727,
+           "B_adhes": 0.8233,
+           "C_LED": 0.7999
+          }
+         },
+         "P5r": {
+          "mean": 85500,
+          "cvar95": 226641,
+          "fill": 0.8248,
+          "fill_by_sku": {
+           "A_drill": 0.9086,
+           "B_adhes": 0.8225,
+           "C_LED": 0.7999
+          }
+         },
+         "P6r": {
+          "mean": 88573,
+          "cvar95": 197989,
+          "fill": 0.7766,
+          "fill_by_sku": {
+           "A_drill": 0.9379,
+           "B_adhes": 0.7126,
+           "C_LED": 0.8662
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -2809,
+         "ci95_half": 416,
+         "ci_low": -3225,
+         "ci_high": -2393,
+         "p_better": 0.7733
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": 263,
+         "ci95_half": 351,
+         "ci_low": -88,
+         "ci_high": 614,
+         "p_better": 0.4083
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": -1873,
+         "ci95_half": 482,
+         "ci_low": -2355,
+         "ci_high": -1391,
+         "p_better": 0.7651
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -2809,
+         "ci95_half": 416,
+         "ci_low": -3225,
+         "ci_high": -2393,
+         "p_better": 0.7733
+        }
+       },
+       {
+        "q": 0.4,
+        "best_heuristic": "P2",
+        "label": "no_material_difference",
+        "rel_advantage": 0.0174,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "KF",
+          "K3": "WAIT",
+          "K4": "WAIT",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 326,
+          "C_LED": 0
+         },
+         "diverted": "K2,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K4,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 91186,
+          "cvar95": 219563,
+          "fill": 0.7815,
+          "fill_by_sku": {
+           "A_drill": 0.9071,
+           "B_adhes": 0.7126,
+           "C_LED": 0.9013
+          }
+         },
+         "P2+": {
+          "mean": 99495,
+          "cvar95": 284584,
+          "fill": 0.8164,
+          "fill_by_sku": {
+           "A_drill": 0.7785,
+           "B_adhes": 0.8065,
+           "C_LED": 0.8716
+          }
+         },
+         "P5": {
+          "mean": 91193,
+          "cvar95": 260832,
+          "fill": 0.8052,
+          "fill_by_sku": {
+           "A_drill": 0.8593,
+           "B_adhes": 0.8074,
+           "C_LED": 0.7848
+          }
+         },
+         "P5r": {
+          "mean": 89596,
+          "cvar95": 239197,
+          "fill": 0.8105,
+          "fill_by_sku": {
+           "A_drill": 0.9047,
+           "B_adhes": 0.8065,
+           "C_LED": 0.7848
+          }
+         },
+         "P6r": {
+          "mean": 91005,
+          "cvar95": 213768,
+          "fill": 0.7715,
+          "fill_by_sku": {
+           "A_drill": 0.929,
+           "B_adhes": 0.7126,
+           "C_LED": 0.8505
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -1590,
+         "ci95_half": 437,
+         "ci_low": -2027,
+         "ci_high": -1153,
+         "p_better": 0.7172
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -181,
+         "ci95_half": 399,
+         "ci_low": -580,
+         "ci_high": 218,
+         "p_better": 0.4269
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": 7,
+         "ci95_half": 512,
+         "ci_low": -505,
+         "ci_high": 520,
+         "p_better": 0.7377
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -1590,
+         "ci95_half": 437,
+         "ci_low": -2027,
+         "ci_high": -1153,
+         "p_better": 0.7172
+        }
+       },
+       {
+        "q": 0.5,
+        "best_heuristic": "P2",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0261,
+        "P5r": {
+         "route": {
+          "K1": "KF",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "WAIT",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 247,
+          "C_LED": 22
+         },
+         "diverted": "K1,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K4,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 94901,
+          "cvar95": 241442,
+          "fill": 0.7763,
+          "fill_by_sku": {
+           "A_drill": 0.8893,
+           "B_adhes": 0.7126,
+           "C_LED": 0.8897
+          }
+         },
+         "P2+": {
+          "mean": 105174,
+          "cvar95": 301636,
+          "fill": 0.8008,
+          "fill_by_sku": {
+           "A_drill": 0.7614,
+           "B_adhes": 0.7903,
+           "C_LED": 0.8583
+          }
+         },
+         "P5": {
+          "mean": 96257,
+          "cvar95": 277134,
+          "fill": 0.7896,
+          "fill_by_sku": {
+           "A_drill": 0.845,
+           "B_adhes": 0.7918,
+           "C_LED": 0.7685
+          }
+         },
+         "P5r": {
+          "mean": 92426,
+          "cvar95": 242238,
+          "fill": 0.7509,
+          "fill_by_sku": {
+           "A_drill": 0.9082,
+           "B_adhes": 0.7126,
+           "C_LED": 0.7796
+          }
+         },
+         "P6r": {
+          "mean": 93893,
+          "cvar95": 229607,
+          "fill": 0.7653,
+          "fill_by_sku": {
+           "A_drill": 0.9197,
+           "B_adhes": 0.7126,
+           "C_LED": 0.8307
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -2475,
+         "ci95_half": 106,
+         "ci_low": -2581,
+         "ci_high": -2369,
+         "p_better": 0.7222
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -1008,
+         "ci95_half": 437,
+         "ci_low": -1445,
+         "ci_high": -570,
+         "p_better": 0.4575
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": 1356,
+         "ci95_half": 522,
+         "ci_low": 834,
+         "ci_high": 1878,
+         "p_better": 0.7139
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -2475,
+         "ci95_half": 106,
+         "ci_low": -2581,
+         "ci_high": -2369,
+         "p_better": 0.7222
+        }
+       },
+       {
+        "q": 0.6,
+        "best_heuristic": "P2",
+        "label": "no_material_difference",
+        "rel_advantage": 0.0181,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "KF",
+          "K3": "WAIT",
+          "K4": "WAIT",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 372,
+          "C_LED": 42
+         },
+         "diverted": "K2,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "KF",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "WAIT",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K1,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 99233,
+          "cvar95": 261688,
+          "fill": 0.7709,
+          "fill_by_sku": {
+           "A_drill": 0.8682,
+           "B_adhes": 0.7126,
+           "C_LED": 0.8788
+          }
+         },
+         "P2+": {
+          "mean": 110663,
+          "cvar95": 314614,
+          "fill": 0.786,
+          "fill_by_sku": {
+           "A_drill": 0.745,
+           "B_adhes": 0.7749,
+           "C_LED": 0.8459
+          }
+         },
+         "P5": {
+          "mean": 101158,
+          "cvar95": 289735,
+          "fill": 0.7741,
+          "fill_by_sku": {
+           "A_drill": 0.831,
+           "B_adhes": 0.776,
+           "C_LED": 0.7532
+          }
+         },
+         "P5r": {
+          "mean": 97441,
+          "cvar95": 255429,
+          "fill": 0.7878,
+          "fill_by_sku": {
+           "A_drill": 0.9006,
+           "B_adhes": 0.7749,
+           "C_LED": 0.7749
+          }
+         },
+         "P6r": {
+          "mean": 97841,
+          "cvar95": 236646,
+          "fill": 0.7482,
+          "fill_by_sku": {
+           "A_drill": 0.9389,
+           "B_adhes": 0.7126,
+           "C_LED": 0.7532
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -1792,
+         "ci95_half": 438,
+         "ci_low": -2230,
+         "ci_high": -1354,
+         "p_better": 0.5659
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -1392,
+         "ci95_half": 240,
+         "ci_low": -1633,
+         "ci_high": -1152,
+         "p_better": 0.4258
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": 1925,
+         "ci95_half": 510,
+         "ci_low": 1415,
+         "ci_high": 2435,
+         "p_better": 0.6929
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -1792,
+         "ci95_half": 438,
+         "ci_low": -2230,
+         "ci_high": -1354,
+         "p_better": 0.5659
+        }
+       },
+       {
+        "q": 0.7,
+        "best_heuristic": "P2",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0274,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "KF",
+          "K3": "WAIT",
+          "K4": "WAIT",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 378,
+          "C_LED": 33
+         },
+         "diverted": "K2,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "KF",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "WAIT",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K1,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 104178,
+          "cvar95": 281727,
+          "fill": 0.7651,
+          "fill_by_sku": {
+           "A_drill": 0.8448,
+           "B_adhes": 0.7126,
+           "C_LED": 0.8678
+          }
+         },
+         "P2+": {
+          "mean": 116295,
+          "cvar95": 328317,
+          "fill": 0.7708,
+          "fill_by_sku": {
+           "A_drill": 0.7288,
+           "B_adhes": 0.759,
+           "C_LED": 0.8333
+          }
+         },
+         "P5": {
+          "mean": 106114,
+          "cvar95": 300940,
+          "fill": 0.7588,
+          "fill_by_sku": {
+           "A_drill": 0.8171,
+           "B_adhes": 0.7604,
+           "C_LED": 0.7376
+          }
+         },
+         "P5r": {
+          "mean": 101320,
+          "cvar95": 266724,
+          "fill": 0.7719,
+          "fill_by_sku": {
+           "A_drill": 0.8929,
+           "B_adhes": 0.759,
+           "C_LED": 0.7552
+          }
+         },
+         "P6r": {
+          "mean": 101114,
+          "cvar95": 253171,
+          "fill": 0.7425,
+          "fill_by_sku": {
+           "A_drill": 0.9253,
+           "B_adhes": 0.7126,
+           "C_LED": 0.7376
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -2858,
+         "ci95_half": 422,
+         "ci_low": -3280,
+         "ci_high": -2435,
+         "p_better": 0.58
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -3064,
+         "ci95_half": 251,
+         "ci_low": -3316,
+         "ci_high": -2813,
+         "p_better": 0.4905
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": 1936,
+         "ci95_half": 480,
+         "ci_low": 1457,
+         "ci_high": 2416,
+         "p_better": 0.6745
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -2858,
+         "ci95_half": 422,
+         "ci_low": -3280,
+         "ci_high": -2435,
+         "p_better": 0.58
+        }
+       },
+       {
+        "q": 0.8,
+        "best_heuristic": "P2",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0424,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "KF",
+          "K3": "WAIT",
+          "K4": "WAIT",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 390,
+          "C_LED": 15
+         },
+         "diverted": "K2,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "KF",
+          "K3": "WAIT",
+          "K4": "WAIT",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K2,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 109885,
+          "cvar95": 297948,
+          "fill": 0.7588,
+          "fill_by_sku": {
+           "A_drill": 0.818,
+           "B_adhes": 0.7126,
+           "C_LED": 0.8561
+          }
+         },
+         "P2+": {
+          "mean": 122108,
+          "cvar95": 337316,
+          "fill": 0.756,
+          "fill_by_sku": {
+           "A_drill": 0.7116,
+           "B_adhes": 0.7441,
+           "C_LED": 0.82
+          }
+         },
+         "P5": {
+          "mean": 111356,
+          "cvar95": 310672,
+          "fill": 0.743,
+          "fill_by_sku": {
+           "A_drill": 0.8022,
+           "B_adhes": 0.7449,
+           "C_LED": 0.7211
+          }
+         },
+         "P5r": {
+          "mean": 105226,
+          "cvar95": 273467,
+          "fill": 0.7553,
+          "fill_by_sku": {
+           "A_drill": 0.8872,
+           "B_adhes": 0.7441,
+           "C_LED": 0.7293
+          }
+         },
+         "P6r": {
+          "mean": 105240,
+          "cvar95": 272388,
+          "fill": 0.7538,
+          "fill_by_sku": {
+           "A_drill": 0.8912,
+           "B_adhes": 0.7441,
+           "C_LED": 0.7211
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -4659,
+         "ci95_half": 403,
+         "ci_low": -5062,
+         "ci_high": -4256,
+         "p_better": 0.6084
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -4645,
+         "ci95_half": 406,
+         "ci_low": -5051,
+         "ci_high": -4240,
+         "p_better": 0.5972
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": 1471,
+         "ci95_half": 423,
+         "ci_low": 1047,
+         "ci_high": 1894,
+         "p_better": 0.6535
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -4659,
+         "ci95_half": 403,
+         "ci_low": -5062,
+         "ci_high": -4256,
+         "p_better": 0.6084
+        }
+       },
+       {
+        "q": 0.9,
+        "best_heuristic": "P2",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0647,
+        "P5r": {
+         "route": {
+          "K1": "KF",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "WAIT",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 384,
+          "C_LED": 24
+         },
+         "diverted": "K1,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "KF",
+          "K3": "WAIT",
+          "K4": "WAIT",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K2,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 116073,
+          "cvar95": 309925,
+          "fill": 0.7522,
+          "fill_by_sku": {
+           "A_drill": 0.7875,
+           "B_adhes": 0.7126,
+           "C_LED": 0.8451
+          }
+         },
+         "P2+": {
+          "mean": 127649,
+          "cvar95": 346244,
+          "fill": 0.7409,
+          "fill_by_sku": {
+           "A_drill": 0.6952,
+           "B_adhes": 0.7284,
+           "C_LED": 0.8075
+          }
+         },
+         "P5": {
+          "mean": 116283,
+          "cvar95": 319440,
+          "fill": 0.7271,
+          "fill_by_sku": {
+           "A_drill": 0.7882,
+           "B_adhes": 0.7284,
+           "C_LED": 0.7057
+          }
+         },
+         "P5r": {
+          "mean": 108566,
+          "cvar95": 279877,
+          "fill": 0.7328,
+          "fill_by_sku": {
+           "A_drill": 0.8851,
+           "B_adhes": 0.7126,
+           "C_LED": 0.7192
+          }
+         },
+         "P6r": {
+          "mean": 108959,
+          "cvar95": 280534,
+          "fill": 0.7389,
+          "fill_by_sku": {
+           "A_drill": 0.882,
+           "B_adhes": 0.7284,
+           "C_LED": 0.7057
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -7507,
+         "ci95_half": 240,
+         "ci_low": -7747,
+         "ci_high": -7267,
+         "p_better": 0.6681
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -7114,
+         "ci95_half": 354,
+         "ci_low": -7468,
+         "ci_high": -6760,
+         "p_better": 0.6618
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": 210,
+         "ci95_half": 328,
+         "ci_low": -119,
+         "ci_high": 538,
+         "p_better": 0.6363
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -7507,
+         "ci95_half": 240,
+         "ci_low": -7747,
+         "ci_high": -7267,
+         "p_better": 0.6681
+        }
+       },
+       {
+        "q": 1.0,
+        "best_heuristic": "P2",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0809,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "WAIT",
+          "K5": "WAIT",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "none"
+        },
+        "P6r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "WAIT",
+          "K5": "WAIT",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "none"
+        },
+        "eval": {
+         "P2": {
+          "mean": 122656,
+          "cvar95": 319882,
+          "fill": 0.7454,
+          "fill_by_sku": {
+           "A_drill": 0.756,
+           "B_adhes": 0.7126,
+           "C_LED": 0.8343
+          }
+         },
+         "P2+": {
+          "mean": 133281,
+          "cvar95": 353598,
+          "fill": 0.7258,
+          "fill_by_sku": {
+           "A_drill": 0.6786,
+           "B_adhes": 0.7126,
+           "C_LED": 0.7951
+          }
+         },
+         "P5": {
+          "mean": 121242,
+          "cvar95": 326885,
+          "fill": 0.7115,
+          "fill_by_sku": {
+           "A_drill": 0.7741,
+           "B_adhes": 0.7126,
+           "C_LED": 0.6904
+          }
+         },
+         "P5r": {
+          "mean": 112728,
+          "cvar95": 287116,
+          "fill": 0.724,
+          "fill_by_sku": {
+           "A_drill": 0.8727,
+           "B_adhes": 0.7126,
+           "C_LED": 0.6904
+          }
+         },
+         "P6r": {
+          "mean": 112728,
+          "cvar95": 287116,
+          "fill": 0.724,
+          "fill_by_sku": {
+           "A_drill": 0.8727,
+           "B_adhes": 0.7126,
+           "C_LED": 0.6904
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -9927,
+         "ci95_half": 244,
+         "ci_low": -10172,
+         "ci_high": -9683,
+         "p_better": 0.737
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -9927,
+         "ci95_half": 244,
+         "ci_low": -10172,
+         "ci_high": -9683,
+         "p_better": 0.737
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": -1413,
+         "ci95_half": 109,
+         "ci_low": -1522,
+         "ci_high": -1304,
+         "p_better": 0.6057
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -9927,
+         "ci95_half": 244,
+         "ci_low": -10172,
+         "ci_high": -9683,
+         "p_better": 0.737
+        }
+       }
+      ],
+      "labels": [
+       "optimiser_material",
+       "optimiser_material",
+       "optimiser_material",
+       "optimiser_material",
+       "no_material_difference",
+       "optimiser_material",
+       "no_material_difference",
+       "optimiser_material",
+       "optimiser_material",
+       "optimiser_material",
+       "optimiser_material"
+      ],
+      "q_star_grid": 0.4,
+      "q_star_interp": 0.3822
+     },
+     "correlated": {
+      "points": [
+       {
+        "q": 0.0,
+        "best_heuristic": "P2+",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0748,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "WAIT",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 226,
+          "C_LED": 0
+         },
+         "diverted": "K3,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "KF",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "WAIT",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 260,
+          "C_LED": 0
+         },
+         "diverted": "K1,K4"
+        },
+        "eval": {
+         "P2": {
+          "mean": 81994,
+          "cvar95": 139241,
+          "fill": 0.7983,
+          "fill_by_sku": {
+           "A_drill": 0.9518,
+           "B_adhes": 0.7126,
+           "C_LED": 0.9454
+          }
+         },
+         "P2+": {
+          "mean": 77305,
+          "cvar95": 182306,
+          "fill": 0.8771,
+          "fill_by_sku": {
+           "A_drill": 0.8447,
+           "B_adhes": 0.8699,
+           "C_LED": 0.9222
+          }
+         },
+         "P5": {
+          "mean": 71523,
+          "cvar95": 161299,
+          "fill": 0.8673,
+          "fill_by_sku": {
+           "A_drill": 0.9154,
+           "B_adhes": 0.8699,
+           "C_LED": 0.8476
+          }
+         },
+         "P5r": {
+          "mean": 71523,
+          "cvar95": 161299,
+          "fill": 0.8673,
+          "fill_by_sku": {
+           "A_drill": 0.9154,
+           "B_adhes": 0.8699,
+           "C_LED": 0.8476
+          }
+         },
+         "P6r": {
+          "mean": 74960,
+          "cvar95": 127772,
+          "fill": 0.7867,
+          "fill_by_sku": {
+           "A_drill": 0.964,
+           "B_adhes": 0.7126,
+           "C_LED": 0.893
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -5782,
+         "ci95_half": 156,
+         "ci_low": -5938,
+         "ci_high": -5626,
+         "p_better": 0.6947
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -2345,
+         "ci95_half": 370,
+         "ci_low": -2715,
+         "ci_high": -1975,
+         "p_better": 0.4098
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": -5782,
+         "ci95_half": 156,
+         "ci_low": -5938,
+         "ci_high": -5626,
+         "p_better": 0.6947
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -10470,
+         "ci95_half": 246,
+         "ci_low": -10716,
+         "ci_high": -10225,
+         "p_better": 0.8979
+        }
+       },
+       {
+        "q": 0.1,
+        "best_heuristic": "P2+",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0789,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "WAIT",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 247,
+          "C_LED": 0
+         },
+         "diverted": "K3,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "KF",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "WAIT",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K1,K4"
+        },
+        "eval": {
+         "P2": {
+          "mean": 85899,
+          "cvar95": 179735,
+          "fill": 0.7931,
+          "fill_by_sku": {
+           "A_drill": 0.9321,
+           "B_adhes": 0.7126,
+           "C_LED": 0.9345
+          }
+         },
+         "P2+": {
+          "mean": 82824,
+          "cvar95": 211925,
+          "fill": 0.8625,
+          "fill_by_sku": {
+           "A_drill": 0.8274,
+           "B_adhes": 0.8551,
+           "C_LED": 0.9096
+          }
+         },
+         "P5": {
+          "mean": 76392,
+          "cvar95": 189980,
+          "fill": 0.8522,
+          "fill_by_sku": {
+           "A_drill": 0.9008,
+           "B_adhes": 0.8551,
+           "C_LED": 0.8318
+          }
+         },
+         "P5r": {
+          "mean": 76290,
+          "cvar95": 186179,
+          "fill": 0.8534,
+          "fill_by_sku": {
+           "A_drill": 0.9099,
+           "B_adhes": 0.8551,
+           "C_LED": 0.8318
+          }
+         },
+         "P6r": {
+          "mean": 84148,
+          "cvar95": 153131,
+          "fill": 0.7829,
+          "fill_by_sku": {
+           "A_drill": 0.9725,
+           "B_adhes": 0.7126,
+           "C_LED": 0.8734
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -6534,
+         "ci95_half": 189,
+         "ci_low": -6722,
+         "ci_high": -6345,
+         "p_better": 0.6825
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": 1324,
+         "ci95_half": 499,
+         "ci_low": 826,
+         "ci_high": 1823,
+         "p_better": 0.3368
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": -6432,
+         "ci95_half": 161,
+         "ci_low": -6593,
+         "ci_high": -6270,
+         "p_better": 0.7174
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -9609,
+         "ci95_half": 240,
+         "ci_low": -9849,
+         "ci_high": -9369,
+         "p_better": 0.9014
+        }
+       },
+       {
+        "q": 0.2,
+        "best_heuristic": "P2+",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0845,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "WAIT",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 281,
+          "C_LED": 0
+         },
+         "diverted": "K3,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K4,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 89934,
+          "cvar95": 218315,
+          "fill": 0.7879,
+          "fill_by_sku": {
+           "A_drill": 0.9128,
+           "B_adhes": 0.7126,
+           "C_LED": 0.9237
+          }
+         },
+         "P2+": {
+          "mean": 88367,
+          "cvar95": 241152,
+          "fill": 0.8479,
+          "fill_by_sku": {
+           "A_drill": 0.8113,
+           "B_adhes": 0.84,
+           "C_LED": 0.8972
+          }
+         },
+         "P5": {
+          "mean": 81327,
+          "cvar95": 218179,
+          "fill": 0.8371,
+          "fill_by_sku": {
+           "A_drill": 0.887,
+           "B_adhes": 0.84,
+           "C_LED": 0.8163
+          }
+         },
+         "P5r": {
+          "mean": 80901,
+          "cvar95": 207630,
+          "fill": 0.8401,
+          "fill_by_sku": {
+           "A_drill": 0.9109,
+           "B_adhes": 0.84,
+           "C_LED": 0.8163
+          }
+         },
+         "P6r": {
+          "mean": 86209,
+          "cvar95": 177769,
+          "fill": 0.7813,
+          "fill_by_sku": {
+           "A_drill": 0.9472,
+           "B_adhes": 0.7126,
+           "C_LED": 0.88
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -7466,
+         "ci95_half": 242,
+         "ci_low": -7708,
+         "ci_high": -7224,
+         "p_better": 0.6549
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -2158,
+         "ci95_half": 481,
+         "ci_low": -2639,
+         "ci_high": -1677,
+         "p_better": 0.4013
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": -7040,
+         "ci95_half": 166,
+         "ci_low": -7206,
+         "ci_high": -6874,
+         "p_better": 0.7395
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -9033,
+         "ci95_half": 236,
+         "ci_low": -9269,
+         "ci_high": -8797,
+         "p_better": 0.9005
+        }
+       },
+       {
+        "q": 0.3,
+        "best_heuristic": "P2+",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0916,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "WAIT",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 319,
+          "C_LED": 0
+         },
+         "diverted": "K3,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K4,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 93831,
+          "cvar95": 245360,
+          "fill": 0.7828,
+          "fill_by_sku": {
+           "A_drill": 0.8939,
+           "B_adhes": 0.7126,
+           "C_LED": 0.9129
+          }
+         },
+         "P2+": {
+          "mean": 93766,
+          "cvar95": 263753,
+          "fill": 0.8331,
+          "fill_by_sku": {
+           "A_drill": 0.7951,
+           "B_adhes": 0.8247,
+           "C_LED": 0.8848
+          }
+         },
+         "P5": {
+          "mean": 86108,
+          "cvar95": 240153,
+          "fill": 0.8219,
+          "fill_by_sku": {
+           "A_drill": 0.8733,
+           "B_adhes": 0.8247,
+           "C_LED": 0.8009
+          }
+         },
+         "P5r": {
+          "mean": 85177,
+          "cvar95": 221672,
+          "fill": 0.827,
+          "fill_by_sku": {
+           "A_drill": 0.9135,
+           "B_adhes": 0.8247,
+           "C_LED": 0.8009
+          }
+         },
+         "P6r": {
+          "mean": 88298,
+          "cvar95": 194819,
+          "fill": 0.777,
+          "fill_by_sku": {
+           "A_drill": 0.9383,
+           "B_adhes": 0.7126,
+           "C_LED": 0.8679
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -8589,
+         "ci95_half": 302,
+         "ci_low": -8891,
+         "ci_high": -8287,
+         "p_better": 0.6273
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -5468,
+         "ci95_half": 519,
+         "ci_low": -5987,
+         "ci_high": -4950,
+         "p_better": 0.455
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": -7658,
+         "ci95_half": 169,
+         "ci_low": -7827,
+         "ci_high": -7489,
+         "p_better": 0.7613
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -8654,
+         "ci95_half": 243,
+         "ci_low": -8897,
+         "ci_high": -8411,
+         "p_better": 0.876
+        }
+       },
+       {
+        "q": 0.4,
+        "best_heuristic": "P2",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0859,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "WAIT",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 340,
+          "C_LED": 0
+         },
+         "diverted": "K3,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K4,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 97858,
+          "cvar95": 266235,
+          "fill": 0.7776,
+          "fill_by_sku": {
+           "A_drill": 0.8746,
+           "B_adhes": 0.7126,
+           "C_LED": 0.9021
+          }
+         },
+         "P2+": {
+          "mean": 99404,
+          "cvar95": 284622,
+          "fill": 0.8176,
+          "fill_by_sku": {
+           "A_drill": 0.7785,
+           "B_adhes": 0.8081,
+           "C_LED": 0.8724
+          }
+         },
+         "P5": {
+          "mean": 91114,
+          "cvar95": 260412,
+          "fill": 0.8059,
+          "fill_by_sku": {
+           "A_drill": 0.8593,
+           "B_adhes": 0.8081,
+           "C_LED": 0.7855
+          }
+         },
+         "P5r": {
+          "mean": 89452,
+          "cvar95": 236883,
+          "fill": 0.8123,
+          "fill_by_sku": {
+           "A_drill": 0.9099,
+           "B_adhes": 0.8081,
+           "C_LED": 0.7855
+          }
+         },
+         "P6r": {
+          "mean": 90806,
+          "cvar95": 211748,
+          "fill": 0.7718,
+          "fill_by_sku": {
+           "A_drill": 0.9291,
+           "B_adhes": 0.7126,
+           "C_LED": 0.8517
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -8406,
+         "ci95_half": 256,
+         "ci_low": -8661,
+         "ci_high": -8150,
+         "p_better": 0.8382
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -7052,
+         "ci95_half": 397,
+         "ci_low": -7449,
+         "ci_high": -6655,
+         "p_better": 0.5526
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": -6744,
+         "ci95_half": 254,
+         "ci_low": -6998,
+         "ci_high": -6490,
+         "p_better": 0.8322
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -8406,
+         "ci95_half": 256,
+         "ci_low": -8661,
+         "ci_high": -8150,
+         "p_better": 0.8382
+        }
+       },
+       {
+        "q": 0.5,
+        "best_heuristic": "P2",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0827,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "WAIT",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 359,
+          "C_LED": 32
+         },
+         "diverted": "K3,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K4,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 101937,
+          "cvar95": 280976,
+          "fill": 0.7723,
+          "fill_by_sku": {
+           "A_drill": 0.855,
+           "B_adhes": 0.7126,
+           "C_LED": 0.8909
+          }
+         },
+         "P2+": {
+          "mean": 105029,
+          "cvar95": 300293,
+          "fill": 0.8023,
+          "fill_by_sku": {
+           "A_drill": 0.7617,
+           "B_adhes": 0.7922,
+           "C_LED": 0.8597
+          }
+         },
+         "P5": {
+          "mean": 96098,
+          "cvar95": 275380,
+          "fill": 0.7902,
+          "fill_by_sku": {
+           "A_drill": 0.8451,
+           "B_adhes": 0.7922,
+           "C_LED": 0.7697
+          }
+         },
+         "P5r": {
+          "mean": 93506,
+          "cvar95": 245568,
+          "fill": 0.8019,
+          "fill_by_sku": {
+           "A_drill": 0.906,
+           "B_adhes": 0.7922,
+           "C_LED": 0.7859
+          }
+         },
+         "P6r": {
+          "mean": 93629,
+          "cvar95": 228411,
+          "fill": 0.7658,
+          "fill_by_sku": {
+           "A_drill": 0.9198,
+           "B_adhes": 0.7126,
+           "C_LED": 0.8329
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -8431,
+         "ci95_half": 279,
+         "ci_low": -8710,
+         "ci_high": -8152,
+         "p_better": 0.7738
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -8308,
+         "ci95_half": 403,
+         "ci_low": -8712,
+         "ci_high": -7905,
+         "p_better": 0.591
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": -5839,
+         "ci95_half": 247,
+         "ci_low": -6086,
+         "ci_high": -5591,
+         "p_better": 0.8055
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -8431,
+         "ci95_half": 279,
+         "ci_low": -8710,
+         "ci_high": -8152,
+         "p_better": 0.7738
+        }
+       },
+       {
+        "q": 0.6,
+        "best_heuristic": "P2",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0874,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 383,
+          "C_LED": 0
+         },
+         "diverted": "K4,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K4,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 106319,
+          "cvar95": 292050,
+          "fill": 0.7667,
+          "fill_by_sku": {
+           "A_drill": 0.834,
+           "B_adhes": 0.7126,
+           "C_LED": 0.8791
+          }
+         },
+         "P2+": {
+          "mean": 110885,
+          "cvar95": 313597,
+          "fill": 0.7869,
+          "fill_by_sku": {
+           "A_drill": 0.7443,
+           "B_adhes": 0.7764,
+           "C_LED": 0.8462
+          }
+         },
+         "P5": {
+          "mean": 101304,
+          "cvar95": 288122,
+          "fill": 0.7743,
+          "fill_by_sku": {
+           "A_drill": 0.8301,
+           "B_adhes": 0.7764,
+           "C_LED": 0.7532
+          }
+         },
+         "P5r": {
+          "mean": 97022,
+          "cvar95": 247978,
+          "fill": 0.758,
+          "fill_by_sku": {
+           "A_drill": 0.9038,
+           "B_adhes": 0.7126,
+           "C_LED": 0.8097
+          }
+         },
+         "P6r": {
+          "mean": 97033,
+          "cvar95": 244955,
+          "fill": 0.7587,
+          "fill_by_sku": {
+           "A_drill": 0.9097,
+           "B_adhes": 0.7126,
+           "C_LED": 0.8097
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -9297,
+         "ci95_half": 379,
+         "ci_low": -9676,
+         "ci_high": -8918,
+         "p_better": 0.6768
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -9285,
+         "ci95_half": 395,
+         "ci_low": -9680,
+         "ci_high": -8890,
+         "p_better": 0.6288
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": -5015,
+         "ci95_half": 234,
+         "ci_low": -5248,
+         "ci_high": -4781,
+         "p_better": 0.7762
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -9297,
+         "ci95_half": 379,
+         "ci_low": -9676,
+         "ci_high": -8918,
+         "p_better": 0.6768
+        }
+       },
+       {
+        "q": 0.7,
+        "best_heuristic": "P2",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0885,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K4,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "KF",
+          "K5": "WAIT",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K3,K4"
+        },
+        "eval": {
+         "P2": {
+          "mean": 110235,
+          "cvar95": 300372,
+          "fill": 0.7615,
+          "fill_by_sku": {
+           "A_drill": 0.8153,
+           "B_adhes": 0.7126,
+           "C_LED": 0.8682
+          }
+         },
+         "P2+": {
+          "mean": 116342,
+          "cvar95": 325402,
+          "fill": 0.7719,
+          "fill_by_sku": {
+           "A_drill": 0.7283,
+           "B_adhes": 0.7608,
+           "C_LED": 0.8338
+          }
+         },
+         "P5": {
+          "mean": 106150,
+          "cvar95": 299521,
+          "fill": 0.759,
+          "fill_by_sku": {
+           "A_drill": 0.8164,
+           "B_adhes": 0.7608,
+           "C_LED": 0.7381
+          }
+         },
+         "P5r": {
+          "mean": 100480,
+          "cvar95": 257269,
+          "fill": 0.7512,
+          "fill_by_sku": {
+           "A_drill": 0.9008,
+           "B_adhes": 0.7126,
+           "C_LED": 0.7844
+          }
+         },
+         "P6r": {
+          "mean": 105116,
+          "cvar95": 268230,
+          "fill": 0.7694,
+          "fill_by_sku": {
+           "A_drill": 0.8727,
+           "B_adhes": 0.7608,
+           "C_LED": 0.751
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -9756,
+         "ci95_half": 376,
+         "ci_low": -10132,
+         "ci_high": -9379,
+         "p_better": 0.6613
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -5119,
+         "ci95_half": 661,
+         "ci_low": -5781,
+         "ci_high": -4458,
+         "p_better": 0.6088
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": -4085,
+         "ci95_half": 216,
+         "ci_low": -4302,
+         "ci_high": -3869,
+         "p_better": 0.7391
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -9756,
+         "ci95_half": 376,
+         "ci_low": -10132,
+         "ci_high": -9379,
+         "p_better": 0.6613
+        }
+       },
+       {
+        "q": 0.8,
+        "best_heuristic": "P2",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0889,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K4,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "KF",
+          "K4": "KF",
+          "K5": "WAIT",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K3,K4"
+        },
+        "eval": {
+         "P2": {
+          "mean": 114280,
+          "cvar95": 306352,
+          "fill": 0.7562,
+          "fill_by_sku": {
+           "A_drill": 0.7955,
+           "B_adhes": 0.7126,
+           "C_LED": 0.8571
+          }
+         },
+         "P2+": {
+          "mean": 121957,
+          "cvar95": 334425,
+          "fill": 0.7565,
+          "fill_by_sku": {
+           "A_drill": 0.7114,
+           "B_adhes": 0.7446,
+           "C_LED": 0.821
+          }
+         },
+         "P5": {
+          "mean": 111136,
+          "cvar95": 308290,
+          "fill": 0.743,
+          "fill_by_sku": {
+           "A_drill": 0.8021,
+           "B_adhes": 0.7446,
+           "C_LED": 0.7221
+          }
+         },
+         "P5r": {
+          "mean": 104115,
+          "cvar95": 267038,
+          "fill": 0.7431,
+          "fill_by_sku": {
+           "A_drill": 0.8913,
+           "B_adhes": 0.7126,
+           "C_LED": 0.7572
+          }
+         },
+         "P6r": {
+          "mean": 107563,
+          "cvar95": 274122,
+          "fill": 0.7544,
+          "fill_by_sku": {
+           "A_drill": 0.8727,
+           "B_adhes": 0.7446,
+           "C_LED": 0.7318
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -10165,
+         "ci95_half": 351,
+         "ci_low": -10516,
+         "ci_high": -9814,
+         "p_better": 0.6899
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -6717,
+         "ci95_half": 593,
+         "ci_low": -7310,
+         "ci_high": -6124,
+         "p_better": 0.6526
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": -3144,
+         "ci95_half": 196,
+         "ci_low": -3340,
+         "ci_high": -2948,
+         "p_better": 0.6972
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -10165,
+         "ci95_half": 351,
+         "ci_low": -10516,
+         "ci_high": -9814,
+         "p_better": 0.6899
+        }
+       },
+       {
+        "q": 0.9,
+        "best_heuristic": "P2",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0863,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K4,K5"
+        },
+        "P6r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "KF",
+          "K5": "KF",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "K4,K5"
+        },
+        "eval": {
+         "P2": {
+          "mean": 118454,
+          "cvar95": 313597,
+          "fill": 0.7508,
+          "fill_by_sku": {
+           "A_drill": 0.776,
+           "B_adhes": 0.7126,
+           "C_LED": 0.8457
+          }
+         },
+         "P2+": {
+          "mean": 127592,
+          "cvar95": 345142,
+          "fill": 0.7413,
+          "fill_by_sku": {
+           "A_drill": 0.6953,
+           "B_adhes": 0.7288,
+           "C_LED": 0.8082
+          }
+         },
+         "P5": {
+          "mean": 116169,
+          "cvar95": 318744,
+          "fill": 0.7275,
+          "fill_by_sku": {
+           "A_drill": 0.7884,
+           "B_adhes": 0.7288,
+           "C_LED": 0.7066
+          }
+         },
+         "P5r": {
+          "mean": 108230,
+          "cvar95": 277186,
+          "fill": 0.734,
+          "fill_by_sku": {
+           "A_drill": 0.8822,
+           "B_adhes": 0.7126,
+           "C_LED": 0.7255
+          }
+         },
+         "P6r": {
+          "mean": 108230,
+          "cvar95": 277186,
+          "fill": 0.734,
+          "fill_by_sku": {
+           "A_drill": 0.8822,
+           "B_adhes": 0.7126,
+           "C_LED": 0.7255
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -10225,
+         "ci95_half": 312,
+         "ci_low": -10537,
+         "ci_high": -9913,
+         "p_better": 0.7141
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -10225,
+         "ci95_half": 312,
+         "ci_low": -10537,
+         "ci_high": -9913,
+         "p_better": 0.7141
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": -2286,
+         "ci95_half": 163,
+         "ci_low": -2448,
+         "ci_high": -2123,
+         "p_better": 0.6547
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -10225,
+         "ci95_half": 312,
+         "ci_low": -10537,
+         "ci_high": -9913,
+         "p_better": 0.7141
+        }
+       },
+       {
+        "q": 1.0,
+        "best_heuristic": "P2",
+        "label": "optimiser_material",
+        "rel_advantage": 0.0809,
+        "P5r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "WAIT",
+          "K5": "WAIT",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "none"
+        },
+        "P6r": {
+         "route": {
+          "K1": "WAIT",
+          "K2": "WAIT",
+          "K3": "WAIT",
+          "K4": "WAIT",
+          "K5": "WAIT",
+          "K6": "WAIT",
+          "K7": "KF"
+         },
+         "air": {
+          "A_drill": 400,
+          "C_LED": 0
+         },
+         "diverted": "none"
+        },
+        "eval": {
+         "P2": {
+          "mean": 122656,
+          "cvar95": 319882,
+          "fill": 0.7454,
+          "fill_by_sku": {
+           "A_drill": 0.756,
+           "B_adhes": 0.7126,
+           "C_LED": 0.8343
+          }
+         },
+         "P2+": {
+          "mean": 133281,
+          "cvar95": 353598,
+          "fill": 0.7258,
+          "fill_by_sku": {
+           "A_drill": 0.6786,
+           "B_adhes": 0.7126,
+           "C_LED": 0.7951
+          }
+         },
+         "P5": {
+          "mean": 121242,
+          "cvar95": 326885,
+          "fill": 0.7115,
+          "fill_by_sku": {
+           "A_drill": 0.7741,
+           "B_adhes": 0.7126,
+           "C_LED": 0.6904
+          }
+         },
+         "P5r": {
+          "mean": 112728,
+          "cvar95": 287116,
+          "fill": 0.724,
+          "fill_by_sku": {
+           "A_drill": 0.8727,
+           "B_adhes": 0.7126,
+           "C_LED": 0.6904
+          }
+         },
+         "P6r": {
+          "mean": 112728,
+          "cvar95": 287116,
+          "fill": 0.724,
+          "fill_by_sku": {
+           "A_drill": 0.8727,
+           "B_adhes": 0.7126,
+           "C_LED": 0.6904
+          }
+         }
+        },
+        "paired_P5r_vs_best": {
+         "diff_mean": -9927,
+         "ci95_half": 244,
+         "ci_low": -10172,
+         "ci_high": -9683,
+         "p_better": 0.737
+        },
+        "paired_P6r_vs_best": {
+         "diff_mean": -9927,
+         "ci95_half": 244,
+         "ci_low": -10172,
+         "ci_high": -9683,
+         "p_better": 0.737
+        },
+        "paired_P5_vs_best": {
+         "diff_mean": -1413,
+         "ci95_half": 109,
+         "ci_low": -1522,
+         "ci_high": -1304,
+         "p_better": 0.6057
+        },
+        "paired_P5r_vs_P2": {
+         "diff_mean": -9927,
+         "ci95_half": 244,
+         "ci_low": -10172,
+         "ci_high": -9683,
+         "p_better": 0.737
+        }
+       }
+      ],
+      "labels": [
+       "optimiser_material",
+       "optimiser_material",
+       "optimiser_material",
+       "optimiser_material",
+       "optimiser_material",
+       "optimiser_material",
+       "optimiser_material",
+       "optimiser_material",
+       "optimiser_material",
+       "optimiser_material",
+       "optimiser_material"
+      ],
+      "q_star_grid": null,
+      "q_star_interp": null
+     }
+    }
+   }
+  }
+ }
+}

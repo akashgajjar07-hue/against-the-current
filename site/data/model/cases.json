@@ -1,0 +1,629 @@
+{
+ "meta": {
+  "id": "cases",
+  "provenance": "ASSUMED",
+  "generated_at": "2026-11-27T12:44:26Z",
+  "generator": "engine/atc/export.py",
+  "source": "engine/atc (python -m atc.experiments.run_all); protocol/experiment_protocol_v2.yaml",
+  "notes": [
+   "Fictional importer Meridian Gulf Trading LLC (KEZAD, Abu Dhabi). All inputs ASSUMED; all outputs SIMULATED. Not evidence of achievable savings.",
+   "Case definitions; every number is a modelling assumption."
+  ],
+  "protocol_sha256": "83adac84678b49cea1430c476235da21f4d99682398510637f318fe433bc504d"
+ },
+ "data": {
+  "cases": {
+   "A": {
+    "id": "A",
+    "label": "Case A - reproduction (3 SKUs, K1-K5, exactly as research/original/case.py)",
+    "notes": [
+     "All inputs ASSUMED; fictional importer Meridian Gulf Trading LLC (KEZAD).",
+     "Eligibility states / carriers / vessels on K1-K5 are only used by refusal models; with q=0 Case A is numerically identical to research/original/case.py."
+    ],
+    "horizon_weeks": 8,
+    "truck_slots": 3,
+    "truck_slots_forced": 0,
+    "truck_slots_left_for_decisions": 3,
+    "air": {
+     "rate_aed_per_kg": 18.0,
+     "allotment_kg": 1200
+    },
+    "demand_cv": 0.25,
+    "distributions": {
+     "WAIT": [
+      {
+       "week": 4,
+       "p": 0.15
+      },
+      {
+       "week": 5,
+       "p": 0.2
+      },
+      {
+       "week": 6,
+       "p": 0.3
+      },
+      {
+       "week": 7,
+       "p": 0.2
+      },
+      {
+       "week": 8,
+       "p": 0.1
+      },
+      {
+       "week": 9,
+       "p": 0.05
+      }
+     ],
+     "KF": [
+      {
+       "week": 3,
+       "p": 0.6
+      },
+      {
+       "week": 4,
+       "p": 0.3
+      },
+      {
+       "week": 5,
+       "p": 0.1
+      }
+     ],
+     "AIR": [
+      {
+       "week": 2,
+       "p": 0.85
+      },
+      {
+       "week": 3,
+       "p": 0.15
+      }
+     ]
+    },
+    "plan_weeks": {
+     "WAIT": 6,
+     "KF": 3,
+     "AIR": 2
+    },
+    "skus": [
+     {
+      "id": "A_drill",
+      "name": "Cordless drill kit",
+      "weekly_demand": 200,
+      "on_hand": 300,
+      "unit_value": 250,
+      "penalty": 60,
+      "holding": 1.0,
+      "air_kg_per_unit": 3.0,
+      "air_able": true,
+      "provenance": "ASSUMED"
+     },
+     {
+      "id": "B_adhes",
+      "name": "Tile adhesive (bag)",
+      "weekly_demand": 1000,
+      "on_hand": 2500,
+      "unit_value": 20,
+      "penalty": 4,
+      "holding": 0.08,
+      "air_kg_per_unit": null,
+      "air_able": false,
+      "provenance": "ASSUMED"
+     },
+     {
+      "id": "C_LED",
+      "name": "LED panel",
+      "weekly_demand": 400,
+      "on_hand": 600,
+      "unit_value": 60,
+      "penalty": 15,
+      "holding": 0.24,
+      "air_kg_per_unit": 2.0,
+      "air_able": true,
+      "provenance": "ASSUMED"
+     }
+    ],
+    "containers": [
+     {
+      "id": "K1",
+      "carrier": "CARRIER-N",
+      "vessel": "VSL-N1",
+      "refusal_group": "VSL-N1",
+      "eligibility_state": "E2",
+      "state_label": "Vessel waiting outside the strait",
+      "contents": {
+       "A_drill": 800
+      },
+      "options_allowed": [
+       "WAIT",
+       "KF"
+      ],
+      "decidable": true,
+      "refusal_applies": true,
+      "option_costs": {
+       "WAIT": 4456,
+       "KF": 5800
+      },
+      "arrival_lane": {
+       "WAIT": "WAIT",
+       "KF": "KF"
+      },
+      "provenance": "ASSUMED"
+     },
+     {
+      "id": "K2",
+      "carrier": "CARRIER-S",
+      "vessel": "VSL-S1",
+      "refusal_group": "VSL-S1",
+      "eligibility_state": "E1",
+      "state_label": "Loaded; vessel not yet in the Gulf of Oman",
+      "contents": {
+       "B_adhes": 2000
+      },
+      "options_allowed": [
+       "WAIT",
+       "KF"
+      ],
+      "decidable": true,
+      "refusal_applies": true,
+      "option_costs": {
+       "WAIT": 4456,
+       "KF": 5800
+      },
+      "arrival_lane": {
+       "WAIT": "WAIT",
+       "KF": "KF"
+      },
+      "provenance": "ASSUMED"
+     },
+     {
+      "id": "K3",
+      "carrier": "CARRIER-S",
+      "vessel": "VSL-S1",
+      "refusal_group": "VSL-S1",
+      "eligibility_state": "E1",
+      "state_label": "Loaded; vessel not yet in the Gulf of Oman",
+      "contents": {
+       "B_adhes": 2000
+      },
+      "options_allowed": [
+       "WAIT",
+       "KF"
+      ],
+      "decidable": true,
+      "refusal_applies": true,
+      "option_costs": {
+       "WAIT": 4456,
+       "KF": 5800
+      },
+      "arrival_lane": {
+       "WAIT": "WAIT",
+       "KF": "KF"
+      },
+      "provenance": "ASSUMED"
+     },
+     {
+      "id": "K4",
+      "carrier": "CARRIER-S",
+      "vessel": "VSL-S2",
+      "refusal_group": "VSL-S2",
+      "eligibility_state": "E2",
+      "state_label": "Vessel waiting outside the strait",
+      "contents": {
+       "C_LED": 1600
+      },
+      "options_allowed": [
+       "WAIT",
+       "KF"
+      ],
+      "decidable": true,
+      "refusal_applies": true,
+      "option_costs": {
+       "WAIT": 4456,
+       "KF": 5800
+      },
+      "arrival_lane": {
+       "WAIT": "WAIT",
+       "KF": "KF"
+      },
+      "provenance": "ASSUMED"
+     },
+     {
+      "id": "K5",
+      "carrier": "CARRIER-N",
+      "vessel": "VSL-N1",
+      "refusal_group": "VSL-N1",
+      "eligibility_state": "E2",
+      "state_label": "Vessel waiting outside the strait",
+      "contents": {
+       "A_drill": 400,
+       "C_LED": 800
+      },
+      "options_allowed": [
+       "WAIT",
+       "KF"
+      ],
+      "decidable": true,
+      "refusal_applies": true,
+      "option_costs": {
+       "WAIT": 4456,
+       "KF": 5800
+      },
+      "arrival_lane": {
+       "WAIT": "WAIT",
+       "KF": "KF"
+      },
+      "provenance": "ASSUMED"
+     }
+    ]
+   },
+   "B": {
+    "id": "B",
+    "label": "Case B - flagship (Case A + eligibility gate E0-E5, K6 inside Gulf, K7 carrier-imposed KF)",
+    "notes": [
+     "All inputs ASSUMED; fictional importer Meridian Gulf Trading LLC (KEZAD).",
+     "K6 (E4) contents {B_adhes:1000, C_LED:400}, arrival {3:.80,4:.15,5:.05}, cost AED 600 drayage: ASSUMED.",
+     "K7 (E3) contents {A_drill:200, C_LED:400}, arrival = Khor Fakkan truck lane, cost AED 4,000 (truck 2,800 + handling 1,200, no COD fee): ASSUMED. K7 consumes 1 of 3 truck slots -> 2 left.",
+     "Refusal groups = vessel: {K1,K5} VSL-N1, {K2,K3} VSL-S1, {K4} VSL-S2 (ASSUMED). Refusal applies to E1/E2 only."
+    ],
+    "horizon_weeks": 8,
+    "truck_slots": 3,
+    "truck_slots_forced": 1,
+    "truck_slots_left_for_decisions": 2,
+    "air": {
+     "rate_aed_per_kg": 18.0,
+     "allotment_kg": 1200
+    },
+    "demand_cv": 0.25,
+    "distributions": {
+     "WAIT": [
+      {
+       "week": 4,
+       "p": 0.15
+      },
+      {
+       "week": 5,
+       "p": 0.2
+      },
+      {
+       "week": 6,
+       "p": 0.3
+      },
+      {
+       "week": 7,
+       "p": 0.2
+      },
+      {
+       "week": 8,
+       "p": 0.1
+      },
+      {
+       "week": 9,
+       "p": 0.05
+      }
+     ],
+     "KF": [
+      {
+       "week": 3,
+       "p": 0.6
+      },
+      {
+       "week": 4,
+       "p": 0.3
+      },
+      {
+       "week": 5,
+       "p": 0.1
+      }
+     ],
+     "AIR": [
+      {
+       "week": 2,
+       "p": 0.85
+      },
+      {
+       "week": 3,
+       "p": 0.15
+      }
+     ],
+     "INGULF": [
+      {
+       "week": 3,
+       "p": 0.8
+      },
+      {
+       "week": 4,
+       "p": 0.15
+      },
+      {
+       "week": 5,
+       "p": 0.05
+      }
+     ]
+    },
+    "plan_weeks": {
+     "WAIT": 6,
+     "KF": 3,
+     "AIR": 2,
+     "INGULF": 3
+    },
+    "skus": [
+     {
+      "id": "A_drill",
+      "name": "Cordless drill kit",
+      "weekly_demand": 200,
+      "on_hand": 300,
+      "unit_value": 250,
+      "penalty": 60,
+      "holding": 1.0,
+      "air_kg_per_unit": 3.0,
+      "air_able": true,
+      "provenance": "ASSUMED"
+     },
+     {
+      "id": "B_adhes",
+      "name": "Tile adhesive (bag)",
+      "weekly_demand": 1000,
+      "on_hand": 2500,
+      "unit_value": 20,
+      "penalty": 4,
+      "holding": 0.08,
+      "air_kg_per_unit": null,
+      "air_able": false,
+      "provenance": "ASSUMED"
+     },
+     {
+      "id": "C_LED",
+      "name": "LED panel",
+      "weekly_demand": 400,
+      "on_hand": 600,
+      "unit_value": 60,
+      "penalty": 15,
+      "holding": 0.24,
+      "air_kg_per_unit": 2.0,
+      "air_able": true,
+      "provenance": "ASSUMED"
+     }
+    ],
+    "containers": [
+     {
+      "id": "K1",
+      "carrier": "CARRIER-N",
+      "vessel": "VSL-N1",
+      "refusal_group": "VSL-N1",
+      "eligibility_state": "E2",
+      "state_label": "Vessel waiting outside the strait",
+      "contents": {
+       "A_drill": 800
+      },
+      "options_allowed": [
+       "WAIT",
+       "KF"
+      ],
+      "decidable": true,
+      "refusal_applies": true,
+      "option_costs": {
+       "WAIT": 4456,
+       "KF": 5800
+      },
+      "arrival_lane": {
+       "WAIT": "WAIT",
+       "KF": "KF"
+      },
+      "provenance": "ASSUMED"
+     },
+     {
+      "id": "K2",
+      "carrier": "CARRIER-S",
+      "vessel": "VSL-S1",
+      "refusal_group": "VSL-S1",
+      "eligibility_state": "E1",
+      "state_label": "Loaded; vessel not yet in the Gulf of Oman",
+      "contents": {
+       "B_adhes": 2000
+      },
+      "options_allowed": [
+       "WAIT",
+       "KF"
+      ],
+      "decidable": true,
+      "refusal_applies": true,
+      "option_costs": {
+       "WAIT": 4456,
+       "KF": 5800
+      },
+      "arrival_lane": {
+       "WAIT": "WAIT",
+       "KF": "KF"
+      },
+      "provenance": "ASSUMED"
+     },
+     {
+      "id": "K3",
+      "carrier": "CARRIER-S",
+      "vessel": "VSL-S1",
+      "refusal_group": "VSL-S1",
+      "eligibility_state": "E1",
+      "state_label": "Loaded; vessel not yet in the Gulf of Oman",
+      "contents": {
+       "B_adhes": 2000
+      },
+      "options_allowed": [
+       "WAIT",
+       "KF"
+      ],
+      "decidable": true,
+      "refusal_applies": true,
+      "option_costs": {
+       "WAIT": 4456,
+       "KF": 5800
+      },
+      "arrival_lane": {
+       "WAIT": "WAIT",
+       "KF": "KF"
+      },
+      "provenance": "ASSUMED"
+     },
+     {
+      "id": "K4",
+      "carrier": "CARRIER-S",
+      "vessel": "VSL-S2",
+      "refusal_group": "VSL-S2",
+      "eligibility_state": "E2",
+      "state_label": "Vessel waiting outside the strait",
+      "contents": {
+       "C_LED": 1600
+      },
+      "options_allowed": [
+       "WAIT",
+       "KF"
+      ],
+      "decidable": true,
+      "refusal_applies": true,
+      "option_costs": {
+       "WAIT": 4456,
+       "KF": 5800
+      },
+      "arrival_lane": {
+       "WAIT": "WAIT",
+       "KF": "KF"
+      },
+      "provenance": "ASSUMED"
+     },
+     {
+      "id": "K5",
+      "carrier": "CARRIER-N",
+      "vessel": "VSL-N1",
+      "refusal_group": "VSL-N1",
+      "eligibility_state": "E2",
+      "state_label": "Vessel waiting outside the strait",
+      "contents": {
+       "A_drill": 400,
+       "C_LED": 800
+      },
+      "options_allowed": [
+       "WAIT",
+       "KF"
+      ],
+      "decidable": true,
+      "refusal_applies": true,
+      "option_costs": {
+       "WAIT": 4456,
+       "KF": 5800
+      },
+      "arrival_lane": {
+       "WAIT": "WAIT",
+       "KF": "KF"
+      },
+      "provenance": "ASSUMED"
+     },
+     {
+      "id": "K6",
+      "carrier": "CARRIER-S",
+      "vessel": "VSL-S3",
+      "refusal_group": "VSL-S3",
+      "eligibility_state": "E4",
+      "state_label": "Inside the Gulf, en route to contracted port",
+      "contents": {
+       "B_adhes": 1000,
+       "C_LED": 400
+      },
+      "options_allowed": [
+       "WAIT"
+      ],
+      "decidable": false,
+      "refusal_applies": false,
+      "option_costs": {
+       "WAIT": 600
+      },
+      "arrival_lane": {
+       "WAIT": "INGULF"
+      },
+      "provenance": "ASSUMED"
+     },
+     {
+      "id": "K7",
+      "carrier": "CARRIER-N",
+      "vessel": "VSL-N2",
+      "refusal_group": "VSL-N2",
+      "eligibility_state": "E3",
+      "state_label": "Carrier-imposed discharge at an east-coast port",
+      "contents": {
+       "A_drill": 200,
+       "C_LED": 400
+      },
+      "options_allowed": [
+       "KF"
+      ],
+      "decidable": false,
+      "refusal_applies": false,
+      "option_costs": {
+       "KF": 4000
+      },
+      "arrival_lane": {
+       "KF": "KF"
+      },
+      "provenance": "ASSUMED"
+     }
+    ]
+   }
+  },
+  "eligibility_states": {
+   "E0": {
+    "label": "PO not shipped",
+    "options": [],
+    "refusal": false,
+    "note": "Mode change / split / defer: not modelled in this case (no E0 containers)."
+   },
+   "E1": {
+    "label": "Loaded; vessel not yet in the Gulf of Oman",
+    "options": [
+     "WAIT",
+     "KF"
+    ],
+    "refusal": true,
+    "note": "COD request to an east-coast port; carrier may refuse."
+   },
+   "E2": {
+    "label": "Vessel waiting outside the strait",
+    "options": [
+     "WAIT",
+     "KF"
+    ],
+    "refusal": true,
+    "note": "COD request to Khor Fakkan/Fujairah; carrier may refuse."
+   },
+   "E3": {
+    "label": "Carrier-imposed discharge at an east-coast port",
+    "options": [
+     "KF"
+    ],
+    "refusal": false,
+    "note": "Must be hauled inland; consumes one confirmed truck slot; keep-routing not available."
+   },
+   "E4": {
+    "label": "Inside the Gulf, en route to contracted port",
+    "options": [
+     "WAIT"
+    ],
+    "refusal": false,
+    "note": "No decision; COD to the east coast normally not practical once inside."
+   },
+   "E5": {
+    "label": "Discharged, awaiting clearance/haul",
+    "options": [
+     "WAIT"
+    ],
+    "refusal": false,
+    "note": "Prioritise release; not modelled as a decision here."
+   }
+  },
+  "options": {
+   "WAIT": "Keep contracted routing (Khalifa)",
+   "KF": "Khor Fakkan + bonded truck"
+  },
+  "refusal_rule": "COD (KF) request for E1/E2 accepted iff U < 1-q; refused -> WAIT arrival and WAIT cost",
+  "currency": "AED"
+ }
+}

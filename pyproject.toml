@@ -1,0 +1,34 @@
+[project]
+name = "against-the-current"
+version = "0.2.0"
+description = "Against the Current: maritime-disruption decision support for a FICTIONAL UAE importer (all inputs ASSUMED, outputs SIMULATED)."
+readme = "engine/RESULTS.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.26",
+    "pulp==2.9.0",
+    "highspy>=1.7",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+pipeline = ["requests>=2.31,<3", "pandas>=2.1", "ruptures==1.1.10", "searoute==1.6.0", "shapely>=2.0,<3"]
+deliverables = ["openpyxl>=3.1", "duckdb>=1.0", "formulas>=1.2"]
+e2e = ["playwright>=1.45", "pytest-playwright>=0.5"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["engine"]
+include = ["atc*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

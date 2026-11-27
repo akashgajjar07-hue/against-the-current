@@ -1,0 +1,9 @@
+# Data pipeline for "Against the Current" (Python 3.11+)
+requests>=2.31,<3
+pandas>=2.1
+numpy>=1.26
+ruptures==1.1.10
+searoute==1.6.0
+shapely>=2.0,<3
+pyyaml>=6.0
+pytest>=8.0

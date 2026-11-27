@@ -1,0 +1,289 @@
+/* ==========================================================================
+   Against the Current — base layer ("Port Signal")
+   Load order: tokens.css → base.css → site.css (site agent).
+   Font URLs are relative to this file (GitHub Pages sub-path safe).
+   ========================================================================== */
+
+/* ---- Fonts (self-hosted, OFL 1.1 — see ../fonts/licenses/) ------------- */
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../fonts/barlow-condensed-600.woff2") format("woff2");
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../fonts/barlow-condensed-700.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans-var.woff2") format("woff2-variations"),
+       url("../fonts/dm-sans-var.woff2") format("woff2");
+  font-weight: 400 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "DM Mono";
+  src: url("../fonts/dm-mono-400.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "DM Mono";
+  src: url("../fonts/dm-mono-500.woff2") format("woff2");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+
+/* ---- Reset ------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; }
+* { margin: 0; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: var(--scroll-offset);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--f-body);
+  font-size: var(--fs-body-l);
+  line-height: var(--lh-body);
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, picture, svg, video, canvas { display: block; max-width: 100%; height: auto; }
+input, button, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+p, h1, h2, h3, h4, h5, h6, li, figcaption { overflow-wrap: break-word; }
+ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+hr { border: 0; border-top: var(--hairline); }
+::selection { background: var(--c-orange); color: var(--c-graphite); }
+
+/* ---- Typography -------------------------------------------------------- */
+h1, h2, .t-display-1, .t-display-2, .t-display-3, .t-display-4, .t-display-5 {
+  font-family: var(--f-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: var(--lh-display);
+  letter-spacing: var(--tr-display);
+  text-wrap: balance;
+}
+h1, .t-display-1 { font-size: var(--fs-display-1); }
+h2, .t-display-2 { font-size: var(--fs-display-3); }
+.t-display-2 { font-size: var(--fs-display-2); }
+.t-display-3 { font-size: var(--fs-display-3); }
+.t-display-4 { font-size: var(--fs-display-4); font-weight: 600; line-height: 1; }
+.t-display-5 { font-size: var(--fs-display-5); font-weight: 600; line-height: 1.05; }
+/* h3 and below stay in DM Sans: Barlow is never set under 28px. */
+h3, .t-h3 { font-family: var(--f-body); font-weight: 700; font-size: 1.375rem; line-height: var(--lh-tight); letter-spacing: -0.01em; }
+h4, .t-h4 { font-family: var(--f-body); font-weight: 700; font-size: var(--fs-body-l); line-height: var(--lh-ui); }
+p, li { max-width: var(--measure); }
+.t-lead { font-size: 1.25rem; line-height: 1.5; max-width: 60ch; }
+.t-small, small { font-size: var(--fs-body-s); line-height: 1.45; }
+.t-muted { color: var(--fg-muted); }
+/* Kicker: chapter numbers above display heads ("02 — THE DOMINO EFFECT").
+   Set in DM Mono so it may run small; Barlow would break the ≥28px rule. */
+.t-kicker {
+  font-family: var(--f-mono); font-weight: 500;
+  font-size: var(--fs-mono-l); letter-spacing: var(--tr-kicker);
+  text-transform: uppercase; line-height: 1.2;
+}
+.t-mono, code, kbd, samp {
+  font-family: var(--f-mono); font-size: var(--fs-mono-l);
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+.t-num { font-variant-numeric: tabular-nums lining-nums; }
+.t-kpi {
+  font-family: var(--f-mono); font-weight: 500; font-size: var(--fs-kpi);
+  line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+}
+strong, b { font-weight: 700; }
+
+/* ---- Links ------------------------------------------------------------- */
+a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+a:active { color: var(--c-porcelain); background: var(--c-burnt); text-decoration: none; }
+.on-dark a:not(.btn), .surface-dark a:not(.btn) { color: var(--link-inverse); }
+.on-dark a:not(.btn):active, .surface-dark a:not(.btn):active { color: var(--c-graphite); background: var(--c-orange); }
+
+/* ---- Surfaces ---------------------------------------------------------- */
+.surface-concrete  { background: var(--c-concrete);  color: var(--c-graphite); }
+.surface-porcelain { background: var(--c-porcelain); color: var(--c-graphite); }
+/* Concrete vs porcelain is 1.12:1: interactive panels must carry a hairline. */
+.surface-panel     { background: var(--c-porcelain); color: var(--c-graphite); border: var(--hairline); }
+.surface-dark      { background: var(--c-graphite);  color: var(--c-porcelain); --focus-color: var(--focus-color-inverse); --fg-muted: var(--c-steel); }
+.surface-dark .t-muted { color: var(--c-steel); }
+
+/* ---- Focus ------------------------------------------------------------- */
+:focus { outline: none; }
+:focus-visible {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+.surface-dark :focus-visible, .on-dark :focus-visible { outline-color: var(--focus-color-inverse); }
+
+/* ---- Skip link & screen-reader utilities ------------------------------- */
+.skip-link {
+  position: absolute; left: var(--sp-4); top: var(--sp-2); z-index: var(--z-skip);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--c-graphite); color: var(--c-porcelain);
+  font: 500 var(--fs-body-s)/1 var(--f-body); text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus, .skip-link:focus-visible { transform: none; outline: var(--focus-width) solid var(--c-orange); outline-offset: 0; }
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* ---- Flow spacing utility (vertical rhythm inside text blocks) -------- */
+.flow > * + * { margin-top: var(--flow-space, var(--sp-4)); }
+.flow > :is(h1, h2, .t-display-1, .t-display-2, .t-display-3) + * { --flow-space: var(--sp-5); }
+
+/* ---- Grid -------------------------------------------------------------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  max-width: var(--grid-max);
+  margin-inline: auto;
+  padding-inline: var(--grid-margin);
+}
+.grid > * { grid-column: 1 / -1; }
+@media (min-width: 64rem) {
+  .span-major { grid-column: span var(--span-major); }
+  .span-minor { grid-column: span var(--span-minor); }
+  .span-wide  { grid-column: span var(--span-wide); }
+  .span-rail  { grid-column: span var(--span-rail); }
+  .span-full  { grid-column: 1 / -1; }
+}
+
+/* ---- Provenance -------------------------------------------------------- */
+/* Encoding is by stroke + pattern + a mono word — never by hue.
+   REAL solid · DERIVED solid + fine hatch · ASSUMED dotted · SIMULATED dashed + cross-hatch + label */
+.prov {
+  display: inline-flex; align-items: center; gap: 0.4em;
+  min-height: 1.5rem; padding: 0.15rem 0.45rem;
+  font-family: var(--f-mono); font-weight: 500; font-size: var(--fs-mono-s);
+  line-height: 1; letter-spacing: var(--tr-badge); text-transform: uppercase;
+  white-space: nowrap; vertical-align: middle;
+  border: 1px solid var(--c-graphite); color: var(--c-graphite); background: var(--c-porcelain);
+}
+.prov-real      { background: var(--c-graphite); color: var(--c-porcelain); border-style: solid; }
+.prov-derived   { border-style: solid;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Cpath d='M-1 1l2-2M0 4L4 0M3 5l2-2' stroke='%23181C20' stroke-opacity='0.22' stroke-width='1'/%3E%3C/svg%3E"); }
+.prov-assumed   { border-style: dotted; border-width: 2px; padding: calc(0.15rem - 1px) calc(0.45rem - 1px); }
+.prov-simulated { border-style: dashed;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M-1 1l2-2M0 6L6 0M5 7l2-2' stroke='%23181C20' stroke-opacity='0.18' stroke-width='1'/%3E%3Cpath d='M-1 5l2 2M0 0L6 6M5 -1l2 2' stroke='%23181C20' stroke-opacity='0.18' stroke-width='1'/%3E%3C/svg%3E"); }
+/* Hatches are SVG tiles (no CSS gradients). Text over them stays ≥ 11:1
+   (graphite on porcelain with ≤ 22% ink coverage at 1px every 4–6px). */
+.surface-dark .prov { background: var(--c-graphite); color: var(--c-porcelain); border-color: var(--c-steel); }
+.surface-dark .prov-real { background: var(--c-porcelain); color: var(--c-graphite); border-color: var(--c-porcelain); }
+.surface-dark .prov-derived { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Cpath d='M-1 1l2-2M0 4L4 0M3 5l2-2' stroke='%23A7B8C2' stroke-opacity='0.4' stroke-width='1'/%3E%3C/svg%3E"); }
+.surface-dark .prov-simulated { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M-1 1l2-2M0 6L6 0M5 7l2-2' stroke='%23A7B8C2' stroke-opacity='0.35' stroke-width='1'/%3E%3Cpath d='M-1 5l2 2M0 0L6 6M5 -1l2 2' stroke='%23A7B8C2' stroke-opacity='0.35' stroke-width='1'/%3E%3C/svg%3E"); }
+
+/* Provenance applied to blocks (panels, figures, ledger rows) */
+.prov-block-real      { border: 1px solid var(--c-graphite); }
+.prov-block-derived   { border: 1px solid var(--c-graphite); }
+.prov-block-assumed   { border: 2px dotted var(--c-graphite); }
+.prov-block-simulated { border: 1px dashed var(--c-graphite); position: relative; }
+/* Persistent panel label for any figure containing simulated marks */
+.sim-ribbon {
+  display: inline-block; padding: 0.3rem 0.6rem;
+  font: 500 var(--fs-mono-s)/1 var(--f-mono); letter-spacing: var(--tr-badge); text-transform: uppercase;
+  color: var(--c-graphite); background: var(--c-porcelain); border: 1px dashed var(--c-graphite);
+}
+
+/* ---- Status chips (shape + word, colour never alone) ------------------- */
+/* Glyphs are inline SVG data URIs so they render identically regardless of
+   font coverage (none of the brand fonts contain ● ▲ ■ ✓). Colours inside the
+   URIs mirror --s-* tokens; keep them in sync. Each glyph has a graphite edge
+   so the shape passes 3:1 against concrete/porcelain even where the fill does not. */
+.status {
+  display: inline-flex; align-items: center; gap: 0.45em;
+  min-height: 1.5rem; padding: 0.2rem 0.55rem 0.2rem 0.45rem;
+  font: 500 var(--fs-body-s)/1 var(--f-body);
+  border: 1px solid var(--c-graphite); background: var(--c-porcelain); color: var(--c-graphite);
+  white-space: nowrap;
+}
+.status::before { content: ""; flex: none; width: 0.85em; height: 0.85em; background: no-repeat center / contain; }
+.status-normal::before    { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='5.25' fill='%235E7686' stroke='%23181C20' stroke-width='1.5'/%3E%3C/svg%3E"); }
+.status-watch::before     { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 .9 11.2 11H.8Z' fill='%23E8B931' stroke='%23181C20' stroke-width='1.4' stroke-linejoin='miter'/%3E%3C/svg%3E"); }
+.status-disrupted::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Crect x='1' y='1' width='10' height='10' fill='%237A1F5C' stroke='%23181C20' stroke-width='1.5'/%3E%3C/svg%3E"); }
+.status-recovered::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.2 6.4 4.6 9.6 10.8 2.4' fill='none' stroke='%231F6FB2' stroke-width='2.6' stroke-linecap='square'/%3E%3C/svg%3E"); }
+/* Filled variants: label sits on the status colour */
+.status-fill.status-normal    { background: var(--s-normal);    color: var(--c-porcelain); }  /* 4.76:1 */
+.status-fill.status-watch     { background: var(--s-watch);     color: var(--c-graphite); }   /* 9.31:1 */
+.status-fill.status-disrupted { background: var(--s-disrupted); color: var(--c-porcelain); }  /* 9.64:1 */
+.status-fill.status-recovered { background: var(--s-recovered); color: var(--c-porcelain); }  /* 5.28:1 */
+.status-fill.status-normal::before    { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='5' fill='%23FFFFFF'/%3E%3C/svg%3E"); }
+.status-fill.status-watch::before     { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 .5 11.6 11.4H.4Z' fill='%23181C20'/%3E%3C/svg%3E"); }
+.status-fill.status-disrupted::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Crect x='1' y='1' width='10' height='10' fill='%23FFFFFF'/%3E%3C/svg%3E"); }
+.status-fill.status-recovered::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.2 6.4 4.6 9.6 10.8 2.4' fill='none' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='square'/%3E%3C/svg%3E"); }
+.surface-dark .status { background: var(--c-graphite); color: var(--c-porcelain); border-color: var(--c-steel); }
+/* Plum vs graphite is too close: on dark grounds glyphs get a steel edge */
+.surface-dark .status-disrupted::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Crect x='1' y='1' width='10' height='10' fill='%237A1F5C' stroke='%23A7B8C2' stroke-width='1.5'/%3E%3C/svg%3E"); }
+.surface-dark .status-normal::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='5.25' fill='%235E7686' stroke='%23A7B8C2' stroke-width='1.5'/%3E%3C/svg%3E"); }
+
+/* ---- Tables ------------------------------------------------------------ */
+table { border-collapse: collapse; width: 100%; font-size: var(--fs-body-s); line-height: var(--lh-ui); background: var(--c-porcelain); }
+caption { caption-side: top; text-align: left; padding-bottom: var(--sp-3); font-weight: 700; font-size: var(--fs-body); }
+thead th {
+  text-align: left; vertical-align: bottom;
+  font: 500 var(--fs-mono-s)/1.2 var(--f-mono); letter-spacing: var(--tr-badge); text-transform: uppercase;
+  padding: var(--sp-3) var(--sp-3) var(--sp-2); border-bottom: 2px solid var(--c-graphite);
+}
+tbody th, td { padding: var(--sp-2) var(--sp-3); border-bottom: var(--hairline-soft); vertical-align: top; text-align: left; }
+tbody tr:last-child > * { border-bottom: var(--hairline); }
+td.num, th.num { text-align: right; font-family: var(--f-mono); font-size: var(--fs-mono-l); font-variant-numeric: tabular-nums slashed-zero; }
+td.id { font-family: var(--f-mono); font-size: var(--fs-mono-l); white-space: nowrap; }
+tfoot td { border-top: 2px solid var(--c-graphite); border-bottom: 0; font-weight: 700; }
+.table-scroll { overflow-x: auto; border: var(--hairline); }
+.table-scroll:focus-visible { outline-offset: 2px; }
+
+/* ---- Buttons ----------------------------------------------------------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
+  min-height: var(--target-min); padding: 0.65rem 1.25rem;
+  font: 600 var(--fs-body)/1 var(--f-body); letter-spacing: 0.01em; text-decoration: none;
+  border: 2px solid var(--c-graphite); cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.btn-primary   { background: var(--c-orange); color: var(--c-graphite); }        /* 5.49:1 */
+.btn-primary:hover  { background: var(--c-graphite); color: var(--c-orange); }   /* 5.49:1 */
+.btn-primary:active { background: var(--c-burnt); color: var(--c-porcelain); border-color: var(--c-burnt); } /* 6.72:1 */
+.btn-secondary { background: transparent; color: var(--c-graphite); }
+.btn-secondary:hover  { background: var(--c-graphite); color: var(--c-porcelain); }
+.btn-secondary:active { background: var(--c-burnt); color: var(--c-porcelain); border-color: var(--c-burnt); }
+.surface-dark .btn-secondary { color: var(--c-porcelain); border-color: var(--c-porcelain); }
+.surface-dark .btn-secondary:hover { background: var(--c-porcelain); color: var(--c-graphite); }
+.btn[disabled], .btn[aria-disabled="true"] {
+  cursor: not-allowed; background: var(--c-concrete-2); color: var(--c-ink-muted); border-color: var(--c-ink-muted); border-style: dashed;
+}
+.btn .arrow { font-family: var(--f-body); }
+
+/* ---- States ------------------------------------------------------------ */
+.skeleton { background: var(--c-concrete-2); color: transparent; }   /* static: no shimmer */
+.no-data {
+  display: inline-flex; align-items: center; gap: 0.5em; padding: 0.3rem 0.6rem;
+  font: 500 var(--fs-mono-s)/1 var(--f-mono); letter-spacing: var(--tr-badge); text-transform: uppercase;
+  color: var(--c-graphite); border: 1px solid var(--c-graphite);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M-1 1l2-2M0 6L6 0M5 7l2-2' stroke='%23181C20' stroke-opacity='0.14' stroke-width='1'/%3E%3C/svg%3E");
+}
+/* Changed-value highlight after a recompute: outline fades out; static under reduced motion */
+.is-changed { outline: 2px solid var(--c-orange); outline-offset: 2px; animation: atc-changed var(--dur-highlight) var(--ease-out) forwards; }
+@keyframes atc-changed { 0%, 70% { outline-color: var(--c-orange); } 100% { outline-color: transparent; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .is-changed { animation: none; outline-color: var(--c-orange); }
+}
+
+/* ---- Figures & illustrations ------------------------------------------- */
+figure { margin: 0; }
+figcaption { font-size: var(--fs-body-s); line-height: 1.45; color: var(--fg); padding-top: var(--sp-3); }
+.illustration { width: 100%; height: auto; }
+.source-line { font: 400 var(--fs-mono)/1.4 var(--f-mono); color: var(--fg-muted); }

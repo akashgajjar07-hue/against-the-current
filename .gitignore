@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+# engine fast/CI outputs (full results/raw_results.json IS committed for reproducibility)
+engine/results/fast/
+# pipeline caches (snapshots ARE committed; raw Natural Earth downloads are not)
+data/geo/raw/
+# node / playwright
+node_modules/
+test-results/
+playwright-report/
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+# secrets — never commit
+.env
+*.key

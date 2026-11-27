@@ -1,0 +1,183 @@
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Reproduction: original P5 mean (results.json) 79654.0 re-run 79654
+status Optimal Optimal Optimal
+  P2plus_residual {'route': {'K1': 'KF', 'K2': 'KF', 'K3': 'WAIT', 'K4': 'WAIT', 'K5': 'KF'}, 'air': {'A_drill': 100, 'C_LED': 450}}
+  P4i_det_MIP_int {'route': {'K1': 'KF', 'K2': 'WAIT', 'K3': 'KF', 'K4': 'KF', 'K5': 'WAIT'}, 'air': {'A_drill': 100.0, 'C_LED': -0.0}}
+  P5i_SAA_int {'route': {'K1': 'KF', 'K2': 'WAIT', 'K3': 'KF', 'K4': 'KF', 'K5': 'WAIT'}, 'air': {'A_drill': 203.0, 'C_LED': 63.0}}
+  P6i_CVaR_int {'route': {'K1': 'KF', 'K2': 'WAIT', 'K3': 'KF', 'K4': 'KF', 'K5': 'WAIT'}, 'air': {'A_drill': 282.0, 'C_LED': 177.0}}
+
+## BASE (correlated, all CODs accepted)
+  P0_fixed_routing       {'mean': 232144, 'cvar95': 544151, 'fill': 0.5015, 'fill_A': 0.4902, 'fill_B': 0.5148, 'fill_C': 0.4894, 'd_vs_ref': 137089, 'ci': 2101, 'p_better': 0.04}
+  P2_rule_based          {'mean': 95055, 'cvar95': 153922, 'fill': 0.6666, 'fill_A': 0.9415, 'fill_B': 0.5148, 'fill_C': 0.9194, 'd_vs_ref': 0, 'ci': 0, 'p_better': 0.0}
+  P3_service_protect     {'mean': 110254, 'cvar95': 255263, 'fill': 0.7889, 'fill_A': 0.7415, 'fill_B': 0.7788, 'fill_C': 0.8513, 'd_vs_ref': 15199, 'ci': 635, 'p_better': 0.386}
+  P4_det_MIP             {'mean': 82102, 'cvar95': 177499, 'fill': 0.7233, 'fill_A': 0.8624, 'fill_B': 0.6867, 'fill_C': 0.762, 'd_vs_ref': -12953, 'ci': 324, 'p_better': 0.817}
+  P5_SAA_mean            {'mean': 79654, 'cvar95': 157294, 'fill': 0.7405, 'fill_A': 0.9269, 'fill_B': 0.6867, 'fill_C': 0.797, 'd_vs_ref': -15401, 'ci': 220, 'p_better': 0.931}
+  P6_SAA_CVaR90          {'mean': 81196, 'cvar95': 145293, 'fill': 0.7587, 'fill_A': 0.9561, 'fill_B': 0.6867, 'fill_C': 0.8536, 'd_vs_ref': -13859, 'ci': 186, 'p_better': 0.935}
+  P2plus_residual        {'mean': 91017, 'cvar95': 167653, 'fill': 0.7498, 'fill_A': 0.8901, 'fill_B': 0.6867, 'fill_C': 0.8513, 'd_vs_ref': -4038, 'ci': 194, 'p_better': 0.69}
+  P4i_det_MIP_int        {'mean': 82102, 'cvar95': 177499, 'fill': 0.7233, 'fill_A': 0.8624, 'fill_B': 0.6867, 'fill_C': 0.762, 'd_vs_ref': -12953, 'ci': 324, 'p_better': 0.817}
+  P5i_SAA_int            {'mean': 79656, 'cvar95': 157196, 'fill': 0.7405, 'fill_A': 0.9272, 'fill_B': 0.6867, 'fill_C': 0.7971, 'd_vs_ref': -15399, 'ci': 220, 'p_better': 0.932}
+  P6i_CVaR_int           {'mean': 81217, 'cvar95': 145226, 'fill': 0.7585, 'fill_A': 0.9565, 'fill_B': 0.6867, 'fill_C': 0.8526, 'd_vs_ref': -13838, 'ci': 186, 'p_better': 0.933}
+
+## BASE, paired vs P2+
+  P5_SAA_mean            {'mean': 79654, 'cvar95': 157294, 'fill': 0.7405, 'fill_A': 0.9269, 'fill_B': 0.6867, 'fill_C': 0.797, 'd_vs_ref': -11363, 'ci': 139, 'p_better': 0.952}
+  P5i_SAA_int            {'mean': 79656, 'cvar95': 157196, 'fill': 0.7405, 'fill_A': 0.9272, 'fill_B': 0.6867, 'fill_C': 0.7971, 'd_vs_ref': -11362, 'ci': 139, 'p_better': 0.951}
+  P6i_CVaR_int           {'mean': 81217, 'cvar95': 145226, 'fill': 0.7585, 'fill_A': 0.9565, 'fill_B': 0.6867, 'fill_C': 0.8526, 'd_vs_ref': -9801, 'ci': 192, 'p_better': 0.82}
+  P4i_det_MIP_int        {'mean': 82102, 'cvar95': 177499, 'fill': 0.7233, 'fill_A': 0.8624, 'fill_B': 0.6867, 'fill_C': 0.762, 'd_vs_ref': -8915, 'ci': 179, 'p_better': 0.868}
+
+## S1_KF_congestion
+  P0_fixed_routing       {'mean': 232144, 'cvar95': 544151, 'fill': 0.5015, 'fill_A': 0.4902, 'fill_B': 0.5148, 'fill_C': 0.4894, 'd_vs_ref': 120734, 'ci': 2121, 'p_better': 0.095}
+  P2_rule_based          {'mean': 111410, 'cvar95': 197742, 'fill': 0.636, 'fill_A': 0.868, 'fill_B': 0.5148, 'fill_C': 0.8348, 'd_vs_ref': 0, 'ci': 0, 'p_better': 0.0}
+  P3_service_protect     {'mean': 129319, 'cvar95': 287485, 'fill': 0.7197, 'fill_A': 0.6708, 'fill_B': 0.7047, 'fill_C': 0.7965, 'd_vs_ref': 17909, 'ci': 670, 'p_better': 0.291}
+  P4_det_MIP             {'mean': 107636, 'cvar95': 235281, 'fill': 0.6489, 'fill_A': 0.7749, 'fill_B': 0.6245, 'fill_C': 0.6653, 'd_vs_ref': -3773, 'ci': 383, 'p_better': 0.62}
+  P5_SAA_mean            {'mean': 99761, 'cvar95': 207850, 'fill': 0.6691, 'fill_A': 0.8608, 'fill_B': 0.6245, 'fill_C': 0.7019, 'd_vs_ref': -11648, 'ci': 267, 'p_better': 0.836}
+  P6_SAA_CVaR90          {'mean': 96825, 'cvar95': 189078, 'fill': 0.6911, 'fill_A': 0.9085, 'fill_B': 0.6245, 'fill_C': 0.7642, 'd_vs_ref': -14585, 'ci': 230, 'p_better': 0.937}
+  P2plus_residual        {'mean': 112562, 'cvar95': 218624, 'fill': 0.6853, 'fill_A': 0.7975, 'fill_B': 0.6245, 'fill_C': 0.7965, 'd_vs_ref': 1152, 'ci': 210, 'p_better': 0.478}
+  P4i_det_MIP_int        {'mean': 107636, 'cvar95': 235281, 'fill': 0.6489, 'fill_A': 0.7749, 'fill_B': 0.6245, 'fill_C': 0.6653, 'd_vs_ref': -3773, 'ci': 383, 'p_better': 0.62}
+  P5i_SAA_int            {'mean': 99731, 'cvar95': 207704, 'fill': 0.6692, 'fill_A': 0.8613, 'fill_B': 0.6245, 'fill_C': 0.7019, 'd_vs_ref': -11679, 'ci': 267, 'p_better': 0.837}
+  P6i_CVaR_int           {'mean': 96820, 'cvar95': 188946, 'fill': 0.6909, 'fill_A': 0.9092, 'fill_B': 0.6245, 'fill_C': 0.7631, 'd_vs_ref': -14590, 'ci': 231, 'p_better': 0.936}
+
+## S2_longer_closure
+  P0_fixed_routing       {'mean': 365087, 'cvar95': 597349, 'fill': 0.3534, 'fill_A': 0.3221, 'fill_B': 0.3775, 'fill_C': 0.3211, 'd_vs_ref': 251620, 'ci': 2041, 'p_better': 0.0}
+  P2_rule_based          {'mean': 113467, 'cvar95': 168512, 'fill': 0.5813, 'fill_A': 0.9415, 'fill_B': 0.3775, 'fill_C': 0.9194, 'd_vs_ref': 0, 'ci': 0, 'p_better': 0.0}
+  P3_service_protect     {'mean': 157242, 'cvar95': 297572, 'fill': 0.7359, 'fill_A': 0.589, 'fill_B': 0.7788, 'fill_C': 0.7176, 'd_vs_ref': 43774, 'ci': 863, 'p_better': 0.158}
+  P4_det_MIP             {'mean': 104437, 'cvar95': 209074, 'fill': 0.635, 'fill_A': 0.8022, 'fill_B': 0.5894, 'fill_C': 0.6835, 'd_vs_ref': -9030, 'ci': 452, 'p_better': 0.708}
+  P5_SAA_mean            {'mean': 97842, 'cvar95': 184701, 'fill': 0.6557, 'fill_A': 0.8852, 'fill_B': 0.5894, 'fill_C': 0.7236, 'd_vs_ref': -15625, 'ci': 305, 'p_better': 0.856}
+  P6_SAA_CVaR90          {'mean': 96160, 'cvar95': 168695, 'fill': 0.6781, 'fill_A': 0.9275, 'fill_B': 0.5894, 'fill_C': 0.7902, 'd_vs_ref': -17307, 'ci': 211, 'p_better': 0.926}
+  P2plus_residual        {'mean': 110929, 'cvar95': 189908, 'fill': 0.6554, 'fill_A': 0.8901, 'fill_B': 0.5894, 'fill_C': 0.7176, 'd_vs_ref': -2538, 'ci': 252, 'p_better': 0.635}
+  P4i_det_MIP_int        {'mean': 104437, 'cvar95': 209074, 'fill': 0.635, 'fill_A': 0.8022, 'fill_B': 0.5894, 'fill_C': 0.6835, 'd_vs_ref': -9030, 'ci': 452, 'p_better': 0.708}
+  P5i_SAA_int            {'mean': 97821, 'cvar95': 184573, 'fill': 0.6558, 'fill_A': 0.8857, 'fill_B': 0.5894, 'fill_C': 0.7236, 'd_vs_ref': -15646, 'ci': 305, 'p_better': 0.857}
+  P6i_CVaR_int           {'mean': 96169, 'cvar95': 168583, 'fill': 0.6779, 'fill_A': 0.9282, 'fill_B': 0.5894, 'fill_C': 0.789, 'd_vs_ref': -17298, 'ci': 211, 'p_better': 0.926}
+
+## S3_demand_CV0.5
+  P0_fixed_routing       {'mean': 247859, 'cvar95': 585347, 'fill': 0.4929, 'fill_A': 0.4765, 'fill_B': 0.5228, 'fill_C': 0.4752, 'd_vs_ref': 139380, 'ci': 2213, 'p_better': 0.055}
+  P2_rule_based          {'mean': 108480, 'cvar95': 198250, 'fill': 0.6501, 'fill_A': 0.9047, 'fill_B': 0.5228, 'fill_C': 0.8795, 'd_vs_ref': 0, 'ci': 0, 'p_better': 0.0}
+  P3_service_protect     {'mean': 128978, 'cvar95': 314676, 'fill': 0.7588, 'fill_A': 0.7054, 'fill_B': 0.7678, 'fill_C': 0.8112, 'd_vs_ref': 20498, 'ci': 825, 'p_better': 0.378}
+  P4_det_MIP             {'mean': 101130, 'cvar95': 239246, 'fill': 0.6947, 'fill_A': 0.8177, 'fill_B': 0.6773, 'fill_C': 0.7315, 'd_vs_ref': -7350, 'ci': 436, 'p_better': 0.709}
+  P5_SAA_mean            {'mean': 96551, 'cvar95': 213062, 'fill': 0.7111, 'fill_A': 0.8842, 'fill_B': 0.6773, 'fill_C': 0.7602, 'd_vs_ref': -11928, 'ci': 296, 'p_better': 0.844}
+  P6_SAA_CVaR90          {'mean': 96072, 'cvar95': 195622, 'fill': 0.7289, 'fill_A': 0.9201, 'fill_B': 0.6773, 'fill_C': 0.8094, 'd_vs_ref': -12408, 'ci': 236, 'p_better': 0.875}
+  P2plus_residual        {'mean': 107545, 'cvar95': 219428, 'fill': 0.7204, 'fill_A': 0.8511, 'fill_B': 0.6773, 'fill_C': 0.8112, 'd_vs_ref': -935, 'ci': 273, 'p_better': 0.577}
+  P4i_det_MIP_int        {'mean': 101130, 'cvar95': 239246, 'fill': 0.6947, 'fill_A': 0.8177, 'fill_B': 0.6773, 'fill_C': 0.7315, 'd_vs_ref': -7350, 'ci': 436, 'p_better': 0.709}
+  P5i_SAA_int            {'mean': 96536, 'cvar95': 212915, 'fill': 0.7112, 'fill_A': 0.8846, 'fill_B': 0.6773, 'fill_C': 0.7602, 'd_vs_ref': -11944, 'ci': 295, 'p_better': 0.845}
+  P6i_CVaR_int           {'mean': 96067, 'cvar95': 195470, 'fill': 0.7287, 'fill_A': 0.9207, 'fill_B': 0.6773, 'fill_C': 0.8085, 'd_vs_ref': -12413, 'ci': 236, 'p_better': 0.874}
+
+## S4_carrier_refusal_30pct
+  P0_fixed_routing       {'mean': 232144, 'cvar95': 544151, 'fill': 0.5015, 'fill_A': 0.4902, 'fill_B': 0.5148, 'fill_C': 0.4894, 'd_vs_ref': 123193, 'ci': 1843, 'p_better': 0.03}
+  P2_rule_based          {'mean': 108951, 'cvar95': 267320, 'fill': 0.6452, 'fill_A': 0.8878, 'fill_B': 0.5148, 'fill_C': 0.8617, 'd_vs_ref': 0, 'ci': 0, 'p_better': 0.0}
+  P3_service_protect     {'mean': 135418, 'cvar95': 365272, 'fill': 0.7306, 'fill_A': 0.6933, 'fill_B': 0.7162, 'fill_C': 0.7993, 'd_vs_ref': 26467, 'ci': 938, 'p_better': 0.301}
+  P4_det_MIP             {'mean': 121394, 'cvar95': 349339, 'fill': 0.6604, 'fill_A': 0.7758, 'fill_B': 0.6356, 'fill_C': 0.6812, 'd_vs_ref': 12443, 'ci': 747, 'p_better': 0.462}
+  P5_SAA_mean            {'mean': 114065, 'cvar95': 317892, 'fill': 0.6778, 'fill_A': 0.8454, 'fill_B': 0.6356, 'fill_C': 0.7147, 'd_vs_ref': 5114, 'ci': 606, 'p_better': 0.583}
+  P6_SAA_CVaR90          {'mean': 111226, 'cvar95': 294622, 'fill': 0.6966, 'fill_A': 0.8821, 'fill_B': 0.6356, 'fill_C': 0.77, 'd_vs_ref': 2275, 'ci': 516, 'p_better': 0.569}
+  P2plus_residual        {'mean': 114309, 'cvar95': 305677, 'fill': 0.696, 'fill_A': 0.8232, 'fill_B': 0.6347, 'fill_C': 0.7993, 'd_vs_ref': 5358, 'ci': 409, 'p_better': 0.439}
+  P4i_det_MIP_int        {'mean': 121394, 'cvar95': 349339, 'fill': 0.6604, 'fill_A': 0.7758, 'fill_B': 0.6356, 'fill_C': 0.6812, 'd_vs_ref': 12443, 'ci': 747, 'p_better': 0.462}
+  P5i_SAA_int            {'mean': 114035, 'cvar95': 317707, 'fill': 0.6779, 'fill_A': 0.8458, 'fill_B': 0.6356, 'fill_C': 0.7147, 'd_vs_ref': 5084, 'ci': 605, 'p_better': 0.583}
+  P6i_CVaR_int           {'mean': 111208, 'cvar95': 294380, 'fill': 0.6964, 'fill_A': 0.8827, 'fill_B': 0.6356, 'fill_C': 0.769, 'd_vs_ref': 2257, 'ci': 516, 'p_better': 0.568}
+
+## S5_uncorrelated_delays
+  P0_fixed_routing       {'mean': 208426, 'cvar95': 391056, 'fill': 0.4872, 'fill_A': 0.465, 'fill_B': 0.5049, 'fill_C': 0.4714, 'd_vs_ref': 121706, 'ci': 1423, 'p_better': 0.007}
+  P2_rule_based          {'mean': 86720, 'cvar95': 129851, 'fill': 0.6711, 'fill_A': 0.9663, 'fill_B': 0.5049, 'fill_C': 0.9493, 'd_vs_ref': 0, 'ci': 0, 'p_better': 0.0}
+  P3_service_protect     {'mean': 109582, 'cvar95': 227258, 'fill': 0.8047, 'fill_A': 0.7382, 'fill_B': 0.8043, 'fill_C': 0.8528, 'd_vs_ref': 22862, 'ci': 821, 'p_better': 0.334}
+  P4_det_MIP             {'mean': 82068, 'cvar95': 153986, 'fill': 0.7255, 'fill_A': 0.8602, 'fill_B': 0.6906, 'fill_C': 0.762, 'd_vs_ref': -4652, 'ci': 468, 'p_better': 0.666}
+  P5_SAA_mean            {'mean': 79509, 'cvar95': 136972, 'fill': 0.7428, 'fill_A': 0.9255, 'fill_B': 0.6906, 'fill_C': 0.7971, 'd_vs_ref': -7211, 'ci': 366, 'p_better': 0.727}
+  P6_SAA_CVaR90          {'mean': 81006, 'cvar95': 128125, 'fill': 0.761, 'fill_A': 0.9553, 'fill_B': 0.6906, 'fill_C': 0.8534, 'd_vs_ref': -5714, 'ci': 303, 'p_better': 0.695}
+  P2plus_residual        {'mean': 85841, 'cvar95': 139748, 'fill': 0.7567, 'fill_A': 0.923, 'fill_B': 0.6904, 'fill_C': 0.8528, 'd_vs_ref': -879, 'ci': 338, 'p_better': 0.565}
+  P4i_det_MIP_int        {'mean': 82068, 'cvar95': 153986, 'fill': 0.7255, 'fill_A': 0.8602, 'fill_B': 0.6906, 'fill_C': 0.762, 'd_vs_ref': -4652, 'ci': 468, 'p_better': 0.666}
+  P5i_SAA_int            {'mean': 79509, 'cvar95': 136894, 'fill': 0.7429, 'fill_A': 0.9259, 'fill_B': 0.6906, 'fill_C': 0.7972, 'd_vs_ref': -7211, 'ci': 365, 'p_better': 0.727}
+  P6i_CVaR_int           {'mean': 81026, 'cvar95': 128089, 'fill': 0.7608, 'fill_A': 0.9557, 'fill_B': 0.6906, 'fill_C': 0.8524, 'd_vs_ref': -5694, 'ci': 303, 'p_better': 0.693}
+
+## S6_terminal_backlog_2wk
+  P0_fixed_routing       {'mean': 278684, 'cvar95': 820576, 'fill': 0.5015, 'fill_A': 0.4902, 'fill_B': 0.5148, 'fill_C': 0.4894, 'd_vs_ref': 165330, 'ci': 2782, 'p_better': 0.022}
+  P2_rule_based          {'mean': 113354, 'cvar95': 197145, 'fill': 0.6666, 'fill_A': 0.9415, 'fill_B': 0.5148, 'fill_C': 0.9194, 'd_vs_ref': 0, 'ci': 0, 'p_better': 0.0}
+  P3_service_protect     {'mean': 136777, 'cvar95': 394835, 'fill': 0.7889, 'fill_A': 0.7415, 'fill_B': 0.7788, 'fill_C': 0.8513, 'd_vs_ref': 23423, 'ci': 999, 'p_better': 0.357}
+  P4_det_MIP             {'mean': 112397, 'cvar95': 271415, 'fill': 0.7233, 'fill_A': 0.8624, 'fill_B': 0.6867, 'fill_C': 0.762, 'd_vs_ref': -957, 'ci': 519, 'p_better': 0.606}
+  P5_SAA_mean            {'mean': 103733, 'cvar95': 240226, 'fill': 0.7405, 'fill_A': 0.9269, 'fill_B': 0.6867, 'fill_C': 0.797, 'd_vs_ref': -9621, 'ci': 362, 'p_better': 0.817}
+  P6_SAA_CVaR90          {'mean': 101173, 'cvar95': 217885, 'fill': 0.7587, 'fill_A': 0.9561, 'fill_B': 0.6867, 'fill_C': 0.8536, 'd_vs_ref': -12180, 'ci': 289, 'p_better': 0.875}
+  P2plus_residual        {'mean': 113662, 'cvar95': 232821, 'fill': 0.7498, 'fill_A': 0.8901, 'fill_B': 0.6867, 'fill_C': 0.8513, 'd_vs_ref': 308, 'ci': 299, 'p_better': 0.556}
+  P4i_det_MIP_int        {'mean': 112397, 'cvar95': 271415, 'fill': 0.7233, 'fill_A': 0.8624, 'fill_B': 0.6867, 'fill_C': 0.762, 'd_vs_ref': -957, 'ci': 519, 'p_better': 0.606}
+  P5i_SAA_int            {'mean': 103709, 'cvar95': 240056, 'fill': 0.7405, 'fill_A': 0.9272, 'fill_B': 0.6867, 'fill_C': 0.7971, 'd_vs_ref': -9645, 'ci': 361, 'p_better': 0.818}
+  P6i_CVaR_int           {'mean': 101206, 'cvar95': 217727, 'fill': 0.7585, 'fill_A': 0.9565, 'fill_B': 0.6867, 'fill_C': 0.8526, 'd_vs_ref': -12148, 'ci': 290, 'p_better': 0.872}
+
+## S7_acquisition_cost_included
+  P0_fixed_routing       {'mean': 232144, 'cvar95': 544151, 'fill': 0.5015, 'fill_A': 0.4902, 'fill_B': 0.5148, 'fill_C': 0.4894, 'd_vs_ref': 69089, 'ci': 2101, 'p_better': 0.304}
+  P2_rule_based          {'mean': 163055, 'cvar95': 221922, 'fill': 0.6666, 'fill_A': 0.9415, 'fill_B': 0.5148, 'fill_C': 0.9194, 'd_vs_ref': 0, 'ci': 0, 'p_better': 0.0}
+  P3_service_protect     {'mean': 162254, 'cvar95': 307263, 'fill': 0.7889, 'fill_A': 0.7415, 'fill_B': 0.7788, 'fill_C': 0.8513, 'd_vs_ref': -801, 'ci': 635, 'p_better': 0.682}
+  P4_det_MIP             {'mean': 107102, 'cvar95': 202499, 'fill': 0.7233, 'fill_A': 0.8624, 'fill_B': 0.6867, 'fill_C': 0.762, 'd_vs_ref': -55953, 'ci': 324, 'p_better': 0.992}
+  P5_SAA_mean            {'mean': 134001, 'cvar95': 211641, 'fill': 0.7405, 'fill_A': 0.9269, 'fill_B': 0.6867, 'fill_C': 0.797, 'd_vs_ref': -29054, 'ci': 220, 'p_better': 0.985}
+  P6_SAA_CVaR90          {'mean': 162077, 'cvar95': 226174, 'fill': 0.7587, 'fill_A': 0.9561, 'fill_B': 0.6867, 'fill_C': 0.8536, 'd_vs_ref': -978, 'ci': 186, 'p_better': 0.549}
+  P2plus_residual        {'mean': 143017, 'cvar95': 219653, 'fill': 0.7498, 'fill_A': 0.8901, 'fill_B': 0.6867, 'fill_C': 0.8513, 'd_vs_ref': -20038, 'ci': 194, 'p_better': 0.969}
+  P4i_det_MIP_int        {'mean': 107102, 'cvar95': 202499, 'fill': 0.7233, 'fill_A': 0.8624, 'fill_B': 0.6867, 'fill_C': 0.762, 'd_vs_ref': -55953, 'ci': 324, 'p_better': 0.992}
+  P5i_SAA_int            {'mean': 134186, 'cvar95': 211726, 'fill': 0.7405, 'fill_A': 0.9272, 'fill_B': 0.6867, 'fill_C': 0.7971, 'd_vs_ref': -28869, 'ci': 220, 'p_better': 0.985}
+  P6i_CVaR_int           {'mean': 162337, 'cvar95': 226346, 'fill': 0.7585, 'fill_A': 0.9565, 'fill_B': 0.6867, 'fill_C': 0.8526, 'd_vs_ref': -718, 'ci': 186, 'p_better': 0.54}
+
+Acceptance: {
+"acceptance_P5_vs_P2": {
+"i": true,
+"ii": true,
+"iii": false,
+"iv_holds": [
+false,
+false,
+false,
+false
+]
+},
+"acceptance_P5i_vs_P2": {
+"i": true,
+"ii": true,
+"iii": false,
+"iv_holds": [
+false,
+false,
+false,
+false
+]
+},
+"acceptance_P6i_vs_P2": {
+"i": true,
+"ii": true,
+"iii": false,
+"iv_holds": [
+true,
+true,
+true,
+false
+]
+}
+}
+sens x0.25 {'P5i': {'route': {'K1': 'KF', 'K2': 'WAIT', 'K3': 'KF', 'K4': 'KF', 'K5': 'WAIT'}, 'air': {'A_drill': -0.0, 'C_LED': -0.0}}, 'P2plus': {'route': {'K1': 'KF', 'K2': 'KF', 'K3': 'WAIT', 'K4': 'WAIT', 'K5': 'KF'}, 'air': {'A_drill': 100}}, 'P5i_vs_P2': -19439, 'P5i_mean': 44004, 'P2_mean': 63443, 'P2plus_mean': 49856}
+sens x0.5 {'P5i': {'route': {'K1': 'KF', 'K2': 'WAIT', 'K3': 'KF', 'K4': 'KF', 'K5': 'WAIT'}, 'air': {'A_drill': 90.0, 'C_LED': -0.0}}, 'P2plus': {'route': {'K1': 'KF', 'K2': 'KF', 'K3': 'WAIT', 'K4': 'WAIT', 'K5': 'KF'}, 'air': {'A_drill': 100, 'C_LED': 450}}, 'P5i_vs_P2': -15732, 'P5i_mean': 58248, 'P2_mean': 73981, 'P2plus_mean': 71401}
+sens x1 {'P5i': {'route': {'K1': 'KF', 'K2': 'WAIT', 'K3': 'KF', 'K4': 'KF', 'K5': 'WAIT'}, 'air': {'A_drill': 203.0, 'C_LED': 63.0}}, 'P2plus': {'route': {'K1': 'KF', 'K2': 'KF', 'K3': 'WAIT', 'K4': 'WAIT', 'K5': 'KF'}, 'air': {'A_drill': 100, 'C_LED': 450}}, 'P5i_vs_P2': -15399, 'P5i_mean': 79656, 'P2_mean': 95055, 'P2plus_mean': 91017}
+sens x2 {'P5i': {'route': {'K1': 'KF', 'K2': 'WAIT', 'K3': 'KF', 'K4': 'KF', 'K5': 'WAIT'}, 'air': {'A_drill': 254.0, 'C_LED': 219.0}}, 'P2plus': {'route': {'K1': 'KF', 'K2': 'KF', 'K3': 'WAIT', 'K4': 'WAIT', 'K5': 'KF'}, 'air': {'A_drill': 100, 'C_LED': 450}}, 'P5i_vs_P2': -26985, 'P5i_mean': 110219, 'P2_mean': 137204, 'P2plus_mean': 130249}
+sens A_x0.5 {'P5i': {'route': {'K1': 'KF', 'K2': 'WAIT', 'K3': 'KF', 'K4': 'KF', 'K5': 'WAIT'}, 'air': {'A_drill': 94.0, 'C_LED': 63.0}}, 'P2plus': {'route': {'K1': 'KF', 'K2': 'KF', 'K3': 'WAIT', 'K4': 'WAIT', 'K5': 'KF'}, 'air': {'A_drill': 100, 'C_LED': 450}}, 'P5i_vs_P2': -18259, 'P5i_mean': 73483, 'P2_mean': 91742, 'P2plus_mean': 84448}
+sens B_x3 {'P5i': {'route': {'K1': 'KF', 'K2': 'WAIT', 'K3': 'KF', 'K4': 'KF', 'K5': 'WAIT'}, 'air': {'A_drill': 203.0, 'C_LED': 63.0}}, 'P2plus': {'route': {'K1': 'KF', 'K2': 'KF', 'K3': 'WAIT', 'K4': 'WAIT', 'K5': 'KF'}, 'air': {'A_drill': 100, 'C_LED': 450}}, 'P5i_vs_P2': -46270, 'P5i_mean': 110485, 'P2_mean': 156754, 'P2plus_mean': 121846}
+
+## Acquisition + terminal backlog in objective and evaluation {"route": {"K1": "KF", "K2": "WAIT", "K3": "KF", "K4": "KF", "K5": "WAIT"}, "air": {"A_drill": -0.0, "C_LED": -0.0}}
+  P2_rule_based          {'mean': 181354, 'cvar95': 265145, 'fill': 0.6666, 'fill_A': 0.9415, 'fill_B': 0.5148, 'fill_C': 0.9194, 'd_vs_ref': 0, 'ci': 0, 'p_better': 0.0}
+  P2plus                 {'mean': 165662, 'cvar95': 284821, 'fill': 0.7498, 'fill_A': 0.8901, 'fill_B': 0.6867, 'fill_C': 0.8513, 'd_vs_ref': -15692, 'ci': 299, 'p_better': 0.868}
+  P5i                    {'mean': 158239, 'cvar95': 294586, 'fill': 0.7405, 'fill_A': 0.9272, 'fill_B': 0.6867, 'fill_C': 0.7971, 'd_vs_ref': -23115, 'ci': 361, 'p_better': 0.948}
+  P5i_acq_term           {'mean': 128375, 'cvar95': 305113, 'fill': 0.7105, 'fill_A': 0.7625, 'fill_B': 0.6867, 'fill_C': 0.762, 'd_vs_ref': -52979, 'ci': 693, 'p_better': 0.93}
+conv {'S': 50, 'seed': 101, 'route': 'K.KK.', 'air': {'A_drill': 222.0, 'C_LED': 90.0}, 'oos_mean': 79768}
+conv {'S': 50, 'seed': 102, 'route': 'K.KK.', 'air': {'A_drill': 198.0, 'C_LED': 119.0}, 'oos_mean': 79718}
+conv {'S': 50, 'seed': 103, 'route': 'K.KK.', 'air': {'A_drill': 208.0, 'C_LED': 120.0}, 'oos_mean': 79744}
+conv {'S': 50, 'seed': 104, 'route': 'K.KK.', 'air': {'A_drill': 192.0, 'C_LED': 100.0}, 'oos_mean': 79675}
+conv {'S': 50, 'seed': 105, 'route': 'K.KK.', 'air': {'A_drill': 218.0, 'C_LED': 43.0}, 'oos_mean': 79760}
+conv {'S': 50, 'seed': 106, 'route': 'K.KK.', 'air': {'A_drill': 248.0, 'C_LED': 87.0}, 'oos_mean': 80101}
+conv {'S': 50, 'seed': 107, 'route': 'K.KK.', 'air': {'A_drill': 210.0, 'C_LED': 48.0}, 'oos_mean': 79700}
+conv {'S': 50, 'seed': 108, 'route': 'K.KK.', 'air': {'A_drill': 200.0, 'C_LED': 91.0}, 'oos_mean': 79656}
+conv {'S': 150, 'seed': 101, 'route': 'K.KK.', 'air': {'A_drill': 192.0, 'C_LED': 69.0}, 'oos_mean': 79652}
+conv {'S': 150, 'seed': 102, 'route': 'K.KK.', 'air': {'A_drill': 174.0, 'C_LED': 34.0}, 'oos_mean': 79812}
+conv {'S': 150, 'seed': 103, 'route': 'K.KK.', 'air': {'A_drill': 197.0, 'C_LED': 81.0}, 'oos_mean': 79646}
+conv {'S': 150, 'seed': 104, 'route': 'K.KK.', 'air': {'A_drill': 193.0, 'C_LED': 59.0}, 'oos_mean': 79657}
+conv {'S': 150, 'seed': 105, 'route': 'K.KK.', 'air': {'A_drill': 199.0, 'C_LED': 85.0}, 'oos_mean': 79650}
+conv {'S': 150, 'seed': 106, 'route': 'K.KK.', 'air': {'A_drill': 239.0, 'C_LED': 131.0}, 'oos_mean': 80073}
+conv {'S': 150, 'seed': 107, 'route': 'K.KK.', 'air': {'A_drill': 201.0, 'C_LED': 55.0}, 'oos_mean': 79661}
+conv {'S': 150, 'seed': 108, 'route': 'K.KK.', 'air': {'A_drill': 187.0, 'C_LED': 78.0}, 'oos_mean': 79667}
+conv {'S': 300, 'seed': 101, 'route': 'K.KK.', 'air': {'A_drill': 211.0, 'C_LED': 80.0}, 'oos_mean': 79682}
+conv {'S': 300, 'seed': 102, 'route': 'K.KK.', 'air': {'A_drill': 199.0, 'C_LED': 73.0}, 'oos_mean': 79645}
+conv {'S': 300, 'seed': 103, 'route': 'K.KK.', 'air': {'A_drill': 192.0, 'C_LED': 33.0}, 'oos_mean': 79709}
+conv {'S': 300, 'seed': 104, 'route': 'K.KK.', 'air': {'A_drill': 188.0, 'C_LED': 51.0}, 'oos_mean': 79681}
+conv {'S': 300, 'seed': 105, 'route': 'K.KK.', 'air': {'A_drill': 179.0, 'C_LED': 43.0}, 'oos_mean': 79747}
+conv {'S': 300, 'seed': 106, 'route': 'K.KK.', 'air': {'A_drill': 198.0, 'C_LED': 70.0}, 'oos_mean': 79645}
+conv {'S': 300, 'seed': 107, 'route': 'K.KK.', 'air': {'A_drill': 208.0, 'C_LED': 59.0}, 'oos_mean': 79675}
+conv {'S': 300, 'seed': 108, 'route': 'K.KK.', 'air': {'A_drill': 191.0, 'C_LED': 78.0}, 'oos_mean': 79654}
+saved

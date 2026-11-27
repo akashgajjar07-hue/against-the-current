@@ -1,0 +1,1188 @@
+# AGAINST THE CURRENT
+## Master Research, Product Strategy, Analytical Methodology & Creative Direction Brief
+
+### PROJECT 04 OF THE INTELLIGENT CHAIN
+
+**When trade routes break, supply chains must adapt.**
+
+---
+
+# 1. YOUR ROLE
+
+Act as a multidisciplinary research and product strategy team combining the perspectives of:
+
+- Senior maritime logistics and shipping specialist.
+- Port and container terminal operations specialist.
+- UAE supply chain and logistics industry expert.
+- Transportation and operations research scientist.
+- Geospatial data scientist.
+- Inventory and demand planning specialist.
+- Procurement and supplier-risk specialist.
+- Artificial intelligence and decision-intelligence researcher.
+- Commercial and financial analyst.
+- Award-level digital product designer and UI/UX specialist.
+- Data visualisation and information design specialist.
+- Abu Dhabi supply chain hiring manager.
+- Independent critical reviewer responsible for challenging the entire proposal.
+
+Do not simply agree with the project owner or the proposed concepts. Challenge assumptions, identify weaknesses, investigate better alternatives and recommend changes whenever supported by evidence.
+
+Distinguish documented industry knowledge from your own recommendations. Do not imply that an AI-generated expert perspective constitutes actual practitioner validation.
+
+# 2. ABOUT ME AND MY CAREER OBJECTIVE
+
+I am Akash Gajjar, an early-career supply chain professional.
+
+My background:
+
+- MSc Supply Chain Management, University of Liverpool, 2025.
+- Retail operations, sales and inventory experience at Primark and Uniqlo in the United Kingdom.
+- Strong interest in inventory management, demand planning, logistics, procurement, supply chain analytics and AI-enabled decision-making.
+- Currently targeting professional supply chain roles in Abu Dhabi, UAE.
+- No direct professional maritime, shipping or port operations experience.
+
+My target employers include:
+
+- AD Ports Group.
+- Noatum Logistics.
+- KEZAD Group.
+- Etihad Rail.
+- Etihad Cargo.
+- DP World.
+- Global freight forwarders.
+- Third-party logistics providers.
+- UAE-based manufacturers, importers and distributors.
+
+My immediate goal is to secure an entry-level or early-career professional supply chain position.
+
+My longer-term goal is to develop expertise at the intersection of supply chain management, artificial intelligence, analytics and intelligent operational decision-making.
+
+This project must be specifically tailored to my career objectives. It must demonstrate skills that employers genuinely value, not simply technical sophistication.
+
+# 3. MY COMPLETE PORTFOLIO STRATEGY
+
+My portfolio is called **The Intelligent Chain**.
+
+It consists of seven interconnected but visually independent projects:
+
+1. Retail Floor → Planning Desk — Retail inventory management.
+2. Forecast vs Instinct — Demand forecasting and predictive uncertainty.
+3. Grounded No More — Aviation spare-parts planning and aircraft readiness.
+4. Against the Current — Maritime logistics and global supply chain resilience.
+5. The Last Dose — Pharmaceutical supply chains and medicine availability.
+6. Before It Spoils — Perishable inventory, food security and waste prevention.
+7. The Decision Gap — A cross-industry investigation into AI adoption, decision intelligence and human judgement.
+
+The first three projects have already been developed.
+
+Existing repositories:
+
+- https://github.com/akashgajjar07-hue/retail-floor-to-planning-desk
+- https://github.com/akashgajjar07-hue/forecast-vs-instinct
+- https://github.com/akashgajjar07-hue/grounded-no-more
+
+Inspect these repositories and their live applications where accessible.
+
+Against the Current must introduce new capabilities rather than repeating the forecasting, inventory simulation and interface structures of my existing projects.
+
+My final project, The Decision Gap, will synthesise lessons learned across all six preceding investigations.
+
+Therefore, this maritime project must also collect evidence about:
+
+- The limitations of existing planning workflows.
+- The difference between data visibility and effective decisions.
+- Where AI can genuinely add value.
+- Where traditional mathematics and optimisation are sufficient.
+- Where human experience, oversight and accountability remain essential.
+
+Do not assume that AI is automatically superior.
+
+# 4. PROJECT IDENTITY AND PROPOSED RESEARCH QUESTION
+
+Project name:
+
+**AGAINST THE CURRENT**
+
+Tagline:
+
+**When trade routes break, supply chains must adapt.**
+
+Working subtitle:
+
+Maritime Disruption, Port Intelligence & Supply Chain Resilience.
+
+Proposed central research question:
+
+When maritime trade corridors experience disruptions, how should supply chain planners decide which shipments to reroute, expedite, consolidate, delay or protect through inventory while balancing cost, service levels, transport capacity and operational uncertainty?
+
+This is a proposed research direction, not an approved final scope.
+
+Investigate whether this is the strongest problem for my career objectives.
+
+Consider three possible focal areas:
+
+A. Maritime disruption monitoring and downstream supply chain resilience.
+
+B. Port and terminal operations planning, including vessel arrivals, container movements, yard utilisation and intermodal coordination.
+
+C. A tightly integrated case study connecting maritime disruptions, port capacity, inland transport and inventory availability.
+
+Compare these alternatives based on:
+
+- Actual employer relevance.
+- Availability and quality of public data.
+- Operational realism.
+- Analytical depth.
+- Potential for original visual storytelling.
+- Ability to validate results.
+- Implementation feasibility.
+- Personal learning value.
+- Differentiation from Grounded No More.
+
+Recommend one coherent primary use case. Do not combine every maritime problem into an unnecessarily large application.
+
+# 5. GLOBAL MARITIME INDUSTRY RESEARCH
+
+Conduct comprehensive, current research into the maritime logistics challenges facing the world.
+
+Use the actual research execution date. Investigate the latest available information and clearly distinguish it from historical events.
+
+Research:
+
+- Strait of Hormuz disruptions and shipping exposure.
+- Red Sea and Suez Canal disruptions.
+- Panama Canal capacity constraints.
+- Black Sea maritime disruptions.
+- Global port congestion.
+- Vessel schedule reliability.
+- Container freight-rate volatility.
+- Climate-related disruptions.
+- Shipping capacity constraints.
+- Trade-route diversification.
+- Geopolitical uncertainty.
+- Supply chain fragmentation.
+- Port digitalisation and automation.
+- Maritime emissions and decarbonisation requirements.
+
+Investigate the latest available UNCTAD Review of Maritime Transport, including the November 2026 edition if it can be independently verified.
+
+Prioritise authoritative sources:
+
+- UNCTAD.
+- International Maritime Organization.
+- International Monetary Fund.
+- World Bank.
+- World Trade Organization.
+- International Transport Forum.
+- Official canal authorities.
+- Port operators.
+- Peer-reviewed academic research.
+- Credible maritime industry publications.
+
+For every major issue, explain:
+
+- What happened.
+- When it happened.
+- What evidence supports it.
+- Which trade routes were affected.
+- How businesses responded.
+- How the disruption affected inventory, delivery reliability and costs.
+- Which operational decisions became more difficult.
+- Whether the issue remains relevant today.
+
+Do not fabricate statistics or present historical conditions as current.
+
+# 6. ABU DHABI AND UAE INDUSTRY RESEARCH
+
+This section is particularly important because the project must support my career in Abu Dhabi.
+
+Conduct detailed research into:
+
+- Khalifa Port.
+- Port of Fujairah.
+- Khor Fakkan Container Terminal.
+- Jebel Ali Port.
+- KEZAD.
+- AD Ports Group.
+- Noatum Logistics.
+- Etihad Rail.
+- UAE freight forwarding and distribution networks.
+- UAE bonded transit and multimodal logistics arrangements.
+
+Investigate documented alternative cargo corridors through east-coast UAE ports, including road or rail connections into the Arabian Gulf supply chain.
+
+Verify which routes are operational, announced, proposed or unavailable. Do not assume that an announced infrastructure project already provides commercial services.
+
+Research actual examples of maritime disruption response by UAE logistics organisations.
+
+Investigate the AD Ports Group and NYU Abu Dhabi collaboration on AI and maritime intelligence, including vessel arrival prediction, berth allocation or related capabilities, if confirmed by current primary sources.
+
+Explain what these initiatives reveal about the skills and technologies becoming important within the UAE logistics industry.
+
+# 7. EMPLOYER AND JOB-MARKET ANALYSIS
+
+Research actual job advertisements from Abu Dhabi and the wider UAE.
+
+Prioritise relevant employers and roles such as:
+
+- Logistics Analyst.
+- Supply Chain Analyst.
+- Transport Planner.
+- Port Operations Planner.
+- Container Terminal Planner.
+- Inventory Analyst.
+- Demand Planner.
+- Freight Operations Coordinator.
+- Procurement Analyst.
+- Supply Chain Data Analyst.
+- Logistics Planning Specialist.
+
+Collect representative job advertisements with source URLs, dates and experience requirements.
+
+Distinguish entry-level positions from senior roles.
+
+Extract recurring requirements involving:
+
+- Excel.
+- SQL.
+- Power BI.
+- Python.
+- ERP and transportation management systems.
+- Forecasting.
+- Transportation planning.
+- Inventory management.
+- Freight operations.
+- Supply chain optimisation.
+- Stakeholder communication.
+- Commercial analysis.
+- AI and digital transformation.
+
+Create a job-requirement-to-project-feature matrix.
+
+For every major project capability, explain which employer requirement it demonstrates.
+
+Identify which features would be impressive but irrelevant to my realistic target roles.
+
+# 8. OPERATIONAL DOMAIN RESEARCH
+
+Explain the real-world maritime supply chain from origin to final customer.
+
+Cover:
+
+- Purchase order creation.
+- Origin cargo preparation.
+- Freight booking.
+- Container stuffing.
+- Origin terminal handling.
+- Vessel loading.
+- Maritime transportation.
+- Transshipment.
+- Destination terminal discharge.
+- Customs clearance.
+- Container storage and release.
+- Road and rail transportation.
+- Warehouse receiving.
+- Inventory availability.
+- Customer fulfilment.
+
+Explain the practical decisions made by each participant:
+
+- Shipping line.
+- Port operator.
+- Terminal planner.
+- Freight forwarder.
+- Importer.
+- Transport provider.
+- Inventory planner.
+- Procurement team.
+- Warehouse manager.
+
+Identify which decisions belong to which organisation and which information each participant would realistically possess.
+
+Research relevant concepts such as:
+
+- TEU and FEU.
+- Vessel ETA.
+- Port calls.
+- Berth occupancy.
+- Vessel turnaround.
+- Container dwell time.
+- Yard utilisation.
+- Crane productivity.
+- Transshipment.
+- Demurrage and detention.
+- Freight lead time.
+- Freight rates.
+- Incoterms.
+- Customs clearance.
+- Bonded transit.
+- Intermodal transportation.
+- Shipment prioritisation.
+- Blank sailings.
+- Safety stock.
+- Inventory in transit.
+
+Create a comprehensive terminology glossary in simple English.
+
+Do not allow the proposed application to recommend decisions outside the authority of its intended user.
+
+# 9. DATASET DISCOVERY AND VERIFICATION
+
+Real-world data is a major priority.
+
+Investigate the following potential data sources:
+
+- IMF PortWatch.
+- UNCTAD Liner Shipping Connectivity Index.
+- UNCTAD Port Liner Shipping Connectivity Index.
+- World Bank Container Port Performance Index.
+- UN Comtrade.
+- Public AIS-derived datasets.
+- Public shipping schedule datasets.
+- Public vessel-position datasets.
+- Public freight-rate indices.
+- Port operator statistical reports.
+- OpenStreetMap.
+- Natural Earth geographic datasets.
+- Public road and rail network data.
+- Public weather and maritime environmental data.
+- Public container terminal datasets.
+- Academic maritime optimisation benchmark datasets.
+- Relevant Kaggle and Hugging Face datasets.
+
+Find additional credible sources where useful.
+
+For every candidate dataset, provide:
+
+1. Exact source URL.
+2. Data owner.
+3. Available download or API endpoint.
+4. Access requirements.
+5. Geographic coverage.
+6. Time coverage.
+7. Update frequency.
+8. Granularity.
+9. Available variables.
+10. Approximate dataset size.
+11. File format.
+12. Licensing and attribution requirements.
+13. Restrictions on redistribution.
+14. Missing-data concerns.
+15. Potential biases.
+16. Operational relevance.
+17. Proposed use within the application.
+18. Whether access was actually tested.
+
+Where tools and permissions allow, retrieve representative sample records and inspect the schema.
+
+Distinguish datasets that are genuinely accessible from those that are advertised but paywalled, restricted or unavailable.
+
+Do not build the proposed architecture around data that cannot actually be obtained.
+
+Specifically avoid these errors:
+
+- Treating port-call counts as container throughput.
+- Treating AIS activity estimates as exact cargo records.
+- Treating vessel time in port as individual container dwell time.
+- Treating connectivity indices as available shipping capacity.
+- Treating global freight indices as actual commercial contract quotations.
+- Treating national trade values as shipment-level inventory records.
+- Assuming unavailable AIS coverage means no vessel activity.
+
+Prepare a ranked dataset feasibility matrix.
+
+Recommend the smallest reliable set of datasets required to create a strong project.
+
+# 10. REAL DATA VERSUS SIMULATED DATA
+
+Develop a transparent hybrid-data strategy.
+
+Every important variable must be classified as:
+
+- REAL — Directly observed and sourced.
+- DERIVED — Calculated from identifiable real inputs.
+- ASSUMED — An explicitly documented modelling assumption.
+- SIMULATED — Artificially generated for an educational experiment.
+
+Individual shipment orders, warehouse inventories, customer demands, transport contracts, truck capacity and commercial costs may require simulation.
+
+Identify exactly which information must be simulated and why.
+
+Do not describe simulated shipment movements as observed trade activity.
+
+Do not use real port names in a manner that suggests the application has access to confidential operational data.
+
+If necessary, create a fictional logistics company operating within a geographically accurate UAE network.
+
+Keep historical disruption analysis separate from hypothetical response experiments.
+
+# 11. COMPETITOR AND ACADEMIC RESEARCH
+
+Investigate existing maritime and supply chain intelligence products, including relevant offerings from:
+
+- project44.
+- FourKites.
+- MarineTraffic.
+- Kpler.
+- Windward.
+- Sea-Intelligence.
+- Freightos.
+- Xeneta.
+- SAP.
+- Blue Yonder.
+- Kinaxis.
+- Relevant port community and terminal operating systems.
+
+Verify current products and capabilities rather than relying on brand familiarity.
+
+Research relevant academic literature on:
+
+- Maritime network resilience.
+- Port congestion prediction.
+- Vessel arrival forecasting.
+- Supply chain disruption propagation.
+- Transportation network optimisation.
+- Stochastic logistics planning.
+- Intermodal transport.
+- Inventory protection under uncertain replenishment.
+- AI-assisted supply chain decision-making.
+
+Explain:
+
+- What existing solutions already do well.
+- Which problems remain difficult.
+- Where commercial systems require proprietary data.
+- Which ideas are feasible within an independent educational project.
+- What would genuinely differentiate this project.
+
+Do not claim global novelty merely because a feature appears unusual in a portfolio project.
+
+# 12. ORIGINAL PRODUCT CONCEPTS
+
+Evaluate the following proposed capabilities.
+
+## Global Trade Pulse
+
+A real-data observatory for maritime activity, historical trends and significant disruptions.
+
+## Chokepoint Intelligence
+
+Identify abnormal changes in maritime traffic using transparent statistical methods.
+
+## Port Intelligence
+
+Compare selected ports using accurately defined public indicators.
+
+## The Domino Effect
+
+Trace a disruption from a maritime corridor through port operations, inland transportation, warehouse inventory and customer fulfilment.
+
+## Stockout Countdown
+
+Estimate inventory exposure when replenishment shipments are delayed.
+
+## Crisis Response Lab
+
+Compare waiting, rerouting, alternative ports, alternative sourcing, expedited transportation and other feasible responses.
+
+## Resilience Frontier
+
+Evaluate trade-offs between cost, delivery reliability, inventory availability and disruption exposure.
+
+## Planner's War Room
+
+Prioritise shipment exceptions and present evidence-backed actions.
+
+## Additional concepts to investigate
+
+- The Price of Waiting.
+- The Cost of Resilience.
+- Cargo Priority Engine.
+- Port Capacity Bottleneck Simulator.
+- Disruption Replay.
+- Alternative Corridor Explorer.
+- The Empty Shelf Effect.
+- Shipment Decision Passport.
+- Recovery Timeline.
+- Network Vulnerability Map.
+- Capacity Auction or Allocation Lab.
+
+These are brainstorming candidates, not mandatory features.
+
+Propose additional original concepts where supported by actual operational needs.
+
+For every concept, assess:
+
+- Operational relevance.
+- Data requirements.
+- Mathematical requirements.
+- Feasibility.
+- Visual storytelling potential.
+- Career value.
+- Risks of misleading interpretation.
+- Development complexity.
+
+Rank the concepts and recommend which should be core features, optional extensions or rejected.
+
+Prioritise a small number of exceptional experiences rather than many superficial screens.
+
+# 13. TECHNICAL AND MATHEMATICAL METHODOLOGY
+
+Research and compare appropriate methods, including:
+
+- Historical disruption detection.
+- Seasonal baselines.
+- Rolling statistical measures.
+- Change-point detection.
+- Time-series forecasting.
+- Geospatial network modelling.
+- Graph algorithms.
+- Shortest-path algorithms.
+- Capacitated transportation optimisation.
+- Linear programming.
+- Mixed-integer programming.
+- Stochastic lead-time modelling.
+- Monte Carlo simulation.
+- Discrete-event simulation.
+- Inventory coverage calculations.
+- Safety-stock models.
+- Scenario analysis.
+- Multi-objective optimisation.
+- Risk-adjusted decision-making.
+
+Do not assume all these methods are necessary.
+
+For each recommended method, provide:
+
+- Business problem addressed.
+- Mathematical formulation.
+- Required inputs.
+- Outputs.
+- Assumptions.
+- Limitations.
+- A small hand-worked numerical example.
+- Suitable open-source libraries.
+- Why the method is preferable to simpler alternatives.
+- How I can personally understand and explain it.
+
+Include a representative end-to-end analytical case before recommending full-scale development.
+
+The case should be sufficiently small that its results can be independently verified using Excel or manual calculations.
+
+# 14. FAIR EXPERIMENTAL DESIGN AND VALIDATION
+
+This section is mandatory.
+
+My previous aviation project, Grounded No More, exposed several lessons:
+
+- A weak baseline can exaggerate optimisation benefits.
+- Excluding system-wide consequences can make a local decision appear better than it is.
+- Net inventory value is not equivalent to acquisition cash requirements.
+- Calibration targets chosen after inspecting results can introduce bias.
+- Passing software tests does not establish real-world operational validity.
+- Simulated results are not evidence of achievable commercial savings.
+- AI-generated reviews are not substitutes for actual domain experts.
+
+Prevent equivalent mistakes in this project.
+
+Design comparison policies representing reasonable logistics practices.
+
+Potential comparison policies:
+
+- Existing contracted routing or fixed-routing policy.
+- Practical rule-based disruption response.
+- Cost-minimising response.
+- Service-protecting response.
+- Capacity-constrained network optimisation.
+- Risk-aware or robust optimisation.
+- AI-assisted planning, where justified.
+
+Do not use intentionally incompetent baselines to manufacture impressive results.
+
+Specify:
+
+- Historical training and evaluation periods.
+- Calibration methodology.
+- Predefined acceptance criteria.
+- Independent holdout periods or simulation scenarios.
+- Matched random seeds where relevant.
+- Sensitivity analysis.
+- Structural uncertainty.
+- Stress-testing scenarios.
+- Data leakage prevention.
+- Reproducibility requirements.
+
+Investigate system-wide consequences, including:
+
+- Congestion transferred from one port to another.
+- Inland transport bottlenecks.
+- Competition for alternative capacity.
+- Additional handling requirements.
+- Customs and contractual restrictions.
+- Increased lead-time variability.
+- Delayed replenishment.
+- Inventory shortages elsewhere in the network.
+- Additional costs created by rerouting.
+
+Document how these effects will be represented or explicitly excluded.
+
+Do not quietly redefine metrics or retune assumptions after inspecting holdout results.
+
+# 15. BUSINESS AND FINANCIAL METRICS
+
+Recommend defensible metrics such as:
+
+- Shipment delay.
+- On-time delivery.
+- Expected delivery-time variability.
+- Transportation cost.
+- Additional handling cost.
+- Demurrage and detention exposure.
+- Inventory shortage exposure.
+- Unfulfilled demand.
+- Order fulfilment rate.
+- Inventory carrying cost.
+- Emergency transport expenditure.
+- Capacity utilisation.
+- Recovery time.
+- Total modelled logistics cost.
+- Cost per unit of protected service.
+- Expected emissions, only if suitable data and methodology exist.
+
+Define each metric mathematically.
+
+Separate observed statistics, simulated outcomes and hypothetical financial estimates.
+
+Differentiate:
+
+- Cargo value.
+- Inventory value.
+- Cash expenditure.
+- Operating cost.
+- Expected shortage cost.
+- Actual financial loss.
+- Opportunity cost.
+
+Prevent double-counting.
+
+Do not claim to calculate actual lost revenue or commercial savings without supporting data.
+
+# 16. AI AND DECISION INTELLIGENCE
+
+Investigate where different technologies contribute to maritime and supply chain planning.
+
+Distinguish:
+
+- Conventional business rules.
+- Statistical forecasting.
+- Machine learning.
+- Mathematical optimisation.
+- Generative AI.
+- Agentic workflows.
+- Human decision-making.
+
+Potential AI features:
+
+- Evidence-backed disruption summaries.
+- Exception prioritisation.
+- Natural-language investigation.
+- Explanation of optimisation outputs.
+- Scenario generation.
+- Data quality checks.
+- Identification of contradictory information.
+- Recommendation abstention when evidence is insufficient.
+- Human-reviewed decision briefs.
+
+Design a comparative experiment where feasible.
+
+Compare conventional methods with AI-assisted methods using equivalent information and constraints.
+
+Measure:
+
+- Decision quality.
+- Recommendation feasibility.
+- Unsupported claims.
+- Constraint violations.
+- Consistency.
+- Computational cost.
+- Response time.
+- Explanation quality.
+- Appropriate abstention.
+
+Do not claim actual human productivity improvements without appropriate human testing.
+
+The AI must not invent shipment details, operational capacity, prices or recommended actions unsupported by the underlying data.
+
+Do not add a chatbot merely to label the project AI-powered.
+
+Explain how the AI findings will contribute to my final portfolio capstone, The Decision Gap.
+
+# 17. APPROVED CREATIVE DIRECTION — PORT SIGNAL
+
+The visual identity has already undergone extensive brainstorming and has been selected.
+
+Preserve this direction.
+
+**Art direction: Industrial Editorial × Global Infrastructure.**
+
+The website must not resemble my previous aviation project, Grounded No More.
+
+It must not become another dark futuristic command centre.
+
+## Approved colour palette
+
+- International Orange: #FF5A1F
+- Industrial Graphite: #181C20
+- Architectural Concrete: #F4F2EC
+- Harbour Steel: #A7B8C2
+- Porcelain: #FFFFFF
+- Burnt Signal: #A8320B
+
+Recommended visual distribution:
+
+- 50% architectural concrete.
+- 20% industrial graphite.
+- 15% porcelain.
+- 10% international orange.
+- 5% harbour steel.
+
+These are directional proportions rather than mandatory pixel-level ratios.
+
+Orange represents movement, energy, action and resilience.
+
+Graphite represents industrial strength and seriousness.
+
+Concrete and porcelain provide visual clarity and comfortable analytical reading environments.
+
+Use dark text on the bright orange background where necessary for contrast.
+
+Create separate semantic colours for operational status. Brand orange must not automatically represent disruption.
+
+## Typography
+
+Proposed:
+
+- Barlow Condensed for major display typography.
+- DM Sans for body text and navigation.
+- IBM Plex Mono only for appropriate shipment identifiers, manifests and numerical details.
+
+Evaluate font readability and loading performance.
+
+## Design language
+
+- Industrial architectural compositions.
+- Strong rectangular geometry.
+- Asymmetric editorial grids.
+- Sharp corners.
+- Horizontal chapter-based navigation.
+- Large geographic visualisations.
+- Generous whitespace.
+- Clear information hierarchy.
+- Minimal decorative effects.
+- Highly purposeful motion.
+
+## Illustration direction
+
+Create original concepts for solid, volumetric isometric illustrations of:
+
+- Container ships.
+- Port infrastructure.
+- Gantry cranes.
+- Container yards.
+- Trucks.
+- Rail terminals.
+- Warehouses.
+- Intermodal cargo movements.
+
+Illustrations must communicate physical relationships and operational information.
+
+Research visual references from architectural model-making, industrial design, international logistics signage, transport exhibitions, museum-quality information design and contemporary editorial graphics.
+
+Do not copy copyrighted assets.
+
+Do not incorporate actual company logos or suggest official affiliation.
+
+## Absolutely avoid
+
+- Dark navy command-centre backgrounds.
+- Blueprint grids.
+- Glowing teal outlines.
+- Futuristic holograms.
+- Generic AI robot illustrations.
+- Excessive glassmorphism.
+- Repeated dashboard templates.
+- Gratuitous gradients.
+- Unnecessary rounded cards.
+- Random decorative animations.
+- Designs copied from Grounded No More or Forecast vs Instinct.
+
+# 18. WORLD-CLASS UI/UX AND VISUAL RESEARCH
+
+Research internationally recognised digital design references from relevant sources such as:
+
+- Awwwards.
+- Behance.
+- FWA.
+- Information is Beautiful.
+- The Pudding.
+- Reuters Graphics.
+- National Geographic.
+- Financial Times visual journalism.
+- Leading industrial and architectural digital experiences.
+
+Do not merely list attractive websites.
+
+Explain which specific design principles can be adapted to this maritime project.
+
+Research:
+
+- Information hierarchy.
+- Colour perception and emotional association.
+- Visual attention.
+- Cognitive load.
+- Typography.
+- Interactive cartography.
+- Geospatial storytelling.
+- Editorial web design.
+- Accessible data visualisation.
+- Motion design.
+- Responsive design.
+- Recruiter-friendly product storytelling.
+
+Avoid unsupported claims about universal colour preferences or psychological effects.
+
+Prepare three distinct layout concepts within the approved Port Signal visual identity:
+
+1. Industrial editorial landing experience.
+2. Interactive map-led research experience.
+3. Spatial infrastructure-led analytical experience.
+
+These are layout alternatives, not alternative colour palettes.
+
+Recommend the best composition for each major workspace.
+
+Provide:
+
+- Desktop wireframe concepts.
+- Mobile wireframe concepts.
+- Navigation structure.
+- Interaction descriptions.
+- Typography hierarchy.
+- Component specifications.
+- Chart design recommendations.
+- Original illustration specifications.
+- Motion principles.
+- Loading and empty states.
+- Accessibility requirements.
+
+Target WCAG 2.2 AA and reduced-motion support.
+
+# 19. THE SIGNATURE INTERACTION — THE DOMINO EFFECT
+
+Investigate whether this can become the defining experience of the application.
+
+The user should be able to select a maritime disruption and understand how its consequences propagate through the supply chain.
+
+Potential sequence:
+
+1. Maritime corridor disruption.
+2. Vessel arrival uncertainty.
+3. Port or transshipment consequences.
+4. Alternative routing decision.
+5. Inland transportation constraints.
+6. Warehouse replenishment delay.
+7. Inventory shortage exposure.
+8. Customer fulfilment consequences.
+9. Recommended response.
+10. Cost, service and uncertainty trade-offs.
+
+Develop an evidence-grounded interaction design.
+
+Distinguish real historical observations from simulated downstream consequences at every stage.
+
+Make it possible to inspect individual assumptions and intermediate calculations.
+
+Recommend a better signature interaction if the research identifies one.
+
+# 20. RECRUITER AND EXECUTIVE STORYTELLING
+
+The application must support at least three audiences:
+
+- HR recruiter with approximately 30 seconds.
+- Hiring manager with approximately two minutes.
+- Maritime or supply chain specialist with time for deeper investigation.
+
+Design:
+
+- A compelling opening statement.
+- A 60-second guided experience.
+- A plain-English introductory explanation.
+- A representative operational case study.
+- An expert analytical investigation.
+- A transparent methodology and limitations section.
+- A personal contribution statement.
+
+A recruiter should understand the problem without knowing maritime terminology.
+
+An experienced logistics specialist should be able to investigate the mathematics, operational constraints and source data.
+
+The project should demonstrate that I can identify a problem, investigate evidence, compare actions and communicate a practical recommendation.
+
+Avoid presenting the application as commercially validated maritime software.
+
+# 21. TECHNICAL ARCHITECTURE AND IMPLEMENTATION FEASIBILITY
+
+Propose a practical architecture suitable for:
+
+- Python.
+- Pandas or Polars.
+- DuckDB and SQL.
+- GeoPandas.
+- NetworkX.
+- SciPy or appropriate optimisation libraries.
+- OR-Tools where justified.
+- D3.js.
+- MapLibre or suitable lightweight geographic rendering.
+- HTML, CSS and JavaScript or another justified frontend framework.
+- GitHub Pages or similarly accessible hosting.
+
+Compare alternatives and recommend the simplest reliable stack.
+
+Consider that my computer is:
+
+- Apple MacBook Air M4.
+- 16 GB unified memory.
+- 10-core CPU.
+- Fanless design.
+- Approximately 79 GiB free storage at the initial system check.
+
+Other research or development projects may run simultaneously.
+
+Recommend:
+
+- Dataset size limits.
+- Efficient storage formats.
+- Memory-conscious processing.
+- Appropriate worker limits.
+- Precomputed analytical outputs.
+- Caching.
+- Asset optimisation.
+- Browser-testing strategy.
+- Reproducible environments.
+- Deployment strategy.
+
+Do not unnecessarily require expensive cloud infrastructure, paid APIs or large local language models.
+
+If AI features need API access, specify a secure architecture. Never embed private API keys in public frontend code.
+
+Provide a rough estimate of development complexity and resource requirements, with uncertainty clearly stated.
+
+# 22. PROFESSIONAL DELIVERABLES
+
+Recommend a coherent set of outputs for the final project.
+
+Potential deliverables:
+
+1. Interactive web application.
+2. Research report.
+3. Executive presentation.
+4. Excel logistics-planning workbook.
+5. SQL analysis and data model.
+6. Reproducible analytical notebooks.
+7. Data dictionary.
+8. Assumptions registry.
+9. Methodology document.
+10. Validation report.
+11. Model and limitations documentation.
+12. Original design system.
+13. Guided demonstration video.
+14. Personal learning and interview guide.
+15. LinkedIn research and project announcement materials.
+16. Public GitHub repository.
+17. Decision Gap research journal.
+
+Rank these deliverables by career value.
+
+Avoid creating paperwork purely to increase the volume of the repository.
+
+# 23. PERSONAL LEARNING AND OWNERSHIP
+
+Identify the maritime, logistics and technical concepts that I must personally master.
+
+Design a structured study plan covering:
+
+- Maritime logistics fundamentals.
+- Port operations.
+- Container shipping.
+- Intermodal transport.
+- Shipment planning.
+- Freight economics.
+- Inventory exposure.
+- Network optimisation.
+- Data analytics.
+- AI-enabled decision support.
+
+Provide potential interview questions and the practical competencies each question tests.
+
+Identify which calculations I must be capable of reproducing independently.
+
+Recommend exercises involving Excel, SQL and Power BI so that the project also strengthens my conventional employability skills.
+
+Identify three to five questions I should ask actual maritime or logistics professionals before the model is finalised.
+
+Do not invent practitioner feedback.
+
+Distinguish AI-assisted technical development from my own research, business judgement, understanding and decisions.
+
+# 24. THE DECISION GAP RESEARCH JOURNAL
+
+Prepare a cross-industry research template that can later connect this project to my other six projects.
+
+For maritime planning, investigate:
+
+- What information is available?
+- What important information is missing?
+- What can be predicted?
+- What can be diagnosed?
+- Which decisions can be optimised?
+- Which recommendations are operationally feasible?
+- Which decisions require human authority?
+- Where can AI improve investigation or communication?
+- Where does AI introduce additional risks?
+- What prevents recommendations from being implemented?
+- How should business value be measured?
+
+Record both positive and negative findings.
+
+My final capstone must emerge from evidence gathered across the projects rather than a predetermined belief that AI is always necessary.
+
+# 25. INDEPENDENT RED-TEAM REVIEW
+
+Before completing your research report, conduct a critical review of your own proposal.
+
+Challenge it from the perspective of:
+
+- AD Ports Group hiring manager.
+- Experienced container terminal planner.
+- Freight-forwarding operations manager.
+- Inventory planning manager.
+- Operations research academic.
+- Geospatial data scientist.
+- Financial controller.
+- Professional product designer.
+- AI governance specialist.
+
+Identify:
+
+- Unsupported assumptions.
+- Unrealistic workflows.
+- Weak baseline policies.
+- Unavailable datasets.
+- Misleading financial metrics.
+- Incorrect maritime terminology.
+- Infeasible transport routes.
+- Invalid capacity assumptions.
+- Confusion between public data and simulated data.
+- Features that repeat Grounded No More.
+- Unnecessary complexity.
+- AI-generated claims without evidence.
+- Visual designs that look attractive but are analytically unhelpful.
+- Questions that an experienced hiring manager could use to expose weaknesses.
+
+For every major criticism, recommend a mitigation and identify whether it must be resolved before development.
+
+Clearly label this as an AI-generated critical assessment, not actual professional validation.
+
+# 26. REQUIRED FINAL RESEARCH REPORT
+
+Produce a substantial, structured, professionally written research report with the following sections:
+
+1. Executive summary.
+2. Project recommendation and final proposed scope.
+3. Global maritime industry research.
+4. Abu Dhabi and UAE industry research.
+5. Employer and job-market analysis.
+6. Operational workflow and decision responsibilities.
+7. Verified dataset feasibility matrix.
+8. Real versus simulated data strategy.
+9. Commercial and academic competitive landscape.
+10. Original product concepts and ranked features.
+11. Recommended mathematical methodology.
+12. Hand-worked representative analytical case.
+13. Fair baseline and experimental design.
+14. Business and financial metric definitions.
+15. AI contribution and evaluation framework.
+16. Port Signal design and visual research.
+17. Desktop and mobile experience concepts.
+18. Original illustration and interaction specifications.
+19. Proposed technical architecture.
+20. Phased implementation roadmap.
+21. Testing and validation strategy.
+22. Professional deliverables.
+23. Personal learning and interview preparation plan.
+24. Decision Gap research journal.
+25. Independent critical review.
+26. Outstanding decisions and unresolved questions.
+27. Complete referenced source register.
+
+Include tables, diagrams, source links and mathematical explanations wherever useful.
+
+If document generation is available, produce a professionally formatted PDF and an editable Markdown version.
+
+The report must be detailed enough to serve as the foundation of a later technical specification and Claude Code implementation prompt.
+
+# 27. MANDATORY RESEARCH QUALITY RULES
+
+- Use primary sources wherever possible.
+- Verify material claims using accessible sources.
+- Provide exact URLs and publication dates.
+- Clearly identify outdated, inaccessible or uncertain information.
+- Never fabricate sources or dataset access.
+- Never fabricate results, savings or validation outcomes.
+- Do not claim simulated experiments have been executed unless actually executed.
+- Separate facts, assumptions, hypotheses and recommendations.
+- Report contradictory evidence.
+- Avoid straw-man comparisons.
+- Prioritise operational credibility over impressive numerical results.
+- Preserve the approved Port Signal visual identity.
+- Do not repeat the visual language of my previous projects.
+- Design for employability, not unnecessary technological complexity.
+- Explain what I must personally understand.
+- Recommend actual practitioner review where public evidence is insufficient.
+
+# 28. STOP CONDITION
+
+This is a research and planning assignment.
+
+DO NOT build the production application.
+
+DO NOT create the final GitHub repository.
+
+DO NOT begin full implementation.
+
+DO NOT deploy anything.
+
+DO NOT publish anything on LinkedIn.
+
+Limited data inspection scripts or small feasibility calculations are acceptable if needed to establish evidence, but they must not become premature product development.
+
+End the report with a clear decision register containing:
+
+- Recommended final project scope.
+- Confirmed accessible datasets.
+- Rejected datasets.
+- Proposed core features.
+- Deferred features.
+- Mathematical methods requiring approval.
+- Assumptions requiring domain review.
+- Unresolved risks.
+- Design decisions requiring approval.
+- Minimum conditions that must be satisfied before coding begins.
+
+Give a final recommendation of GO, CONDITIONAL GO or NO-GO for development, with specific reasoning.
+
+The report will be independently reviewed before any implementation prompt is created.
+
+Our objective is to develop a genuinely distinctive, intellectually rigorous, commercially relevant and visually exceptional maritime supply chain portfolio project that demonstrates my potential as a supply chain professional.
+
+Do not optimise for flattering me. Optimise for the quality and defensibility of the final project.

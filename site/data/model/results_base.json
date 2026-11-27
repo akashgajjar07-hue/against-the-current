@@ -1,0 +1,1597 @@
+{
+ "meta": {
+  "id": "results_base",
+  "provenance": "SIMULATED",
+  "generated_at": "2026-11-27T12:44:26Z",
+  "generator": "engine/atc/export.py",
+  "source": "engine/atc (python -m atc.experiments.run_all); protocol/experiment_protocol_v2.yaml",
+  "notes": [
+   "Fictional importer Meridian Gulf Trading LLC (KEZAD, Abu Dhabi). All inputs ASSUMED; all outputs SIMULATED. Not evidence of achievable savings.",
+   "Base scenario set: correlated delays, no COD refusal."
+  ],
+  "protocol_sha256": "83adac84678b49cea1430c476235da21f4d99682398510637f318fe433bc504d"
+ },
+ "data": {
+  "scenario_set": {
+   "delays": "correlated",
+   "refusal_q": 0.0,
+   "N": 10000,
+   "seed": 2026
+  },
+  "trajectory_note": "End-of-week net inventory per SKU on planning dates with average demand (negative = backlog), weeks 1-8.",
+  "cases": {
+   "A": {
+    "policies": {
+     "P0": {
+      "mean": 232144,
+      "sd": 124272,
+      "p50": 207061,
+      "var95": 488717,
+      "cvar95": 544151,
+      "se_mean": 1243,
+      "fill": 0.5015,
+      "fill_by_sku": {
+       "A_drill": 0.4902,
+       "B_adhes": 0.5148,
+       "C_LED": 0.4894
+      },
+      "short_unit_weeks": 13639.5,
+      "spend": 22280,
+      "air_freight": 0,
+      "acquisition": 0,
+      "p_any_short": {
+       "A_drill": 1.0,
+       "B_adhes": 0.9982,
+       "C_LED": 1.0
+      },
+      "paired": {
+       "P2": {
+        "diff_mean": 137089,
+        "ci95_half": 2101,
+        "ci_low": 134987,
+        "ci_high": 139190,
+        "p_better": 0.0395
+       },
+       "P2+": {
+        "diff_mean": 141126,
+        "ci95_half": 2081,
+        "ci_low": 139045,
+        "ci_high": 143207,
+        "p_better": 0.0434
+       }
+      },
+      "deterministic": {
+       "total": 202220,
+       "short_unit_weeks": 11600.0,
+       "fill": 0.5,
+       "spend": 22280,
+       "trajectory": {
+        "A_drill": [
+         100.0,
+         -100.0,
+         -300.0,
+         -500.0,
+         -700.0,
+         300.0,
+         100.0,
+         -100.0
+        ],
+        "B_adhes": [
+         1500.0,
+         500.0,
+         -500.0,
+         -1500.0,
+         -2500.0,
+         500.0,
+         -500.0,
+         -1500.0
+        ],
+        "C_LED": [
+         200.0,
+         -200.0,
+         -600.0,
+         -1000.0,
+         -1400.0,
+         600.0,
+         200.0,
+         -200.0
+        ]
+       }
+      }
+     },
+     "P2": {
+      "mean": 95055,
+      "sd": 23684,
+      "p50": 90795,
+      "var95": 138599,
+      "cvar95": 153922,
+      "se_mean": 237,
+      "fill": 0.6666,
+      "fill_by_sku": {
+       "A_drill": 0.9415,
+       "B_adhes": 0.5148,
+       "C_LED": 0.9194
+      },
+      "short_unit_weeks": 8134.4,
+      "spend": 47912,
+      "air_freight": 21600,
+      "acquisition": 0,
+      "p_any_short": {
+       "A_drill": 0.5825,
+       "B_adhes": 0.9982,
+       "C_LED": 0.7001
+      },
+      "paired": {
+       "P2": {
+        "diff_mean": 0,
+        "ci95_half": 0,
+        "ci_low": 0,
+        "ci_high": 0,
+        "p_better": 0.0
+       },
+       "P2+": {
+        "diff_mean": 4038,
+        "ci95_half": 194,
+        "ci_low": 3844,
+        "ci_high": 4232,
+        "p_better": 0.3099
+       }
+      },
+      "deterministic": {
+       "total": 79568,
+       "short_unit_weeks": 6500.0,
+       "fill": 0.6875,
+       "spend": 47912,
+       "trajectory": {
+        "A_drill": [
+         100.0,
+         100.0,
+         1100.0,
+         900.0,
+         700.0,
+         500.0,
+         300.0,
+         100.0
+        ],
+        "B_adhes": [
+         1500.0,
+         500.0,
+         -500.0,
+         -1500.0,
+         -2500.0,
+         500.0,
+         -500.0,
+         -1500.0
+        ],
+        "C_LED": [
+         200.0,
+         100.0,
+         2100.0,
+         1700.0,
+         1300.0,
+         900.0,
+         500.0,
+         100.0
+        ]
+       }
+      }
+     },
+     "P2+": {
+      "mean": 91017,
+      "sd": 27942,
+      "p50": 83325,
+      "var95": 147128,
+      "cvar95": 167653,
+      "se_mean": 279,
+      "fill": 0.7498,
+      "fill_by_sku": {
+       "A_drill": 0.8901,
+       "B_adhes": 0.6867,
+       "C_LED": 0.8513
+      },
+      "short_unit_weeks": 4784.5,
+      "spend": 47912,
+      "air_freight": 21600,
+      "acquisition": 0,
+      "p_any_short": {
+       "A_drill": 0.8192,
+       "B_adhes": 0.9883,
+       "C_LED": 0.7875
+      },
+      "paired": {
+       "P2": {
+        "diff_mean": -4038,
+        "ci95_half": 194,
+        "ci_low": -4232,
+        "ci_high": -3844,
+        "p_better": 0.6901
+       },
+       "P2+": {
+        "diff_mean": 0,
+        "ci95_half": 0,
+        "ci_low": 0,
+        "ci_high": 0,
+        "p_better": 0.0
+       }
+      },
+      "deterministic": {
+       "total": 64414,
+       "short_unit_weeks": 2650.0,
+       "fill": 0.832,
+       "spend": 47912,
+       "trajectory": {
+        "A_drill": [
+         100.0,
+         0.0,
+         1000.0,
+         800.0,
+         600.0,
+         400.0,
+         200.0,
+         0.0
+        ],
+        "B_adhes": [
+         1500.0,
+         500.0,
+         1500.0,
+         500.0,
+         -500.0,
+         500.0,
+         -500.0,
+         -1500.0
+        ],
+        "C_LED": [
+         200.0,
+         250.0,
+         650.0,
+         250.0,
+         -150.0,
+         1050.0,
+         650.0,
+         250.0
+        ]
+       }
+      }
+     },
+     "P3": {
+      "mean": 110254,
+      "sd": 50351,
+      "p50": 93672,
+      "var95": 220521,
+      "cvar95": 255263,
+      "se_mean": 504,
+      "fill": 0.7889,
+      "fill_by_sku": {
+       "A_drill": 0.7415,
+       "B_adhes": 0.7788,
+       "C_LED": 0.8513
+      },
+      "short_unit_weeks": 3918.9,
+      "spend": 47912,
+      "air_freight": 21600,
+      "acquisition": 0,
+      "p_any_short": {
+       "A_drill": 0.9357,
+       "B_adhes": 0.9853,
+       "C_LED": 0.7875
+      },
+      "paired": {
+       "P2": {
+        "diff_mean": 15199,
+        "ci95_half": 635,
+        "ci_low": 14564,
+        "ci_high": 15834,
+        "p_better": 0.3856
+       },
+       "P2+": {
+        "diff_mean": 19237,
+        "ci95_half": 548,
+        "ci_low": 18689,
+        "ci_high": 19785,
+        "p_better": 0.2568
+       }
+      },
+      "deterministic": {
+       "total": 72654,
+       "short_unit_weeks": 2350.0,
+       "fill": 0.8555,
+       "spend": 47912,
+       "trajectory": {
+        "A_drill": [
+         100.0,
+         0.0,
+         200.0,
+         0.0,
+         -200.0,
+         400.0,
+         200.0,
+         0.0
+        ],
+        "B_adhes": [
+         1500.0,
+         500.0,
+         3500.0,
+         2500.0,
+         1500.0,
+         500.0,
+         -500.0,
+         -1500.0
+        ],
+        "C_LED": [
+         200.0,
+         250.0,
+         650.0,
+         250.0,
+         -150.0,
+         1050.0,
+         650.0,
+         250.0
+        ]
+       }
+      }
+     },
+     "P4": {
+      "mean": 82102,
+      "sd": 33691,
+      "p50": 72299,
+      "var95": 151612,
+      "cvar95": 177499,
+      "se_mean": 337,
+      "fill": 0.7233,
+      "fill_by_sku": {
+       "A_drill": 0.8624,
+       "B_adhes": 0.6867,
+       "C_LED": 0.762
+      },
+      "short_unit_weeks": 5161.4,
+      "spend": 31712,
+      "air_freight": 5400,
+      "acquisition": 0,
+      "p_any_short": {
+       "A_drill": 0.8454,
+       "B_adhes": 0.9883,
+       "C_LED": 0.9766
+      },
+      "paired": {
+       "P2": {
+        "diff_mean": -12953,
+        "ci95_half": 324,
+        "ci_low": -13277,
+        "ci_high": -12629,
+        "p_better": 0.8167
+       },
+       "P2+": {
+        "diff_mean": -8915,
+        "ci95_half": 179,
+        "ci_low": -9094,
+        "ci_high": -8736,
+        "p_better": 0.8679
+       }
+      },
+      "deterministic": {
+       "total": 50644,
+       "short_unit_weeks": 2900.0,
+       "fill": 0.8125,
+       "spend": 31712,
+       "trajectory": {
+        "A_drill": [
+         100.0,
+         0.0,
+         600.0,
+         400.0,
+         200.0,
+         400.0,
+         200.0,
+         0.0
+        ],
+        "B_adhes": [
+         1500.0,
+         500.0,
+         1500.0,
+         500.0,
+         -500.0,
+         500.0,
+         -500.0,
+         -1500.0
+        ],
+        "C_LED": [
+         200.0,
+         -200.0,
+         1000.0,
+         600.0,
+         200.0,
+         600.0,
+         200.0,
+         -200.0
+        ]
+       }
+      }
+     },
+     "P5": {
+      "mean": 79656,
+      "sd": 26888,
+      "p50": 71798,
+      "var95": 135066,
+      "cvar95": 157196,
+      "se_mean": 269,
+      "fill": 0.7405,
+      "fill_by_sku": {
+       "A_drill": 0.9272,
+       "B_adhes": 0.6867,
+       "C_LED": 0.7971
+      },
+      "short_unit_weeks": 4853.9,
+      "spend": 39542,
+      "air_freight": 13230,
+      "acquisition": 0,
+      "p_any_short": {
+       "A_drill": 0.6248,
+       "B_adhes": 0.9883,
+       "C_LED": 0.9541
+      },
+      "paired": {
+       "P2": {
+        "diff_mean": -15399,
+        "ci95_half": 220,
+        "ci_low": -15619,
+        "ci_high": -15180,
+        "p_better": 0.9316
+       },
+       "P2+": {
+        "diff_mean": -11362,
+        "ci95_half": 139,
+        "ci_low": -11500,
+        "ci_high": -11223,
+        "p_better": 0.9512
+       }
+      },
+      "deterministic": {
+       "total": 57381,
+       "short_unit_weeks": 2774.0,
+       "fill": 0.8223,
+       "spend": 39542,
+       "trajectory": {
+        "A_drill": [
+         100.0,
+         103.0,
+         703.0,
+         503.0,
+         303.0,
+         503.0,
+         303.0,
+         103.0
+        ],
+        "B_adhes": [
+         1500.0,
+         500.0,
+         1500.0,
+         500.0,
+         -500.0,
+         500.0,
+         -500.0,
+         -1500.0
+        ],
+        "C_LED": [
+         200.0,
+         -137.0,
+         1063.0,
+         663.0,
+         263.0,
+         663.0,
+         263.0,
+         -137.0
+        ]
+       }
+      }
+     },
+     "P6": {
+      "mean": 81189,
+      "sd": 21962,
+      "p50": 74976,
+      "var95": 126092,
+      "cvar95": 145315,
+      "se_mean": 220,
+      "fill": 0.7587,
+      "fill_by_sku": {
+       "A_drill": 0.9559,
+       "B_adhes": 0.6867,
+       "C_LED": 0.8539
+      },
+      "short_unit_weeks": 4533.5,
+      "spend": 47912,
+      "air_freight": 21600,
+      "acquisition": 0,
+      "p_any_short": {
+       "A_drill": 0.4804,
+       "B_adhes": 0.9883,
+       "C_LED": 0.8686
+      },
+      "paired": {
+       "P2": {
+        "diff_mean": -13866,
+        "ci95_half": 186,
+        "ci_low": -14052,
+        "ci_high": -13680,
+        "p_better": 0.9351
+       },
+       "P2+": {
+        "diff_mean": -9828,
+        "ci95_half": 191,
+        "ci_low": -10020,
+        "ci_high": -9637,
+        "p_better": 0.8224
+       }
+      },
+      "deterministic": {
+       "total": 62920,
+       "short_unit_weeks": 2540.0,
+       "fill": 0.8406,
+       "spend": 47912,
+       "trajectory": {
+        "A_drill": [
+         100.0,
+         180.0,
+         780.0,
+         580.0,
+         380.0,
+         580.0,
+         380.0,
+         180.0
+        ],
+        "B_adhes": [
+         1500.0,
+         500.0,
+         1500.0,
+         500.0,
+         -500.0,
+         500.0,
+         -500.0,
+         -1500.0
+        ],
+        "C_LED": [
+         200.0,
+         -20.0,
+         1180.0,
+         780.0,
+         380.0,
+         780.0,
+         380.0,
+         -20.0
+        ]
+       }
+      }
+     },
+     "P5r(0.3,independent)": {
+      "mean": 93655,
+      "sd": 23493,
+      "p50": 89706,
+      "var95": 136992,
+      "cvar95": 151723,
+      "se_mean": 235,
+      "fill": 0.6514,
+      "fill_by_sku": {
+       "A_drill": 0.9626,
+       "B_adhes": 0.5148,
+       "C_LED": 0.8495
+      },
+      "short_unit_weeks": 8399.4,
+      "spend": 44258,
+      "air_freight": 17946,
+      "acquisition": 0,
+      "p_any_short": {
+       "A_drill": 0.4518,
+       "B_adhes": 0.9982,
+       "C_LED": 0.922
+      },
+      "paired": {
+       "P2": {
+        "diff_mean": -1400,
+        "ci95_half": 66,
+        "ci_low": -1466,
+        "ci_high": -1334,
+        "p_better": 0.6679
+       },
+       "P2+": {
+        "diff_mean": 2638,
+        "ci95_half": 212,
+        "ci_low": 2426,
+        "ci_high": 2850,
+        "p_better": 0.3666
+       }
+      },
+      "deterministic": {
+       "total": 79253,
+       "short_unit_weeks": 6710.0,
+       "fill": 0.6711,
+       "spend": 44258,
+       "trajectory": {
+        "A_drill": [
+         100.0,
+         169.0,
+         1169.0,
+         969.0,
+         769.0,
+         569.0,
+         369.0,
+         169.0
+        ],
+        "B_adhes": [
+         1500.0,
+         500.0,
+         -500.0,
+         -1500.0,
+         -2500.0,
+         500.0,
+         -500.0,
+         -1500.0
+        ],
+        "C_LED": [
+         200.0,
+         -105.0,
+         1895.0,
+         1495.0,
+         1095.0,
+         695.0,
+         295.0,
+         -105.0
+        ]
+       }
+      }
+     },
+     "P6r(0.3,independent)": {
+      "mean": 98749,
+      "sd": 22468,
+      "p50": 95288,
+      "var95": 140472,
+      "cvar95": 153414,
+      "se_mean": 225,
+      "fill": 0.6431,
+      "fill_by_sku": {
+       "A_drill": 0.9824,
+       "B_adhes": 0.5148,
+       "C_LED": 0.8064
+      },
+      "short_unit_weeks": 8560.8,
+      "spend": 47912,
+      "air_freight": 21600,
+      "acquisition": 0,
+      "p_any_short": {
+       "A_drill": 0.2639,
+       "B_adhes": 0.9982,
+       "C_LED": 0.9714
+      },
+      "paired": {
+       "P2": {
+        "diff_mean": 3694,
+        "ci95_half": 128,
+        "ci_low": 3566,
+        "ci_high": 3821,
+        "p_better": 0.2133
+       },
+       "P2+": {
+        "diff_mean": 7732,
+        "ci95_half": 262,
+        "ci_low": 7470,
+        "ci_high": 7994,
+        "p_better": 0.2443
+       }
+      },
+      "deterministic": {
+       "total": 86560,
+       "short_unit_weeks": 6900.0,
+       "fill": 0.6562,
+       "spend": 47912,
+       "trajectory": {
+        "A_drill": [
+         100.0,
+         300.0,
+         1300.0,
+         1100.0,
+         900.0,
+         700.0,
+         500.0,
+         300.0
+        ],
+        "B_adhes": [
+         1500.0,
+         500.0,
+         -500.0,
+         -1500.0,
+         -2500.0,
+         500.0,
+         -500.0,
+         -1500.0
+        ],
+        "C_LED": [
+         200.0,
+         -200.0,
+         1800.0,
+         1400.0,
+         1000.0,
+         600.0,
+         200.0,
+         -200.0
+        ]
+       }
+      }
+     },
+     "P5r(0.3,correlated)": {
+      "mean": 88574,
+      "sd": 26232,
+      "p50": 81022,
+      "var95": 142747,
+      "cvar95": 166676,
+      "se_mean": 262,
+      "fill": 0.7439,
+      "fill_by_sku": {
+       "A_drill": 0.9334,
+       "B_adhes": 0.6867,
+       "C_LED": 0.8064
+      },
+      "short_unit_weeks": 4820.4,
+      "spend": 47912,
+      "air_freight": 21600,
+      "acquisition": 0,
+      "p_any_short": {
+       "A_drill": 0.5116,
+       "B_adhes": 0.9883,
+       "C_LED": 0.9714
+      },
+      "paired": {
+       "P2": {
+        "diff_mean": -6481,
+        "ci95_half": 229,
+        "ci_low": -6711,
+        "ci_high": -6252,
+        "p_better": 0.7597
+       },
+       "P2+": {
+        "diff_mean": -2444,
+        "ci95_half": 217,
+        "ci_low": -2661,
+        "ci_high": -2226,
+        "p_better": 0.5572
+       }
+      },
+      "deterministic": {
+       "total": 68320,
+       "short_unit_weeks": 2900.0,
+       "fill": 0.8125,
+       "spend": 47912,
+       "trajectory": {
+        "A_drill": [
+         100.0,
+         300.0,
+         500.0,
+         300.0,
+         100.0,
+         700.0,
+         500.0,
+         300.0
+        ],
+        "B_adhes": [
+         1500.0,
+         500.0,
+         1500.0,
+         500.0,
+         -500.0,
+         500.0,
+         -500.0,
+         -1500.0
+        ],
+        "C_LED": [
+         200.0,
+         -200.0,
+         1800.0,
+         1400.0,
+         1000.0,
+         600.0,
+         200.0,
+         -200.0
+        ]
+       }
+      }
+     }
+    },
+    "order": [
+     "P0",
+     "P2",
+     "P2+",
+     "P3",
+     "P4",
+     "P5",
+     "P6",
+     "P5r(0.3,independent)",
+     "P6r(0.3,independent)",
+     "P5r(0.3,correlated)"
+    ]
+   },
+   "B": {
+    "policies": {
+     "P0": {
+      "mean": 150770,
+      "sd": 90518,
+      "p50": 126745,
+      "var95": 347095,
+      "cvar95": 397826,
+      "se_mean": 905,
+      "fill": 0.6878,
+      "fill_by_sku": {
+       "A_drill": 0.5853,
+       "B_adhes": 0.7126,
+       "C_LED": 0.6904
+      },
+      "short_unit_weeks": 6959.1,
+      "spend": 26880,
+      "air_freight": 0,
+      "acquisition": 0,
+      "p_any_short": {
+       "A_drill": 0.9947,
+       "B_adhes": 0.9505,
+       "C_LED": 0.9832
+      },
+      "paired": {
+       "P2": {
+        "diff_mean": 68776,
+        "ci95_half": 1455,
+        "ci_low": 67321,
+        "ci_high": 70231,
+        "p_better": 0.1631
+       },
+       "P2+": {
+        "diff_mean": 73465,
+        "ci95_half": 1234,
+        "ci_low": 72231,
+        "ci_high": 74699,
+        "p_better": 0.0981
+       }
+      },
+      "deterministic": {
+       "total": 114056,
+       "short_unit_weeks": 4500.0,
+       "fill": 0.7344,
+       "spend": 26880,
+       "trajectory": {
+        "A_drill": [
+         100.0,
+         -100.0,
+         -100.0,
+         -300.0,
+         -500.0,
+         500.0,
+         300.0,
+         100.0
+        ],
+        "B_adhes": [
+         1500.0,
+         500.0,
+         500.0,
+         -500.0,
+         -1500.0,
+         1500.0,
+         500.0,
+         -500.0
+        ],
+        "C_LED": [
+         200.0,
+         -200.0,
+         200.0,
+         -200.0,
+         -600.0,
+         1400.0,
+         1000.0,
+         600.0
+        ]
+       }
+      }
+     },
+     "P2": {
+      "mean": 81994,
+      "sd": 20263,
+      "p50": 76234,
+      "var95": 123458,
+      "cvar95": 139241,
+      "se_mean": 203,
+      "fill": 0.7983,
+      "fill_by_sku": {
+       "A_drill": 0.9518,
+       "B_adhes": 0.7126,
+       "C_LED": 0.9454
+      },
+      "short_unit_weeks": 4272.2,
+      "spend": 51168,
+      "air_freight": 21600,
+      "acquisition": 0,
+      "p_any_short": {
+       "A_drill": 0.4923,
+       "B_adhes": 0.9505,
+       "C_LED": 0.5541
+      },
+      "paired": {
+       "P2": {
+        "diff_mean": 0,
+        "ci95_half": 0,
+        "ci_low": 0,
+        "ci_high": 0,
+        "p_better": 0.0
+       },
+       "P2+": {
+        "diff_mean": 4689,
+        "ci95_half": 347,
+        "ci_low": 4342,
+        "ci_high": 5035,
+        "p_better": 0.2429
+       }
+      },
+      "deterministic": {
+       "total": 68184,
+       "short_unit_weeks": 2500.0,
+       "fill": 0.8438,
+       "spend": 51168,
+       "trajectory": {
+        "A_drill": [
+         100.0,
+         100.0,
+         1300.0,
+         1100.0,
+         900.0,
+         700.0,
+         500.0,
+         300.0
+        ],
+        "B_adhes": [
+         1500.0,
+         500.0,
+         500.0,
+         -500.0,
+         -1500.0,
+         1500.0,
+         500.0,
+         -500.0
+        ],
+        "C_LED": [
+         200.0,
+         100.0,
+         1300.0,
+         900.0,
+         500.0,
+         1700.0,
+         1300.0,
+         900.0
+        ]
+       }
+      }
+     },
+     "P2+": {
+      "mean": 77305,
+      "sd": 33608,
+      "p50": 64839,
+      "var95": 151521,
+      "cvar95": 182306,
+      "se_mean": 336,
+      "fill": 0.8771,
+      "fill_by_sku": {
+       "A_drill": 0.8447,
+       "B_adhes": 0.8699,
+       "C_LED": 0.9222
+      },
+      "short_unit_weeks": 2039.2,
+      "spend": 42168,
+      "air_freight": 12600,
+      "acquisition": 0,
+      "p_any_short": {
+       "A_drill": 0.8417,
+       "B_adhes": 0.8302,
+       "C_LED": 0.716
+      },
+      "paired": {
+       "P2": {
+        "diff_mean": -4689,
+        "ci95_half": 347,
+        "ci_low": -5035,
+        "ci_high": -4342,
+        "p_better": 0.7571
+       },
+       "P2+": {
+        "diff_mean": 0,
+        "ci95_half": 0,
+        "ci_low": 0,
+        "ci_high": 0,
+        "p_better": 0.0
+       }
+      },
+      "deterministic": {
+       "total": 48236,
+       "short_unit_weeks": 500.0,
+       "fill": 0.9609,
+       "spend": 42168,
+       "trajectory": {
+        "A_drill": [
+         100.0,
+         0.0,
+         400.0,
+         200.0,
+         0.0,
+         600.0,
+         400.0,
+         200.0
+        ],
+        "B_adhes": [
+         1500.0,
+         500.0,
+         2500.0,
+         1500.0,
+         500.0,
+         1500.0,
+         500.0,
+         -500.0
+        ],
+        "C_LED": [
+         200.0,
+         0.0,
+         1200.0,
+         800.0,
+         400.0,
+         1600.0,
+         1200.0,
+         800.0
+        ]
+       }
+      }
+     },
+     "P3": {
+      "mean": 77305,
+      "sd": 33608,
+      "p50": 64839,
+      "var95": 151521,
+      "cvar95": 182306,
+      "se_mean": 336,
+      "fill": 0.8771,
+      "fill_by_sku": {
+       "A_drill": 0.8447,
+       "B_adhes": 0.8699,
+       "C_LED": 0.9222
+      },
+      "short_unit_weeks": 2039.2,
+      "spend": 42168,
+      "air_freight": 12600,
+      "acquisition": 0,
+      "p_any_short": {
+       "A_drill": 0.8417,
+       "B_adhes": 0.8302,
+       "C_LED": 0.716
+      },
+      "paired": {
+       "P2": {
+        "diff_mean": -4689,
+        "ci95_half": 347,
+        "ci_low": -5035,
+        "ci_high": -4342,
+        "p_better": 0.7571
+       },
+       "P2+": {
+        "diff_mean": 0,
+        "ci95_half": 0,
+        "ci_low": 0,
+        "ci_high": 0,
+        "p_better": 0.0
+       }
+      },
+      "deterministic": {
+       "total": 48236,
+       "short_unit_weeks": 500.0,
+       "fill": 0.9609,
+       "spend": 42168,
+       "trajectory": {
+        "A_drill": [
+         100.0,
+         0.0,
+         400.0,
+         200.0,
+         0.0,
+         600.0,
+         400.0,
+         200.0
+        ],
+        "B_adhes": [
+         1500.0,
+         500.0,
+         2500.0,
+         1500.0,
+         500.0,
+         1500.0,
+         500.0,
+         -500.0
+        ],
+        "C_LED": [
+         200.0,
+         0.0,
+         1200.0,
+         800.0,
+         400.0,
+         1600.0,
+         1200.0,
+         800.0
+        ]
+       }
+      }
+     },
+     "P4": {
+      "mean": 74420,
+      "sd": 36314,
+      "p50": 61155,
+      "var95": 154729,
+      "cvar95": 186732,
+      "se_mean": 363,
+      "fill": 0.8583,
+      "fill_by_sku": {
+       "A_drill": 0.8447,
+       "B_adhes": 0.8699,
+       "C_LED": 0.8476
+      },
+      "short_unit_weeks": 2343.9,
+      "spend": 34968,
+      "air_freight": 5400,
+      "acquisition": 0,
+      "p_any_short": {
+       "A_drill": 0.8417,
+       "B_adhes": 0.8302,
+       "C_LED": 0.9518
+      },
+      "paired": {
+       "P2": {
+        "diff_mean": -7574,
+        "ci95_half": 393,
+        "ci_low": -7966,
+        "ci_high": -7181,
+        "p_better": 0.7798
+       },
+       "P2+": {
+        "diff_mean": -2885,
+        "ci95_half": 71,
+        "ci_low": -2957,
+        "ci_high": -2814,
+        "p_better": 0.8027
+       }
+      },
+      "deterministic": {
+       "total": 43748,
+       "short_unit_weeks": 700.0,
+       "fill": 0.9453,
+       "spend": 34968,
+       "trajectory": {
+        "A_drill": [
+         100.0,
+         0.0,
+         400.0,
+         200.0,
+         0.0,
+         600.0,
+         400.0,
+         200.0
+        ],
+        "B_adhes": [
+         1500.0,
+         500.0,
+         2500.0,
+         1500.0,
+         500.0,
+         1500.0,
+         500.0,
+         -500.0
+        ],
+        "C_LED": [
+         200.0,
+         -200.0,
+         1000.0,
+         600.0,
+         200.0,
+         1400.0,
+         1000.0,
+         600.0
+        ]
+       }
+      }
+     },
+     "P5": {
+      "mean": 71523,
+      "sd": 27745,
+      "p50": 61038,
+      "var95": 132473,
+      "cvar95": 161299,
+      "se_mean": 277,
+      "fill": 0.8673,
+      "fill_by_sku": {
+       "A_drill": 0.9154,
+       "B_adhes": 0.8699,
+       "C_LED": 0.8476
+      },
+      "short_unit_weeks": 2170.7,
+      "spend": 41772,
+      "air_freight": 12204,
+      "acquisition": 0,
+      "p_any_short": {
+       "A_drill": 0.619,
+       "B_adhes": 0.8302,
+       "C_LED": 0.9518
+      },
+      "paired": {
+       "P2": {
+        "diff_mean": -10470,
+        "ci95_half": 246,
+        "ci_low": -10716,
+        "ci_high": -10225,
+        "p_better": 0.8979
+       },
+       "P2+": {
+        "diff_mean": -5782,
+        "ci95_half": 156,
+        "ci_low": -5938,
+        "ci_high": -5626,
+        "p_better": 0.6947
+       }
+      },
+      "deterministic": {
+       "total": 51434,
+       "short_unit_weeks": 700.0,
+       "fill": 0.9453,
+       "spend": 41772,
+       "trajectory": {
+        "A_drill": [
+         100.0,
+         126.0,
+         526.0,
+         326.0,
+         126.0,
+         726.0,
+         526.0,
+         326.0
+        ],
+        "B_adhes": [
+         1500.0,
+         500.0,
+         2500.0,
+         1500.0,
+         500.0,
+         1500.0,
+         500.0,
+         -500.0
+        ],
+        "C_LED": [
+         200.0,
+         -200.0,
+         1000.0,
+         600.0,
+         200.0,
+         1400.0,
+         1000.0,
+         600.0
+        ]
+       }
+      }
+     },
+     "P6": {
+      "mean": 74960,
+      "sd": 18733,
+      "p50": 69809,
+      "var95": 112697,
+      "cvar95": 127772,
+      "se_mean": 187,
+      "fill": 0.7867,
+      "fill_by_sku": {
+       "A_drill": 0.964,
+       "B_adhes": 0.7126,
+       "C_LED": 0.893
+      },
+      "short_unit_weeks": 4424.6,
+      "spend": 43608,
+      "air_freight": 14040,
+      "acquisition": 0,
+      "p_any_short": {
+       "A_drill": 0.4287,
+       "B_adhes": 0.9505,
+       "C_LED": 0.94
+      },
+      "paired": {
+       "P2": {
+        "diff_mean": -7033,
+        "ci95_half": 88,
+        "ci_low": -7121,
+        "ci_high": -6945,
+        "p_better": 0.981
+       },
+       "P2+": {
+        "diff_mean": -2345,
+        "ci95_half": 370,
+        "ci_low": -2715,
+        "ci_high": -1975,
+        "p_better": 0.4098
+       }
+      },
+      "deterministic": {
+       "total": 62964,
+       "short_unit_weeks": 2700.0,
+       "fill": 0.8281,
+       "spend": 43608,
+       "trajectory": {
+        "A_drill": [
+         100.0,
+         160.0,
+         960.0,
+         760.0,
+         560.0,
+         760.0,
+         560.0,
+         360.0
+        ],
+        "B_adhes": [
+         1500.0,
+         500.0,
+         500.0,
+         -500.0,
+         -1500.0,
+         1500.0,
+         500.0,
+         -500.0
+        ],
+        "C_LED": [
+         200.0,
+         -200.0,
+         1800.0,
+         1400.0,
+         1000.0,
+         1400.0,
+         1000.0,
+         600.0
+        ]
+       }
+      }
+     },
+     "P5r(0.3,independent)": {
+      "mean": 72416,
+      "sd": 23392,
+      "p50": 63905,
+      "var95": 123449,
+      "cvar95": 149669,
+      "se_mean": 234,
+      "fill": 0.871,
+      "fill_by_sku": {
+       "A_drill": 0.9445,
+       "B_adhes": 0.8699,
+       "C_LED": 0.8476
+      },
+      "short_unit_weeks": 2104.6,
+      "spend": 46146,
+      "air_freight": 16578,
+      "acquisition": 0,
+      "p_any_short": {
+       "A_drill": 0.4944,
+       "B_adhes": 0.8302,
+       "C_LED": 0.9518
+      },
+      "paired": {
+       "P2": {
+        "diff_mean": -9577,
+        "ci95_half": 196,
+        "ci_low": -9773,
+        "ci_high": -9382,
+        "p_better": 0.9222
+       },
+       "P2+": {
+        "diff_mean": -4889,
+        "ci95_half": 248,
+        "ci_low": -5136,
+        "ci_high": -4641,
+        "p_better": 0.5469
+       }
+      },
+      "deterministic": {
+       "total": 56375,
+       "short_unit_weeks": 700.0,
+       "fill": 0.9453,
+       "spend": 46146,
+       "trajectory": {
+        "A_drill": [
+         100.0,
+         207.0,
+         607.0,
+         407.0,
+         207.0,
+         807.0,
+         607.0,
+         407.0
+        ],
+        "B_adhes": [
+         1500.0,
+         500.0,
+         2500.0,
+         1500.0,
+         500.0,
+         1500.0,
+         500.0,
+         -500.0
+        ],
+        "C_LED": [
+         200.0,
+         -200.0,
+         1000.0,
+         600.0,
+         200.0,
+         1400.0,
+         1000.0,
+         600.0
+        ]
+       }
+      }
+     },
+     "P6r(0.3,independent)": {
+      "mean": 82865,
+      "sd": 20694,
+      "p50": 76734,
+      "var95": 126267,
+      "cvar95": 146639,
+      "se_mean": 207,
+      "fill": 0.7876,
+      "fill_by_sku": {
+       "A_drill": 0.9657,
+       "B_adhes": 0.7126,
+       "C_LED": 0.8955
+      },
+      "short_unit_weeks": 4417.4,
+      "spend": 51168,
+      "air_freight": 21600,
+      "acquisition": 0,
+      "p_any_short": {
+       "A_drill": 0.3681,
+       "B_adhes": 0.9505,
+       "C_LED": 0.9382
+      },
+      "paired": {
+       "P2": {
+        "diff_mean": 872,
+        "ci95_half": 138,
+        "ci_low": 734,
+        "ci_high": 1010,
+        "p_better": 0.378
+       },
+       "P2+": {
+        "diff_mean": 5560,
+        "ci95_half": 332,
+        "ci_low": 5228,
+        "ci_high": 5892,
+        "p_better": 0.2813
+       }
+      },
+      "deterministic": {
+       "total": 70880,
+       "short_unit_weeks": 2700.0,
+       "fill": 0.8281,
+       "spend": 51168,
+       "trajectory": {
+        "A_drill": [
+         100.0,
+         300.0,
+         700.0,
+         500.0,
+         300.0,
+         900.0,
+         700.0,
+         500.0
+        ],
+        "B_adhes": [
+         1500.0,
+         500.0,
+         500.0,
+         -500.0,
+         -1500.0,
+         1500.0,
+         500.0,
+         -500.0
+        ],
+        "C_LED": [
+         200.0,
+         -200.0,
+         2600.0,
+         2200.0,
+         1800.0,
+         1400.0,
+         1000.0,
+         600.0
+        ]
+       }
+      }
+     },
+     "P5r(0.3,correlated)": {
+      "mean": 72683,
+      "sd": 22821,
+      "p50": 64412,
+      "var95": 122450,
+      "cvar95": 148215,
+      "se_mean": 228,
+      "fill": 0.8715,
+      "fill_by_sku": {
+       "A_drill": 0.9479,
+       "B_adhes": 0.8699,
+       "C_LED": 0.8476
+      },
+      "short_unit_weeks": 2097.0,
+      "spend": 46794,
+      "air_freight": 17226,
+      "acquisition": 0,
+      "p_any_short": {
+       "A_drill": 0.4722,
+       "B_adhes": 0.8302,
+       "C_LED": 0.9518
+      },
+      "paired": {
+       "P2": {
+        "diff_mean": -9311,
+        "ci95_half": 191,
+        "ci_low": -9502,
+        "ci_high": -9120,
+        "p_better": 0.9198
+       },
+       "P2+": {
+        "diff_mean": -4622,
+        "ci95_half": 260,
+        "ci_low": -4882,
+        "ci_high": -4362,
+        "p_better": 0.529
+       }
+      },
+      "deterministic": {
+       "total": 57107,
+       "short_unit_weeks": 700.0,
+       "fill": 0.9453,
+       "spend": 46794,
+       "trajectory": {
+        "A_drill": [
+         100.0,
+         219.0,
+         619.0,
+         419.0,
+         219.0,
+         819.0,
+         619.0,
+         419.0
+        ],
+        "B_adhes": [
+         1500.0,
+         500.0,
+         2500.0,
+         1500.0,
+         500.0,
+         1500.0,
+         500.0,
+         -500.0
+        ],
+        "C_LED": [
+         200.0,
+         -200.0,
+         1000.0,
+         600.0,
+         200.0,
+         1400.0,
+         1000.0,
+         600.0
+        ]
+       }
+      }
+     }
+    },
+    "order": [
+     "P0",
+     "P2",
+     "P2+",
+     "P3",
+     "P4",
+     "P5",
+     "P6",
+     "P5r(0.3,independent)",
+     "P6r(0.3,independent)",
+     "P5r(0.3,correlated)"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,539 @@
+{
+ "meta": {
+  "id": "domino",
+  "provenance": "SIMULATED",
+  "generated_at": "2026-11-27T12:44:26Z",
+  "generator": "engine/atc/export.py",
+  "source": "engine/atc (python -m atc.experiments.run_all); protocol/experiment_protocol_v2.yaml",
+  "notes": [
+   "Fictional importer Meridian Gulf Trading LLC (KEZAD, Abu Dhabi). All inputs ASSUMED; all outputs SIMULATED. Not evidence of achievable savings.",
+   "Stages 1-2 are REAL placeholders filled by the site (fill_from); stages 3-7 ASSUMED inputs; 8-10 SIMULATED."
+  ],
+  "protocol_sha256": "83adac84678b49cea1430c476235da21f4d99682398510637f318fe433bc504d"
+ },
+ "data": {
+  "case": "B",
+  "recommended": {
+   "id": "P5r(0.3,independent)",
+   "route": {
+    "K1": "WAIT",
+    "K2": "KF",
+    "K3": "WAIT",
+    "K4": "WAIT",
+    "K5": "KF",
+    "K6": "WAIT",
+    "K7": "KF"
+   },
+   "air": {
+    "A_drill": 307,
+    "C_LED": 0
+   },
+   "diverted": "K2,K5"
+  },
+  "comparator": {
+   "id": "P2",
+   "route": {
+    "K1": "KF",
+    "K2": "WAIT",
+    "K3": "WAIT",
+    "K4": "WAIT",
+    "K5": "KF",
+    "K6": "WAIT",
+    "K7": "KF"
+   },
+   "air": {
+    "A_drill": 200,
+    "C_LED": 300
+   },
+   "diverted": "K1,K5"
+  },
+  "evaluation_world": "independent refusal q=0.3, correlated delays, N=10000, seed 2026",
+  "simulated_from_stage": 8,
+  "stages": [
+   {
+    "n": 1,
+    "title": "Chokepoint disruption",
+    "provenance": "REAL",
+    "value": null,
+    "unit": "transits per day (7-day mean)",
+    "fill_from": {
+     "source": "signal",
+     "file": "signal/chokepoints_daily.json",
+     "portid": "chokepoint6",
+     "path": "series[].ma7.n_total",
+     "dates_path": "dates[]",
+     "alert": {
+      "file": "signal/detection.json",
+      "portid": "chokepoint6",
+      "path": "alerts[].five_dates"
+     },
+     "freshness": {
+      "file": "signal/freshness.json"
+     },
+     "status_path": "meta.status",
+     "render_no_data_unless": "OK",
+     "null_means": "no observation"
+    },
+    "formula_text": "robust z = 0.6745 (x - median) / MAD against a fixed 2019-2022 seasonal baseline",
+    "inputs": [],
+    "explanation": "Observed transit counts (IMF PortWatch), 7-day mean. Filled by the site from the signal snapshot; data recency is read from freshness.json. If meta.status is not OK the site shows NO DATA."
+   },
+   {
+    "n": 2,
+    "title": "Carrier response",
+    "provenance": "REAL",
+    "value": null,
+    "unit": "dated advisories",
+    "fill_from": {
+     "source": "signal",
+     "file": "signal/detection.json",
+     "portid": "chokepoint6",
+     "path": "alerts[].five_dates",
+     "secondary": {
+      "file": "evidence/events.json",
+      "filter": {
+       "title_or_summary_contains": [
+        "carrier",
+        "discharge",
+        "Khor Fakkan",
+        "Fujairah"
+       ]
+      }
+     },
+     "status_path": "meta.status",
+     "render_no_data_unless": "OK"
+    },
+    "formula_text": "five dates per alert {event, observation, availability, detection, decision}; detection against a fixed 2019-2022 seasonal baseline; carrier events are dated, sourced records",
+    "inputs": [],
+    "explanation": "Carrier-imposed discharge changes and surcharges, from the evidence register. Filled by the site."
+   },
+   {
+    "n": 3,
+    "title": "East-coast port pressure",
+    "provenance": "ASSUMED",
+    "value": 3.5,
+    "unit": "expected arrival week via Khor Fakkan",
+    "formula_text": "E[week_KF] = sum_w w * P(KF arrival = w)",
+    "inputs": [
+     {
+      "name": "KF arrival distribution",
+      "value": {
+       "3": 0.6,
+       "4": 0.3,
+       "5": 0.1
+      },
+      "provenance": "ASSUMED",
+      "source": "engine/atc/config.py (ASSUMED)"
+     },
+     {
+      "name": "Khor Fakkan port calls (context)",
+      "value": null,
+      "provenance": "REAL",
+      "source": "signal/ports_daily.json portid=port561 path=series[].ma7.portcalls"
+     }
+    ],
+    "explanation": "The model does not observe congestion; it assumes a Khor Fakkan + truck arrival distribution. Real port-call context can be shown beside it but does not feed the model."
+   },
+   {
+    "n": 4,
+    "title": "Importer option set",
+    "provenance": "ASSUMED",
+    "value": 1344,
+    "unit": "AED extra per change-of-destination request",
+    "formula_text": "KF cost (COD 1,800 + truck 2,800 + handling 1,200) - WAIT cost (storage 3,856 + drayage 600)",
+    "inputs": [
+     {
+      "name": "WAIT cost per container",
+      "value": 4456,
+      "provenance": "ASSUMED",
+      "source": "engine/atc/config.py (ASSUMED)"
+     },
+     {
+      "name": "KF cost per container",
+      "value": 5800,
+      "provenance": "ASSUMED",
+      "source": "engine/atc/config.py (ASSUMED)"
+     },
+     {
+      "name": "COD refusal probability q (scenario)",
+      "value": 0.3,
+      "provenance": "ASSUMED",
+      "source": "protocol/experiment_protocol_v2.yaml"
+     },
+     {
+      "name": "decidable containers (E1/E2)",
+      "value": [
+       "K1",
+       "K2",
+       "K3",
+       "K4",
+       "K5"
+      ],
+      "provenance": "ASSUMED",
+      "source": "engine/atc/config.py (ASSUMED)"
+     },
+     {
+      "name": "gate-forced: K6 (E4) WAIT, K7 (E3) KF haul",
+      "value": {
+       "K6": "WAIT",
+       "K7": "KF"
+      },
+      "provenance": "ASSUMED",
+      "source": "engine/atc/config.py (ASSUMED)"
+     }
+    ],
+    "explanation": "Only E1/E2 boxes are real decisions; a change-of-destination request can be refused, in which case the box stays on contracted routing and pays the wait cost."
+   },
+   {
+    "n": 5,
+    "title": "Inland capacity",
+    "provenance": "ASSUMED",
+    "value": 2,
+    "unit": "truck slots left for decisions",
+    "formula_text": "confirmed slots (3) - slots taken by carrier-imposed K7 (1)",
+    "inputs": [
+     {
+      "name": "confirmed truck slots (this importer)",
+      "value": 3,
+      "provenance": "ASSUMED",
+      "source": "engine/atc/config.py (ASSUMED)"
+     },
+     {
+      "name": "slots forced by E3 container K7",
+      "value": 1,
+      "provenance": "ASSUMED",
+      "source": "engine/atc/config.py (ASSUMED)"
+     },
+     {
+      "name": "value of one extra slot (in-sample objective change, exploratory)",
+      "value": 5376,
+      "provenance": "SIMULATED",
+      "source": "re-solve of P5r(0.3) with 4 slots, S=300 seed 7"
+     }
+    ],
+    "explanation": "The carrier-imposed box consumes a slot before any decision is made, leaving two for the five decidable boxes."
+   },
+   {
+    "n": 6,
+    "title": "Customs and bonded transit",
+    "provenance": "ASSUMED",
+    "value": 1200,
+    "unit": "AED handling/customs/docs per KF box",
+    "formula_text": "included in KF cost; no separate customs delay modelled",
+    "inputs": [
+     {
+      "name": "handling/customs/docs",
+      "value": 1200,
+      "provenance": "ASSUMED",
+      "source": "engine/atc/config.py (ASSUMED)"
+     }
+    ],
+    "explanation": "Bonded transit is represented as a cost inside the Khor Fakkan option; customs time is folded into the arrival distribution."
+   },
+   {
+    "n": 7,
+    "title": "Arrival uncertainty",
+    "provenance": "ASSUMED",
+    "value": 2.55,
+    "unit": "expected weeks gained by KF vs WAIT",
+    "formula_text": "E[week_WAIT] - E[week_KF]",
+    "inputs": [
+     {
+      "name": "WAIT arrival distribution (9 = beyond horizon)",
+      "value": {
+       "4": 0.15,
+       "5": 0.2,
+       "6": 0.3,
+       "7": 0.2,
+       "8": 0.1,
+       "9": 0.05
+      },
+      "provenance": "ASSUMED",
+      "source": "engine/atc/config.py (ASSUMED)"
+     },
+     {
+      "name": "KF arrival distribution",
+      "value": {
+       "3": 0.6,
+       "4": 0.3,
+       "5": 0.1
+      },
+      "provenance": "ASSUMED",
+      "source": "engine/atc/config.py (ASSUMED)"
+     },
+     {
+      "name": "air arrival distribution",
+      "value": {
+       "2": 0.85,
+       "3": 0.15
+      },
+      "provenance": "ASSUMED",
+      "source": "engine/atc/config.py (ASSUMED)"
+     },
+     {
+      "name": "K6 in-Gulf arrival distribution",
+      "value": {
+       "3": 0.8,
+       "4": 0.15,
+       "5": 0.05
+      },
+      "provenance": "ASSUMED",
+      "source": "engine/atc/config.py (ASSUMED)"
+     }
+    ],
+    "explanation": "Expected arrival week 6.05 on contracted routing vs 3.5 via Khor Fakkan."
+   },
+   {
+    "n": 8,
+    "title": "DC inventory",
+    "provenance": "SIMULATED",
+    "value": 0.5922,
+    "unit": "probability drill kits go short in at least one week (recommended plan, MC)",
+    "formula_text": "share of 10,000 scenarios with backlog > 0 in any week; plan-date first short week = first t with I_t = I_{t-1} + arrivals_t - demand_t < 0 (null = never short on plan dates)",
+    "inputs": [
+     {
+      "name": "on-hand cover (weeks)",
+      "value": {
+       "A_drill": 1.5,
+       "B_adhes": 2.5,
+       "C_LED": 1.5
+      },
+      "provenance": "DERIVED",
+      "source": "engine/atc/config.py (ASSUMED)"
+     },
+     {
+      "name": "first short week, recommended plan",
+      "value": {
+       "A_drill": null,
+       "B_adhes": 8,
+       "C_LED": 2
+      },
+      "provenance": "SIMULATED",
+      "source": "det trajectory"
+     },
+     {
+      "name": "first short week, P2 rule",
+      "value": {
+       "A_drill": null,
+       "B_adhes": 4,
+       "C_LED": null
+      },
+      "provenance": "SIMULATED",
+      "source": "det trajectory"
+     },
+     {
+      "name": "trajectory, recommended plan",
+      "value": {
+       "A_drill": [
+        100.0,
+        207.0,
+        607.0,
+        407.0,
+        207.0,
+        807.0,
+        607.0,
+        407.0
+       ],
+       "B_adhes": [
+        1500.0,
+        500.0,
+        2500.0,
+        1500.0,
+        500.0,
+        1500.0,
+        500.0,
+        -500.0
+       ],
+       "C_LED": [
+        200.0,
+        -200.0,
+        1000.0,
+        600.0,
+        200.0,
+        1400.0,
+        1000.0,
+        600.0
+       ]
+      },
+      "provenance": "SIMULATED",
+      "source": "det trajectory"
+     },
+     {
+      "name": "trajectory, P2 rule",
+      "value": {
+       "A_drill": [
+        100.0,
+        100.0,
+        1300.0,
+        1100.0,
+        900.0,
+        700.0,
+        500.0,
+        300.0
+       ],
+       "B_adhes": [
+        1500.0,
+        500.0,
+        500.0,
+        -500.0,
+        -1500.0,
+        1500.0,
+        500.0,
+        -500.0
+       ],
+       "C_LED": [
+        200.0,
+        100.0,
+        1300.0,
+        900.0,
+        500.0,
+        1700.0,
+        1300.0,
+        900.0
+       ]
+      },
+      "provenance": "SIMULATED",
+      "source": "det trajectory"
+     },
+     {
+      "name": "P(any drill shortage), recommended (MC)",
+      "value": 0.5922,
+      "provenance": "SIMULATED",
+      "source": "10,000 scenarios, q=0.3 independent"
+     },
+     {
+      "name": "P(any drill shortage), P2 (MC)",
+      "value": 0.5725,
+      "provenance": "SIMULATED",
+      "source": "10,000 scenarios, q=0.3 independent"
+     }
+    ],
+    "explanation": "Deterministic plan trajectory (null = never short in the plan); Monte Carlo shortage probabilities alongside."
+   },
+   {
+    "n": 9,
+    "title": "Customer fulfilment",
+    "provenance": "SIMULATED",
+    "value": 0.8248,
+    "unit": "overall fill rate (MC mean)",
+    "formula_text": "sum served / sum demand over 8 weeks, averaged over 10,000 scenarios",
+    "inputs": [
+     {
+      "name": "fill by SKU, recommended",
+      "value": {
+       "A_drill": 0.9086,
+       "B_adhes": 0.8225,
+       "C_LED": 0.7999
+      },
+      "provenance": "SIMULATED",
+      "source": "MC"
+     },
+     {
+      "name": "fill overall, P2",
+      "value": 0.786,
+      "provenance": "SIMULATED",
+      "source": "MC"
+     },
+     {
+      "name": "fill by SKU, P2",
+      "value": {
+       "A_drill": 0.9215,
+       "B_adhes": 0.7126,
+       "C_LED": 0.9119
+      },
+      "provenance": "SIMULATED",
+      "source": "MC"
+     }
+    ],
+    "explanation": "Backlog model: unmet demand carries forward and is charged a penalty each week."
+   },
+   {
+    "n": 10,
+    "title": "Recommended response and trade-offs",
+    "provenance": "SIMULATED",
+    "value": -2809,
+    "unit": "AED paired mean difference vs P2 (negative = cheaper)",
+    "formula_text": "mean_i [C_i(P5r) - C_i(P2)] +/- 1.96 sd/sqrt(N), same 10,000 scenarios",
+    "inputs": [
+     {
+      "name": "95% CI half-width",
+      "value": 416,
+      "provenance": "SIMULATED",
+      "source": "MC"
+     },
+     {
+      "name": "P(recommended cheaper than P2)",
+      "value": 0.7733,
+      "provenance": "SIMULATED",
+      "source": "MC"
+     },
+     {
+      "name": "mean cost, recommended",
+      "value": 85500,
+      "provenance": "SIMULATED",
+      "source": "MC"
+     },
+     {
+      "name": "mean cost, P2",
+      "value": 88310,
+      "provenance": "SIMULATED",
+      "source": "MC"
+     },
+     {
+      "name": "CVaR95, recommended",
+      "value": 226641,
+      "provenance": "SIMULATED",
+      "source": "MC"
+     },
+     {
+      "name": "CVaR95, P2",
+      "value": 202425,
+      "provenance": "SIMULATED",
+      "source": "MC"
+     },
+     {
+      "name": "recommended plan",
+      "value": {
+       "route": {
+        "K1": "WAIT",
+        "K2": "KF",
+        "K3": "WAIT",
+        "K4": "WAIT",
+        "K5": "KF",
+        "K6": "WAIT",
+        "K7": "KF"
+       },
+       "air": {
+        "A_drill": 307,
+        "C_LED": 0
+       }
+      },
+      "provenance": "SIMULATED",
+      "source": "P5r(0.3, independent), S=300 seed 7"
+     },
+     {
+      "name": "P2 plan",
+      "value": {
+       "route": {
+        "K1": "KF",
+        "K2": "WAIT",
+        "K3": "WAIT",
+        "K4": "WAIT",
+        "K5": "KF",
+        "K6": "WAIT",
+        "K7": "KF"
+       },
+       "air": {
+        "A_drill": 200,
+        "C_LED": 300
+       }
+      },
+      "provenance": "SIMULATED",
+      "source": "P2 rule"
+     }
+    ],
+    "explanation": "Paired comparison in a world where each change-of-destination request is refused with probability 0.3 (ASSUMED). See acceptance.json for whether this clears the pre-registered bar."
+   }
+  ]
+ }
+}

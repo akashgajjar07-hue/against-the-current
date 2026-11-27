@@ -1,0 +1,2931 @@
+{
+ "meta": {
+  "id": "acceptance",
+  "provenance": "SIMULATED",
+  "generated_at": "2026-11-27T12:44:26Z",
+  "generator": "engine/atc/export.py",
+  "source": "engine/atc (python -m atc.experiments.run_all); protocol/experiment_protocol_v2.yaml",
+  "notes": [
+   "Fictional importer Meridian Gulf Trading LLC (KEZAD, Abu Dhabi). All inputs ASSUMED; all outputs SIMULATED. Not evidence of achievable savings.",
+   "Criteria frozen in protocol before results; reported regardless of outcome."
+  ],
+  "protocol_sha256": "83adac84678b49cea1430c476235da21f4d99682398510637f318fe433bc504d"
+ },
+ "data": {
+  "criteria": {
+   "v1": "(i) beats P2 on paired mean, 95% CI excludes 0; (ii) CVaR95 <= 1.05 x P2; (iii) no SKU fill > 5 pts below P2; (iv) (i)&(ii) hold in >= 3 of 4 stresses",
+   "v2": "H = better-by-mean of P2 and P2+ per scenario set; (i) beats H, CI excludes 0 AND advantage >= 2% of H mean; (ii) CVaR95 <= 1.05 x H; (iii) every SKU fill >= 0.70 and overall fill >= H - 0.02; (iv) (i)&(ii) in >= 3 of S1-S4"
+  },
+  "stresses": {
+   "S1": "Khor Fakkan congestion",
+   "S2": "Longer closure",
+   "S3": "Demand CV 0.5",
+   "S4": "Correlated refusal q=0.3"
+  },
+  "base_set": "correlated delays, q=0, N=10000, seed 2026",
+  "secondary_notes": [
+   "secondary_refusal_base: base = independent refusal q=0.3; S1-S3 layered on it; S4 unchanged (pre-declared, exploratory)",
+   "secondary_v1_original_S4 (Case A only): published v1 with original S4 = independent refusal 30%"
+  ],
+  "cases": {
+   "A": {
+    "primary": {
+     "P5": {
+      "v1": {
+       "i": {
+        "passed": true,
+        "diff_mean": -15399,
+        "ci95_half": 220,
+        "ref_mean": 95055
+       },
+       "ii": {
+        "passed": true,
+        "cvar95": 157196,
+        "ref_cvar95": 153922,
+        "ratio": 1.0213
+       },
+       "iii": {
+        "passed": false,
+        "by_sku": {
+         "A_drill": {
+          "policy": 0.9272,
+          "P2": 0.9415,
+          "ok": true
+         },
+         "B_adhes": {
+          "policy": 0.6867,
+          "P2": 0.5148,
+          "ok": true
+         },
+         "C_LED": {
+          "policy": 0.7971,
+          "P2": 0.9194,
+          "ok": false
+         }
+        },
+        "threshold_pts": 0.05
+       },
+       "iv": {
+        "passed": false,
+        "holds": {
+         "S1": false,
+         "S2": false,
+         "S3": false,
+         "S4": true
+        },
+        "n_hold": 1,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "diff_mean": -11679,
+          "ci95_half": 267,
+          "cvar_ratio": 1.0504
+         },
+         "S2": {
+          "diff_mean": -15646,
+          "ci95_half": 305,
+          "cvar_ratio": 1.0953
+         },
+         "S3": {
+          "diff_mean": -11944,
+          "ci95_half": 295,
+          "cvar_ratio": 1.074
+         },
+         "S4": {
+          "diff_mean": -4226,
+          "ci95_half": 378,
+          "cvar_ratio": 0.9764
+         }
+        }
+       },
+       "passed": false
+      },
+      "v2": {
+       "reference_H": "P2+",
+       "i": {
+        "passed": true,
+        "diff_mean": -11362,
+        "ci95_half": 139,
+        "H_mean": 91017,
+        "rel_adv": 0.1248,
+        "materiality": 0.02
+       },
+       "ii": {
+        "passed": true,
+        "cvar95": 157196,
+        "H_cvar95": 167653,
+        "ratio": 0.9376
+       },
+       "iii": {
+        "passed": false,
+        "sku": {
+         "A_drill": {
+          "fill": 0.9272,
+          "ok": true
+         },
+         "B_adhes": {
+          "fill": 0.6867,
+          "ok": false
+         },
+         "C_LED": {
+          "fill": 0.7971,
+          "ok": true
+         }
+        },
+        "sku_floor": 0.7,
+        "overall_fill": 0.7405,
+        "H_overall_fill": 0.7498,
+        "overall_ok": true
+       },
+       "iv": {
+        "passed": true,
+        "holds": {
+         "S1": false,
+         "S2": true,
+         "S3": true,
+         "S4": true
+        },
+        "n_hold": 3,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "H": "P2",
+          "H_mean": 111410,
+          "diff_mean": -11679,
+          "ci95_half": 267,
+          "rel_adv": 0.1048,
+          "cvar_ratio": 1.0504,
+          "i": true,
+          "ii": false
+         },
+         "S2": {
+          "H": "P2+",
+          "H_mean": 110929,
+          "diff_mean": -13108,
+          "ci95_half": 144,
+          "rel_adv": 0.1182,
+          "cvar_ratio": 0.9719,
+          "i": true,
+          "ii": true
+         },
+         "S3": {
+          "H": "P2+",
+          "H_mean": 107545,
+          "diff_mean": -11009,
+          "ci95_half": 194,
+          "rel_adv": 0.1024,
+          "cvar_ratio": 0.9703,
+          "i": true,
+          "ii": true
+         },
+         "S4": {
+          "H": "P2",
+          "H_mean": 117508,
+          "diff_mean": -4226,
+          "ci95_half": 378,
+          "rel_adv": 0.036,
+          "cvar_ratio": 0.9764,
+          "i": true,
+          "ii": true
+         }
+        }
+       },
+       "passed": false
+      }
+     },
+     "P6": {
+      "v1": {
+       "i": {
+        "passed": true,
+        "diff_mean": -13866,
+        "ci95_half": 186,
+        "ref_mean": 95055
+       },
+       "ii": {
+        "passed": true,
+        "cvar95": 145315,
+        "ref_cvar95": 153922,
+        "ratio": 0.9441
+       },
+       "iii": {
+        "passed": false,
+        "by_sku": {
+         "A_drill": {
+          "policy": 0.9559,
+          "P2": 0.9415,
+          "ok": true
+         },
+         "B_adhes": {
+          "policy": 0.6867,
+          "P2": 0.5148,
+          "ok": true
+         },
+         "C_LED": {
+          "policy": 0.8539,
+          "P2": 0.9194,
+          "ok": false
+         }
+        },
+        "threshold_pts": 0.05
+       },
+       "iv": {
+        "passed": true,
+        "holds": {
+         "S1": true,
+         "S2": true,
+         "S3": true,
+         "S4": true
+        },
+        "n_hold": 4,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "diff_mean": -14583,
+          "ci95_half": 230,
+          "cvar_ratio": 0.9564
+         },
+         "S2": {
+          "diff_mean": -17310,
+          "ci95_half": 211,
+          "cvar_ratio": 1.0013
+         },
+         "S3": {
+          "diff_mean": -12406,
+          "ci95_half": 236,
+          "cvar_ratio": 0.987
+         },
+         "S4": {
+          "diff_mean": -6983,
+          "ci95_half": 385,
+          "cvar_ratio": 0.9052
+         }
+        }
+       },
+       "passed": false
+      },
+      "v2": {
+       "reference_H": "P2+",
+       "i": {
+        "passed": true,
+        "diff_mean": -9828,
+        "ci95_half": 191,
+        "H_mean": 91017,
+        "rel_adv": 0.108,
+        "materiality": 0.02
+       },
+       "ii": {
+        "passed": true,
+        "cvar95": 145315,
+        "H_cvar95": 167653,
+        "ratio": 0.8668
+       },
+       "iii": {
+        "passed": false,
+        "sku": {
+         "A_drill": {
+          "fill": 0.9559,
+          "ok": true
+         },
+         "B_adhes": {
+          "fill": 0.6867,
+          "ok": false
+         },
+         "C_LED": {
+          "fill": 0.8539,
+          "ok": true
+         }
+        },
+        "sku_floor": 0.7,
+        "overall_fill": 0.7587,
+        "H_overall_fill": 0.7498,
+        "overall_ok": true
+       },
+       "iv": {
+        "passed": true,
+        "holds": {
+         "S1": true,
+         "S2": true,
+         "S3": true,
+         "S4": true
+        },
+        "n_hold": 4,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "H": "P2",
+          "H_mean": 111410,
+          "diff_mean": -14583,
+          "ci95_half": 230,
+          "rel_adv": 0.1309,
+          "cvar_ratio": 0.9564,
+          "i": true,
+          "ii": true
+         },
+         "S2": {
+          "H": "P2+",
+          "H_mean": 110929,
+          "diff_mean": -14772,
+          "ci95_half": 167,
+          "rel_adv": 0.1332,
+          "cvar_ratio": 0.8885,
+          "i": true,
+          "ii": true
+         },
+         "S3": {
+          "H": "P2+",
+          "H_mean": 107545,
+          "diff_mean": -11471,
+          "ci95_half": 248,
+          "rel_adv": 0.1067,
+          "cvar_ratio": 0.8918,
+          "i": true,
+          "ii": true
+         },
+         "S4": {
+          "H": "P2",
+          "H_mean": 117508,
+          "diff_mean": -6983,
+          "ci95_half": 385,
+          "rel_adv": 0.0594,
+          "cvar_ratio": 0.9052,
+          "i": true,
+          "ii": true
+         }
+        }
+       },
+       "passed": false
+      }
+     },
+     "P5r(0.3,independent)": {
+      "v1": {
+       "i": {
+        "passed": true,
+        "diff_mean": -1400,
+        "ci95_half": 66,
+        "ref_mean": 95055
+       },
+       "ii": {
+        "passed": true,
+        "cvar95": 151723,
+        "ref_cvar95": 153922,
+        "ratio": 0.9857
+       },
+       "iii": {
+        "passed": false,
+        "by_sku": {
+         "A_drill": {
+          "policy": 0.9626,
+          "P2": 0.9415,
+          "ok": true
+         },
+         "B_adhes": {
+          "policy": 0.5148,
+          "P2": 0.5148,
+          "ok": true
+         },
+         "C_LED": {
+          "policy": 0.8495,
+          "P2": 0.9194,
+          "ok": false
+         }
+        },
+        "threshold_pts": 0.05
+       },
+       "iv": {
+        "passed": true,
+        "holds": {
+         "S1": true,
+         "S2": true,
+         "S3": true,
+         "S4": true
+        },
+        "n_hold": 4,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "diff_mean": -1876,
+          "ci95_half": 73,
+          "cvar_ratio": 0.9795
+         },
+         "S2": {
+          "diff_mean": -1400,
+          "ci95_half": 66,
+          "cvar_ratio": 0.9855
+         },
+         "S3": {
+          "diff_mean": -2220,
+          "ci95_half": 110,
+          "cvar_ratio": 0.9728
+         },
+         "S4": {
+          "diff_mean": -2524,
+          "ci95_half": 129,
+          "cvar_ratio": 0.9637
+         }
+        }
+       },
+       "passed": false
+      },
+      "v2": {
+       "reference_H": "P2+",
+       "i": {
+        "passed": false,
+        "diff_mean": 2638,
+        "ci95_half": 212,
+        "H_mean": 91017,
+        "rel_adv": -0.029,
+        "materiality": 0.02
+       },
+       "ii": {
+        "passed": true,
+        "cvar95": 151723,
+        "H_cvar95": 167653,
+        "ratio": 0.905
+       },
+       "iii": {
+        "passed": false,
+        "sku": {
+         "A_drill": {
+          "fill": 0.9626,
+          "ok": true
+         },
+         "B_adhes": {
+          "fill": 0.5148,
+          "ok": false
+         },
+         "C_LED": {
+          "fill": 0.8495,
+          "ok": true
+         }
+        },
+        "sku_floor": 0.7,
+        "overall_fill": 0.6514,
+        "H_overall_fill": 0.7498,
+        "overall_ok": false
+       },
+       "iv": {
+        "passed": false,
+        "holds": {
+         "S1": false,
+         "S2": false,
+         "S3": false,
+         "S4": true
+        },
+        "n_hold": 1,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "H": "P2",
+          "H_mean": 111410,
+          "diff_mean": -1876,
+          "ci95_half": 73,
+          "rel_adv": 0.0168,
+          "cvar_ratio": 0.9795,
+          "i": false,
+          "ii": true
+         },
+         "S2": {
+          "H": "P2+",
+          "H_mean": 110929,
+          "diff_mean": 1138,
+          "ci95_half": 253,
+          "rel_adv": -0.0103,
+          "cvar_ratio": 0.8745,
+          "i": false,
+          "ii": true
+         },
+         "S3": {
+          "H": "P2+",
+          "H_mean": 107545,
+          "diff_mean": -1285,
+          "ci95_half": 310,
+          "rel_adv": 0.0119,
+          "cvar_ratio": 0.8789,
+          "i": false,
+          "ii": true
+         },
+         "S4": {
+          "H": "P2",
+          "H_mean": 117508,
+          "diff_mean": -2524,
+          "ci95_half": 129,
+          "rel_adv": 0.0215,
+          "cvar_ratio": 0.9637,
+          "i": true,
+          "ii": true
+         }
+        }
+       },
+       "passed": false
+      }
+     },
+     "P6r(0.3,independent)": {
+      "v1": {
+       "i": {
+        "passed": false,
+        "diff_mean": 3694,
+        "ci95_half": 128,
+        "ref_mean": 95055
+       },
+       "ii": {
+        "passed": true,
+        "cvar95": 153414,
+        "ref_cvar95": 153922,
+        "ratio": 0.9967
+       },
+       "iii": {
+        "passed": false,
+        "by_sku": {
+         "A_drill": {
+          "policy": 0.9824,
+          "P2": 0.9415,
+          "ok": true
+         },
+         "B_adhes": {
+          "policy": 0.5148,
+          "P2": 0.5148,
+          "ok": true
+         },
+         "C_LED": {
+          "policy": 0.8064,
+          "P2": 0.9194,
+          "ok": false
+         }
+        },
+        "threshold_pts": 0.05
+       },
+       "iv": {
+        "passed": false,
+        "holds": {
+         "S1": false,
+         "S2": false,
+         "S3": false,
+         "S4": true
+        },
+        "n_hold": 1,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "diff_mean": 216,
+          "ci95_half": 173,
+          "cvar_ratio": 0.9383
+         },
+         "S2": {
+          "diff_mean": 3694,
+          "ci95_half": 128,
+          "cvar_ratio": 0.9897
+         },
+         "S3": {
+          "diff_mean": 771,
+          "ci95_half": 230,
+          "cvar_ratio": 0.9537
+         },
+         "S4": {
+          "diff_mean": -1562,
+          "ci95_half": 311,
+          "cvar_ratio": 0.8919
+         }
+        }
+       },
+       "passed": false
+      },
+      "v2": {
+       "reference_H": "P2+",
+       "i": {
+        "passed": false,
+        "diff_mean": 7732,
+        "ci95_half": 262,
+        "H_mean": 91017,
+        "rel_adv": -0.0849,
+        "materiality": 0.02
+       },
+       "ii": {
+        "passed": true,
+        "cvar95": 153414,
+        "H_cvar95": 167653,
+        "ratio": 0.9151
+       },
+       "iii": {
+        "passed": false,
+        "sku": {
+         "A_drill": {
+          "fill": 0.9824,
+          "ok": true
+         },
+         "B_adhes": {
+          "fill": 0.5148,
+          "ok": false
+         },
+         "C_LED": {
+          "fill": 0.8064,
+          "ok": true
+         }
+        },
+        "sku_floor": 0.7,
+        "overall_fill": 0.6431,
+        "H_overall_fill": 0.7498,
+        "overall_ok": false
+       },
+       "iv": {
+        "passed": false,
+        "holds": {
+         "S1": false,
+         "S2": false,
+         "S3": false,
+         "S4": false
+        },
+        "n_hold": 0,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "H": "P2",
+          "H_mean": 111410,
+          "diff_mean": 216,
+          "ci95_half": 173,
+          "rel_adv": -0.0019,
+          "cvar_ratio": 0.9383,
+          "i": false,
+          "ii": true
+         },
+         "S2": {
+          "H": "P2+",
+          "H_mean": 110929,
+          "diff_mean": 6232,
+          "ci95_half": 292,
+          "rel_adv": -0.0562,
+          "cvar_ratio": 0.8781,
+          "i": false,
+          "ii": true
+         },
+         "S3": {
+          "H": "P2+",
+          "H_mean": 107545,
+          "diff_mean": 1706,
+          "ci95_half": 406,
+          "rel_adv": -0.0159,
+          "cvar_ratio": 0.8616,
+          "i": false,
+          "ii": true
+         },
+         "S4": {
+          "H": "P2",
+          "H_mean": 117508,
+          "diff_mean": -1562,
+          "ci95_half": 311,
+          "rel_adv": 0.0133,
+          "cvar_ratio": 0.8919,
+          "i": false,
+          "ii": true
+         }
+        }
+       },
+       "passed": false
+      }
+     }
+    },
+    "secondary_refusal_base": {
+     "P5": {
+      "v1": {
+       "i": {
+        "passed": false,
+        "diff_mean": 5084,
+        "ci95_half": 605,
+        "ref_mean": 108951
+       },
+       "ii": {
+        "passed": false,
+        "cvar95": 317707,
+        "ref_cvar95": 267320,
+        "ratio": 1.1885
+       },
+       "iii": {
+        "passed": false,
+        "by_sku": {
+         "A_drill": {
+          "policy": 0.8458,
+          "P2": 0.8878,
+          "ok": true
+         },
+         "B_adhes": {
+          "policy": 0.6356,
+          "P2": 0.5148,
+          "ok": true
+         },
+         "C_LED": {
+          "policy": 0.7147,
+          "P2": 0.8617,
+          "ok": false
+         }
+        },
+        "threshold_pts": 0.05
+       },
+       "iv": {
+        "passed": false,
+        "holds": {
+         "S1": false,
+         "S2": false,
+         "S3": false,
+         "S4": true
+        },
+        "n_hold": 1,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "diff_mean": 5207,
+          "ci95_half": 546,
+          "cvar_ratio": 1.1648
+         },
+         "S2": {
+          "diff_mean": 15118,
+          "ci95_half": 872,
+          "cvar_ratio": 1.1577
+         },
+         "S3": {
+          "diff_mean": 6391,
+          "ci95_half": 616,
+          "cvar_ratio": 1.1639
+         },
+         "S4": {
+          "diff_mean": -4226,
+          "ci95_half": 378,
+          "cvar_ratio": 0.9764
+         }
+        }
+       },
+       "passed": false
+      },
+      "v2": {
+       "reference_H": "P2",
+       "i": {
+        "passed": false,
+        "diff_mean": 5084,
+        "ci95_half": 605,
+        "H_mean": 108951,
+        "rel_adv": -0.0467,
+        "materiality": 0.02
+       },
+       "ii": {
+        "passed": false,
+        "cvar95": 317707,
+        "H_cvar95": 267320,
+        "ratio": 1.1885
+       },
+       "iii": {
+        "passed": false,
+        "sku": {
+         "A_drill": {
+          "fill": 0.8458,
+          "ok": true
+         },
+         "B_adhes": {
+          "fill": 0.6356,
+          "ok": false
+         },
+         "C_LED": {
+          "fill": 0.7147,
+          "ok": true
+         }
+        },
+        "sku_floor": 0.7,
+        "overall_fill": 0.6779,
+        "H_overall_fill": 0.6452,
+        "overall_ok": true
+       },
+       "iv": {
+        "passed": false,
+        "holds": {
+         "S1": false,
+         "S2": false,
+         "S3": false,
+         "S4": true
+        },
+        "n_hold": 1,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "H": "P2",
+          "H_mean": 122818,
+          "diff_mean": 5207,
+          "ci95_half": 546,
+          "rel_adv": -0.0424,
+          "cvar_ratio": 1.1648,
+          "i": false,
+          "ii": false
+         },
+         "S2": {
+          "H": "P2",
+          "H_mean": 146537,
+          "diff_mean": 15118,
+          "ci95_half": 872,
+          "rel_adv": -0.1032,
+          "cvar_ratio": 1.1577,
+          "i": false,
+          "ii": false
+         },
+         "S3": {
+          "H": "P2",
+          "H_mean": 124032,
+          "diff_mean": 6391,
+          "ci95_half": 616,
+          "rel_adv": -0.0515,
+          "cvar_ratio": 1.1639,
+          "i": false,
+          "ii": false
+         },
+         "S4": {
+          "H": "P2",
+          "H_mean": 117508,
+          "diff_mean": -4226,
+          "ci95_half": 378,
+          "rel_adv": 0.036,
+          "cvar_ratio": 0.9764,
+          "i": true,
+          "ii": true
+         }
+        }
+       },
+       "passed": false
+      }
+     },
+     "P6": {
+      "v1": {
+       "i": {
+        "passed": false,
+        "diff_mean": 2281,
+        "ci95_half": 516,
+        "ref_mean": 108951
+       },
+       "ii": {
+        "passed": false,
+        "cvar95": 294705,
+        "ref_cvar95": 267320,
+        "ratio": 1.1024
+       },
+       "iii": {
+        "passed": false,
+        "by_sku": {
+         "A_drill": {
+          "policy": 0.8819,
+          "P2": 0.8878,
+          "ok": true
+         },
+         "B_adhes": {
+          "policy": 0.6356,
+          "P2": 0.5148,
+          "ok": true
+         },
+         "C_LED": {
+          "policy": 0.7703,
+          "P2": 0.8617,
+          "ok": false
+         }
+        },
+        "threshold_pts": 0.05
+       },
+       "iv": {
+        "passed": false,
+        "holds": {
+         "S1": false,
+         "S2": false,
+         "S3": false,
+         "S4": true
+        },
+        "n_hold": 1,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "diff_mean": -686,
+          "ci95_half": 475,
+          "cvar_ratio": 1.0775
+         },
+         "S2": {
+          "diff_mean": 7348,
+          "ci95_half": 764,
+          "cvar_ratio": 1.0769
+         },
+         "S3": {
+          "diff_mean": 2009,
+          "ci95_half": 527,
+          "cvar_ratio": 1.0826
+         },
+         "S4": {
+          "diff_mean": -6983,
+          "ci95_half": 385,
+          "cvar_ratio": 0.9052
+         }
+        }
+       },
+       "passed": false
+      },
+      "v2": {
+       "reference_H": "P2",
+       "i": {
+        "passed": false,
+        "diff_mean": 2281,
+        "ci95_half": 516,
+        "H_mean": 108951,
+        "rel_adv": -0.0209,
+        "materiality": 0.02
+       },
+       "ii": {
+        "passed": false,
+        "cvar95": 294705,
+        "H_cvar95": 267320,
+        "ratio": 1.1024
+       },
+       "iii": {
+        "passed": false,
+        "sku": {
+         "A_drill": {
+          "fill": 0.8819,
+          "ok": true
+         },
+         "B_adhes": {
+          "fill": 0.6356,
+          "ok": false
+         },
+         "C_LED": {
+          "fill": 0.7703,
+          "ok": true
+         }
+        },
+        "sku_floor": 0.7,
+        "overall_fill": 0.6967,
+        "H_overall_fill": 0.6452,
+        "overall_ok": true
+       },
+       "iv": {
+        "passed": false,
+        "holds": {
+         "S1": false,
+         "S2": false,
+         "S3": false,
+         "S4": true
+        },
+        "n_hold": 1,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "H": "P2",
+          "H_mean": 122818,
+          "diff_mean": -686,
+          "ci95_half": 475,
+          "rel_adv": 0.0056,
+          "cvar_ratio": 1.0775,
+          "i": false,
+          "ii": false
+         },
+         "S2": {
+          "H": "P2",
+          "H_mean": 146537,
+          "diff_mean": 7348,
+          "ci95_half": 764,
+          "rel_adv": -0.0501,
+          "cvar_ratio": 1.0769,
+          "i": false,
+          "ii": false
+         },
+         "S3": {
+          "H": "P2",
+          "H_mean": 124032,
+          "diff_mean": 2009,
+          "ci95_half": 527,
+          "rel_adv": -0.0162,
+          "cvar_ratio": 1.0826,
+          "i": false,
+          "ii": false
+         },
+         "S4": {
+          "H": "P2",
+          "H_mean": 117508,
+          "diff_mean": -6983,
+          "ci95_half": 385,
+          "rel_adv": 0.0594,
+          "cvar_ratio": 0.9052,
+          "i": true,
+          "ii": true
+         }
+        }
+       },
+       "passed": false
+      }
+     },
+     "P5r(0.3,independent)": {
+      "v1": {
+       "i": {
+        "passed": true,
+        "diff_mean": -1568,
+        "ci95_half": 123,
+        "ref_mean": 108951
+       },
+       "ii": {
+        "passed": true,
+        "cvar95": 259808,
+        "ref_cvar95": 267320,
+        "ratio": 0.9719
+       },
+       "iii": {
+        "passed": false,
+        "by_sku": {
+         "A_drill": {
+          "policy": 0.9176,
+          "P2": 0.8878,
+          "ok": true
+         },
+         "B_adhes": {
+          "policy": 0.5148,
+          "P2": 0.5148,
+          "ok": true
+         },
+         "C_LED": {
+          "policy": 0.7784,
+          "P2": 0.8617,
+          "ok": false
+         }
+        },
+        "threshold_pts": 0.05
+       },
+       "iv": {
+        "passed": true,
+        "holds": {
+         "S1": true,
+         "S2": true,
+         "S3": true,
+         "S4": true
+        },
+        "n_hold": 4,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "diff_mean": -2021,
+          "ci95_half": 118,
+          "cvar_ratio": 0.9729
+         },
+         "S2": {
+          "diff_mean": -1926,
+          "ci95_half": 158,
+          "cvar_ratio": 0.9711
+         },
+         "S3": {
+          "diff_mean": -2413,
+          "ci95_half": 157,
+          "cvar_ratio": 0.9681
+         },
+         "S4": {
+          "diff_mean": -2524,
+          "ci95_half": 129,
+          "cvar_ratio": 0.9637
+         }
+        }
+       },
+       "passed": false
+      },
+      "v2": {
+       "reference_H": "P2",
+       "i": {
+        "passed": false,
+        "diff_mean": -1568,
+        "ci95_half": 123,
+        "H_mean": 108951,
+        "rel_adv": 0.0144,
+        "materiality": 0.02
+       },
+       "ii": {
+        "passed": true,
+        "cvar95": 259808,
+        "H_cvar95": 267320,
+        "ratio": 0.9719
+       },
+       "iii": {
+        "passed": false,
+        "sku": {
+         "A_drill": {
+          "fill": 0.9176,
+          "ok": true
+         },
+         "B_adhes": {
+          "fill": 0.5148,
+          "ok": false
+         },
+         "C_LED": {
+          "fill": 0.7784,
+          "ok": true
+         }
+        },
+        "sku_floor": 0.7,
+        "overall_fill": 0.6278,
+        "H_overall_fill": 0.6452,
+        "overall_ok": true
+       },
+       "iv": {
+        "passed": false,
+        "holds": {
+         "S1": false,
+         "S2": false,
+         "S3": false,
+         "S4": true
+        },
+        "n_hold": 1,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "H": "P2",
+          "H_mean": 122818,
+          "diff_mean": -2021,
+          "ci95_half": 118,
+          "rel_adv": 0.0165,
+          "cvar_ratio": 0.9729,
+          "i": false,
+          "ii": true
+         },
+         "S2": {
+          "H": "P2",
+          "H_mean": 146537,
+          "diff_mean": -1926,
+          "ci95_half": 158,
+          "rel_adv": 0.0131,
+          "cvar_ratio": 0.9711,
+          "i": false,
+          "ii": true
+         },
+         "S3": {
+          "H": "P2",
+          "H_mean": 124032,
+          "diff_mean": -2413,
+          "ci95_half": 157,
+          "rel_adv": 0.0195,
+          "cvar_ratio": 0.9681,
+          "i": false,
+          "ii": true
+         },
+         "S4": {
+          "H": "P2",
+          "H_mean": 117508,
+          "diff_mean": -2524,
+          "ci95_half": 129,
+          "rel_adv": 0.0215,
+          "cvar_ratio": 0.9637,
+          "i": true,
+          "ii": true
+         }
+        }
+       },
+       "passed": false
+      }
+     },
+     "P6r(0.3,independent)": {
+      "v1": {
+       "i": {
+        "passed": false,
+        "diff_mean": 1386,
+        "ci95_half": 272,
+        "ref_mean": 108951
+       },
+       "ii": {
+        "passed": true,
+        "cvar95": 246823,
+        "ref_cvar95": 267320,
+        "ratio": 0.9233
+       },
+       "iii": {
+        "passed": false,
+        "by_sku": {
+         "A_drill": {
+          "policy": 0.9517,
+          "P2": 0.8878,
+          "ok": true
+         },
+         "B_adhes": {
+          "policy": 0.5148,
+          "P2": 0.5148,
+          "ok": true
+         },
+         "C_LED": {
+          "policy": 0.7291,
+          "P2": 0.8617,
+          "ok": false
+         }
+        },
+        "threshold_pts": 0.05
+       },
+       "iv": {
+        "passed": true,
+        "holds": {
+         "S1": true,
+         "S2": true,
+         "S3": true,
+         "S4": true
+        },
+        "n_hold": 4,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "diff_mean": -1639,
+          "ci95_half": 277,
+          "cvar_ratio": 0.9154
+         },
+         "S2": {
+          "diff_mean": -1512,
+          "ci95_half": 364,
+          "cvar_ratio": 0.9084
+         },
+         "S3": {
+          "diff_mean": -1688,
+          "ci95_half": 349,
+          "cvar_ratio": 0.9103
+         },
+         "S4": {
+          "diff_mean": -1562,
+          "ci95_half": 311,
+          "cvar_ratio": 0.8919
+         }
+        }
+       },
+       "passed": false
+      },
+      "v2": {
+       "reference_H": "P2",
+       "i": {
+        "passed": false,
+        "diff_mean": 1386,
+        "ci95_half": 272,
+        "H_mean": 108951,
+        "rel_adv": -0.0127,
+        "materiality": 0.02
+       },
+       "ii": {
+        "passed": true,
+        "cvar95": 246823,
+        "H_cvar95": 267320,
+        "ratio": 0.9233
+       },
+       "iii": {
+        "passed": false,
+        "sku": {
+         "A_drill": {
+          "fill": 0.9517,
+          "ok": true
+         },
+         "B_adhes": {
+          "fill": 0.5148,
+          "ok": false
+         },
+         "C_LED": {
+          "fill": 0.7291,
+          "ok": true
+         }
+        },
+        "sku_floor": 0.7,
+        "overall_fill": 0.6197,
+        "H_overall_fill": 0.6452,
+        "overall_ok": false
+       },
+       "iv": {
+        "passed": false,
+        "holds": {
+         "S1": false,
+         "S2": false,
+         "S3": false,
+         "S4": false
+        },
+        "n_hold": 0,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "H": "P2",
+          "H_mean": 122818,
+          "diff_mean": -1639,
+          "ci95_half": 277,
+          "rel_adv": 0.0133,
+          "cvar_ratio": 0.9154,
+          "i": false,
+          "ii": true
+         },
+         "S2": {
+          "H": "P2",
+          "H_mean": 146537,
+          "diff_mean": -1512,
+          "ci95_half": 364,
+          "rel_adv": 0.0103,
+          "cvar_ratio": 0.9084,
+          "i": false,
+          "ii": true
+         },
+         "S3": {
+          "H": "P2",
+          "H_mean": 124032,
+          "diff_mean": -1688,
+          "ci95_half": 349,
+          "rel_adv": 0.0136,
+          "cvar_ratio": 0.9103,
+          "i": false,
+          "ii": true
+         },
+         "S4": {
+          "H": "P2",
+          "H_mean": 117508,
+          "diff_mean": -1562,
+          "ci95_half": 311,
+          "rel_adv": 0.0133,
+          "cvar_ratio": 0.8919,
+          "i": false,
+          "ii": true
+         }
+        }
+       },
+       "passed": false
+      }
+     }
+    },
+    "secondary_v1_original_S4": {
+     "P5_published_cont": {
+      "i": {
+       "passed": true,
+       "diff_mean": -15401,
+       "ci95_half": 220,
+       "ref_mean": 95055
+      },
+      "ii": {
+       "passed": true,
+       "cvar95": 157294,
+       "ref_cvar95": 153922,
+       "ratio": 1.0219
+      },
+      "iii": {
+       "passed": false,
+       "by_sku": {
+        "A_drill": {
+         "policy": 0.9269,
+         "P2": 0.9415,
+         "ok": true
+        },
+        "B_adhes": {
+         "policy": 0.6867,
+         "P2": 0.5148,
+         "ok": true
+        },
+        "C_LED": {
+         "policy": 0.797,
+         "P2": 0.9194,
+         "ok": false
+        }
+       },
+       "threshold_pts": 0.05
+      },
+      "iv": {
+       "passed": false,
+       "holds": {
+        "S1": false,
+        "S2": false,
+        "S3": false,
+        "S4": false
+       },
+       "n_hold": 0,
+       "required": 3,
+       "detail": {
+        "S1": {
+         "diff_mean": -11648,
+         "ci95_half": 267,
+         "cvar_ratio": 1.0511
+        },
+        "S2": {
+         "diff_mean": -15625,
+         "ci95_half": 305,
+         "cvar_ratio": 1.0961
+        },
+        "S3": {
+         "diff_mean": -11928,
+         "ci95_half": 296,
+         "cvar_ratio": 1.0747
+        },
+        "S4": {
+         "diff_mean": 5114,
+         "ci95_half": 606,
+         "cvar_ratio": 1.1892
+        }
+       }
+      },
+      "passed": false
+     },
+     "P6_published_cont": {
+      "i": {
+       "passed": true,
+       "diff_mean": -13859,
+       "ci95_half": 186,
+       "ref_mean": 95055
+      },
+      "ii": {
+       "passed": true,
+       "cvar95": 145293,
+       "ref_cvar95": 153922,
+       "ratio": 0.9439
+      },
+      "iii": {
+       "passed": false,
+       "by_sku": {
+        "A_drill": {
+         "policy": 0.9561,
+         "P2": 0.9415,
+         "ok": true
+        },
+        "B_adhes": {
+         "policy": 0.6867,
+         "P2": 0.5148,
+         "ok": true
+        },
+        "C_LED": {
+         "policy": 0.8536,
+         "P2": 0.9194,
+         "ok": false
+        }
+       },
+       "threshold_pts": 0.05
+      },
+      "iv": {
+       "passed": true,
+       "holds": {
+        "S1": true,
+        "S2": true,
+        "S3": true,
+        "S4": false
+       },
+       "n_hold": 3,
+       "required": 3,
+       "detail": {
+        "S1": {
+         "diff_mean": -14585,
+         "ci95_half": 230,
+         "cvar_ratio": 0.9562
+        },
+        "S2": {
+         "diff_mean": -17307,
+         "ci95_half": 211,
+         "cvar_ratio": 1.0011
+        },
+        "S3": {
+         "diff_mean": -12408,
+         "ci95_half": 236,
+         "cvar_ratio": 0.9867
+        },
+        "S4": {
+         "diff_mean": 2275,
+         "ci95_half": 516,
+         "cvar_ratio": 1.1021
+        }
+       }
+      },
+      "passed": false
+     },
+     "P5": {
+      "i": {
+       "passed": true,
+       "diff_mean": -15399,
+       "ci95_half": 220,
+       "ref_mean": 95055
+      },
+      "ii": {
+       "passed": true,
+       "cvar95": 157196,
+       "ref_cvar95": 153922,
+       "ratio": 1.0213
+      },
+      "iii": {
+       "passed": false,
+       "by_sku": {
+        "A_drill": {
+         "policy": 0.9272,
+         "P2": 0.9415,
+         "ok": true
+        },
+        "B_adhes": {
+         "policy": 0.6867,
+         "P2": 0.5148,
+         "ok": true
+        },
+        "C_LED": {
+         "policy": 0.7971,
+         "P2": 0.9194,
+         "ok": false
+        }
+       },
+       "threshold_pts": 0.05
+      },
+      "iv": {
+       "passed": false,
+       "holds": {
+        "S1": false,
+        "S2": false,
+        "S3": false,
+        "S4": false
+       },
+       "n_hold": 0,
+       "required": 3,
+       "detail": {
+        "S1": {
+         "diff_mean": -11679,
+         "ci95_half": 267,
+         "cvar_ratio": 1.0504
+        },
+        "S2": {
+         "diff_mean": -15646,
+         "ci95_half": 305,
+         "cvar_ratio": 1.0953
+        },
+        "S3": {
+         "diff_mean": -11944,
+         "ci95_half": 295,
+         "cvar_ratio": 1.074
+        },
+        "S4": {
+         "diff_mean": 5084,
+         "ci95_half": 605,
+         "cvar_ratio": 1.1885
+        }
+       }
+      },
+      "passed": false
+     },
+     "P6": {
+      "i": {
+       "passed": true,
+       "diff_mean": -13866,
+       "ci95_half": 186,
+       "ref_mean": 95055
+      },
+      "ii": {
+       "passed": true,
+       "cvar95": 145315,
+       "ref_cvar95": 153922,
+       "ratio": 0.9441
+      },
+      "iii": {
+       "passed": false,
+       "by_sku": {
+        "A_drill": {
+         "policy": 0.9559,
+         "P2": 0.9415,
+         "ok": true
+        },
+        "B_adhes": {
+         "policy": 0.6867,
+         "P2": 0.5148,
+         "ok": true
+        },
+        "C_LED": {
+         "policy": 0.8539,
+         "P2": 0.9194,
+         "ok": false
+        }
+       },
+       "threshold_pts": 0.05
+      },
+      "iv": {
+       "passed": true,
+       "holds": {
+        "S1": true,
+        "S2": true,
+        "S3": true,
+        "S4": false
+       },
+       "n_hold": 3,
+       "required": 3,
+       "detail": {
+        "S1": {
+         "diff_mean": -14583,
+         "ci95_half": 230,
+         "cvar_ratio": 0.9564
+        },
+        "S2": {
+         "diff_mean": -17310,
+         "ci95_half": 211,
+         "cvar_ratio": 1.0013
+        },
+        "S3": {
+         "diff_mean": -12406,
+         "ci95_half": 236,
+         "cvar_ratio": 0.987
+        },
+        "S4": {
+         "diff_mean": 2281,
+         "ci95_half": 516,
+         "cvar_ratio": 1.1024
+        }
+       }
+      },
+      "passed": false
+     }
+    }
+   },
+   "B": {
+    "primary": {
+     "P5": {
+      "v1": {
+       "i": {
+        "passed": true,
+        "diff_mean": -10470,
+        "ci95_half": 246,
+        "ref_mean": 81994
+       },
+       "ii": {
+        "passed": false,
+        "cvar95": 161299,
+        "ref_cvar95": 139241,
+        "ratio": 1.1584
+       },
+       "iii": {
+        "passed": false,
+        "by_sku": {
+         "A_drill": {
+          "policy": 0.9154,
+          "P2": 0.9518,
+          "ok": true
+         },
+         "B_adhes": {
+          "policy": 0.8699,
+          "P2": 0.7126,
+          "ok": true
+         },
+         "C_LED": {
+          "policy": 0.8476,
+          "P2": 0.9454,
+          "ok": false
+         }
+        },
+        "threshold_pts": 0.05
+       },
+       "iv": {
+        "passed": false,
+        "holds": {
+         "S1": false,
+         "S2": false,
+         "S3": false,
+         "S4": true
+        },
+        "n_hold": 1,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "diff_mean": -8889,
+          "ci95_half": 292,
+          "cvar_ratio": 1.1346
+         },
+         "S2": {
+          "diff_mean": -4598,
+          "ci95_half": 396,
+          "cvar_ratio": 1.2424
+         },
+         "S3": {
+          "diff_mean": -7674,
+          "ci95_half": 374,
+          "cvar_ratio": 1.2046
+         },
+         "S4": {
+          "diff_mean": -7723,
+          "ci95_half": 258,
+          "cvar_ratio": 0.9788
+         }
+        }
+       },
+       "passed": false
+      },
+      "v2": {
+       "reference_H": "P2+",
+       "i": {
+        "passed": true,
+        "diff_mean": -5782,
+        "ci95_half": 156,
+        "H_mean": 77305,
+        "rel_adv": 0.0748,
+        "materiality": 0.02
+       },
+       "ii": {
+        "passed": true,
+        "cvar95": 161299,
+        "H_cvar95": 182306,
+        "ratio": 0.8848
+       },
+       "iii": {
+        "passed": true,
+        "sku": {
+         "A_drill": {
+          "fill": 0.9154,
+          "ok": true
+         },
+         "B_adhes": {
+          "fill": 0.8699,
+          "ok": true
+         },
+         "C_LED": {
+          "fill": 0.8476,
+          "ok": true
+         }
+        },
+        "sku_floor": 0.7,
+        "overall_fill": 0.8673,
+        "H_overall_fill": 0.8771,
+        "overall_ok": true
+       },
+       "iv": {
+        "passed": false,
+        "holds": {
+         "S1": false,
+         "S2": false,
+         "S3": false,
+         "S4": true
+        },
+        "n_hold": 1,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "H": "P2",
+          "H_mean": 94219,
+          "diff_mean": -8889,
+          "ci95_half": 292,
+          "rel_adv": 0.0943,
+          "cvar_ratio": 1.1346,
+          "i": true,
+          "ii": false
+         },
+         "S2": {
+          "H": "P2",
+          "H_mean": 99262,
+          "diff_mean": -4598,
+          "ci95_half": 396,
+          "rel_adv": 0.0463,
+          "cvar_ratio": 1.2424,
+          "i": true,
+          "ii": false
+         },
+         "S3": {
+          "H": "P2",
+          "H_mean": 92003,
+          "diff_mean": -7674,
+          "ci95_half": 374,
+          "rel_adv": 0.0834,
+          "cvar_ratio": 1.2046,
+          "i": true,
+          "ii": false
+         },
+         "S4": {
+          "H": "P2+",
+          "H_mean": 93766,
+          "diff_mean": -7658,
+          "ci95_half": 169,
+          "rel_adv": 0.0817,
+          "cvar_ratio": 0.9105,
+          "i": true,
+          "ii": true
+         }
+        }
+       },
+       "passed": false
+      }
+     },
+     "P6": {
+      "v1": {
+       "i": {
+        "passed": true,
+        "diff_mean": -7033,
+        "ci95_half": 88,
+        "ref_mean": 81994
+       },
+       "ii": {
+        "passed": true,
+        "cvar95": 127772,
+        "ref_cvar95": 139241,
+        "ratio": 0.9176
+       },
+       "iii": {
+        "passed": false,
+        "by_sku": {
+         "A_drill": {
+          "policy": 0.964,
+          "P2": 0.9518,
+          "ok": true
+         },
+         "B_adhes": {
+          "policy": 0.7126,
+          "P2": 0.7126,
+          "ok": true
+         },
+         "C_LED": {
+          "policy": 0.893,
+          "P2": 0.9454,
+          "ok": false
+         }
+        },
+        "threshold_pts": 0.05
+       },
+       "iv": {
+        "passed": true,
+        "holds": {
+         "S1": true,
+         "S2": true,
+         "S3": true,
+         "S4": true
+        },
+        "n_hold": 4,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "diff_mean": -7983,
+          "ci95_half": 155,
+          "cvar_ratio": 0.9533
+         },
+         "S2": {
+          "diff_mean": -9184,
+          "ci95_half": 106,
+          "cvar_ratio": 0.9255
+         },
+         "S3": {
+          "diff_mean": -7520,
+          "ci95_half": 125,
+          "cvar_ratio": 0.9497
+         },
+         "S4": {
+          "diff_mean": -6048,
+          "ci95_half": 314,
+          "cvar_ratio": 0.8882
+         }
+        }
+       },
+       "passed": false
+      },
+      "v2": {
+       "reference_H": "P2+",
+       "i": {
+        "passed": true,
+        "diff_mean": -2345,
+        "ci95_half": 370,
+        "H_mean": 77305,
+        "rel_adv": 0.0303,
+        "materiality": 0.02
+       },
+       "ii": {
+        "passed": true,
+        "cvar95": 127772,
+        "H_cvar95": 182306,
+        "ratio": 0.7009
+       },
+       "iii": {
+        "passed": false,
+        "sku": {
+         "A_drill": {
+          "fill": 0.964,
+          "ok": true
+         },
+         "B_adhes": {
+          "fill": 0.7126,
+          "ok": true
+         },
+         "C_LED": {
+          "fill": 0.893,
+          "ok": true
+         }
+        },
+        "sku_floor": 0.7,
+        "overall_fill": 0.7867,
+        "H_overall_fill": 0.8771,
+        "overall_ok": false
+       },
+       "iv": {
+        "passed": true,
+        "holds": {
+         "S1": true,
+         "S2": true,
+         "S3": true,
+         "S4": true
+        },
+        "n_hold": 4,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "H": "P2",
+          "H_mean": 94219,
+          "diff_mean": -7983,
+          "ci95_half": 155,
+          "rel_adv": 0.0847,
+          "cvar_ratio": 0.9533,
+          "i": true,
+          "ii": true
+         },
+         "S2": {
+          "H": "P2",
+          "H_mean": 99262,
+          "diff_mean": -9184,
+          "ci95_half": 106,
+          "rel_adv": 0.0925,
+          "cvar_ratio": 0.9255,
+          "i": true,
+          "ii": true
+         },
+         "S3": {
+          "H": "P2",
+          "H_mean": 92003,
+          "diff_mean": -7520,
+          "ci95_half": 125,
+          "rel_adv": 0.0817,
+          "cvar_ratio": 0.9497,
+          "i": true,
+          "ii": true
+         },
+         "S4": {
+          "H": "P2+",
+          "H_mean": 93766,
+          "diff_mean": -5984,
+          "ci95_half": 460,
+          "rel_adv": 0.0638,
+          "cvar_ratio": 0.8263,
+          "i": true,
+          "ii": true
+         }
+        }
+       },
+       "passed": false
+      }
+     },
+     "P5r(0.3,independent)": {
+      "v1": {
+       "i": {
+        "passed": true,
+        "diff_mean": -9577,
+        "ci95_half": 196,
+        "ref_mean": 81994
+       },
+       "ii": {
+        "passed": false,
+        "cvar95": 149669,
+        "ref_cvar95": 139241,
+        "ratio": 1.0749
+       },
+       "iii": {
+        "passed": false,
+        "by_sku": {
+         "A_drill": {
+          "policy": 0.9445,
+          "P2": 0.9518,
+          "ok": true
+         },
+         "B_adhes": {
+          "policy": 0.8699,
+          "P2": 0.7126,
+          "ok": true
+         },
+         "C_LED": {
+          "policy": 0.8476,
+          "P2": 0.9454,
+          "ok": false
+         }
+        },
+        "threshold_pts": 0.05
+       },
+       "iv": {
+        "passed": false,
+        "holds": {
+         "S1": true,
+         "S2": false,
+         "S3": false,
+         "S4": true
+        },
+        "n_hold": 2,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "diff_mean": -10828,
+          "ci95_half": 237,
+          "cvar_ratio": 1.0397
+         },
+         "S2": {
+          "diff_mean": -7668,
+          "ci95_half": 306,
+          "cvar_ratio": 1.1479
+         },
+         "S3": {
+          "diff_mean": -8041,
+          "ci95_half": 302,
+          "cvar_ratio": 1.1134
+         },
+         "S4": {
+          "diff_mean": -8667,
+          "ci95_half": 241,
+          "cvar_ratio": 0.9123
+         }
+        }
+       },
+       "passed": false
+      },
+      "v2": {
+       "reference_H": "P2+",
+       "i": {
+        "passed": true,
+        "diff_mean": -4889,
+        "ci95_half": 248,
+        "H_mean": 77305,
+        "rel_adv": 0.0632,
+        "materiality": 0.02
+       },
+       "ii": {
+        "passed": true,
+        "cvar95": 149669,
+        "H_cvar95": 182306,
+        "ratio": 0.821
+       },
+       "iii": {
+        "passed": true,
+        "sku": {
+         "A_drill": {
+          "fill": 0.9445,
+          "ok": true
+         },
+         "B_adhes": {
+          "fill": 0.8699,
+          "ok": true
+         },
+         "C_LED": {
+          "fill": 0.8476,
+          "ok": true
+         }
+        },
+        "sku_floor": 0.7,
+        "overall_fill": 0.871,
+        "H_overall_fill": 0.8771,
+        "overall_ok": true
+       },
+       "iv": {
+        "passed": false,
+        "holds": {
+         "S1": true,
+         "S2": false,
+         "S3": false,
+         "S4": true
+        },
+        "n_hold": 2,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "H": "P2",
+          "H_mean": 94219,
+          "diff_mean": -10828,
+          "ci95_half": 237,
+          "rel_adv": 0.1149,
+          "cvar_ratio": 1.0397,
+          "i": true,
+          "ii": true
+         },
+         "S2": {
+          "H": "P2",
+          "H_mean": 99262,
+          "diff_mean": -7668,
+          "ci95_half": 306,
+          "rel_adv": 0.0772,
+          "cvar_ratio": 1.1479,
+          "i": true,
+          "ii": false
+         },
+         "S3": {
+          "H": "P2",
+          "H_mean": 92003,
+          "diff_mean": -8041,
+          "ci95_half": 302,
+          "rel_adv": 0.0874,
+          "cvar_ratio": 1.1134,
+          "i": true,
+          "ii": false
+         },
+         "S4": {
+          "H": "P2+",
+          "H_mean": 93766,
+          "diff_mean": -8602,
+          "ci95_half": 286,
+          "rel_adv": 0.0917,
+          "cvar_ratio": 0.8487,
+          "i": true,
+          "ii": true
+         }
+        }
+       },
+       "passed": false
+      }
+     },
+     "P6r(0.3,independent)": {
+      "v1": {
+       "i": {
+        "passed": false,
+        "diff_mean": 872,
+        "ci95_half": 138,
+        "ref_mean": 81994
+       },
+       "ii": {
+        "passed": false,
+        "cvar95": 146639,
+        "ref_cvar95": 139241,
+        "ratio": 1.0531
+       },
+       "iii": {
+        "passed": true,
+        "by_sku": {
+         "A_drill": {
+          "policy": 0.9657,
+          "P2": 0.9518,
+          "ok": true
+         },
+         "B_adhes": {
+          "policy": 0.7126,
+          "P2": 0.7126,
+          "ok": true
+         },
+         "C_LED": {
+          "policy": 0.8955,
+          "P2": 0.9454,
+          "ok": true
+         }
+        },
+        "threshold_pts": 0.05
+       },
+       "iv": {
+        "passed": false,
+        "holds": {
+         "S1": true,
+         "S2": false,
+         "S3": false,
+         "S4": true
+        },
+        "n_hold": 2,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "diff_mean": -3203,
+          "ci95_half": 190,
+          "cvar_ratio": 0.9695
+         },
+         "S2": {
+          "diff_mean": 2199,
+          "ci95_half": 203,
+          "cvar_ratio": 1.0817
+         },
+         "S3": {
+          "diff_mean": -36,
+          "ci95_half": 237,
+          "cvar_ratio": 1.0473
+         },
+         "S4": {
+          "diff_mean": -5533,
+          "ci95_half": 374,
+          "cvar_ratio": 0.794
+         }
+        }
+       },
+       "passed": false
+      },
+      "v2": {
+       "reference_H": "P2+",
+       "i": {
+        "passed": false,
+        "diff_mean": 5560,
+        "ci95_half": 332,
+        "H_mean": 77305,
+        "rel_adv": -0.0719,
+        "materiality": 0.02
+       },
+       "ii": {
+        "passed": true,
+        "cvar95": 146639,
+        "H_cvar95": 182306,
+        "ratio": 0.8044
+       },
+       "iii": {
+        "passed": false,
+        "sku": {
+         "A_drill": {
+          "fill": 0.9657,
+          "ok": true
+         },
+         "B_adhes": {
+          "fill": 0.7126,
+          "ok": true
+         },
+         "C_LED": {
+          "fill": 0.8955,
+          "ok": true
+         }
+        },
+        "sku_floor": 0.7,
+        "overall_fill": 0.7876,
+        "H_overall_fill": 0.8771,
+        "overall_ok": false
+       },
+       "iv": {
+        "passed": false,
+        "holds": {
+         "S1": true,
+         "S2": false,
+         "S3": false,
+         "S4": true
+        },
+        "n_hold": 2,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "H": "P2",
+          "H_mean": 94219,
+          "diff_mean": -3203,
+          "ci95_half": 190,
+          "rel_adv": 0.034,
+          "cvar_ratio": 0.9695,
+          "i": true,
+          "ii": true
+         },
+         "S2": {
+          "H": "P2",
+          "H_mean": 99262,
+          "diff_mean": 2199,
+          "ci95_half": 203,
+          "rel_adv": -0.0222,
+          "cvar_ratio": 1.0817,
+          "i": false,
+          "ii": false
+         },
+         "S3": {
+          "H": "P2",
+          "H_mean": 92003,
+          "diff_mean": -36,
+          "ci95_half": 237,
+          "rel_adv": 0.0004,
+          "cvar_ratio": 1.0473,
+          "i": false,
+          "ii": true
+         },
+         "S4": {
+          "H": "P2+",
+          "H_mean": 93766,
+          "diff_mean": -5468,
+          "ci95_half": 519,
+          "rel_adv": 0.0583,
+          "cvar_ratio": 0.7386,
+          "i": true,
+          "ii": true
+         }
+        }
+       },
+       "passed": false
+      }
+     }
+    },
+    "secondary_refusal_base": {
+     "P5": {
+      "v1": {
+       "i": {
+        "passed": true,
+        "diff_mean": -1873,
+        "ci95_half": 482,
+        "ref_mean": 88310
+       },
+       "ii": {
+        "passed": false,
+        "cvar95": 243692,
+        "ref_cvar95": 202425,
+        "ratio": 1.2039
+       },
+       "iii": {
+        "passed": false,
+        "by_sku": {
+         "A_drill": {
+          "policy": 0.8727,
+          "P2": 0.9215,
+          "ok": true
+         },
+         "B_adhes": {
+          "policy": 0.8233,
+          "P2": 0.7126,
+          "ok": true
+         },
+         "C_LED": {
+          "policy": 0.7999,
+          "P2": 0.9119,
+          "ok": false
+         }
+        },
+        "threshold_pts": 0.05
+       },
+       "iv": {
+        "passed": false,
+        "holds": {
+         "S1": false,
+         "S2": false,
+         "S3": false,
+         "S4": true
+        },
+        "n_hold": 1,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "diff_mean": -779,
+          "ci95_half": 482,
+          "cvar_ratio": 1.1832
+         },
+         "S2": {
+          "diff_mean": 8978,
+          "ci95_half": 763,
+          "cvar_ratio": 1.17
+         },
+         "S3": {
+          "diff_mean": -272,
+          "ci95_half": 552,
+          "cvar_ratio": 1.1802
+         },
+         "S4": {
+          "diff_mean": -7723,
+          "ci95_half": 258,
+          "cvar_ratio": 0.9788
+         }
+        }
+       },
+       "passed": false
+      },
+      "v2": {
+       "reference_H": "P2",
+       "i": {
+        "passed": true,
+        "diff_mean": -1873,
+        "ci95_half": 482,
+        "H_mean": 88310,
+        "rel_adv": 0.0212,
+        "materiality": 0.02
+       },
+       "ii": {
+        "passed": false,
+        "cvar95": 243692,
+        "H_cvar95": 202425,
+        "ratio": 1.2039
+       },
+       "iii": {
+        "passed": true,
+        "sku": {
+         "A_drill": {
+          "fill": 0.8727,
+          "ok": true
+         },
+         "B_adhes": {
+          "fill": 0.8233,
+          "ok": true
+         },
+         "C_LED": {
+          "fill": 0.7999,
+          "ok": true
+         }
+        },
+        "sku_floor": 0.7,
+        "overall_fill": 0.8207,
+        "H_overall_fill": 0.786,
+        "overall_ok": true
+       },
+       "iv": {
+        "passed": false,
+        "holds": {
+         "S1": false,
+         "S2": false,
+         "S3": false,
+         "S4": true
+        },
+        "n_hold": 1,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "H": "P2",
+          "H_mean": 99567,
+          "diff_mean": -779,
+          "ci95_half": 482,
+          "rel_adv": 0.0078,
+          "cvar_ratio": 1.1832,
+          "i": false,
+          "ii": false
+         },
+         "S2": {
+          "H": "P2",
+          "H_mean": 116298,
+          "diff_mean": 8978,
+          "ci95_half": 763,
+          "rel_adv": -0.0772,
+          "cvar_ratio": 1.17,
+          "i": false,
+          "ii": false
+         },
+         "S3": {
+          "H": "P2",
+          "H_mean": 99614,
+          "diff_mean": -272,
+          "ci95_half": 552,
+          "rel_adv": 0.0027,
+          "cvar_ratio": 1.1802,
+          "i": false,
+          "ii": false
+         },
+         "S4": {
+          "H": "P2+",
+          "H_mean": 93766,
+          "diff_mean": -7658,
+          "ci95_half": 169,
+          "rel_adv": 0.0817,
+          "cvar_ratio": 0.9105,
+          "i": true,
+          "ii": true
+         }
+        }
+       },
+       "passed": false
+      }
+     },
+     "P6": {
+      "v1": {
+       "i": {
+        "passed": false,
+        "diff_mean": 98,
+        "ci95_half": 426,
+        "ref_mean": 88310
+       },
+       "ii": {
+        "passed": false,
+        "cvar95": 223663,
+        "ref_cvar95": 202425,
+        "ratio": 1.1049
+       },
+       "iii": {
+        "passed": false,
+        "by_sku": {
+         "A_drill": {
+          "policy": 0.9123,
+          "P2": 0.9215,
+          "ok": true
+         },
+         "B_adhes": {
+          "policy": 0.7126,
+          "P2": 0.7126,
+          "ok": true
+         },
+         "C_LED": {
+          "policy": 0.833,
+          "P2": 0.9119,
+          "ok": false
+         }
+        },
+        "threshold_pts": 0.05
+       },
+       "iv": {
+        "passed": false,
+        "holds": {
+         "S1": false,
+         "S2": false,
+         "S3": false,
+         "S4": true
+        },
+        "n_hold": 1,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "diff_mean": -865,
+          "ci95_half": 421,
+          "cvar_ratio": 1.0775
+         },
+         "S2": {
+          "diff_mean": 4866,
+          "ci95_half": 684,
+          "cvar_ratio": 1.067
+         },
+         "S3": {
+          "diff_mean": -479,
+          "ci95_half": 458,
+          "cvar_ratio": 1.0826
+         },
+         "S4": {
+          "diff_mean": -6048,
+          "ci95_half": 314,
+          "cvar_ratio": 0.8882
+         }
+        }
+       },
+       "passed": false
+      },
+      "v2": {
+       "reference_H": "P2",
+       "i": {
+        "passed": false,
+        "diff_mean": 98,
+        "ci95_half": 426,
+        "H_mean": 88310,
+        "rel_adv": -0.0011,
+        "materiality": 0.02
+       },
+       "ii": {
+        "passed": false,
+        "cvar95": 223663,
+        "H_cvar95": 202425,
+        "ratio": 1.1049
+       },
+       "iii": {
+        "passed": false,
+        "sku": {
+         "A_drill": {
+          "fill": 0.9123,
+          "ok": true
+         },
+         "B_adhes": {
+          "fill": 0.7126,
+          "ok": true
+         },
+         "C_LED": {
+          "fill": 0.833,
+          "ok": true
+         }
+        },
+        "sku_floor": 0.7,
+        "overall_fill": 0.765,
+        "H_overall_fill": 0.786,
+        "overall_ok": false
+       },
+       "iv": {
+        "passed": false,
+        "holds": {
+         "S1": false,
+         "S2": false,
+         "S3": false,
+         "S4": true
+        },
+        "n_hold": 1,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "H": "P2",
+          "H_mean": 99567,
+          "diff_mean": -865,
+          "ci95_half": 421,
+          "rel_adv": 0.0087,
+          "cvar_ratio": 1.0775,
+          "i": false,
+          "ii": false
+         },
+         "S2": {
+          "H": "P2",
+          "H_mean": 116298,
+          "diff_mean": 4866,
+          "ci95_half": 684,
+          "rel_adv": -0.0418,
+          "cvar_ratio": 1.067,
+          "i": false,
+          "ii": false
+         },
+         "S3": {
+          "H": "P2",
+          "H_mean": 99614,
+          "diff_mean": -479,
+          "ci95_half": 458,
+          "rel_adv": 0.0048,
+          "cvar_ratio": 1.0826,
+          "i": false,
+          "ii": false
+         },
+         "S4": {
+          "H": "P2+",
+          "H_mean": 93766,
+          "diff_mean": -5984,
+          "ci95_half": 460,
+          "rel_adv": 0.0638,
+          "cvar_ratio": 0.8263,
+          "i": true,
+          "ii": true
+         }
+        }
+       },
+       "passed": false
+      }
+     },
+     "P5r(0.3,independent)": {
+      "v1": {
+       "i": {
+        "passed": true,
+        "diff_mean": -2809,
+        "ci95_half": 416,
+        "ref_mean": 88310
+       },
+       "ii": {
+        "passed": false,
+        "cvar95": 226641,
+        "ref_cvar95": 202425,
+        "ratio": 1.1196
+       },
+       "iii": {
+        "passed": false,
+        "by_sku": {
+         "A_drill": {
+          "policy": 0.9086,
+          "P2": 0.9215,
+          "ok": true
+         },
+         "B_adhes": {
+          "policy": 0.8225,
+          "P2": 0.7126,
+          "ok": true
+         },
+         "C_LED": {
+          "policy": 0.7999,
+          "P2": 0.9119,
+          "ok": false
+         }
+        },
+        "threshold_pts": 0.05
+       },
+       "iv": {
+        "passed": false,
+        "holds": {
+         "S1": false,
+         "S2": false,
+         "S3": false,
+         "S4": true
+        },
+        "n_hold": 1,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "diff_mean": -4207,
+          "ci95_half": 418,
+          "cvar_ratio": 1.0927
+         },
+         "S2": {
+          "diff_mean": 3245,
+          "ci95_half": 683,
+          "cvar_ratio": 1.0922
+         },
+         "S3": {
+          "diff_mean": -2226,
+          "ci95_half": 483,
+          "cvar_ratio": 1.098
+         },
+         "S4": {
+          "diff_mean": -8667,
+          "ci95_half": 241,
+          "cvar_ratio": 0.9123
+         }
+        }
+       },
+       "passed": false
+      },
+      "v2": {
+       "reference_H": "P2",
+       "i": {
+        "passed": true,
+        "diff_mean": -2809,
+        "ci95_half": 416,
+        "H_mean": 88310,
+        "rel_adv": 0.0318,
+        "materiality": 0.02
+       },
+       "ii": {
+        "passed": false,
+        "cvar95": 226641,
+        "H_cvar95": 202425,
+        "ratio": 1.1196
+       },
+       "iii": {
+        "passed": true,
+        "sku": {
+         "A_drill": {
+          "fill": 0.9086,
+          "ok": true
+         },
+         "B_adhes": {
+          "fill": 0.8225,
+          "ok": true
+         },
+         "C_LED": {
+          "fill": 0.7999,
+          "ok": true
+         }
+        },
+        "sku_floor": 0.7,
+        "overall_fill": 0.8248,
+        "H_overall_fill": 0.786,
+        "overall_ok": true
+       },
+       "iv": {
+        "passed": false,
+        "holds": {
+         "S1": false,
+         "S2": false,
+         "S3": false,
+         "S4": true
+        },
+        "n_hold": 1,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "H": "P2",
+          "H_mean": 99567,
+          "diff_mean": -4207,
+          "ci95_half": 418,
+          "rel_adv": 0.0423,
+          "cvar_ratio": 1.0927,
+          "i": true,
+          "ii": false
+         },
+         "S2": {
+          "H": "P2",
+          "H_mean": 116298,
+          "diff_mean": 3245,
+          "ci95_half": 683,
+          "rel_adv": -0.0279,
+          "cvar_ratio": 1.0922,
+          "i": false,
+          "ii": false
+         },
+         "S3": {
+          "H": "P2",
+          "H_mean": 99614,
+          "diff_mean": -2226,
+          "ci95_half": 483,
+          "rel_adv": 0.0223,
+          "cvar_ratio": 1.098,
+          "i": true,
+          "ii": false
+         },
+         "S4": {
+          "H": "P2+",
+          "H_mean": 93766,
+          "diff_mean": -8602,
+          "ci95_half": 286,
+          "rel_adv": 0.0917,
+          "cvar_ratio": 0.8487,
+          "i": true,
+          "ii": true
+         }
+        }
+       },
+       "passed": false
+      }
+     },
+     "P6r(0.3,independent)": {
+      "v1": {
+       "i": {
+        "passed": false,
+        "diff_mean": 263,
+        "ci95_half": 351,
+        "ref_mean": 88310
+       },
+       "ii": {
+        "passed": true,
+        "cvar95": 197989,
+        "ref_cvar95": 202425,
+        "ratio": 0.9781
+       },
+       "iii": {
+        "passed": true,
+        "by_sku": {
+         "A_drill": {
+          "policy": 0.9379,
+          "P2": 0.9215,
+          "ok": true
+         },
+         "B_adhes": {
+          "policy": 0.7126,
+          "P2": 0.7126,
+          "ok": true
+         },
+         "C_LED": {
+          "policy": 0.8662,
+          "P2": 0.9119,
+          "ok": true
+         }
+        },
+        "threshold_pts": 0.05
+       },
+       "iv": {
+        "passed": true,
+        "holds": {
+         "S1": true,
+         "S2": false,
+         "S3": true,
+         "S4": true
+        },
+        "n_hold": 3,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "diff_mean": -3359,
+          "ci95_half": 365,
+          "cvar_ratio": 0.9543
+         },
+         "S2": {
+          "diff_mean": 773,
+          "ci95_half": 579,
+          "cvar_ratio": 0.9424
+         },
+         "S3": {
+          "diff_mean": -943,
+          "ci95_half": 428,
+          "cvar_ratio": 0.9708
+         },
+         "S4": {
+          "diff_mean": -5533,
+          "ci95_half": 374,
+          "cvar_ratio": 0.794
+         }
+        }
+       },
+       "passed": false
+      },
+      "v2": {
+       "reference_H": "P2",
+       "i": {
+        "passed": false,
+        "diff_mean": 263,
+        "ci95_half": 351,
+        "H_mean": 88310,
+        "rel_adv": -0.003,
+        "materiality": 0.02
+       },
+       "ii": {
+        "passed": true,
+        "cvar95": 197989,
+        "H_cvar95": 202425,
+        "ratio": 0.9781
+       },
+       "iii": {
+        "passed": true,
+        "sku": {
+         "A_drill": {
+          "fill": 0.9379,
+          "ok": true
+         },
+         "B_adhes": {
+          "fill": 0.7126,
+          "ok": true
+         },
+         "C_LED": {
+          "fill": 0.8662,
+          "ok": true
+         }
+        },
+        "sku_floor": 0.7,
+        "overall_fill": 0.7766,
+        "H_overall_fill": 0.786,
+        "overall_ok": true
+       },
+       "iv": {
+        "passed": false,
+        "holds": {
+         "S1": true,
+         "S2": false,
+         "S3": false,
+         "S4": true
+        },
+        "n_hold": 2,
+        "required": 3,
+        "detail": {
+         "S1": {
+          "H": "P2",
+          "H_mean": 99567,
+          "diff_mean": -3359,
+          "ci95_half": 365,
+          "rel_adv": 0.0337,
+          "cvar_ratio": 0.9543,
+          "i": true,
+          "ii": true
+         },
+         "S2": {
+          "H": "P2",
+          "H_mean": 116298,
+          "diff_mean": 773,
+          "ci95_half": 579,
+          "rel_adv": -0.0066,
+          "cvar_ratio": 0.9424,
+          "i": false,
+          "ii": true
+         },
+         "S3": {
+          "H": "P2",
+          "H_mean": 99614,
+          "diff_mean": -943,
+          "ci95_half": 428,
+          "rel_adv": 0.0095,
+          "cvar_ratio": 0.9708,
+          "i": false,
+          "ii": true
+         },
+         "S4": {
+          "H": "P2+",
+          "H_mean": 93766,
+          "diff_mean": -5468,
+          "ci95_half": 519,
+          "rel_adv": 0.0583,
+          "cvar_ratio": 0.7386,
+          "i": true,
+          "ii": true
+         }
+        }
+       },
+       "passed": false
+      }
+     }
+    }
+   }
+  }
+ }
+}

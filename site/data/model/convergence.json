@@ -1,0 +1,503 @@
+{
+ "meta": {
+  "id": "convergence",
+  "provenance": "SIMULATED",
+  "generated_at": "2026-11-27T12:44:26Z",
+  "generator": "engine/atc/export.py",
+  "source": "engine/atc (python -m atc.experiments.run_all); protocol/experiment_protocol_v2.yaml",
+  "notes": [
+   "Fictional importer Meridian Gulf Trading LLC (KEZAD, Abu Dhabi). All inputs ASSUMED; all outputs SIMULATED. Not evidence of achievable savings.",
+   "SAA sample size x seed convergence for P5."
+  ],
+  "protocol_sha256": "83adac84678b49cea1430c476235da21f4d99682398510637f318fe433bc504d"
+ },
+ "data": {
+  "cases": {
+   "A": [
+    {
+     "S": 50,
+     "seed": 101,
+     "diverted": "K1,K3,K4",
+     "air": {
+      "A_drill": 222,
+      "C_LED": 90
+     },
+     "oos_mean": 79768
+    },
+    {
+     "S": 50,
+     "seed": 102,
+     "diverted": "K1,K3,K4",
+     "air": {
+      "A_drill": 198,
+      "C_LED": 119
+     },
+     "oos_mean": 79718
+    },
+    {
+     "S": 50,
+     "seed": 103,
+     "diverted": "K1,K3,K4",
+     "air": {
+      "A_drill": 209,
+      "C_LED": 120
+     },
+     "oos_mean": 79748
+    },
+    {
+     "S": 50,
+     "seed": 104,
+     "diverted": "K1,K3,K4",
+     "air": {
+      "A_drill": 192,
+      "C_LED": 100
+     },
+     "oos_mean": 79675
+    },
+    {
+     "S": 50,
+     "seed": 105,
+     "diverted": "K1,K3,K4",
+     "air": {
+      "A_drill": 218,
+      "C_LED": 43
+     },
+     "oos_mean": 79760
+    },
+    {
+     "S": 50,
+     "seed": 106,
+     "diverted": "K1,K3,K4",
+     "air": {
+      "A_drill": 248,
+      "C_LED": 87
+     },
+     "oos_mean": 80101
+    },
+    {
+     "S": 50,
+     "seed": 107,
+     "diverted": "K1,K3,K4",
+     "air": {
+      "A_drill": 210,
+      "C_LED": 48
+     },
+     "oos_mean": 79700
+    },
+    {
+     "S": 50,
+     "seed": 108,
+     "diverted": "K1,K3,K4",
+     "air": {
+      "A_drill": 200,
+      "C_LED": 91
+     },
+     "oos_mean": 79656
+    },
+    {
+     "S": 150,
+     "seed": 101,
+     "diverted": "K1,K3,K4",
+     "air": {
+      "A_drill": 193,
+      "C_LED": 69
+     },
+     "oos_mean": 79650
+    },
+    {
+     "S": 150,
+     "seed": 102,
+     "diverted": "K1,K3,K4",
+     "air": {
+      "A_drill": 177,
+      "C_LED": 42
+     },
+     "oos_mean": 79765
+    },
+    {
+     "S": 150,
+     "seed": 103,
+     "diverted": "K1,K3,K4",
+     "air": {
+      "A_drill": 197,
+      "C_LED": 81
+     },
+     "oos_mean": 79646
+    },
+    {
+     "S": 150,
+     "seed": 104,
+     "diverted": "K1,K3,K4",
+     "air": {
+      "A_drill": 193,
+      "C_LED": 59
+     },
+     "oos_mean": 79657
+    },
+    {
+     "S": 150,
+     "seed": 105,
+     "diverted": "K1,K3,K4",
+     "air": {
+      "A_drill": 200,
+      "C_LED": 98
+     },
+     "oos_mean": 79667
+    },
+    {
+     "S": 150,
+     "seed": 106,
+     "diverted": "K1,K3,K4",
+     "air": {
+      "A_drill": 239,
+      "C_LED": 131
+     },
+     "oos_mean": 80073
+    },
+    {
+     "S": 150,
+     "seed": 107,
+     "diverted": "K1,K3,K4",
+     "air": {
+      "A_drill": 201,
+      "C_LED": 55
+     },
+     "oos_mean": 79661
+    },
+    {
+     "S": 150,
+     "seed": 108,
+     "diverted": "K1,K3,K4",
+     "air": {
+      "A_drill": 189,
+      "C_LED": 87
+     },
+     "oos_mean": 79665
+    },
+    {
+     "S": 300,
+     "seed": 101,
+     "diverted": "K1,K3,K4",
+     "air": {
+      "A_drill": 210,
+      "C_LED": 80
+     },
+     "oos_mean": 79677
+    },
+    {
+     "S": 300,
+     "seed": 102,
+     "diverted": "K1,K3,K4",
+     "air": {
+      "A_drill": 199,
+      "C_LED": 81
+     },
+     "oos_mean": 79647
+    },
+    {
+     "S": 300,
+     "seed": 103,
+     "diverted": "K1,K3,K4",
+     "air": {
+      "A_drill": 192,
+      "C_LED": 33
+     },
+     "oos_mean": 79709
+    },
+    {
+     "S": 300,
+     "seed": 104,
+     "diverted": "K1,K3,K4",
+     "air": {
+      "A_drill": 188,
+      "C_LED": 51
+     },
+     "oos_mean": 79681
+    },
+    {
+     "S": 300,
+     "seed": 105,
+     "diverted": "K1,K3,K4",
+     "air": {
+      "A_drill": 179,
+      "C_LED": 43
+     },
+     "oos_mean": 79747
+    },
+    {
+     "S": 300,
+     "seed": 106,
+     "diverted": "K1,K3,K4",
+     "air": {
+      "A_drill": 198,
+      "C_LED": 70
+     },
+     "oos_mean": 79645
+    },
+    {
+     "S": 300,
+     "seed": 107,
+     "diverted": "K1,K3,K4",
+     "air": {
+      "A_drill": 208,
+      "C_LED": 59
+     },
+     "oos_mean": 79675
+    },
+    {
+     "S": 300,
+     "seed": 108,
+     "diverted": "K1,K3,K4",
+     "air": {
+      "A_drill": 194,
+      "C_LED": 78
+     },
+     "oos_mean": 79648
+    }
+   ],
+   "B": [
+    {
+     "S": 50,
+     "seed": 101,
+     "diverted": "K3,K5",
+     "air": {
+      "A_drill": 249,
+      "C_LED": 0
+     },
+     "oos_mean": 71607
+    },
+    {
+     "S": 50,
+     "seed": 102,
+     "diverted": "K1,K4",
+     "air": {
+      "A_drill": 120,
+      "C_LED": 0
+     },
+     "oos_mean": 72028
+    },
+    {
+     "S": 50,
+     "seed": 103,
+     "diverted": "K3,K5",
+     "air": {
+      "A_drill": 228,
+      "C_LED": 0
+     },
+     "oos_mean": 71524
+    },
+    {
+     "S": 50,
+     "seed": 104,
+     "diverted": "K3,K5",
+     "air": {
+      "A_drill": 214,
+      "C_LED": 0
+     },
+     "oos_mean": 71539
+    },
+    {
+     "S": 50,
+     "seed": 105,
+     "diverted": "K3,K5",
+     "air": {
+      "A_drill": 221,
+      "C_LED": 0
+     },
+     "oos_mean": 71525
+    },
+    {
+     "S": 50,
+     "seed": 106,
+     "diverted": "K1,K4",
+     "air": {
+      "A_drill": 155,
+      "C_LED": 0
+     },
+     "oos_mean": 72278
+    },
+    {
+     "S": 50,
+     "seed": 107,
+     "diverted": "K3,K5",
+     "air": {
+      "A_drill": 211,
+      "C_LED": 0
+     },
+     "oos_mean": 71550
+    },
+    {
+     "S": 50,
+     "seed": 108,
+     "diverted": "K1,K4",
+     "air": {
+      "A_drill": 118,
+      "C_LED": 0
+     },
+     "oos_mean": 72028
+    },
+    {
+     "S": 150,
+     "seed": 101,
+     "diverted": "K1,K4",
+     "air": {
+      "A_drill": 114,
+      "C_LED": 0
+     },
+     "oos_mean": 72031
+    },
+    {
+     "S": 150,
+     "seed": 102,
+     "diverted": "K3,K5",
+     "air": {
+      "A_drill": 193,
+      "C_LED": 0
+     },
+     "oos_mean": 71674
+    },
+    {
+     "S": 150,
+     "seed": 103,
+     "diverted": "K3,K5",
+     "air": {
+      "A_drill": 217,
+      "C_LED": 0
+     },
+     "oos_mean": 71531
+    },
+    {
+     "S": 150,
+     "seed": 104,
+     "diverted": "K3,K5",
+     "air": {
+      "A_drill": 221,
+      "C_LED": 0
+     },
+     "oos_mean": 71525
+    },
+    {
+     "S": 150,
+     "seed": 105,
+     "diverted": "K3,K5",
+     "air": {
+      "A_drill": 218,
+      "C_LED": 0
+     },
+     "oos_mean": 71529
+    },
+    {
+     "S": 150,
+     "seed": 106,
+     "diverted": "K1,K4",
+     "air": {
+      "A_drill": 136,
+      "C_LED": 0
+     },
+     "oos_mean": 72089
+    },
+    {
+     "S": 150,
+     "seed": 107,
+     "diverted": "K3,K5",
+     "air": {
+      "A_drill": 216,
+      "C_LED": 0
+     },
+     "oos_mean": 71534
+    },
+    {
+     "S": 150,
+     "seed": 108,
+     "diverted": "K3,K5",
+     "air": {
+      "A_drill": 220,
+      "C_LED": 0
+     },
+     "oos_mean": 71526
+    },
+    {
+     "S": 300,
+     "seed": 101,
+     "diverted": "K1,K4",
+     "air": {
+      "A_drill": 133,
+      "C_LED": 0
+     },
+     "oos_mean": 72070
+    },
+    {
+     "S": 300,
+     "seed": 102,
+     "diverted": "K3,K5",
+     "air": {
+      "A_drill": 230,
+      "C_LED": 0
+     },
+     "oos_mean": 71527
+    },
+    {
+     "S": 300,
+     "seed": 103,
+     "diverted": "K3,K5",
+     "air": {
+      "A_drill": 221,
+      "C_LED": 0
+     },
+     "oos_mean": 71525
+    },
+    {
+     "S": 300,
+     "seed": 104,
+     "diverted": "K3,K5",
+     "air": {
+      "A_drill": 222,
+      "C_LED": 0
+     },
+     "oos_mean": 71524
+    },
+    {
+     "S": 300,
+     "seed": 105,
+     "diverted": "K3,K5",
+     "air": {
+      "A_drill": 202,
+      "C_LED": 0
+     },
+     "oos_mean": 71598
+    },
+    {
+     "S": 300,
+     "seed": 106,
+     "diverted": "K1,K4",
+     "air": {
+      "A_drill": 111,
+      "C_LED": 0
+     },
+     "oos_mean": 72039
+    },
+    {
+     "S": 300,
+     "seed": 107,
+     "diverted": "K3,K5",
+     "air": {
+      "A_drill": 233,
+      "C_LED": 0
+     },
+     "oos_mean": 71533
+    },
+    {
+     "S": 300,
+     "seed": 108,
+     "diverted": "K3,K5",
+     "air": {
+      "A_drill": 220,
+      "C_LED": 0
+     },
+     "oos_mean": 71526
+    }
+   ]
+  },
+  "evaluation": "out-of-sample on base set (N=10000, seed 2026)"
+ }
+}

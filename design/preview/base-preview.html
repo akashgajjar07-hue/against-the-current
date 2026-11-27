@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Port Signal — base.css preview</title>
+<link rel="stylesheet" href="../../site/assets/css/tokens.css">
+<link rel="stylesheet" href="../../site/assets/css/base.css">
+<style>
+ body{padding:var(--sp-6) 0} section{padding-block:var(--sp-6);border-top:var(--hairline)}
+ .row{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:center;margin-top:var(--sp-3)}
+ .dark{padding:var(--sp-5)}
+ .sw{width:120px;height:64px;border:var(--hairline);display:flex;align-items:flex-end;padding:6px;font:500 11px/1 var(--f-mono)}
+</style></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<main id="main" class="grid">
+ <div class="span-major">
+  <p class="t-kicker">00 — The breaking point</p>
+  <h1>One strait closed.</h1>
+  <p class="t-lead">Every box came ashore on the wrong coast. Lead paragraph in DM Sans at 20px, measure 60ch, with a <a href="#">burnt link</a> and <strong>strong</strong> text.</p>
+  <div class="row"><a class="btn btn-primary" href="#">Read the 2-minute case <span class="arrow">→</span></a><a class="btn btn-secondary" href="#">Skip to the model</a><button class="btn btn-primary" disabled>Disabled</button></div>
+ </div>
+ <div class="span-minor"><img class="illustration" src="../../site/assets/img/illustrations/container-ship.svg" alt=""></div>
+ <section class="span-full">
+  <h2>Provenance &amp; status</h2>
+  <div class="row"><span class="prov prov-real">Real</span><span class="prov prov-derived">Derived</span><span class="prov prov-assumed">Assumed</span><span class="prov prov-simulated">Simulated</span><span class="sim-ribbon">Simulated scenario — not observed data</span><span class="no-data">No data</span></div>
+  <div class="row"><span class="status status-normal">Normal</span><span class="status status-watch">Watch</span><span class="status status-disrupted">Disrupted</span><span class="status status-recovered">Recovered</span>
+   <span class="status status-fill status-normal">Normal</span><span class="status status-fill status-watch">Watch</span><span class="status status-fill status-disrupted">Disrupted</span><span class="status status-fill status-recovered">Recovered</span></div>
+  <div class="row"><span class="t-kpi">+9.1</span><span>days added transit, illustrative</span><span class="prov prov-derived">Derived</span></div>
+ </section>
+ <section class="span-wide">
+  <table><caption>Manifest (fictional)</caption><thead><tr><th>ID</th><th>SKU</th><th>Option</th><th class="num">Δ days</th><th>Status</th><th>Prov.</th></tr></thead>
+  <tbody><tr><td class="id">MGTU 402183 4</td><td>Rice 5 kg</td><td>WAIT</td><td class="num">+12</td><td><span class="status status-disrupted">Disrupted</span></td><td><span class="prov prov-simulated">Sim</span></td></tr>
+  <tr><td class="id">MGTU 402190 1</td><td>Cooking oil</td><td>KF + truck</td><td class="num">+4</td><td><span class="status status-watch">Watch</span></td><td><span class="prov prov-assumed">Assumed</span></td></tr></tbody></table>
+ </section>
+ <section class="span-rail"><h3>Panel title</h3><p class="t-small t-muted">Caption text in ink-muted, 14px. Source line below.</p><p class="source-line">Source: IMF PortWatch, as of 2026-10-11</p></section>
+ <section class="span-full surface-dark dark">
+  <p class="t-kicker">01 — Port signal</p><h2>On graphite</h2><p>Body on graphite, <a href="#">orange link</a>, <span class="t-muted">steel secondary</span>.</p>
+  <div class="row"><span class="prov prov-real">Real</span><span class="prov prov-derived">Derived</span><span class="prov prov-assumed">Assumed</span><span class="prov prov-simulated">Simulated</span><span class="status status-disrupted">Disrupted</span><span class="status status-normal">Normal</span><a class="btn btn-primary" href="#">Primary</a><a class="btn btn-secondary" href="#">Secondary</a></div>
+ </section>
+</main></body></html>

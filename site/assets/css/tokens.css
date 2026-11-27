@@ -1,0 +1,147 @@
+/* ==========================================================================
+   Against the Current — design tokens ("Port Signal")
+   Owner: Design agent. Names in the BRAND / STATUS / FONT blocks are fixed by
+   docs/CONTRACTS.md §6 — do not rename. Everything else may be extended.
+   Contrast for every text/background pair: docs/design-system.md §3.
+   ========================================================================== */
+
+:root {
+  /* ---- Brand (contract) ------------------------------------------------- */
+  --c-orange:    #FF5A1F; /* International Orange — fill & signal only; never text on light */
+  --c-graphite:  #181C20; /* Industrial Graphite — text, linework, dark chapters */
+  --c-concrete:  #F4F2EC; /* Architectural Concrete — default page ground */
+  --c-steel:     #A7B8C2; /* Harbour Steel — fill on light, text only on graphite */
+  --c-porcelain: #FFFFFF; /* Porcelain — panels, tables, raised surfaces */
+  --c-burnt:     #A8320B; /* Burnt Signal — text-safe orange: links, emphasis */
+
+  /* ---- Status (contract; never brand orange) ---------------------------- */
+  --s-normal:    #5E7686; /* ● deep steel — graphite label beside, white label on */
+  --s-watch:     #E8B931; /* ▲ signal yellow — fill only, graphite edge + label */
+  --s-disrupted: #7A1F5C; /* ■ port plum — white label on */
+  --s-recovered: #1F6FB2; /* ✓ harbour blue — white label on */
+
+  /* ---- Fonts (contract) ------------------------------------------------- */
+  --f-display: "Barlow Condensed", "DM Sans", "Arial Narrow", "Roboto Condensed",
+               "Helvetica Neue", Arial, sans-serif;            /* 600/700, ≥28px only */
+  --f-body:    "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --f-mono:    "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas,
+               "Liberation Mono", monospace;                   /* IDs & numbers only */
+
+  /* ---- Derived neutrals (tints used for fills, never for body text) ----- */
+  --c-concrete-2: #E7E4DA; /* darker concrete: skeletons, cast shadows, land in maps */
+  --c-concrete-3: #D6D2C4; /* deepest concrete: iso cast shadows, track beds */
+  --c-graphite-2: #2A3036; /* raised surface on graphite chapters */
+  --c-ink-muted:  #4A535B; /* secondary text on concrete/porcelain (≥ 7:1) */
+
+  /* ---- Semantic roles ---------------------------------------------------- */
+  --bg:            var(--c-concrete);
+  --bg-raised:     var(--c-porcelain);
+  --bg-inverse:    var(--c-graphite);
+  --fg:            var(--c-graphite);
+  --fg-muted:      var(--c-ink-muted);
+  --fg-inverse:    var(--c-porcelain);
+  --fg-inverse-muted: var(--c-steel);
+  --link:          var(--c-burnt);
+  --link-inverse:  var(--c-orange);
+  --accent-fill:   var(--c-orange);
+  --rule:          var(--c-graphite);
+  --rule-soft:     var(--c-steel);      /* decorative separators only */
+
+  /* ---- Spacing scale (4px base) ----------------------------------------- */
+  --sp-0: 0;
+  --sp-1: 0.25rem;  /*  4 */
+  --sp-2: 0.5rem;   /*  8 */
+  --sp-3: 0.75rem;  /* 12 */
+  --sp-4: 1rem;     /* 16 */
+  --sp-5: 1.5rem;   /* 24 */
+  --sp-6: 2rem;     /* 32 */
+  --sp-7: 3rem;     /* 48 */
+  --sp-8: 4rem;     /* 64 */
+  --sp-9: 6rem;     /* 96 */
+  --sp-10: 8rem;    /* 128 */
+
+  /* ---- Type scale -------------------------------------------------------- */
+  /* Display: Barlow Condensed, uppercase. Fluid between mobile and desktop. */
+  --fs-display-1: clamp(3.5rem, 2.2rem + 5.4vw, 6rem);     /* 56 → 96 */
+  --fs-display-2: clamp(2.75rem, 1.9rem + 3.6vw, 4.5rem);  /* 44 → 72 */
+  --fs-display-3: clamp(2.25rem, 1.7rem + 2.2vw, 3.5rem);  /* 36 → 56 */
+  --fs-display-4: clamp(2rem, 1.7rem + 1.1vw, 2.5rem);     /* 32 → 40 */
+  --fs-display-5: 1.75rem;                                  /* 28 (floor for Barlow) */
+  /* Body: DM Sans */
+  --fs-body-l:  1.0625rem; /* 17 — running text */
+  --fs-body:    1rem;      /* 16 — UI, short text */
+  --fs-body-s:  0.875rem;  /* 14 — labels, captions, nav */
+  /* Mono: DM Mono */
+  --fs-mono-l:  0.8125rem; /* 13 — tables, IDs */
+  --fs-mono:    0.75rem;   /* 12 — evidence chips */
+  --fs-mono-s:  0.6875rem; /* 11 — provenance badges (caps) */
+  /* KPI figures use DM Mono 500 at display sizes */
+  --fs-kpi:     clamp(2rem, 1.6rem + 1.6vw, 3rem);          /* 32 → 48 */
+
+  --lh-display: 0.95;
+  --lh-tight:   1.15;
+  --lh-ui:      1.3;
+  --lh-body:    1.55;
+  --tr-display: 0.005em;
+  --tr-kicker:  0.08em;
+  --tr-badge:   0.06em;
+  --measure:    66ch;  /* running-text line length */
+
+  /* ---- Grid -------------------------------------------------------------- */
+  --grid-cols: 12;
+  --grid-max: 1440px;
+  --grid-gutter: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+  --grid-margin: clamp(1rem, 0.2rem + 3.6vw, 4rem);
+  /* Editorial spans (use with grid-column: span var(--span-*)) */
+  --span-major: 7;  /* 7/5 split: statement | illustration */
+  --span-minor: 5;
+  --span-wide:  8;  /* 8/4 split: chart | annotation rail */
+  --span-rail:  4;
+  --span-full:  12;
+
+  /* ---- Lines & focus ----------------------------------------------------- */
+  --hairline: 1px solid var(--c-graphite);
+  --hairline-soft: 1px solid var(--c-steel);
+  --rule-heavy: 4px solid var(--c-graphite);
+  --radius: 0; /* sharp corners everywhere — no exceptions */
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --focus-color: var(--c-graphite);          /* on light grounds (15.3–17.1:1) */
+  --focus-color-inverse: var(--c-orange);    /* on graphite grounds (5.49:1) */
+  --focus-ring: var(--focus-width) solid var(--focus-color);
+  --target-min: 44px;  /* touch target; WCAG 2.5.8 floor is 24px */
+  --nav-height: 56px;
+  --scroll-offset: 72px;
+
+  /* ---- Pattern geometry (mirrors site/assets/img/patterns.svg) ---------- */
+  --hatch-gap: 4px;
+  --dash: 6 4;
+  --dot: 1 3;
+
+  /* ---- Z-index ----------------------------------------------------------- */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 100;   /* chapter bar */
+  --z-popover: 200;  /* evidence chip popovers, tooltips */
+  --z-drawer: 300;   /* assumption drawer */
+  --z-overlay: 290;  /* drawer scrim (flat graphite at 40%) */
+  --z-skip: 1000;    /* skip link */
+
+  /* ---- Motion (purposeful only) ----------------------------------------- */
+  --dur-instant: 0ms;
+  --dur-fast: 150ms;    /* hovers, chips */
+  --dur-ui: 200ms;      /* drawers, toggles */
+  --dur-scene: 360ms;   /* domino stage change, scene transitions (≤400ms) */
+  --dur-highlight: 1500ms; /* changed-value outline after recompute */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-ui: 0ms;
+    --dur-scene: 0ms;
+    --dur-highlight: 0ms; /* highlight stays as a static outline; see base.css */
+  }
+}

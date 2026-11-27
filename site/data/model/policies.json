@@ -1,0 +1,511 @@
+{
+ "meta": {
+  "id": "policies",
+  "provenance": "SIMULATED",
+  "generated_at": "2026-11-27T12:44:26Z",
+  "generator": "engine/atc/export.py",
+  "source": "engine/atc (python -m atc.experiments.run_all); protocol/experiment_protocol_v2.yaml",
+  "notes": [
+   "Fictional importer Meridian Gulf Trading LLC (KEZAD, Abu Dhabi). All inputs ASSUMED; all outputs SIMULATED. Not evidence of achievable savings.",
+   "Policies decided by rules or optimisation on ASSUMED inputs."
+  ],
+  "protocol_sha256": "83adac84678b49cea1430c476235da21f4d99682398510637f318fe433bc504d"
+ },
+ "data": {
+  "cases": {
+   "A": [
+    {
+     "id": "P0",
+     "label": "Fixed routing",
+     "family": "reference",
+     "description": "Keep every decidable container on contracted routing; no air freight.",
+     "decided_under": "fixed",
+     "route": {
+      "K1": "WAIT",
+      "K2": "WAIT",
+      "K3": "WAIT",
+      "K4": "WAIT",
+      "K5": "WAIT"
+     },
+     "air": {},
+     "diverted": [],
+     "solve_seconds": null
+    },
+    {
+     "id": "P2",
+     "label": "Planner rule (days of cover)",
+     "family": "rule",
+     "description": "Divert lowest days-of-cover boxes first (ties: cargo value) up to the truck slots; air-freight one week of demand for air-able SKUs with cover under 2 weeks.",
+     "decided_under": "rule on on-hand days of cover",
+     "route": {
+      "K1": "KF",
+      "K2": "WAIT",
+      "K3": "WAIT",
+      "K4": "KF",
+      "K5": "KF"
+     },
+     "air": {
+      "A_drill": 200,
+      "C_LED": 300
+     },
+     "diverted": [
+      "K1",
+      "K4",
+      "K5"
+     ],
+     "solve_seconds": null
+    },
+    {
+     "id": "P2+",
+     "label": "Residual-exposure rule",
+     "family": "rule",
+     "description": "Divert one box at a time while plan-date shortage avoided exceeds extra cost; then air-freight the remaining peak backlog, highest penalty per kg first.",
+     "decided_under": "rule on plan-date residual exposure",
+     "route": {
+      "K1": "KF",
+      "K2": "KF",
+      "K3": "WAIT",
+      "K4": "WAIT",
+      "K5": "KF"
+     },
+     "air": {
+      "A_drill": 100,
+      "C_LED": 450
+     },
+     "diverted": [
+      "K1",
+      "K2",
+      "K5"
+     ],
+     "solve_seconds": null
+    },
+    {
+     "id": "P3",
+     "label": "Service-protect MIP",
+     "family": "optimiser",
+     "description": "Minimise unit-weeks short on the plan, then cost (deterministic, lexicographic).",
+     "decided_under": "plan scenario (deterministic), lexicographic service",
+     "route": {
+      "K1": "WAIT",
+      "K2": "KF",
+      "K3": "KF",
+      "K4": "WAIT",
+      "K5": "KF"
+     },
+     "air": {
+      "A_drill": 100,
+      "C_LED": 450
+     },
+     "diverted": [
+      "K2",
+      "K3",
+      "K5"
+     ],
+     "solve_seconds": 0.04
+    },
+    {
+     "id": "P4",
+     "label": "Deterministic MIP",
+     "family": "optimiser",
+     "description": "Minimise modelled cost on planning dates and average demand.",
+     "decided_under": "plan scenario (deterministic)",
+     "route": {
+      "K1": "KF",
+      "K2": "WAIT",
+      "K3": "KF",
+      "K4": "KF",
+      "K5": "WAIT"
+     },
+     "air": {
+      "A_drill": 100,
+      "C_LED": 0
+     },
+     "diverted": [
+      "K1",
+      "K3",
+      "K4"
+     ],
+     "solve_seconds": 0.01
+    },
+    {
+     "id": "P5",
+     "label": "Stochastic MIP (mean)",
+     "family": "optimiser",
+     "description": "Minimise mean modelled cost over 300 sampled scenarios; assumes every COD accepted.",
+     "decided_under": "300 scenarios seed 7, every COD accepted",
+     "route": {
+      "K1": "KF",
+      "K2": "WAIT",
+      "K3": "KF",
+      "K4": "KF",
+      "K5": "WAIT"
+     },
+     "air": {
+      "A_drill": 203,
+      "C_LED": 63
+     },
+     "diverted": [
+      "K1",
+      "K3",
+      "K4"
+     ],
+     "solve_seconds": 2.53
+    },
+    {
+     "id": "P6",
+     "label": "Risk-averse MIP (CVaR90)",
+     "family": "optimiser",
+     "description": "Minimise CVaR90 of modelled cost over 300 scenarios; assumes every COD accepted.",
+     "decided_under": "300 scenarios seed 7, every COD accepted, CVaR90",
+     "route": {
+      "K1": "KF",
+      "K2": "WAIT",
+      "K3": "KF",
+      "K4": "KF",
+      "K5": "WAIT"
+     },
+     "air": {
+      "A_drill": 280,
+      "C_LED": 180
+     },
+     "diverted": [
+      "K1",
+      "K3",
+      "K4"
+     ],
+     "solve_seconds": 2.7
+    },
+    {
+     "id": "P5r(0.3,independent)",
+     "label": "Refusal-aware stochastic MIP (0.3, independent)",
+     "family": "optimiser",
+     "description": "As P5 but each COD request may be refused with probability q.",
+     "decided_under": "300 scenarios seed 7, independent refusal q=0.3",
+     "route": {
+      "K1": "KF",
+      "K2": "WAIT",
+      "K3": "WAIT",
+      "K4": "KF",
+      "K5": "KF"
+     },
+     "air": {
+      "A_drill": 269,
+      "C_LED": 95
+     },
+     "diverted": [
+      "K1",
+      "K4",
+      "K5"
+     ],
+     "solve_seconds": 1.6
+    },
+    {
+     "id": "P6r(0.3,independent)",
+     "label": "Refusal-aware risk-averse MIP (0.3, independent)",
+     "family": "optimiser",
+     "description": "As P6 but each COD request may be refused with probability q.",
+     "decided_under": "300 scenarios seed 7, independent refusal q=0.3, CVaR90",
+     "route": {
+      "K1": "KF",
+      "K2": "WAIT",
+      "K3": "WAIT",
+      "K4": "KF",
+      "K5": "KF"
+     },
+     "air": {
+      "A_drill": 400,
+      "C_LED": 0
+     },
+     "diverted": [
+      "K1",
+      "K4",
+      "K5"
+     ],
+     "solve_seconds": 1.95
+    },
+    {
+     "id": "P5r(0.3,correlated)",
+     "label": "Refusal-aware stochastic MIP (0.3, correlated)",
+     "family": "optimiser",
+     "description": "As P5 but each COD request may be refused with probability q.",
+     "decided_under": "300 scenarios seed 7, correlated refusal q=0.3",
+     "route": {
+      "K1": "WAIT",
+      "K2": "WAIT",
+      "K3": "KF",
+      "K4": "KF",
+      "K5": "KF"
+     },
+     "air": {
+      "A_drill": 400,
+      "C_LED": 0
+     },
+     "diverted": [
+      "K3",
+      "K4",
+      "K5"
+     ],
+     "solve_seconds": 1.73
+    }
+   ],
+   "B": [
+    {
+     "id": "P0",
+     "label": "Fixed routing",
+     "family": "reference",
+     "description": "Keep every decidable container on contracted routing; no air freight.",
+     "decided_under": "fixed",
+     "route": {
+      "K1": "WAIT",
+      "K2": "WAIT",
+      "K3": "WAIT",
+      "K4": "WAIT",
+      "K5": "WAIT",
+      "K6": "WAIT",
+      "K7": "KF"
+     },
+     "air": {},
+     "diverted": [],
+     "solve_seconds": null
+    },
+    {
+     "id": "P2",
+     "label": "Planner rule (days of cover)",
+     "family": "rule",
+     "description": "Divert lowest days-of-cover boxes first (ties: cargo value) up to the truck slots; air-freight one week of demand for air-able SKUs with cover under 2 weeks.",
+     "decided_under": "rule on on-hand days of cover",
+     "route": {
+      "K1": "KF",
+      "K2": "WAIT",
+      "K3": "WAIT",
+      "K4": "WAIT",
+      "K5": "KF",
+      "K6": "WAIT",
+      "K7": "KF"
+     },
+     "air": {
+      "A_drill": 200,
+      "C_LED": 300
+     },
+     "diverted": [
+      "K1",
+      "K5"
+     ],
+     "solve_seconds": null
+    },
+    {
+     "id": "P2+",
+     "label": "Residual-exposure rule",
+     "family": "rule",
+     "description": "Divert one box at a time while plan-date shortage avoided exceeds extra cost; then air-freight the remaining peak backlog, highest penalty per kg first.",
+     "decided_under": "rule on plan-date residual exposure",
+     "route": {
+      "K1": "WAIT",
+      "K2": "KF",
+      "K3": "WAIT",
+      "K4": "WAIT",
+      "K5": "KF",
+      "K6": "WAIT",
+      "K7": "KF"
+     },
+     "air": {
+      "A_drill": 100,
+      "C_LED": 200
+     },
+     "diverted": [
+      "K2",
+      "K5"
+     ],
+     "solve_seconds": null
+    },
+    {
+     "id": "P3",
+     "label": "Service-protect MIP",
+     "family": "optimiser",
+     "description": "Minimise unit-weeks short on the plan, then cost (deterministic, lexicographic).",
+     "decided_under": "plan scenario (deterministic), lexicographic service",
+     "route": {
+      "K1": "WAIT",
+      "K2": "WAIT",
+      "K3": "KF",
+      "K4": "WAIT",
+      "K5": "KF",
+      "K6": "WAIT",
+      "K7": "KF"
+     },
+     "air": {
+      "A_drill": 100,
+      "C_LED": 200
+     },
+     "diverted": [
+      "K3",
+      "K5"
+     ],
+     "solve_seconds": 0.02
+    },
+    {
+     "id": "P4",
+     "label": "Deterministic MIP",
+     "family": "optimiser",
+     "description": "Minimise modelled cost on planning dates and average demand.",
+     "decided_under": "plan scenario (deterministic)",
+     "route": {
+      "K1": "WAIT",
+      "K2": "WAIT",
+      "K3": "KF",
+      "K4": "WAIT",
+      "K5": "KF",
+      "K6": "WAIT",
+      "K7": "KF"
+     },
+     "air": {
+      "A_drill": 100,
+      "C_LED": 0
+     },
+     "diverted": [
+      "K3",
+      "K5"
+     ],
+     "solve_seconds": 0.02
+    },
+    {
+     "id": "P5",
+     "label": "Stochastic MIP (mean)",
+     "family": "optimiser",
+     "description": "Minimise mean modelled cost over 300 sampled scenarios; assumes every COD accepted.",
+     "decided_under": "300 scenarios seed 7, every COD accepted",
+     "route": {
+      "K1": "WAIT",
+      "K2": "WAIT",
+      "K3": "KF",
+      "K4": "WAIT",
+      "K5": "KF",
+      "K6": "WAIT",
+      "K7": "KF"
+     },
+     "air": {
+      "A_drill": 226,
+      "C_LED": 0
+     },
+     "diverted": [
+      "K3",
+      "K5"
+     ],
+     "solve_seconds": 2.05
+    },
+    {
+     "id": "P6",
+     "label": "Risk-averse MIP (CVaR90)",
+     "family": "optimiser",
+     "description": "Minimise CVaR90 of modelled cost over 300 scenarios; assumes every COD accepted.",
+     "decided_under": "300 scenarios seed 7, every COD accepted, CVaR90",
+     "route": {
+      "K1": "KF",
+      "K2": "WAIT",
+      "K3": "WAIT",
+      "K4": "KF",
+      "K5": "WAIT",
+      "K6": "WAIT",
+      "K7": "KF"
+     },
+     "air": {
+      "A_drill": 260,
+      "C_LED": 0
+     },
+     "diverted": [
+      "K1",
+      "K4"
+     ],
+     "solve_seconds": 2.97
+    },
+    {
+     "id": "P5r(0.3,independent)",
+     "label": "Refusal-aware stochastic MIP (0.3, independent)",
+     "family": "optimiser",
+     "description": "As P5 but each COD request may be refused with probability q.",
+     "decided_under": "300 scenarios seed 7, independent refusal q=0.3",
+     "route": {
+      "K1": "WAIT",
+      "K2": "KF",
+      "K3": "WAIT",
+      "K4": "WAIT",
+      "K5": "KF",
+      "K6": "WAIT",
+      "K7": "KF"
+     },
+     "air": {
+      "A_drill": 307,
+      "C_LED": 0
+     },
+     "diverted": [
+      "K2",
+      "K5"
+     ],
+     "solve_seconds": 2.01
+    },
+    {
+     "id": "P6r(0.3,independent)",
+     "label": "Refusal-aware risk-averse MIP (0.3, independent)",
+     "family": "optimiser",
+     "description": "As P6 but each COD request may be refused with probability q.",
+     "decided_under": "300 scenarios seed 7, independent refusal q=0.3, CVaR90",
+     "route": {
+      "K1": "WAIT",
+      "K2": "WAIT",
+      "K3": "WAIT",
+      "K4": "KF",
+      "K5": "KF",
+      "K6": "WAIT",
+      "K7": "KF"
+     },
+     "air": {
+      "A_drill": 400,
+      "C_LED": 0
+     },
+     "diverted": [
+      "K4",
+      "K5"
+     ],
+     "solve_seconds": 2.62
+    },
+    {
+     "id": "P5r(0.3,correlated)",
+     "label": "Refusal-aware stochastic MIP (0.3, correlated)",
+     "family": "optimiser",
+     "description": "As P5 but each COD request may be refused with probability q.",
+     "decided_under": "300 scenarios seed 7, correlated refusal q=0.3",
+     "route": {
+      "K1": "WAIT",
+      "K2": "WAIT",
+      "K3": "KF",
+      "K4": "WAIT",
+      "K5": "KF",
+      "K6": "WAIT",
+      "K7": "KF"
+     },
+     "air": {
+      "A_drill": 319,
+      "C_LED": 0
+     },
+     "diverted": [
+      "K3",
+      "K5"
+     ],
+     "solve_seconds": 1.7
+    }
+   ]
+  },
+  "policy_order": [
+   "P0",
+   "P2",
+   "P2+",
+   "P3",
+   "P4",
+   "P5",
+   "P6",
+   "P5r(0.3,independent)",
+   "P6r(0.3,independent)",
+   "P5r(0.3,correlated)"
+  ]
+ }
+}

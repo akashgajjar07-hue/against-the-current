@@ -1,0 +1,861 @@
+Against the Current — Independent Critical Research Review
+Project 04 · The Intelligent Chain
+Review date: 27 November 2026
+Stage: Research validation — development not authorised
+DOCUMENTS RECEIVEDAgainst the Current maritime research.pdf
+65-page research, methodology and design report
+
+
+Against the Current maritime research.md
+27 research sections, decision register and final recommendation
+
+
+1. My initial assessment
+The research has identified a substantially more relevant project than a conventional maritime disruption dashboard. Its most valuable contribution is not the proposed optimisation algorithm or the visual design. It is the change in whose problem we are solving.
+
+Moving from monitoring global shipping disruptions to helping a UAE importer make difficult inventory and logistics decisions is a strong strategic direction for your career.
+
+However, I am not treating the report's CONDITIONAL GO verdict as automatic approval. Several important distinctions need to be resolved:
+- A documented maritime disruption does not establish that we can accurately predict individual shipment delays.
+- A mathematically optimal solution is not necessarily an operationally executable solution.
+- An improvement in simulated costs is not evidence of commercial savings.
+- A successful historical dataset query does not establish suitability for real-time decision-making.
+- An AI-generated critical review is not equivalent to independent practitioner validation.
+The report itself acknowledges several of these limitations, which is encouraging. Nevertheless, some of its conclusions are stronger than its underlying evidence.
+2. Independent verification of the central research premise
+I have independently located primary sources supporting the project's most important strategic pivot.
+Research claim	Independent assessment
+UNCTAD published its 2026 maritime report on 26 November	Verified
+Hormuz disruption has severely curtailed maritime traffic during 2026	Verified
+UAE logistics operators established alternative inland corridors	Verified
+AD Ports used 800 trucks and four new daily rail trips	Verified
+Fujairah–ICAD integrated rail service exists	Verified
+Hormuz remains completely closed to all shipping	Misleading formulation
+East-coast corridors are now the UAE's main trade route	Insufficiently established
+
+UNCTAD's newly published report, Shipping at a crossroads, confirms severe disruption to Hormuz traffic and its wider effects on shipping costs and global maritime trade. 
+UN Trade and Development (UNCTAD)+2
+
+
+More importantly, AD Ports Group's announcement on 16 April 2026 independently confirms the establishment of bonded customs corridors connecting Fujairah and Khor Fakkan with Khalifa Port, Jebel Ali and Sharjah. The Abu Dhabi government has also confirmed the integrated Fujairah–ICAD freight rail service. 
+AD Ports Group+2
+
+
+This establishes that our proposed logistics response is grounded in actual UAE industry practice. It does not establish that every importer has access to these corridors, their capacity or their commercial terms.
+3. The project direction I recommend
+The report's comparison of the three focal areas in Section 2 is persuasive. I recommend accepting focal area C, with A serving as its evidence layer and B removed from the primary scope. Against the Current maritime research.md
+
+A — Maritime disruption observatory
+Detect and understand disruptions.
+Supporting layer
+
+
+B — Port and terminal optimisation
+Berths, cranes, yards and vessel scheduling.
+Exclude
+
+
+C — Importer-side resilience intelligence
+Container prioritisation, inland transportation, inventory exposure and response decisions.
+Recommended
+
+
+Revised product positioning
+Against the Current is a maritime supply chain resilience decision-support tool that translates observed shipping disruptions into inventory exposure, evaluates feasible logistics responses and helps import planners allocate scarce transportation capacity under uncertainty.
+
+Notice that this positioning does not depend exclusively on the Hormuz crisis continuing. If the strait returns to normal operations, the project remains relevant.
+
+Hormuz should be the flagship case study, not the entire product identity.
+The proposed geographical context
+
+🌊
+
+
+
+⚓
+
+
+
+⚓
+
+
+
+⚓
+
+
+
+⚓
+
+
+
+🏭
+
+
+
+🚆
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Use two fingers to move the map
+Use ⌘ + scroll to zoom the map
+
+
+
+
+
+
+
+
+
+
+
+
+
+The key decision is not whether an importer should send a ship around Africa. It is how the importer responds when its contracted maritime route becomes unreliable.
+
+That distinction is essential to making the project operationally credible.
+4. Critical operational corrections
+There are several aspects of the proposed workflow that require modification before model development.
+Issue	Required correction
+Importer chooses a diversion	Treat it as a request requiring carrier approval, not direct control of the vessel.
+Containers are already trapped inside the Gulf	Distinguish them from containers approaching the strait. A ship inside the Gulf cannot necessarily access an east-coast bypass.
+Air-freighting stranded goods	Air freight generally represents replacement supply from available origin inventory, not extracting goods from an inaccessible container.
+Truck capacity	Represent confirmed importer-level allocations, not total UAE corridor capacity.
+Rail availability	Require service eligibility, booking confirmation and final-mile arrangements.
+Customs clearance	Include documentation, bonded transit eligibility, clearance and release dates.
+Existing carrier commitments	Separate controllable decisions from mandatory or carrier-imposed changes.
+
+A particularly important addition: shipment decision eligibility
+Before recommending any action, the tool should establish where the container is in its lifecycle.
+01
+
+Purchase order not dispatched
+Change transport mode, defer, split or consolidate.
+
+
+02
+
+Container loaded at origin
+Request destination change, subject to carrier conditions.
+
+
+03
+
+At sea, outside affected strait
+Evaluate eligible alternative discharge options.
+
+
+04
+
+Already inside the affected Gulf
+Evaluate waiting, available inland options and replacement supply.
+
+
+05
+
+Discharged at an alternative port
+Prioritise clearance and allocate available inland transport.
+
+
+This should become a mandatory feasibility gate for recommendations.
+
+The most impressive optimisation result is worthless if the recommended container cannot actually be diverted.
+5. Mathematical methodology audit
+Sections 11–14 contain the most consequential research in the report. The proposed methods are appropriate in principle, but the analytical framework needs further refinement.
+Method	Verdict	Recommendation
+Robust z-score	Conditional pass	Retain as primary disruption detector
+PELT change-point detection	Conditional pass	Use retrospectively, not for live alerts
+Mixed-integer programming	Conditional pass	Retain with additional feasibility constraints
+Monte Carlo simulation	Pass in principle	Retain for policy evaluation
+Sample average approximation	Conditional pass	Test convergence and seed sensitivity
+Conditional Value at Risk (CVaR)	Conditional pass	Retain for downside-risk assessment
+Safety stock	Supporting only	Do not make it a headline feature
+Time-to-survive and time-to-recover	Retain	Connect to specific SKU-level decisions
+Sea-route geometry	Visualisation only	Never present as navigational routing
+
+5.1 Disruption detection
+The proposed robust z-score is:
+\[
+z_t=0.6745\frac{x_t-\operatorname{median}(X)}
+{\operatorname{MAD}(X)}
+\]
+
+This is a sensible method for identifying abnormal reductions in vessel traffic.
+
+I independently checked the report's illustrative baseline calculation. Its median of 70.5 and median absolute deviation of 1.5 are correct.
+
+However, five issues remain:
+- The seven-day smoothed observation must be compared against similarly smoothed historical observations.
+- A zero median absolute deviation requires explicit handling.
+- Missing observations cannot automatically become zero vessel transits.
+- Three consecutive alerts on overlapping seven-day windows are not three independent confirmations.
+- Detection latency must include the dataset's publication lag.
+The last issue is particularly important.
+
+If the dataset becomes available seven weeks after an event, an algorithm that detects the disruption within three historical days is not a three-day operational warning system.
+
+The product must distinguish:
+Measure	Meaning
+Event date	When the disruption occurred
+Observation date	Date represented by the underlying data
+Availability date	When that data became accessible
+Detection date	When the algorithm could generate an alert
+Decision date	When a planner could act
+
+Recommendation: Until historical data availability can be established, describe this as retrospective disruption detection rather than demonstrated early warning.
+
+PELT-generated change points should also not be treated as independent ground truth. External documented events must provide the primary reference labels.
+5.2 Optimisation model
+Mixed-integer programming is a particularly valuable addition to this project.
+
+The proposed decision problem is fundamentally suitable for optimisation: five containers compete for three truck slots, with air freight and inventory protection offering additional alternatives.
+
+The correct objective is not simply to minimise transportation expenditure.
+\[
+\min \left(
+C_{\text{transport}}+
+C_{\text{handling}}+
+C_{\text{holding}}+
+C_{\text{shortage}}
+\right)
+\]
+
+However, the final formulation should also explicitly address shipment eligibility, supplier availability, budget, carrier acceptance, time-dependent transport capacity and integer air-freight quantities.
+
+The report's stochastic solutions include quantities such as 202.3 drill kits and 62.9 LED panels.
+
+These are mathematical quantities, not executable purchase orders.
+
+For indivisible products, the model should enforce integer decisions or apply a documented rounding-and-revalidation procedure.
+6. Independent check of the worked case
+This is one of the strongest elements of the report because the author has supplied a transparent representative case rather than merely promising that optimisation will work.
+Assumed inventory exposure
+SKU	Weekly demand	Opening inventory	Time to survive
+Cordless drill kits	200	300	1.5 weeks
+Tile adhesive	1,000	2,500	2.5 weeks
+LED panels	400	600	1.5 weeks
+
+The scenario contains five inbound containers, three available truck slots and 1,200 kg of air-freight capacity.
+Deterministic arithmetic verification
+I independently recalculated the shortage and positive inventory totals from the report's weekly inventory paths.
+P0 — Fixed routingAED 202,220
+Arithmetic reconciles
+
+P4 — Reported MIP planAED 50,644
+Arithmetic reconciles
+
+
+
+Cost component	P0	P4
+Transport spend	22,280	31,712
+Shortage penalty	179,000	16,000
+Holding cost	940	2,932
+Total	202,220	50,644
+
+All amounts are AED. These are independently reconciled calculations using the report's assumed inputs, not observed commercial costs. Solver optimality has not been independently reproduced.
+Reported stochastic experiment
+Mean modelled cost by response policy
+AED · 10,000 reported simulation scenarios · lower is betterP0 · Fixed routing
+
+232,144
+
+
+
+
+P2 · Planner rule
+
+95,055
+
+
+
+
+P3 · Service protection
+
+110,254
+
+
+
+
+P4 · Deterministic MIP
+
+82,102
+
+
+
+
+P5 · Stochastic MIP
+
+79,654
+
+
+
+
+P6 · Risk-aware MIP
+
+81,196
+
+
+
+
+Source: uploaded report, Section 12.5. Simulated results reported by the research author; not independently rerun.
+The most interesting finding is not the enormous improvement over fixed routing. That comparison is relatively easy to win.
+
+It is the difference between a competent planning rule and an uncertainty-aware optimisation model.
+Reported mean cost reduction16.2%
+P5 versus P2
+
+Reported mean cost differenceAED 15,401
+Simulated, not realised savings
+
+
+The downside-risk finding deserves more attention
+Average cost versus extreme-case cost
+AED · Reported simulation outcomes
+Mean cost
+
+CVaR95
+
+Planner rule
+
+
+95,055
+
+
+
+153,922
+
+
+Deterministic MIP
+
+
+82,102
+
+
+
+177,499
+
+
+Stochastic MIP
+
+
+79,654
+
+
+
+157,294
+
+
+Risk-aware MIP
+
+
+81,196
+
+
+
+145,293
+
+
+
+CVaR95 describes the average cost in the worst 5% of scenarios.
+
+The report's results suggest that:
+- P5 is the cheapest policy on average.
+- P6 has the lowest reported base-case extreme-loss exposure.
+- P4 is cheaper on average than the planner rule but performs considerably worse in extreme scenarios.
+- Under stress, P6's tail advantage is not consistently substantial.
+This is an excellent professional storytelling opportunity: the cheapest plan is not always the most resilient plan.
+
+But there is an important blocker. The referenced case.py, stress.py and results.json are not included in the supplied attachments. I cannot independently certify the Monte Carlo results, solver optimality, confidence intervals or reported experimental execution.
+
+The original scripts and outputs must be retained and supplied for reproducibility.
+7. The biggest weakness: financial modelling
+The report's financial definitions are careful, but the actual objective function contains a consequential limitation.
+
+The shortage penalties are assumed:
+SKU	Unit value	Weekly shortage penalty	Penalty as % of value
+Drill kit	AED 250	AED 60	24%
+Tile adhesive	AED 20	AED 4	20%
+LED panel	AED 60	AED 15	25%
+
+These penalties drive much of the optimiser's behaviour.
+
+A drill kit with a penalty of AED 60 per unit-week creates AED 240 of modelled shortage exposure after four weeks, nearly its entire stated unit value.
+
+That might be reasonable under certain contractual or customer-retention conditions, but no such evidence has been established.
+Another issue: replacement purchases
+The model excludes the purchase price of newly acquired air-freighted units from the objective while retaining their contribution to service improvement.
+
+Separating acquisition cash from operating expenditure is sensible accounting, but excluding it entirely from the economic decision can distort comparisons.
+
+The decision to purchase extra inventory needs to consider:
+- Incremental acquisition costs.
+- Whether existing purchases can be cancelled or deferred.
+- Residual value of additional stock.
+- Excess inventory after delayed containers finally arrive.
+- Working-capital requirements and budget limits.
+Likewise, the eight-week horizon needs a terminal inventory and backlog treatment so that the model does not artificially benefit from pushing costs beyond the evaluation period.
+Proposed sensitivity tool
+The following is an illustration of the penalty assumption's importance, not a rerun of the optimisation.
+Shortage penalty sensitivity
+Illustrative drill-kit shortage exposurePenalty per unit per week
+AED 60
+
+
+
+Units backlogged
+200
+
+
+
+Duration
+3 weeks
+
+
+
+
+Total modelled shortage penaltyAED 36,000
+Assumes constant backlog across the selected duration. Not a realised financial loss.
+Required correction: derive economically meaningful penalty ranges, then investigate whether the recommended actions remain stable across those ranges.
+
+A robust recommendation is considerably more valuable than an impressive result that depends on one invented penalty.
+8. Baseline and experimental design
+The proposed baseline ladder is substantially better than comparing an optimiser with a deliberately weak do-nothing policy.
+
+However, I do not yet accept P2 as a verified representation of a competent professional planner.
+
+The rule prioritises containers by days of cover, then separately allocates air freight. This can naturally duplicate protection for the same products.
+
+The optimiser's reported advantage partly comes from eliminating that duplication.
+
+A good planner might also notice and correct it.
+
+I recommend introducing an additional strong heuristic that recalculates residual shortage exposure after each container allocation and only then assigns air freight.
+Policy	Purpose
+P0 — Fixed routing	Reference case
+P2 — Original coverage rule	Simple practical heuristic
+P2+ — Residual-exposure rule	Stronger adaptive heuristic
+P4 — Deterministic optimisation	Known-arrival planning
+P5 — Stochastic optimisation	Mean-cost performance
+P6 — Risk-aware optimisation	Downside-risk protection
+
+Excel Solver can reproduce P4 and provide a valuable professional deliverable, but it is not a mathematically distinct baseline if it solves exactly the same formulation.
+Additional experimental requirements
+Test	Priority
+Per-SKU fill rate and service protection	Critical
+Integer feasibility of every action	Critical
+Carrier refusal and fallback policies	Critical
+Penalty and acquisition-cost sensitivity	Critical
+Joint disruption and congestion scenarios	High
+Alternative demand and delay correlations	High
+Multiple optimisation seeds and convergence	High
+Rolling replanning versus one-shot decisions	High
+
+The paired confidence interval reported in the research quantifies uncertainty under the chosen simulation assumptions. It does not capture uncertainty about whether those assumptions reflect real UAE importer operations.
+
+Do not set 16% as a target that the final model must reproduce. That would encourage calibration towards a desired result. A smaller improvement, no improvement or even a negative result can still produce valuable research.
+9. Dataset audit
+The proposed real-versus-simulated architecture is correct.
+01 · OBSERVEDPublic maritime evidence
+
+PortWatch vessel transits, port calls and documented disruption events.
+
+
+02 · DERIVEDDisruption intelligence
+
+Traffic anomalies, historical deviations and route geometry.
+
+
+03 · ASSUMEDFictional importer
+
+Purchase orders, inventory, shipment contents, capacities, demand and costs.
+
+
+04 · SIMULATEDResponse and decision outcomes
+
+Inventory exposure, transportation allocation, modelled cost and service risk.
+
+
+This distinction must be present throughout the product, not hidden on a methodology page.
+Dataset status register
+Source	Intended use	Status
+IMF PortWatch	Vessel activity	Access reported by author; independent query reproduction pending
+searoute	Approximate sea geometry	Execution reported; independent reproduction pending
+UNCTAD	Maritime disruption context	Publication independently verified
+AD Ports Group	Regional response evidence	Independently verified
+Etihad Rail / Abu Dhabi Media Office	Inland corridor evidence	Independently verified
+CPPI	Port performance context	Access and applicability pending
+OpenStreetMap	Inland geography	Extraction and licensing checks pending
+UN Comtrade	Trade context	Access and usefulness pending
+
+I also found independent support from the International Energy Agency for the concern that ships with disabled AIS transponders can distort observed transit counts. 
+IEA
+
+
+However, AIS-derived observations should not automatically be described as a mathematically guaranteed lower bound. Detection errors and differing counting methodologies must also be considered.
+My data recommendation
+Do not make the first release dependent on eight or ten external datasets.
+
+Start with three evidence categories:
+1. PortWatch historical observations.
+2. Documented UAE logistics responses.
+3. Approximate geographical route data.
+Everything else must earn its place by improving the decision or its explanation.
+10. AI contribution — retain, but change its priority
+I agree with Section 15's core philosophy.
+
+AI should explain the evidence and the optimisation result. It should not invent recommendations or replace the mathematical decision engine.
+Proposed architecture: the language model communicates the decision; it is not the source of the decision.
+The proposed three-arm comparison between a deterministic template, a grounded LLM and an LLM with deterministic validation is worthwhile.
+
+I would make three corrections:
+- Field-path citations alone do not establish that a generated statement is logically supported.
+- Human evaluation should be blind to the generation method and use a fixed scoring rubric.
+- Recommendation-generation experiments should remain separate from explanation-generation experiments.
+I would defer the full LLM evaluation to an extension unless the analytical core is already complete.
+
+From a hiring perspective, a strong, explainable optimiser with a reliable Excel workbook is more valuable than an incomplete planning tool containing an AI assistant.
+11. Port Signal — creative direction review
+This is where I want to preserve the original creative ambition rather than allow the project to become another generic analytics dashboard.
+THE INTELLIGENT CHAIN / 04
+
+PORT SIGNAL
+
+Conceptual art-direction sketch — not a final product mock-up.
+11.1 Typography
+Aa
+Display
+Barlow Condensed
+
+Industrial, condensed editorial headlines. Retain.
+
+
+
+Aa
+Body
+DM Sans
+
+Approachable and readable for analysis and explanatory content. Retain.
+
+
+
+04:26:18
+Data
+DM Mono
+
+Recommended replacement for IBM Plex Mono, subject to approval.
+
+
+The specimens above illustrate typographic roles, not exact font rendering.
+
+The research author's repository inspection identifies a typography overlap with Grounded No More. I have not independently inspected those repositories in this review. Nevertheless, DM Mono is a reasonable proposed choice for maintaining a distinct identity.
+11.2 Colour accessibility
+The report correctly identifies the accessibility issue with orange text against concrete.
+
+WCAG 2.2 requires a minimum contrast ratio of 4.5:1 for ordinary text and 3:1 for qualifying large text. 
+W3C+1
+
+Port Signal
+Disruption detected
+
+Not suitable for text
+
+
+Port Signal
+Disruption detected
+
+Preferred text treatment
+
+
+Evaluate response
+Avoid white labels
+
+Evaluate response
+Preferred label colour
+
+
+We do not need to change the approved palette. We need to assign colours appropriate semantic roles.
+
+International Orange should remain the dominant visual accent for infrastructure illustrations, large decorative elements, selected actions and emphasis where contrast requirements are satisfied.
+12. The Domino Effect — the project's signature experience
+This is the feature I would invest most of the design effort in.
+
+Do not make it a decorative animation of dominoes falling. Make it a genuinely useful visual explanation of supply chain disruption propagation.
+THE DOMINO EFFECT
+
+CONCEPT
+
+Each stage reveals the source of its inputs, its transformation logic and its uncertainty.
+An additional original interaction: The Intervention Point
+The Domino Effect should not merely demonstrate how disruption travels downstream. It should demonstrate where a planner can interrupt that propagation.
+ILLUSTRATIVE INTERACTION · NOT A MODEL RESULTWhere would you intervene?
+
+Retain contracted routing
+
+Request alternative discharge
+
+Purchase replacement supply by air
+
+Trade-off: Lower intervention expenditure, but inventory remains exposed to uncertain arrival dates.
+
+In the eventual product, selecting an intervention should update actual model outputs, expose binding constraints and reveal consequences elsewhere in the supply chain.
+
+This combination of physical infrastructure storytelling and mathematical decision analysis could become the project's distinguishing feature.
+13. Recommended final product scope
+The research proposes five chapters. I support that structure but recommend a more disciplined hierarchy.
+Chapter	Purpose	Priority
+00 — The Breaking Point	Editorial introduction and disruption context	Core
+01 — Port Signal	Observed maritime data and anomaly detection	Core
+02 — The Domino Effect	Trace disruption into shipment and SKU exposure	Core
+03 — Response Lab	Compare feasible decisions, cost and service risk	Core
+04 — Evidence Room	Assumptions, validation, sources and reproducibility	Core
+
+What I would remove from the initial build
+A global real-time vessel tracker, a terminal operating simulator, berth optimisation, a general-purpose chatbot, emissions calculations and a large network of unrelated maritime scenarios would all dilute the project.
+
+The research's estimated 60–110 hours for an MVP and approximately 110–210 hours for its wider technical scope are substantial, even before all professional deliverables and practitioner engagement are considered.
+
+This needs to be reconciled with the pace of the seven-project portfolio. AI-assisted coding can reduce implementation effort, but it does not eliminate the work required for credible validation and personal learning.
+14. Abu Dhabi hiring manager evaluation
+Based on the report's job-market sample, the shift towards importer-side planning is strategically sound. However, I have not independently re-audited the 23 full job descriptions or verified the availability of the identified Fujairah Terminals Analyst vacancy.
+
+The sample also cannot establish that Arabic or Python is unimportant across the entire UAE job market.
+
+I would prioritise capabilities according to their relevance to your target career.
+Inventory and replenishment decisions
+
+Essential
+
+
+
+Excel and business analysis
+
+Essential
+
+
+
+Freight and landed-cost understanding
+
+Essential
+
+
+
+SQL and data transformation
+
+High
+
+
+
+Power BI and KPI communication
+
+High
+
+
+
+Scenario and risk analysis
+
+High
+
+
+
+Mathematical optimisation
+
+Differentiator
+
+
+
+Evaluated generative AI
+
+Additional
+
+
+
+Qualitative prioritisation for your career objectives, not measured job-posting percentages.
+Professional deliverables I would retain
+Deliverable	Why it matters
+Interactive portfolio website	Recruiter engagement and visual storytelling
+Excel planning workbook	Demonstrates practical planning competency
+Power BI report	Demonstrates business reporting and visual analytics
+SQL scripts	Demonstrates data transformation and analytical querying
+Python optimisation model	Demonstrates advanced problem-solving
+Two-page management memo	Demonstrates commercial communication
+Reproducibility documentation	Demonstrates research integrity
+Interview preparation guide	Ensures you understand what you built
+
+One technical issue worth resolving early: Power BI Desktop is not a native macOS application. The Power BI deliverable requires an appropriate Windows environment or another verified workflow.
+
+Your strongest interview outcome would be being able to explain the complete business decision without mentioning AI until the interviewer specifically asks how the system was built.
+15. Practitioner validation
+I agree with the research author that practitioner engagement would significantly strengthen the project.
+
+However, the project should not depend on receiving confidential operational data. You need professional feedback on the logic, constraints and realism of the decisions.
+
+Here is the outreach message I recommend.
+Hi, I’m a recent MSc Supply Chain Management graduate from the University of Liverpool, currently developing an independent research portfolio project on maritime disruption and inbound supply planning in the UAE.
+
+The project explores how an importer could respond to disruptions around the Strait of Hormuz by prioritising containers, evaluating alternative discharge options and allocating limited inland transportation capacity while protecting inventory availability.
+
+I’m using public maritime evidence and a clearly labelled fictional importer scenario. I would really appreciate your professional perspective on a few operational questions to ensure my assumptions reflect real industry practice.
+
+I’m not looking for confidential company data or commercially sensitive information. Even 10–15 minutes of your guidance would be extremely valuable to my research.
+
+Thank you for your time.
+
+
+
+
+The five questions I would ask are:
+Question	Research objective
+When a carrier changes the discharge port, what choices actually remain with the importer?	Decision authority
+What usually constrains alternative inland transportation during severe disruptions?	Capacity modelling
+How would an experienced planner prioritise competing containers or SKUs?	Baseline validation
+Which additional cost categories are most frequently overlooked?	Financial completeness
+When is waiting preferable to diversion or emergency air freight?	Realistic policy selection
+
+Even two or three informed conversations could expose assumptions that desk research cannot resolve. They would constitute qualitative feedback, not representative industry-wide validation.
+16. Against the Current — decision register
+The following entries are my recommendations. They do not replace your explicit approval.
+ID	Decision	Status
+ATC-DEC-007	Adopt importer-side resilience as the core use case	Recommended
+ATC-DEC-008	Use Hormuz 2026 as the flagship case	Recommended
+ATC-DEC-009	Retain Red Sea 2023–24 for historical detection evaluation	Conditional
+ATC-DEC-010	Exclude terminal operations optimisation	Recommended
+ATC-DEC-011	Use real upstream and simulated downstream data	Recommended
+ATC-DEC-012	Introduce shipment lifecycle eligibility	Required correction
+ATC-DEC-013	Add a stronger residual-exposure heuristic	Required correction
+ATC-DEC-014	Adopt DM Mono	Awaiting approval
+ATC-DEC-015	Preserve Port Signal palette with accessibility rules	Recommended
+ATC-DEC-016	Retain The Domino Effect as signature interaction	Recommended
+ATC-DEC-017	Add The Intervention Point	Proposed
+ATC-DEC-018	Defer full LLM evaluation until analytical core is validated	Recommended
+ATC-DEC-019	Do not target a predetermined optimisation improvement	Required correction
+
+17. Assumptions register
+ID	Assumption	Risk
+ATC-ASM-001	Fictional KEZAD distributor	Low if clearly labelled
+ATC-ASM-002	Shipment-level delay distributions	High
+ATC-ASM-003	Invented freight and handling costs	High
+ATC-ASM-004	Shortage penalties	Critical
+ATC-ASM-005	Truck slots available to the importer	High
+ATC-ASM-006	Air-freight supply availability	High
+ATC-ASM-007	Carrier diversion acceptance	Critical
+ATC-ASM-008	Backlog rather than lost sales	High
+ATC-ASM-009	Correlated shipment delays	High
+ATC-ASM-010	Eight-week planning horizon	Medium to high
+ATC-ASM-011	Common surcharges do not vary by decision	High
+ATC-ASM-012	Treatment of incremental acquisition expenditure	Critical
+
+18. Unresolved-issues register
+Pre-development checklist
+
+0/11 marked complete
+
+
+[ ] ATC-ISS-001Original master research brief not yet supplied
+
+
+[ ] ATC-ISS-002PortWatch access and data rights independently reproduced
+
+
+[ ] ATC-ISS-003Publication lag and historical availability established
+
+
+[ ] ATC-ISS-004Original model scripts and simulation outputs supplied
+
+
+[ ] ATC-ISS-005Strong planner baseline specified
+
+
+[ ] ATC-ISS-006Shortage penalties and acquisition economics revised
+
+
+[ ] ATC-ISS-007Shipment eligibility and carrier refusal model specified
+
+
+[ ] ATC-ISS-008Experiment acceptance criteria pre-registered
+
+
+[ ] ATC-ISS-009Practitioner feedback obtained or limitation documented
+
+
+[ ] ATC-ISS-010Final scope and typography approved
+
+
+[ ] ATC-ISS-011Explicit development approval received
+
+
+ Copy checklistManually tracking an item here does not constitute independent verification or development approval.
+19. Lessons to carry into The Decision Gap
+This project has already identified several meaningful research principles for your seventh and culminating project.
+ID	Research lesson
+ATC-TDG-001	An analytical model can be optimal without producing an executable business decision.
+ATC-TDG-002	Data availability matters as much as statistical detection accuracy.
+ATC-TDG-003	Weak comparison policies exaggerate the apparent contribution of advanced analytics.
+ATC-TDG-004	A lower expected cost can coexist with greater downside risk.
+ATC-TDG-005	Financial objective functions encode business priorities and assumptions.
+ATC-TDG-006	Statistical confidence does not establish real-world model validity.
+ATC-TDG-007	AI explanations must earn their place against simpler alternatives.
+ATC-TDG-008	Human decision authority is a fundamental constraint in supply chain intelligence.
+
+These are research observations and methodological principles. They should not be presented as experimentally proven findings until the respective experiments are completed.
+
+20. Final verdict
+INDEPENDENT REVIEW VERDICTCONDITIONAL GO
+
+Strategic direction
+
+Strong
+
+UAE industry relevance
+
+Strong
+
+Mathematical foundations
+
+Promising
+
+Data feasibility
+
+Conditional
+
+Operational validity
+
+Incomplete
+
+Financial methodology
+
+Revision needed
+
+Experimental reproducibility
+
+Not established
+
+Creative direction
+
+Strong
+
+Development readiness
+
+Not approved
+
+
+What has and has not been verified
+I independently verified several central external claims using UNCTAD, AD Ports Group, Abu Dhabi government and W3C sources. I also recalculated the deterministic worked-case inventory and cost arithmetic and checked the robust statistical example.
+
+This is a substantive first-pass critical audit, not a completed claim-by-claim verification of all 27 sections. The original master brief, raw dataset snapshots, optimisation scripts, repository audit evidence, complete job-posting evidence and practitioner feedback remain outstanding. I have not independently reproduced the stochastic experiments or inspected every cited publication.
+What I need next
+Before commissioning additional deep research or producing a Claude Code development prompt, send me the original master research brief. Ideally, also obtain the Python scripts and raw experimental outputs referenced in Section 12.
+
+We can then compare the report against the original requirements and commission targeted supplementary research addressing the critical gaps, rather than repeating the entire research exercise.
+
+My recommendation is to preserve the ambition of Against the Current while narrowing its operational scope. It has the potential to be a particularly relevant portfolio project for Abu Dhabi because it connects a documented regional logistics problem with practical supply chain planning skills.
