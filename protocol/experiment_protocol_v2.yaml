@@ -1,0 +1,221 @@
+# Against the Current - Experiment Protocol v2 (pre-registration)
+# FROZEN before any v2 experiment result was computed. Committed to git before results.
+protocol_id: experiment_protocol_v2
+version: "2.0"
+frozen_date: "2026-11-27"
+statement: "Results will be reported regardless of outcome; criteria will not be changed after results."
+provenance: >-
+  All model inputs are ASSUMED and all outputs SIMULATED for a FICTIONAL importer, Meridian Gulf Trading LLC
+  (KEZAD, Abu Dhabi). Nothing here is evidence of achievable savings.
+engine: engine/atc (python -m atc.experiments.run_all)
+deviations_file: protocol/DEVIATIONS.md   # every deviation from this file must be declared there, not hidden
+
+pre_freeze_disclosure:
+  - "Before this freeze the engine was smoke-tested only: (a) Case A reproductions of published numbers
+     (P0/P4 deterministic totals, P5 mean 79,654, P5/P5i/P6i/P3 policies, P2/P2+ policies, P5r(0.3) Case A
+     policy and its 30%-refusal means for P2, P2+, P5r, all of which were already published in research/);
+     (b) Case B POLICY solves (P0, P2, P2+, P3, P4, P5, P6, P5r(0.3) independent and correlated, P6r(0.3)) to
+     check that the eligibility gate and MIP run. No Case B evaluation metric, no frontier point, no acceptance
+     test, no economics, sensitivity, stress or convergence result was computed before this freeze."
+  - "Case B contents for K6/K7, refusal groups and the K6 arrival distribution were fixed in engine/atc/config.py
+     before any Case B policy solve and are not changed after this freeze."
+
+# ---------------------------------------------------------------- cases
+cases:
+  A:
+    description: "Reproduction: 3 SKUs, K1-K5, exactly as research/original/case.py"
+    containers:
+      K1: {contents: {A_drill: 800}, state: E2, group: VSL-N1}
+      K2: {contents: {B_adhes: 2000}, state: E1, group: VSL-S1}
+      K3: {contents: {B_adhes: 2000}, state: E1, group: VSL-S1}
+      K4: {contents: {C_LED: 1600}, state: E2, group: VSL-S2}
+      K5: {contents: {A_drill: 400, C_LED: 800}, state: E2, group: VSL-N1}
+    costs_aed: {WAIT: 4456, KF: 5800}
+    truck_slots: 3
+    air: {rate_aed_per_kg: 18.0, allotment_kg: 1200}
+    distributions:
+      WAIT: {4: 0.15, 5: 0.20, 6: 0.30, 7: 0.20, 8: 0.10, 9: 0.05}
+      KF: {3: 0.60, 4: 0.30, 5: 0.10}
+      AIR: {2: 0.85, 3: 0.15}
+      demand_cv: 0.25
+    plan_weeks: {WAIT: 6, KF: 3, AIR: 2}
+  B:
+    description: "Flagship: Case A + eligibility gate + K6 + K7"
+    adds:
+      K6: {contents: {B_adhes: 1000, C_LED: 400}, state: E4, group: VSL-S3, option: WAIT (forced),
+           arrival: {3: 0.80, 4: 0.15, 5: 0.05}, plan_week: 3, cost_aed: 600}
+      K7: {contents: {A_drill: 200, C_LED: 400}, state: E3, group: VSL-N2, option: KF haul (forced; consumes 1 truck slot),
+           arrival: "Khor Fakkan truck lane (KF distribution, same shock as KF in correlated mode)", cost_aed: 4000}
+    truck_slots_left_for_decisions: 2
+
+eligibility_gate:
+  E0: {options: [], note: "not shipped; not modelled in this case"}
+  E1: {options: [WAIT, KF], refusal: true}
+  E2: {options: [WAIT, KF], refusal: true}
+  E3: {options: [KF], refusal: false, note: "carrier-imposed discharge; forced inland haul; consumes truck slot"}
+  E4: {options: [WAIT], refusal: false, note: "inside the Gulf; no decision"}
+  E5: {options: [WAIT], refusal: false}
+  applied: "before optimisation and to every policy (forced options fixed; slot budget reduced)"
+
+# ---------------------------------------------------------------- policies
+policies:
+  P0: "Fixed routing: every decidable container WAIT; no air."
+  P2: >-
+    Rule written before results (report s.13): divert decidable containers in order of lowest days of cover
+    (on-hand / weekly demand, min over SKUs in the box), ties by cargo value descending, up to the truck slots
+    left after gate-forced hauls; then air-freight one week of demand for each air-able SKU with cover < 2 weeks
+    (order: cover asc, unit value desc), capped by the allotment.
+  P2+: >-
+    Exactly review_tests.p2plus: repeat up to (slots left) times: divert the decidable container with the largest
+    gain = plan-date penalty-weighted shortage avoided - (KF cost - WAIT cost), only if gain > 0; then air-freight
+    ceil(residual peak plan backlog) per air-able SKU, highest penalty/kg first, capped by remaining allotment,
+    only if p > air_rate*kg/6.
+  P3: "Lexicographic: min unit-weeks short on the plan scenario, then min cost (integer air)."
+  P4: "Deterministic MIP on the plan scenario (integer air)."
+  P5: "SAA mean MIP, S=300, seed 7, correlated delays, q=0, integer air."
+  P5r(q): "SAA mean MIP with refusal (model m, probability q) in the optimisation scenarios, S=300, seed 7, integer air."
+  P6: "SAA CVaR (alpha=0.90) MIP, S=300, seed 7, q=0, integer air."
+  P6r(q): "SAA CVaR90 MIP with refusal (model m, probability q), S=300, seed 7, integer air."
+  integer_air: true          # all optimiser policies; continuous air used only for reproduction checks
+  heuristics: [P2, P2+]
+
+solver:
+  name: HiGHS via PuLP
+  versions: {pulp: "2.9.0", highspy: "1.16.0"}
+  time_limit_s: 120
+  threads: 4
+  mip_rel_gap: default       # HiGHS default 1e-4
+  require_status: Optimal    # assert; non-optimal solve = failure, declared in DEVIATIONS.md
+
+# ---------------------------------------------------------------- scenarios
+seeds:
+  optimisation: {seed: 7, S: 300}
+  evaluation: {seed: 2026, N: 10000}
+  convergence: {seeds: [101, 102, 103, 104, 105, 106, 107, 108], S_grid: [50, 150, 300]}
+
+base_scenario_set: {delays: correlated, refusal_q: 0.0}
+random_stream_order: >-
+  delays (correlated: WAIT(n), KF(n) | independent: per container WAIT(n), KF(n)); AIR(n); demand per SKU (n,T);
+  per-container uniforms; per-group uniforms; INGULF lane. Accepted iff U < 1 - q (common random numbers over q).
+
+refusal:
+  applies_to_states: [E1, E2]
+  on_refusal: "container stays on contracted routing: WAIT arrival week, WAIT cost (no COD fee)"
+  models:
+    independent: "one Bernoulli per container"
+    correlated: "one Bernoulli per carrier/vessel group"
+  groups: {VSL-N1: [K1, K5], VSL-S1: [K2, K3], VSL-S2: [K4], VSL-S3: [K6], VSL-N2: [K7]}
+  q_grid: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+
+# ---------------------------------------------------------------- experiments
+reproduction_checks:
+  - "Published P5 policy (K1,K3,K4 diverted; air 202.29/62.91) evaluated with the original correlated sampler on seed 2026, N=10000: mean = 79,654 +/- 1"
+  - "P0 deterministic plan total = 202,220"
+  - "P4 deterministic plan total = 50,644"
+  - "Continuous-air P5 re-solve (seed 7, S=300) gives route K1,K3,K4"
+  - "P2 = {K1,K4,K5; A 200, C 300}; P2+ = {K1,K2,K5; A 100, C 450} on Case A"
+  - "Case A P5r(0.3, independent) = {K1,K4,K5; A 269, C 95}; mean under 30% independent refusal 107,383 +/- 1"
+
+base_results:
+  cases: [A, B]
+  policies: [P0, P2, P2+, P3, P4, P5, P6, "P5r(0.3,independent)", "P6r(0.3,independent)", "P5r(0.3,correlated)"]
+  scenario_set: base_scenario_set
+  paired_references: [P2, P2+]
+
+frontier:
+  cases: [A, B]
+  models: [independent, correlated]
+  q_grid: refusal.q_grid
+  reoptimise_per_q: [P5r, P6r]
+  evaluate_per_q: [P2, P2+, P5, P5r(q), P6r(q)]   # P5 fixed (decided at q=0)
+  evaluation: "N=10000, seed 2026, correlated delays, same refusal model and q"
+  best_heuristic: "the lower-mean of P2 and P2+ at that (model, q)"
+  materiality: 0.02
+  labels:
+    optimiser_material: "P5r(q) - best_heuristic(q): 95% CI upper bound < 0 AND -diff >= 0.02 * mean(best_heuristic)"
+    heuristic_better: "95% CI lower bound > 0"
+    no_material_difference: "otherwise"
+  crossover:
+    q_star_grid: "smallest grid q whose label is not optimiser_material (0.0 if q=0 is not material; null if never)"
+    q_star_interp: "linear interpolation of relative advantage -diff/mean(best_heuristic) crossing 0.02 between the
+                    last optimiser_material grid point before q_star_grid and q_star_grid (null if undefined)"
+    note: "full label sequence reported; non-monotone sequences reported as observed"
+  runtime_fallback: "P6r may use q in {0,0.3,0.6,1.0} and/or S=200 if runtime is a problem; must be declared in DEVIATIONS.md"
+
+stress:
+  policies_fixed_as_decided: true
+  scenarios:
+    S1: {name: "Khor Fakkan congestion", KF: {3: 0.2, 4: 0.4, 5: 0.3, 6: 0.1}}
+    S2: {name: "Longer closure", WAIT: {6: 0.2, 7: 0.3, 8: 0.3, 9: 0.2}}
+    S3: {name: "Demand CV 0.5", demand_cv: 0.5}
+    S4: {name: "Correlated refusal q=0.3", refusal: {model: correlated, q: 0.3}}
+  evaluation: "N=10000, seed 2026"
+
+acceptance:
+  cases: [A, B]
+  policies: [P5, P6, "P5r(0.3,independent)", "P6r(0.3,independent)"]
+  base_set: base_scenario_set
+  stresses: [S1, S2, S3, S4]
+  v1:
+    source: "research/report/research-report.md s.13 (published criteria), applied verbatim"
+    verbatim: >-
+      (i) the chosen policy beats P2 on paired mean cost, with a 95% CI that excludes 0; (ii) CVaR95 is no more
+      than 5% worse than P2's; (iii) no SKU's fill rate falls more than 5 points below P2; (iv) the result holds
+      in at least 3 of 4 stress scenarios.
+    operational:
+      i: "diff_mean + ci95_half < 0 (diff = policy - P2, paired, base set)"
+      ii: "cvar95(policy) <= 1.05 * cvar95(P2)"
+      iii: "for every SKU: fill(policy) >= fill(P2) - 0.05"
+      iv: "(i) and (ii) both hold in >= 3 of S1-S4 (as in review-response s.2.4)"
+      pass: "all of i-iv"
+  v2:
+    reference_H: "in each scenario set separately, the better-by-mean of P2 and P2+"
+    i: "paired mean beats H with 95% CI excluding 0 (diff_mean + ci95_half < 0) AND -diff_mean >= 0.02 * mean(H)"
+    ii: "cvar95(policy) <= 1.05 * cvar95(H)"
+    iii: "every SKU fill >= 0.70 AND overall fill >= fill(H) - 0.02"
+    iv: "(i) and (ii) hold in >= 3 of 4 stresses S1-S4 (H recomputed in each stress)"
+    pass: "all of i-iv"
+  secondary_pre_declared:
+    - id: v1_original_S4
+      description: "Reproduction of the published v1 result for Case A P5/P6 with the ORIGINAL S4 (independent refusal 30%)"
+    - id: refusal_base
+      description: "v1 and v2 recomputed with base set = independent refusal q=0.3 (the world P5r(0.3) was designed for); exploratory, labelled secondary"
+
+economics:
+  terminal_weeks: 2
+  phi_grid: [0.0, 0.5, 1.0]
+  r_grid: [0.0, 0.5, 1.0]
+  experiments:
+    E-A: "acquisition only: air units charged v (phi=0)"
+    E-B: "terminal backlog only: +2 weeks penalty on backlog at T"
+    E-C: "PO-replacement fraction phi in phi_grid: air units charged (1-phi)*v"
+    E-D: "residual value r in r_grid (with acquisition phi=0): units on hand at T beyond one week of nominal demand credited r*v, capped at that SKU's air units (only air units carry acquisition charge)"
+    E-E: "combined: phi x r grid with terminal backlog +2 wk; residual credit rate r*(1-phi)*v (no buy-to-salvage arbitrage)"
+  optimisers:
+    - {id: P5, world: base_scenario_set}
+    - {id: "P5r(0.3,independent)", world: "independent refusal q=0.3"}
+  comparators_fixed: [P2, P2+]
+  report: "re-optimised policy, air units, metrics under the treatment (evaluation N=10000 seed 2026 in the optimiser's world), paired vs P2 and P2+, whether diversion set changed vs the untreated optimiser"
+  cases: [A, B]
+
+penalty_sensitivity:
+  multipliers: [0.25, 0.5, 1.0, 2.0]   # applied to all SKU penalties
+  resolve: [P5, P2+]                   # P2 is penalty-free
+  evaluate: "base set with the same scaled penalties"
+  cases: [A, B]
+
+saa_convergence:
+  policy: P5 (integer air)
+  S_grid: seeds.convergence.S_grid
+  seeds: seeds.convergence.seeds
+  evaluate: "out-of-sample on base set (N=10000, seed 2026)"
+  cases: [A, B]
+
+domino:
+  case: B
+  recommended_plan: "P5r(0.3,independent)"
+  comparator: P2
+  evaluation_world: "independent refusal q=0.3, N=10000, seed 2026"
+  stages_1_2: "REAL/DERIVED placeholders filled by the site from site/data/signal/* (fill_from: signal)"
+
+fast_mode: "CI only (smaller N/S, coarse grid); never reported as results"
