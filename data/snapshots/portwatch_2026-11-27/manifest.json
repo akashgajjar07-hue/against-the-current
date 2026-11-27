@@ -1,0 +1,63 @@
+{
+  "source": "IMF PortWatch (ArcGIS FeatureServer)",
+  "fetched_at_utc": "2026-11-27T13:38:25Z",
+  "snapshot_date": "2026-11-27",
+  "since": "2019-01-01",
+  "terms": "ArcGIS item metadata for Daily_Chokepoints_Data (3da2b9ca97684916b75c4013f95d18ab) and Daily_Ports_Data (83b1bbc7b3354c5fb1f40673bb8f852e) sets licenseInfo to the IMF Copyright and Usage terms (https://www.imf.org/en/about/copyright-and-terms). Under the IMF terms for statistical data, users may download, extract, copy, create derivative works, publish and distribute the data, provided the IMF is credited as the source; data must not be altered in ways that affect accuracy, and materially transformed (derived) data must be labelled as such; commercial reuse needs permission (copyright@imf.org). Attribution: IMF PortWatch (portwatch.imf.org). This project is non-commercial and labels computed indicators DERIVED. Terms wording taken from IMF pages via search on 2026-11-27 (imf.org blocks automated fetches); verify on the live page.",
+  "attribution": "IMF PortWatch",
+  "user_agent": "against-the-current-data-pipeline/1.0 (non-commercial portfolio research; python-requests)",
+  "files": {
+    "chokepoints.csv": {
+      "layer": "chokepoints",
+      "query": {
+        "url": "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query",
+        "where": "portid IN ('chokepoint1','chokepoint4','chokepoint6','chokepoint7') AND date >= DATE '2019-01-01'",
+        "outFields": "date,year,month,day,portid,portname,n_container,n_dry_bulk,n_general_cargo,n_roro,n_tanker,n_cargo,n_total,capacity_container,capacity_dry_bulk,capacity_general_cargo,capacity_roro,capacity_tanker,capacity_cargo,capacity,ObjectId",
+        "orderByFields": "ObjectId ASC",
+        "page_size": 1000,
+        "pages": 12,
+        "service_count": 11532
+      },
+      "rows": 11532,
+      "series": {
+        "chokepoint1": 2883,
+        "chokepoint4": 2883,
+        "chokepoint6": 2883,
+        "chokepoint7": 2883
+      },
+      "min_date": "2019-01-01",
+      "max_date": "2026-11-22",
+      "sha256": "577bdcabc824af37472fcdb83f62b0b4605452323f8fa7832d321d1a025f7b68"
+    },
+    "ports.csv": {
+      "layer": "ports",
+      "query": {
+        "url": "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Ports_Data/FeatureServer/0/query",
+        "where": "portid IN ('port744','port2025','port362','port561') AND date >= DATE '2019-01-01'",
+        "outFields": "date,year,month,day,portid,portname,country,ISO3,portcalls_container,portcalls_dry_bulk,portcalls_general_cargo,portcalls_roro,portcalls_tanker,portcalls_cargo,portcalls,import_container,import_dry_bulk,import_general_cargo,import_roro,import_tanker,import_cargo,import,export_container,export_dry_bulk,export_general_cargo,export_roro,export_tanker,export_cargo,export,ObjectId",
+        "orderByFields": "ObjectId ASC",
+        "page_size": 1000,
+        "pages": 12,
+        "service_count": 11524
+      },
+      "rows": 11524,
+      "series": {
+        "port744": 2881,
+        "port2025": 2881,
+        "port362": 2881,
+        "port561": 2881
+      },
+      "min_date": "2019-01-01",
+      "max_date": "2026-11-20",
+      "sha256": "f956562b885a5826bed2d4a44f356399423522d63504d161314506c3c8304423"
+    }
+  },
+  "licence": {
+    "arcgis_licenseInfo": "https://www.imf.org/external/terms.htm",
+    "current_terms_page": "https://www.imf.org/en/about/copyright-and-terms",
+    "attribution_required": "Credit the IMF as source: 'Source: IMF PortWatch (portwatch.imf.org)'",
+    "derivatives": "Allowed; materially transformed data must be labelled as such",
+    "commercial_use": "Requires permission from copyright@imf.org",
+    "verified": "Item metadata read via ArcGIS REST 2026-11-27; IMF terms page text NOT read directly (Akamai blocks automated fetches) - confirm in a browser"
+  }
+}

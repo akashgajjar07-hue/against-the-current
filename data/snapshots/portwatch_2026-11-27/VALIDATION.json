@@ -1,0 +1,266 @@
+{
+  "status": "PASS",
+  "validated_at_utc": "2026-11-27T13:42:34Z",
+  "snapshot": "data/snapshots/portwatch_2026-11-27",
+  "since": "2019-01-01",
+  "n_fail": 0,
+  "n_warn": 0,
+  "checks": [
+    {
+      "check": "manifest.chokepoints.csv",
+      "status": "PASS",
+      "detail": "sha256 matches"
+    },
+    {
+      "check": "manifest.ports.csv",
+      "status": "PASS",
+      "detail": "sha256 matches"
+    },
+    {
+      "check": "chokepoints.schema",
+      "status": "PASS",
+      "detail": "21 fields present"
+    },
+    {
+      "check": "chokepoints.dates",
+      "status": "PASS",
+      "detail": "0 unparseable, 0 before 2019-01-01"
+    },
+    {
+      "check": "chokepoints.series",
+      "status": "PASS",
+      "detail": "missing=[] unexpected=[]"
+    },
+    {
+      "check": "chokepoints.duplicates",
+      "status": "PASS",
+      "detail": "0 rows share a (portid, date)",
+      "examples": []
+    },
+    {
+      "check": "chokepoints.objectid",
+      "status": "PASS",
+      "detail": "0 missing/non-positive ObjectId, 0 duplicated (rows not returned by the service, e.g. zero-filled, fail here)"
+    },
+    {
+      "check": "chokepoints.non_negative",
+      "status": "PASS",
+      "detail": "0 negative values, 0 missing/non-numeric values"
+    },
+    {
+      "check": "chokepoints.integer",
+      "status": "PASS",
+      "detail": "0 non-integer values (service fields are integers; fractions imply interpolation)"
+    },
+    {
+      "check": "chokepoints.coverage.chokepoint1",
+      "status": "PASS",
+      "detail": "2883/2883 days (1.0000); 0 gap(s); missing days stay missing",
+      "coverage": 1.0,
+      "gaps": [],
+      "last_date": "2026-11-22"
+    },
+    {
+      "check": "chokepoints.zero_runs.chokepoint1",
+      "status": "PASS",
+      "detail": "longest all-zero run 0 days; series median 51.0"
+    },
+    {
+      "check": "chokepoints.coverage.chokepoint4",
+      "status": "PASS",
+      "detail": "2883/2883 days (1.0000); 0 gap(s); missing days stay missing",
+      "coverage": 1.0,
+      "gaps": [],
+      "last_date": "2026-11-22"
+    },
+    {
+      "check": "chokepoints.zero_runs.chokepoint4",
+      "status": "PASS",
+      "detail": "longest all-zero run 0 days; series median 52.0"
+    },
+    {
+      "check": "chokepoints.coverage.chokepoint6",
+      "status": "PASS",
+      "detail": "2883/2883 days (1.0000); 0 gap(s); missing days stay missing",
+      "coverage": 1.0,
+      "gaps": [],
+      "last_date": "2026-11-22"
+    },
+    {
+      "check": "chokepoints.zero_runs.chokepoint6",
+      "status": "PASS",
+      "detail": "longest all-zero run 4 days; series median 81.0"
+    },
+    {
+      "check": "chokepoints.coverage.chokepoint7",
+      "status": "PASS",
+      "detail": "2883/2883 days (1.0000); 0 gap(s); missing days stay missing",
+      "coverage": 1.0,
+      "gaps": [],
+      "last_date": "2026-11-22"
+    },
+    {
+      "check": "chokepoints.zero_runs.chokepoint7",
+      "status": "PASS",
+      "detail": "longest all-zero run 0 days; series median 55.0"
+    },
+    {
+      "check": "chokepoints.golden.chokepoint6.2025-10-10.n_total",
+      "status": "PASS",
+      "detail": "n_total=69",
+      "expected": 69,
+      "observed": 69
+    },
+    {
+      "check": "chokepoints.golden.chokepoint6.2026-10-10.n_total",
+      "status": "PASS",
+      "detail": "n_total=4",
+      "expected": 4,
+      "observed": 4
+    },
+    {
+      "check": "chokepoints.golden.chokepoint4.2025-10-10.n_total",
+      "status": "PASS",
+      "detail": "n_total=34",
+      "expected": 34,
+      "observed": 34
+    },
+    {
+      "check": "chokepoints.golden.chokepoint4.2026-10-10.n_total",
+      "status": "PASS",
+      "detail": "n_total=22",
+      "expected": 22,
+      "observed": 22
+    },
+    {
+      "check": "chokepoints.golden.chokepoint7.2025-10-10.n_total",
+      "status": "PASS",
+      "detail": "n_total=110",
+      "expected": 110,
+      "observed": 110
+    },
+    {
+      "check": "chokepoints.golden.chokepoint7.2026-10-10.n_total",
+      "status": "PASS",
+      "detail": "n_total=66",
+      "expected": 66,
+      "observed": 66
+    },
+    {
+      "check": "ports.schema",
+      "status": "PASS",
+      "detail": "30 fields present"
+    },
+    {
+      "check": "ports.dates",
+      "status": "PASS",
+      "detail": "0 unparseable, 0 before 2019-01-01"
+    },
+    {
+      "check": "ports.series",
+      "status": "PASS",
+      "detail": "missing=[] unexpected=[]"
+    },
+    {
+      "check": "ports.duplicates",
+      "status": "PASS",
+      "detail": "0 rows share a (portid, date)",
+      "examples": []
+    },
+    {
+      "check": "ports.objectid",
+      "status": "PASS",
+      "detail": "0 missing/non-positive ObjectId, 0 duplicated (rows not returned by the service, e.g. zero-filled, fail here)"
+    },
+    {
+      "check": "ports.non_negative",
+      "status": "PASS",
+      "detail": "0 negative values, 0 missing/non-numeric values"
+    },
+    {
+      "check": "ports.integer",
+      "status": "PASS",
+      "detail": "0 non-integer values (service fields are integers; fractions imply interpolation)"
+    },
+    {
+      "check": "ports.coverage.port2025",
+      "status": "PASS",
+      "detail": "2881/2881 days (1.0000); 0 gap(s); missing days stay missing",
+      "coverage": 1.0,
+      "gaps": [],
+      "last_date": "2026-11-20"
+    },
+    {
+      "check": "ports.zero_runs.port2025",
+      "status": "PASS",
+      "detail": "longest all-zero run 10 days; series median 6.0"
+    },
+    {
+      "check": "ports.coverage.port362",
+      "status": "PASS",
+      "detail": "2881/2881 days (1.0000); 0 gap(s); missing days stay missing",
+      "coverage": 1.0,
+      "gaps": [],
+      "last_date": "2026-11-20"
+    },
+    {
+      "check": "ports.zero_runs.port362",
+      "status": "PASS",
+      "detail": "longest all-zero run 12 days; series median 9.0"
+    },
+    {
+      "check": "ports.coverage.port561",
+      "status": "PASS",
+      "detail": "2881/2881 days (1.0000); 0 gap(s); missing days stay missing",
+      "coverage": 1.0,
+      "gaps": [],
+      "last_date": "2026-11-20"
+    },
+    {
+      "check": "ports.zero_runs.port561",
+      "status": "PASS",
+      "detail": "longest all-zero run 25 days; series median 1.0"
+    },
+    {
+      "check": "ports.coverage.port744",
+      "status": "PASS",
+      "detail": "2881/2881 days (1.0000); 0 gap(s); missing days stay missing",
+      "coverage": 1.0,
+      "gaps": [],
+      "last_date": "2026-11-20"
+    },
+    {
+      "check": "ports.zero_runs.port744",
+      "status": "PASS",
+      "detail": "longest all-zero run 4 days; series median 21.0"
+    },
+    {
+      "check": "ports.golden.port744.2025-10-10.portcalls",
+      "status": "PASS",
+      "detail": "portcalls=26",
+      "expected": 26,
+      "observed": 26
+    },
+    {
+      "check": "ports.golden.port744.2026-10-10.portcalls",
+      "status": "PASS",
+      "detail": "portcalls=9",
+      "expected": 9,
+      "observed": 9
+    },
+    {
+      "check": "ports.golden.port2025.2025-10-10.portcalls",
+      "status": "PASS",
+      "detail": "portcalls=13",
+      "expected": 13,
+      "observed": 13
+    },
+    {
+      "check": "ports.golden.port2025.2026-10-10.portcalls",
+      "status": "PASS",
+      "detail": "portcalls=1",
+      "expected": 1,
+      "observed": 1
+    }
+  ]
+}
