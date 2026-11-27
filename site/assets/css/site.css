@@ -232,3 +232,9 @@ main:focus { outline: none; }
 .choice-out dd { white-space: nowrap; text-align: right; }
 .choice-out dl { grid-template-columns: minmax(0, 1fr) auto; }
 .table-scroll caption { position: sticky; left: 0; max-width: min(100%, calc(100vw - 48px)); }
+.context-note { margin-top: var(--sp-5); padding: var(--sp-4) var(--sp-5); border-left: 4px solid var(--c-graphite); background: var(--c-porcelain); display: grid; gap: var(--sp-2); }
+.context-note p { max-width: 80ch; }
+.coverage-flag { font: 500 var(--fs-mono)/1.35 var(--f-mono); padding: 0.3rem 0.5rem; border: 1px solid var(--c-graphite); margin-bottom: var(--sp-2); max-width: none; }
+.claim-history { margin-top: var(--sp-4); padding: var(--sp-3) var(--sp-4); border: 1px dashed var(--c-graphite); background: var(--c-porcelain); max-width: 70ch; }
+.noscript { margin: var(--sp-5) var(--grid-margin); padding: var(--sp-4); border: 2px solid var(--c-graphite); background: var(--c-porcelain); }
+.kpi-fallback { padding: var(--sp-4) 0; }

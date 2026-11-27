@@ -27,22 +27,24 @@
 
 <header class="masthead">
   <div class="masthead-inner">
-    <a class="wordmark" href="#00"><span class="wordmark-title">Against the Current</span><span class="wordmark-sub">Project 04 · The Intelligent Chain</span></a>
+    <a class="wordmark" href="#00"><span class="wordmark-title">Against the Current</span>
+      <span class="wordmark-sub">Project 04 · The Intelligent Chain</span></a>
     <span class="masthead-flag t-mono"><span class="prov prov-simulated"><span class="sr-only">Provenance: </span>Simulated</span> fictional importer</span>
   </div>
   <nav class="chapter-nav" aria-label="Chapters">
     <ol>
-      <li><a href="#00" data-ch="00"><span class="num">00</span>The Breaking Point</a></li>
-      <li><a href="#01" data-ch="01"><span class="num">01</span>Port Signal</a></li>
-      <li><a href="#02" data-ch="02"><span class="num">02</span>The Domino Effect</a></li>
-      <li><a href="#03" data-ch="03"><span class="num">03</span>Response Lab</a></li>
-      <li><a href="#04" data-ch="04"><span class="num">04</span>Evidence Room</a></li>
+      <li><a href="#00" data-ch="00"><span class="num">00</span> The Breaking Point</a></li>
+      <li><a href="#01" data-ch="01"><span class="num">01</span> Port Signal</a></li>
+      <li><a href="#02" data-ch="02"><span class="num">02</span> The Domino Effect</a></li>
+      <li><a href="#03" data-ch="03"><span class="num">03</span> Response Lab</a></li>
+      <li><a href="#04" data-ch="04"><span class="num">04</span> Evidence Room</a></li>
     </ol>
     <span class="nav-cue" aria-hidden="true">→</span>
   </nav>
 </header>
 
 <main id="main" tabindex="-1">
+<noscript><p class="noscript">This publication draws its charts and figures from data files with JavaScript. With JavaScript off you can read the text, but the numbers and charts will not appear. The data files are in the <a href="https://github.com/akashgajjar07-hue/against-the-current">GitHub repository</a> under site/data/.</p></noscript>
 <p class="load-status sr-only" aria-live="polite" id="load-status">Loading data…</p>
 
 <!-- ============================ 00 ============================ -->
@@ -51,7 +53,7 @@
     <div class="hero-text">
       <p class="t-kicker">00 — The Breaking Point</p>
       <h1 id="h-00">When trade routes break, supply chains must adapt</h1>
-      <p class="t-lead">On <time data-bind="hormuz-date">—</time>, the Strait of Hormuz was <a href="#" class="evidence-link" data-event="hormuz-strikes-closure">closed to most shipping</a>. Every container bound for Jebel Ali or Khalifa Port sails through it.</p>
+      <p class="t-lead">On <time data-bind="hormuz-date" datetime="2026-02-28">28 February 2026</time>, the Strait of Hormuz was <a href="#" class="evidence-link" data-event="hormuz-strikes-closure">closed to most shipping</a>. Every container bound for Jebel Ali or Khalifa Port sails through it.</p>
     </div>
     <figure class="hero-art">
       <img src="assets/img/illustrations/hero-strait.svg" width="1600" height="700" alt="A container ship waits at anchor outside a closed strait, its boxes going nowhere while the queue behind it thins." fetchpriority="high">
@@ -68,7 +70,7 @@
     <aside class="span-minor finding prov-block-simulated" aria-labelledby="h-finding">
       <p class="sim-ribbon">Simulated scenario — not observed data</p>
       <h3 id="h-finding">The finding</h3>
-      <p id="finding-text" class="finding-text"><span class="skeleton skeleton-line"></span></p>
+      <p id="finding-text" class="finding-text">No optimiser passed the acceptance test it registered before any result was seen. Its advantage over a planner's rule of thumb depended on how carriers refuse diversion requests.</p>
       <p class="source-line">engine/RESULTS.md · site/data/model/results_base.json, frontier.json, acceptance.json</p>
     </aside>
   </div>
@@ -76,7 +78,7 @@
   <div class="grid section">
     <div class="span-full">
       <h2 class="t-display-4">What the shipping data shows</h2>
-      <div class="kpi-strip" id="kpi-00" aria-live="polite"><span class="skeleton skeleton-block"></span></div>
+      <div class="kpi-strip" id="kpi-00" aria-live="polite"><p class="kpi-fallback">Daily IMF PortWatch transit counts for the Strait of Hormuz, compared with the 2019–2022 average for the same weeks.</p></div>
     </div>
   </div>
 
@@ -84,10 +86,10 @@
     <div class="span-wide">
       <h2 class="t-display-4">The 60-second path</h2>
       <ol class="path-list">
-        <li><a href="#01"><span class="num">01</span><span><strong>Port Signal.</strong> See the closure in real vessel counts, and when a simple detector would have flagged it.</span></a></li>
-        <li><a href="#02"><span class="num">02</span><span><strong>The Domino Effect.</strong> Follow one disruption through ten stages, from the strait to the shelf.</span></a></li>
-        <li><a href="#03"><span class="num">03</span><span><strong>Response Lab.</strong> Compare a planner's rules with optimisers, and watch the advantage depend on carrier refusals.</span></a></li>
-        <li><a href="#04"><span class="num">04</span><span><strong>Evidence Room.</strong> Method, assumptions, failed tests, corrections and every source.</span></a></li>
+        <li><a href="#01"><span class="num">01</span> <span><strong>Port Signal.</strong> See the closure in real vessel counts, and when a simple detector would have flagged it.</span></a></li>
+        <li><a href="#02"><span class="num">02</span> <span><strong>The Domino Effect.</strong> Follow one disruption through ten stages, from the strait to the shelf.</span></a></li>
+        <li><a href="#03"><span class="num">03</span> <span><strong>Response Lab.</strong> Compare a planner's rules with optimisers, and watch the advantage depend on carrier refusals.</span></a></li>
+        <li><a href="#04"><span class="num">04</span> <span><strong>Evidence Room.</strong> Method, assumptions, failed tests, corrections and every source.</span></a></li>
       </ol>
     </div>
     <aside class="span-rail legend" aria-labelledby="h-legend">
@@ -115,7 +117,8 @@
 
   <div class="grid section">
     <figure class="span-wide chart-figure" id="fig-map">
-      <figcaption><span class="fig-title">Routes into the UAE</span><span class="fig-take">Cargo from Asia reaches Jebel Ali and Khalifa through Hormuz. East-coast ports sit outside the strait.</span></figcaption>
+      <figcaption><span class="fig-title">Routes into the UAE</span>
+        <span class="fig-take">Cargo from Asia reaches Jebel Ali and Khalifa through Hormuz. East-coast ports sit outside the strait.</span></figcaption>
       <div class="chart map-chart" id="map"></div>
       <p class="source-line">Natural Earth (public domain) · searoute 1.6.0 (schematic, not for navigation) · site/data/geo/</p>
     </figure>
@@ -128,19 +131,25 @@
 
   <div class="grid section">
     <figure class="span-full chart-figure" id="fig-choke">
-      <figcaption><span class="fig-title">Daily transits at four chokepoints</span><span class="fig-take" id="choke-take">Seven-day mean of vessels crossing each chokepoint.</span></figcaption>
+      <figcaption><span class="fig-title">Daily transits at four chokepoints</span>
+        <span class="fig-take" id="choke-take">Seven-day mean of vessels crossing each chokepoint.</span></figcaption>
       <div class="chart-controls" role="group" aria-label="Time range">
         <button class="btn btn-secondary btn-sm" aria-pressed="true" data-range="2025-01-01">Since 2025</button>
         <button class="btn btn-secondary btn-sm" aria-pressed="false" data-range="2019-01-01">Since 2019</button>
       </div>
       <div class="multiples" id="choke-multiples"></div>
+      <aside class="context-note" id="hormuz-note" aria-labelledby="h-hormuz-note">
+        <h4 id="h-hormuz-note">Why the Hormuz line sits so close to zero</h4>
+        <p>PortWatch counts ships from AIS signals. Ships that switch AIS off ("dark" transits, widely reported in this conflict) are missed, so PortWatch shows the direction and timing of the disruption, not exact traffic volumes.</p>
+      </aside>
       <p class="source-line" id="choke-source"></p>
     </figure>
   </div>
 
   <div class="grid section">
     <figure class="span-full chart-figure" id="fig-ports">
-      <figcaption><span class="fig-title">Daily port calls at four UAE ports</span><span class="fig-take">Gulf-coast ports (inside the strait) against east-coast ports (outside it).</span></figcaption>
+      <figcaption><span class="fig-title">Daily port calls at four UAE ports</span>
+        <span class="fig-take">Gulf-coast ports (inside the strait) against east-coast ports (outside it).</span></figcaption>
       <div class="multiples" id="port-multiples"></div>
       <p class="source-line" id="port-source"></p>
     </figure>
@@ -149,7 +158,7 @@
   <div class="grid section">
     <div class="span-wide flow">
       <h3>When would a detector have known?</h3>
-      <p>A robust z-score compares each day's seven-day mean with a fixed 2019–2022 seasonal baseline. Alert rule: <span class="t-mono" data-bind="alert-rule">—</span>. This is a <strong>retrospective</strong> test on data published later, not a live warning system.</p>
+      <p>A robust z-score compares each day's seven-day mean with a fixed 2019–2022 seasonal baseline. Alert rule: <span class="t-mono" data-bind="alert-rule">a run of consecutive days beyond a fixed robust-z threshold (parameters in site/data/signal/detection.json)</span>. This is a <strong>retrospective</strong> test on data published later, not a live warning system.</p>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Detection episodes"><table id="detection-table" class="data-table"></table></div>
     </div>
     <aside class="span-rail flow">
@@ -199,7 +208,8 @@
 
   <div class="grid section">
     <figure class="span-full chart-figure" id="fig-inventory">
-      <figcaption><span class="fig-title">Stock on the plan dates, eight weeks</span><span class="fig-take">End-of-week net inventory per product, planner rule against the recommended plan. Below zero means orders waiting.</span></figcaption>
+      <figcaption><span class="fig-title">Stock on the plan dates, eight weeks</span>
+        <span class="fig-take">End-of-week net inventory per product, planner rule against the recommended plan. Below zero means orders waiting.</span></figcaption>
       <p class="sim-ribbon">Simulated scenario — not observed data</p>
       <div class="multiples multiples-3" id="inventory-multiples"></div>
       <p class="source-line">site/data/model/results_base.json · deterministic trajectory on planning dates (Case B)</p>
@@ -213,7 +223,8 @@
     <div class="span-major">
       <p class="t-kicker">03 — Response Lab</p>
       <h2 id="h-03" class="t-display-2">The intervention point</h2>
-      <p class="t-lead">Each option has a price. Pick a response to see what the model says it costs across ten thousand simulated futures.</p>
+      <p class="t-lead">Each option has a price. Pick a response to see what the model says it costs across the simulated futures.</p>
+      <p class="claim-history" id="claim-history">How the claim changed: a first comparison against the planner's rule (superseded) → a smaller gap against a stronger rule → an advantage that depends on carrier refusals.</p>
     </div>
   </div>
 
@@ -230,7 +241,8 @@
 
   <div class="grid section">
     <figure class="span-full chart-figure" id="fig-frontier">
-      <figcaption><span class="fig-title">The Refusal Frontier</span><span class="fig-take" id="frontier-take">How much cheaper the optimiser is than the best planner rule, as carriers refuse more diversion requests.</span></figcaption>
+      <figcaption><span class="fig-title">The Refusal Frontier</span>
+        <span class="fig-take" id="frontier-take">How much cheaper the optimiser is than the best planner rule, as carriers refuse more diversion requests.</span></figcaption>
       <p class="sim-ribbon">Simulated scenario — not observed data</p>
       <div class="chart-controls" role="group" aria-label="Case">
         <button class="btn btn-secondary btn-sm" aria-pressed="false" data-case="A">Case A · reproduction</button>
@@ -250,7 +262,8 @@
 
   <div class="grid section">
     <figure class="span-wide chart-figure" id="fig-scatter">
-      <figcaption><span class="fig-title">Average cost against bad-week cost</span><span class="fig-take">Mean cost against CVaR95 (the average of the worst 5% of futures). Lower-left is better on both.</span></figcaption>
+      <figcaption><span class="fig-title">Average cost against bad-week cost</span>
+        <span class="fig-take">Mean cost against CVaR95 (the average of the worst 5% of futures). Lower-left is better on both.</span></figcaption>
       <p class="sim-ribbon">Simulated scenario — not observed data</p>
       <div class="chart" id="scatter"></div>
       <details class="data-toggle"><summary>View data table</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Policy results"><table id="policy-table" class="data-table"></table></div><p><a href="#" class="csv-link" data-csv="policies">Download CSV</a></p></details>
@@ -261,12 +274,14 @@
 
   <div class="grid section">
     <figure class="span-major chart-figure" id="fig-paired">
-      <figcaption><span class="fig-title">Paired difference against the planner rule</span><span class="fig-take">Same ten thousand futures for every policy. Left of zero is cheaper than P2.</span></figcaption>
+      <figcaption><span class="fig-title">Paired difference against the planner rule</span>
+        <span class="fig-take">Same ten thousand futures for every policy. Left of zero is cheaper than P2.</span></figcaption>
       <div class="chart" id="paired"></div>
       <p class="source-line">results_base.json · paired.P2 · 95% CI</p>
     </figure>
     <figure class="span-minor chart-figure" id="fig-fill">
-      <figcaption><span class="fig-title">Fill rate by product</span><span class="fig-take">Share of demand served over eight weeks.</span></figcaption>
+      <figcaption><span class="fig-title">Fill rate by product</span>
+        <span class="fig-take">Share of demand served over eight weeks.</span></figcaption>
       <div class="chart" id="fill"></div>
       <p class="source-line">results_base.json · fill_by_sku</p>
     </figure>
@@ -313,14 +328,14 @@
       <h3>Method, in plain English</h3>
       <p><strong>Detection.</strong> A robust z-score (median and MAD, not mean and standard deviation) flags days that sit far from a fixed 2019–2022 seasonal baseline. PELT change points are fitted afterwards and are labelled retrospective.</p>
       <p><strong>Decisions.</strong> A mixed-integer programme chooses, for each container, whether to wait or divert to Khor Fakkan, and how many units of each product to air-freight, within the truck slots and the air allotment.</p>
-      <p><strong>Uncertainty.</strong> Sample average approximation optimises over <span data-bind="S">—</span> sampled futures (seed <span data-bind="opt-seed">—</span>). Every policy is then evaluated on the same <span data-bind="N">—</span> separate futures (seed <span data-bind="eval-seed">—</span>). A risk-averse variant minimises CVaR, the average of the worst futures.</p>
+      <p><strong>Uncertainty.</strong> Sample average approximation optimises over <span data-bind="S">several hundred</span> sampled futures (seed <span data-bind="opt-seed">fixed in the protocol</span>). Every policy is then evaluated on the same <span data-bind="N">many thousand</span> separate futures (seed <span data-bind="eval-seed">fixed in the protocol</span>). A risk-averse variant minimises CVaR, the average of the worst futures.</p>
       <p><strong>Refusals.</strong> A carrier may refuse a change-of-destination request. In the <em>independent</em> model each request is refused with probability q. In the <em>correlated</em> model all requests on one vessel share a single outcome.</p>
-      <p><strong>Materiality.</strong> A difference counts only if its 95% confidence interval excludes zero and it exceeds <span data-bind="materiality">—</span> of the comparator's cost.</p>
+      <p><strong>Materiality.</strong> A difference counts only if its 95% confidence interval excludes zero and it exceeds <span data-bind="materiality">a pre-registered share</span> of the comparator's cost.</p>
     </div>
     <aside class="span-minor flow protocol-box">
       <h3>Pre-registration</h3>
       <p>The experiment protocol was committed before any result was computed. Its hash:</p>
-      <p class="t-mono hash" data-bind="sha">—</p>
+      <p class="t-mono hash" data-bind="sha">listed in protocol/PROTOCOL_SHA256.txt</p>
       <p class="t-small">Commit <code>1480b1a</code>, "Freeze experiment protocol v2 (before results)". Deviations and clarifications, written after the results, are declared in <a href="https://github.com/akashgajjar07-hue/against-the-current/blob/main/protocol/DEVIATIONS.md">protocol/DEVIATIONS.md</a>.</p>
     </aside>
   </div>
@@ -329,10 +344,10 @@
     <div class="span-full flow">
       <h3>Failed experiments and corrections</h3>
       <ol class="corrections" id="corrections">
-        <li><strong>The headline shrank, then split.</strong> The first claim was an optimiser about <span data-bind="adv-p2">—</span> cheaper than the planner rule. Against the stronger residual-exposure rule it was <span data-bind="adv-p2plus">—</span>. Once carriers could refuse diversions, the advantage depended on how refusals happen.</li>
-        <li><strong>Every optimiser failed its own test.</strong> <span data-bind="acc-fail">—</span> pre-registered acceptance cells fail. They are reported as failures, not reframed.</li>
+        <li><strong>The headline shrank, then split: <span data-bind="adv-p2">first claim</span> → <span data-bind="adv-p2plus">stronger rule</span> → refusal-dependent.</strong> The first comparison, against the days-of-cover planner rule, has been superseded. Against the stronger residual-exposure rule the gap was smaller. Once carriers could refuse diversions, the advantage depended on how refusals happen, and no optimiser passed its pre-registered test.</li>
+        <li><strong>Every optimiser failed its own test.</strong> <span data-bind="acc-fail">All</span> pre-registered acceptance cells fail. They are reported as failures, not reframed.</li>
         <li><strong>Wrong route premise.</strong> Asia–UAE cargo was first assumed to transit Suez. It transits Hormuz. The map and route table were rebuilt.</li>
-        <li><strong>The data lag claim.</strong> An early draft claimed PortWatch lagged about seven weeks. The current snapshot lags <span data-bind="lag">—</span> days. The claim was removed.</li>
+        <li><strong>The data lag claim.</strong> An early draft claimed PortWatch lagged about seven weeks. The current snapshot lags <span data-bind="lag">a few</span> days. The claim was removed.</li>
         <li><strong>Typography overlap.</strong> Display type collided with illustrations at narrow widths in an earlier layout. Display type is now kept out of drawings, and screenshots are reviewed at 390px.</li>
       </ol>
     </div>

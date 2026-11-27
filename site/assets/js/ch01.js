@@ -4,6 +4,8 @@ import { signalSeries } from "./signal.js";
 
 const CHOKES = ["chokepoint6", "chokepoint4", "chokepoint1", "chokepoint7"]; // Hormuz first (highlighted)
 const PORTS = ["port744", "port2025", "port362", "port561"];
+// port561 is PortWatch's only Khor Fakkan entry (LOCODE AE KLF) but its counts are far below the terminal's traffic.
+const LOW_COVERAGE = { port561: "Low AIS coverage — not a measure of terminal throughput" };
 
 export async function initCh01() {
   const [region, places, routes, choke, ports, det, fresh, events] = await Promise.all([
@@ -37,6 +39,7 @@ export async function initCh01() {
   $("#port-source").textContent = `Source: IMF PortWatch (portwatch.imf.org), Daily_Ports_Data · snapshot ${ports.meta.snapshot_date} · each panel on its own scale`;
 
   detectionTable(det.data, [...CHOKES, ...PORTS]);
+  hormuzNote(choke, evs);
 }
 
 function noDataFrame(container) {
@@ -152,6 +155,7 @@ function multiples(container, file, ids, field, since, opt) {
     const st = lastZ == null ? ["normal", "Normal"] : lastZ <= -3 ? ["disrupted", "Disrupted"] : lastZ >= 3 ? ["watch", "Surge"] : Math.abs(lastZ) >= 2 ? ["watch", "Watch"] : ["normal", "Normal"];
     const wrap = el("div", { class: "multiple" },
       el("h4", {}, el("span", {}, s.name), status(st[0], st[1])),
+      LOW_COVERAGE[s.portid] ? el("p", { class: "coverage-flag" }, LOW_COVERAGE[s.portid]) : "",
       el("p", { class: "latest" }, `${fmt.one(last?.ma7)} ${opt.unit}`, el("span", { class: "latest-sub" }, `7-day mean to ${fmt.date(last?.date)} · status from latest robust z ${lastZ == null ? "—" : lastZ.toFixed(1)} (DERIVED)`)),
     );
     container.append(wrap);
@@ -217,4 +221,23 @@ function rewind(fc) {
       if (d3.geoArea({ type: "Polygon", coordinates: [ring] }) > 2 * Math.PI) ring.reverse();
     }
   }
+}
+
+// Context note: PortWatch (AIS) vs UKMTO count. Both numbers read from data files.
+function hormuzNote(choke, evs) {
+  const last = signalSeries(choke, "chokepoint6", "n_total").lastObserved();
+  const uk = evs.find((e) => e.id === "ukmto-transits-week-18-nov");
+  const usni = evs.find((e) => e.id === "usni-transits-below-10pct");
+  if (!last || !uk?.figure) return;
+  const f = uk.figure;
+  const box = $("#hormuz-note");
+  box.replaceChildren(
+    el("h4", { id: "h-hormuz-note" }, "Why the Hormuz line sits so close to zero"),
+    el("p", {}, "PortWatch (AIS-derived) shows a seven-day mean of about ", el("strong", {}, `${fmt.one(last.ma7)} transits a day`), ` to ${fmt.date(last.date)} `, prov("REAL"),
+      ". UKMTO reported ", el("strong", {}, `${fmt.int(f.value)} ${f.unit}`), ` in the ${f.period} to ${fmt.date(f.period_end_date)} `, prov("REAL"), "."),
+    el("p", {}, "AIS-based counts miss ships that transmit no AIS. These \"dark\" transits have been widely reported in this conflict",
+      usni ? [" (", el("a", { href: usni.source_url, rel: "noopener" }, usni.source_name), ")"] : "",
+      ". PortWatch therefore shows the direction and timing of the disruption, not exact traffic volumes."),
+    el("p", { class: "source-line" }, "UKMTO figure: ", el("a", { href: uk.source_url, rel: "noopener" }, uk.source_name), ` (published ${uk.published}) · PortWatch: site/data/signal/chokepoints_daily.json`),
+  );
 }

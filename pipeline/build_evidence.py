@@ -93,6 +93,8 @@ def build(out_dir: Path = EVIDENCE_OUT, src: Path = EVENTS_YAML) -> int:
         for opt in ("conflict", "note", "holdout", "alt_source_name", "alt_source_url", "research_ref"):
             if e.get(opt):
                 r[opt] = e[opt]
+        if e.get("figure"):  # optional structured figure quoted from the cited source (REAL, sourced; not PortWatch)
+            r["figure"] = {k: (_iso(v) if k.endswith("date") else v) for k, v in e["figure"].items()}
         rows.append(r)
     rows.sort(key=lambda r: (r["date"], r["id"]))
 

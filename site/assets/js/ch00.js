@@ -11,7 +11,7 @@ export async function initCh00() {
   // --- event date + evidence popover ---
   const evs = events.data.events;
   const closure = evs.find((e) => e.id === "hormuz-strikes-closure");
-  if (closure) bind("hormuz-date", fmt.date(closure.date));
+  if (closure) bind("hormuz-date", new Date(`${closure.date}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }));
   document.addEventListener("click", (e) => {
     const a = e.target.closest(".evidence-link");
     if (!a) return;
@@ -26,21 +26,19 @@ export async function initCh00() {
     ]);
   });
 
-  // --- headline finding (SIMULATED) ---
-  const A = rb.data.cases.A.policies;
-  const advP2 = -A.P5.paired.P2.diff_mean / A.P2.mean;
+  // --- headline finding (SIMULATED). The early "vs planner rule" gap is told only as a superseded step (ch03, ch04). ---
   const fA = fr.data.cases.A.models;
   const fB = fr.data.cases.B.models;
   const corrRel = [...fA.correlated.points, ...fB.correlated.points].map((p) => p.rel_advantage);
+  const indepFlat = fA.independent.points.filter((p) => p.label === "no_material_difference").map((p) => p.q);
   const cells = [];
   for (const c of Object.values(acc.data.cases)) for (const pol of Object.values(c.primary)) for (const v of ["v1", "v2"]) cells.push(pol[v].passed);
   const nFail = cells.filter((x) => !x).length;
   $("#finding-text").replaceChildren(
-    "In Case A, a stochastic optimiser was ", el("strong", {}, `${fmt.pct0(advP2)} cheaper`),
-    " than a planner's rule of thumb in simulated cost, until carriers could refuse diversion requests. With independent refusals its edge came and went. With vessel-level refusals it stayed ",
-    el("strong", {}, `${fmt.pct0(Math.min(...corrRel))}–${fmt.pct0(Math.max(...corrRel))}`),
-    " cheaper than the best rule. Against its own pre-registered test, ",
-    el("strong", {}, `${nFail} of ${cells.length}`), " optimiser cells failed.",
+    "No optimiser passed the test it registered before any result was seen: ", el("strong", {}, `${nFail} of ${cells.length}`), " acceptance cells failed. ",
+    "Its edge over a planner's rule of thumb depended on how carriers refuse diversion requests. With vessel-level refusals it stayed ",
+    el("strong", {}, `${fmt.pct0(Math.min(...corrRel))}–${fmt.pct0(Math.max(...corrRel))}`), " cheaper than the best rule. With independent refusals at ",
+    el("strong", {}, `${fmt.pct0(Math.min(...indepFlat))}–${fmt.pct0(Math.max(...indepFlat))}`), " (Case A) the difference was not material.",
   );
 
   // --- KPI strip: Hormuz now vs baseline (REAL / DERIVED) + simulated headline ---
@@ -63,7 +61,7 @@ export async function initCh00() {
       el("span", { class: "t-kpi" }, base ? fmt.pct0(last.ma7 / base.mean) : "—"),
       el("span", { class: "kpi-clause" }, `of the 2019–2022 average for the same weeks (${base ? fmt.one(base.mean) : "—"} a day)`),
       prov("DERIVED"),
-      el("span", { class: "source-line" }, `Same day-of-year window, ${base?.years ?? "—"} baseline years`)),
+      el("span", { class: "source-line" }, `Same day-of-year window, ${base?.years ?? "—"} baseline years · AIS-based: misses "dark" transits, so read direction, not volume`)),
     el("div", { class: "kpi" },
       el("span", { class: "t-kpi" }, `${nFail}/${cells.length}`),
       el("span", { class: "kpi-clause" }, "pre-registered acceptance cells failed"),

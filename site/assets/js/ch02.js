@@ -15,9 +15,9 @@ export function formatValue(v, unit = "") {
 }
 
 export async function initCh02() {
-  const [dom, choke, det, events, cases, rb, names] = await Promise.all([
+  const [dom, choke, det, events, cases, rb, names, ports] = await Promise.all([
     load("model/domino.json"), load("signal/chokepoints_daily.json"), load("signal/detection.json"),
-    load("evidence/events.json"), load("model/cases.json"), load("model/results_base.json"), skuNames(),
+    load("evidence/events.json"), load("model/cases.json"), load("model/results_base.json"), skuNames(), load("signal/ports_daily.json"),
   ]);
   const D = dom.data;
   const signalOK = choke.meta.status === "OK" && det.meta.status === "OK";
@@ -39,6 +39,17 @@ export async function initCh02() {
     const adv = events.data.events.filter((e) => keys.some((k) => `${e.title} ${e.summary}`.toLowerCase().includes(k)));
     st2.value = adv.length;
     st2.inputs = adv.map((e) => ({ name: `${e.date} · ${e.title}`, value: e.confidence, provenance: "REAL", source: e.source_name, url: e.source_url }));
+  }
+
+  // Context inputs that point at a PortWatch port series: fill from ports_daily (REAL), flag low coverage.
+  if (ports.meta.status === "OK") {
+    for (const st of filled) for (const inp of st.inputs || []) {
+      const m = /portid=(port\d+) path=series\[\]\.ma7\.(\w+)/.exec(inp.source || "");
+      if (!m || inp.value != null) continue;
+      const last = signalSeries(ports, m[1], m[2]).lastObserved();
+      inp.value = last ? +last.ma7.toFixed(1) : null;
+      inp.source = `IMF PortWatch · 7-day mean to ${last?.date}${m[1] === "port561" ? " · low AIS coverage, not a measure of terminal throughput" : ""}`;
+    }
   }
 
   // --- rail hit targets (tabs) ---

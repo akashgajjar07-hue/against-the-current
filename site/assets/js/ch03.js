@@ -11,6 +11,14 @@ export async function initCh03() {
   ]);
   const polMeta = (c) => Object.fromEntries(pol.data.cases[c].map((p) => [p.id, p]));
 
+  // ---------- how the claim changed (first comparison shown only as the superseded step) ----------
+  const RA = rb.data.cases.A.policies;
+  $("#claim-history").replaceChildren(
+    el("strong", {}, "How the claim changed: "),
+    `${fmt.pct(-RA.P5.paired.P2.diff_mean / RA.P2.mean)} cheaper than the planner's rule (first comparison, superseded) → `,
+    `${fmt.pct(acc.data.cases.A.primary.P5.v2.i.rel_adv)} against a stronger rule → an advantage that depends on carrier refusals (below). Case A, `, prov("SIMULATED"),
+  );
+
   // ---------- intervention point ----------
   const choiceIds = ["P0", "P2", "P2+", "P5", "P5r(0.3,independent)"];
   const B = rb.data.cases.B.policies, metaB = polMeta("B");

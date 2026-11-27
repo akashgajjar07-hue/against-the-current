@@ -1,10 +1,10 @@
 -- DERIVED from IMF PortWatch (portwatch.imf.org) daily port calls (REAL).
--- Weekly share of UAE port calls at the east-coast ports (Fujairah, Khor Fakkan; outside Hormuz) vs the Gulf-coast
--- ports (Jebel Ali, Khalifa; inside Hormuz), all vessel types and container vessels, with the 2019-2022
--- same-ISO-week baseline share. Complete weeks only (all 4 ports x 7 days observed).
+-- Weekly share of port calls at the east-coast port Fujairah (outside Hormuz) vs the Gulf-coast ports
+-- (Jebel Ali, Khalifa; inside Hormuz), all vessel types and container vessels, with the 2019-2022
+-- same-ISO-week baseline share. Complete weeks only (all 3 ports x 7 days observed).
+-- Khor Fakkan (port561) is EXCLUDED: PortWatch's counts there reflect low AIS coverage (73 calls in 2019), not
+-- terminal throughput. Its values are not altered; it is simply left out of the share.
 -- Caution: Fujairah calls are dominated by tankers/bunkering; the container share is the closer read on boxes.
--- Caution: PortWatch records few Khor Fakkan calls in 2019-2022 (73 in 2019), so baseline east-coast shares are
--- small and percentage changes against them are large. Read shares as indicative, as published by PortWatch.
 WITH wk AS (
     SELECT isoyear(obs_date) AS iso_year, weekofyear(obs_date) AS iso_week, min(obs_date) AS week_start,
            count(*) AS n_rows,
@@ -13,8 +13,9 @@ WITH wk AS (
            sum(portcalls_container) FILTER (WHERE coast LIKE 'UAE east%') AS east_container_calls,
            sum(portcalls_container) AS all_container_calls
     FROM pw_ports
+    WHERE coast IS NOT NULL AND NOT low_ais_coverage
     GROUP BY ALL
-    HAVING count(*) = 28
+    HAVING count(*) = 21
 ),
 s AS (
     SELECT *, east_calls / NULLIF(all_calls, 0) AS east_share,

@@ -16,8 +16,8 @@ export async function initCh04() {
 
   // corrections: numbers from JSON
   const A = rb.data.cases.A.policies;
-  bind("adv-p2", fmt.pct(-A.P5.paired.P2.diff_mean / A.P2.mean));
-  bind("adv-p2plus", fmt.pct(acc.data.cases.A.primary.P5.v2.i.rel_adv));
+  bind("adv-p2", `${fmt.pct(-A.P5.paired.P2.diff_mean / A.P2.mean)} vs the planner rule (superseded)`);
+  bind("adv-p2plus", `${fmt.pct(acc.data.cases.A.primary.P5.v2.i.rel_adv)} vs a stronger rule`);
   let n = 0, f = 0;
   for (const c of Object.values(acc.data.cases)) for (const p of Object.values(c.primary)) for (const v of ["v1", "v2"]) { n++; if (!p[v].passed) f++; }
   bind("acc-fail", `${f} of ${n}`);

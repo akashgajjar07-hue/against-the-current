@@ -111,3 +111,50 @@ def test_no_data_path_shows_no_numbers(page, nodata_url):
     # model chapters still render
     assert page.locator("#frontier .frontier-panel").count() == 2
     assert watch.problems == []
+
+
+BOUND = ["hormuz-date", "alert-rule", "sha", "S", "opt-seed", "N", "eval-seed", "materiality", "acc-fail", "lag", "adv-p2", "adv-p2plus"]
+
+
+def test_no_placeholders_after_js(page, site_url):
+    open_ready(page, site_url)
+    for name in BOUND:
+        for t in page.locator(f"[data-bind='{name}']").all_inner_texts():
+            assert t.strip() and t.strip() != "—", (name, t)
+    assert page.locator("#load-status").inner_text() != "Loading data…"
+    for sel in ["#finding-text", "#kpi-00", "#timeline", "#hormuz-note", "#claim-history"]:
+        txt = page.locator(sel).inner_text()
+        assert txt.strip() and "—" not in txt.split()[:1], sel
+    empty = page.evaluate("[...document.querySelectorAll('h1,h2,h3,h4')].filter(h => !h.textContent.trim()).length")
+    assert empty == 0
+    body = page.locator("body").inner_text()
+    for bad in ["Against the CurrentProject", "UAECargo", "Loading data…"]:
+        assert bad not in body, bad
+
+
+def test_hormuz_note_reads_both_numbers_from_data(page, site_url):
+    open_ready(page, site_url)
+    ev = json.loads((ROOT / "site/data/evidence/events.json").read_text())["data"]["events"]
+    uk = next(e for e in ev if e["id"] == "ukmto-transits-week-18-nov")["figure"]
+    note = page.locator("#hormuz-note").inner_text()
+    assert f"{uk['value']} {uk['unit']}" in note
+    assert "dark" in note.lower() and "direction and timing" in note
+
+
+def test_khor_fakkan_flagged_low_coverage(page, site_url):
+    open_ready(page, site_url)
+    kf = page.locator("#port-multiples .multiple", has=page.locator("h4 > span", has_text="Khor Fakkan"))
+    assert "Low AIS coverage" in kf.inner_text()
+
+
+def test_sixteen_percent_never_headline(page, site_url):
+    open_ready(page, site_url)
+    assert "16" not in page.locator("#finding-text").inner_text().replace("16 of 16", "")
+    assert "superseded" in page.locator("#claim-history").inner_text()
+
+
+def test_static_html_is_readable_without_js():
+    html = (ROOT / "site/index.html").read_text()
+    assert "<noscript>" in html
+    assert ">—<" not in html
+    assert "28 February 2026" in html

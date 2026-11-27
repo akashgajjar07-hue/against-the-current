@@ -30,7 +30,12 @@ FROM read_csv('{SNAPSHOT_DIR}/chokepoints.csv', header = true, auto_detect = tru
 CREATE OR REPLACE VIEW pw_ports AS
 SELECT CAST(date AS DATE) AS obs_date, portid, portname, country,
        portcalls, portcalls_container, portcalls_tanker, import, export,
-       CASE WHEN portid IN ('port362', 'port561') THEN 'UAE east coast (Gulf of Oman)'
+       -- port561 (Khor Fakkan) is the only PortWatch entry for that terminal (LOCODE AE KLF), but its counts are far
+       -- below the terminal's throughput (73 calls in 2019): low AIS coverage, not a measure of terminal throughput.
+       -- Its values are kept unaltered here, flagged, and excluded from east- vs Gulf-coast share calculations.
+       CASE WHEN portid = 'port362' THEN 'UAE east coast (Gulf of Oman)'
+            WHEN portid = 'port561' THEN 'UAE east coast - low AIS coverage (excluded from shares)'
             WHEN portid IN ('port744', 'port2025') THEN 'UAE Gulf coast (inside Hormuz)'
-       END AS coast
+       END AS coast,
+       portid = 'port561' AS low_ais_coverage
 FROM read_csv('{SNAPSHOT_DIR}/ports.csv', header = true, auto_detect = true);

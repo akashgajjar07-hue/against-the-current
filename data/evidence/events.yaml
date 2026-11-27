@@ -378,6 +378,7 @@ events:
     confidence: verified
     series: [chokepoint6]
     conflict: "Incident counts differ: UKMTO 106 incidents since 28 Feb vs IMO 138 confirmed incidents as of 17 Nov (see imo-138-incidents); likely different definitions and scope."
+    figure: {value: 263, unit: transits, measure: "Hormuz transits counted by UKMTO", period: week, period_end_date: 2026-11-18}
     research_ref: research/notes/01_global_maritime.md (1)
 
   - id: imo-138-incidents

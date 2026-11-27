@@ -45,7 +45,7 @@ show a "NO DATA" card, never placeholder numbers.
 | `fact_stress.csv` | case x stress x policy | SIMULATED |
 | `pw_01_weekly_transits_yoy.csv` | chokepoint x ISO week | DERIVED from REAL |
 | `pw_02_disruption_episodes.csv` | chokepoint x episode | DERIVED from REAL |
-| `pw_03_uae_coast_share.csv` | ISO week (UAE east vs Gulf coast calls) | DERIVED from REAL |
+| `pw_03_uae_coast_share.csv` | ISO week (Fujairah vs Gulf-coast calls; Khor Fakkan excluded, low AIS coverage) | DERIVED from REAL |
 
 Import: *Get data > Text/CSV*, one file at a time (or *Folder* and filter). In Power Query set `q`, `fill`,
 `rel_advantage`, ratios and shares to Decimal; AED columns to Whole number; `week_start` to Date. Keep `provenance`
@@ -111,6 +111,7 @@ Prior-year transits   = SUM ( pw_01_weekly_transits_yoy[transits_prior_year] )
 YoY change            = DIVIDE ( [Weekly transits] - [Prior-year transits], [Prior-year transits] )
 Baseline 2019-2022    = SUM ( pw_01_weekly_transits_yoy[baseline_2019_2022] )
 Ratio to baseline     = DIVIDE ( [Weekly transits], [Baseline 2019-2022] )
+// East coast = Fujairah only. Khor Fakkan (port561) is excluded: low AIS coverage, not a measure of terminal throughput.
 East-coast call share = DIVIDE ( SUM ( pw_03_uae_coast_share[east_calls] ), SUM ( pw_03_uae_coast_share[all_calls] ) )
 East-coast container share =
     DIVIDE ( SUM ( pw_03_uae_coast_share[east_container_calls] ), SUM ( pw_03_uae_coast_share[all_container_calls] ) )
@@ -129,7 +130,7 @@ installed; otherwise Segoe UI. Visual borders off, corner radius 0.
 PortWatch)". Line chart: `week_start` x `Weekly transits` and `Baseline 2019-2022`, slicer on chokepoint. Card:
 `Ratio to baseline` for the latest week; card: `Data status`. Table: `pw_02_disruption_episodes` (episodes = ≥ 2
 consecutive weeks below 50% of baseline; descriptive, not the site's pre-registered detection). Second chart: east-coast
-container share vs baseline share (note the low Khor Fakkan baseline counts). Footer text box: "Source: IMF PortWatch
+container share vs baseline share (Fujairah only: Khor Fakkan is excluded because PortWatch's counts there reflect low AIS coverage, not terminal throughput). Footer text box: "Source: IMF PortWatch
 (portwatch.imf.org). Computed indicators DERIVED."
 
 **Page 2 - Policy comparison (SIMULATED).** Banner text box: "Fictional importer. Inputs ASSUMED. Results SIMULATED.

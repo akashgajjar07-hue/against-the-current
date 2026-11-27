@@ -6,7 +6,7 @@ An interactive research publication on how a UAE importer should respond when it
 > **Provenance.** Maritime observations (IMF PortWatch), events and geography are **REAL**. Indicators computed from them are **DERIVED**. The importer, *Meridian Gulf Trading LLC* (KEZAD), is **fictional**: its containers, stock, costs and capacities are **ASSUMED**, and every outcome is **SIMULATED**. Nothing here is a measure of commercial savings.
 
 ## The finding, in one paragraph
-A stochastic optimiser beat a planner's rule of thumb by about 16% in simulated cost, until carriers were allowed to refuse diversion requests. After that, its value depended on *how* refusals happen. With independent refusals at roughly 20–40%, it was no longer materially better. With vessel-level (correlated) refusals, it stayed 6–12% better. Measured against its own tests, registered before any result was seen, **no optimiser passed**. Every number is in `engine/RESULTS.md`. The protocol was committed before the results (`protocol/`).
+Measured against its own tests, registered before any result was seen, **no optimiser passed**. Its advantage over a planner's rule of thumb depended on *how* carriers refuse diversion requests. With vessel-level (correlated) refusals it stayed about 6–12% cheaper than the best rule in simulated cost. With independent refusals at roughly 20–40% it was no longer materially better. The claim narrowed in steps: a first comparison against the days-of-cover rule (16.2%, superseded), then 12.5% against a stronger rule, then refusal-dependent. Every number is in `engine/RESULTS.md`. The protocol was committed before the results (`protocol/`).
 
 ## Repository map
 | Path | What |
