@@ -160,6 +160,7 @@
       <h3>When would a detector have known?</h3>
       <p>A robust z-score compares each day's seven-day mean with a fixed 2019–2022 seasonal baseline. Alert rule: <span class="t-mono" data-bind="alert-rule">a run of consecutive days beyond a fixed robust-z threshold (parameters in site/data/signal/detection.json)</span>. This is a <strong>retrospective</strong> test on data published later, not a live warning system.</p>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Detection episodes"><table id="detection-table" class="data-table"></table></div>
+      <p class="source-line" id="detection-transform">Material transformation: 7-day trailing means, robust z-scores against a fixed 2019–2022 baseline, and change-point detection computed by the author; raw daily values are unaltered.</p>
     </div>
     <aside class="span-rail flow">
       <h3>Five dates, not one</h3>
@@ -389,7 +390,7 @@
   <div class="grid">
     <div class="span-major flow">
       <p class="t-display-5">Against the Current</p>
-      <p class="t-small">Project 04 of <em>The Intelligent Chain</em> by Akash Gajjar. Maritime observations: <strong>Source: IMF PortWatch (portwatch.imf.org)</strong>; indicators computed from them are labelled derived. Meridian Gulf Trading LLC is fictional; its inputs are assumed and its outcomes simulated. Nothing here is a measure of commercial savings.</p>
+      <p class="t-small">Project 04 of <em>The Intelligent Chain</em> by Akash Gajjar. Maritime observations: <strong>Source: International Monetary Fund, PortWatch, https://portwatch.imf.org (AIS data via the UN Global Platform)</strong>. Material transformation: 7-day trailing means, robust z-scores against a fixed 2019–2022 baseline, and change-point detection computed by the author; raw daily values are unaltered. Used under the IMF Special Terms for Statistical Data, non-commercially. Meridian Gulf Trading LLC is fictional; its inputs are assumed and its outcomes simulated. Nothing here is a measure of commercial savings.</p>
     </div>
     <div class="span-minor flow">
       <p><a href="https://github.com/akashgajjar07-hue/against-the-current">Repository on GitHub</a></p>

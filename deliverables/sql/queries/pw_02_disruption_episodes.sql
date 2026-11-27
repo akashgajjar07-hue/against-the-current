@@ -1,4 +1,6 @@
--- DERIVED from IMF PortWatch (portwatch.imf.org) daily chokepoint transits (REAL).
+-- Source: International Monetary Fund, PortWatch, https://portwatch.imf.org (AIS data via the UN Global Platform)
+-- Material transformation: weekly means and 2019–2022 same-ISO-week baselines computed by the author; raw daily values are unaltered.
+-- DERIVED from International Monetary Fund, PortWatch daily chokepoint transits (REAL).
 -- Baseline = mean weekly transits in the same ISO week across 2019-2022 (complete weeks only).
 -- A week is "disrupted" when transits < 50% of that baseline; an episode is >= 2 consecutive disrupted weeks.
 -- This is a simple descriptive SQL indicator (threshold fixed in this file). It is NOT the pre-registered

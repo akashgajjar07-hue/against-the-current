@@ -1,6 +1,6 @@
 -- Against the Current - DuckDB schema.
 -- Model tables: importer is FICTIONAL (Meridian Gulf Trading LLC, KEZAD). dim_* inputs ASSUMED, fact_* SIMULATED.
--- PortWatch views: REAL daily observations from the validated snapshot. Source: IMF PortWatch (portwatch.imf.org).
+-- PortWatch views: REAL daily observations from the validated snapshot. Source: International Monetary Fund, PortWatch, https://portwatch.imf.org (AIS data via the UN Global Platform).
 -- Anything computed from them in queries/pw_*.sql is DERIVED.
 -- Placeholders {MODEL_DIR} and {SNAPSHOT_DIR} are substituted by run_queries.py.
 

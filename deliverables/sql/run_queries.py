@@ -4,7 +4,7 @@
   FICTIONAL importer (inputs ASSUMED). They are not savings.
 - PortWatch queries (pw_*.sql) read the newest snapshot in data/snapshots/portwatch_*/ whose VALIDATION.json says
   PASS. If no validated snapshot exists they are skipped (correct data or no data: nothing is invented).
-  Source: IMF PortWatch (portwatch.imf.org). Every indicator they compute is DERIVED.
+  Source: International Monetary Fund, PortWatch, https://portwatch.imf.org (AIS data via the UN Global Platform). Every indicator they compute is DERIVED.
 
 Outputs: deliverables/sql/output/<query>.csv (PortWatch outputs also copied to deliverables/powerbi/data/).
 Run:     uv run python deliverables/sql/run_queries.py
@@ -25,7 +25,8 @@ QUERIES = HERE / "queries"
 OUT = HERE / "output"
 PBI = REPO / "deliverables" / "powerbi" / "data"
 SNAPSHOTS = REPO / "data" / "snapshots"
-ATTRIBUTION = "Source: IMF PortWatch (portwatch.imf.org). Computed indicators are DERIVED."
+ATTRIBUTION = ("Source: International Monetary Fund, PortWatch, https://portwatch.imf.org (AIS data via the UN Global Platform). Computed indicators are DERIVED. "
+               "Material transformation: weekly means and 2019–2022 same-ISO-week baselines computed by the author; raw daily values are unaltered.")
 
 
 def find_snapshot(root: Path = SNAPSHOTS):

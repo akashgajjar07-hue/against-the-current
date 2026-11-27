@@ -26,7 +26,7 @@ from .snapshot import latest_snapshot, latest_validated, load_layer, snapshot_da
 from .validate import check_no_zero_fill
 
 GENERATOR = "pipeline/build_signal.py"
-SOURCE = "IMF PortWatch, Daily_Chokepoints_Data / Daily_Ports_Data (ArcGIS FeatureServer)"
+SOURCE = "International Monetary Fund, PortWatch (https://portwatch.imf.org), Daily_Chokepoints_Data / Daily_Ports_Data (ArcGIS FeatureServer)"
 
 CHOKEPOINT_OUT = {  # output name -> snapshot column
     "n_total": "n_total",
@@ -241,17 +241,17 @@ def build(out_dir: Path = SIGNAL_OUT, snapshot_root: Path = SNAPSHOT_DIR, since:
     choke = typed(load_layer(snap, "chokepoints"), "chokepoints")
     ports = typed(load_layer(snap, "ports"), "ports")
     src = f"{SOURCE}; snapshot {rel(snap)} fetched {manifest['fetched_at_utc']}"
-    common_notes = ["Attribution: IMF PortWatch. " + C.PORTWATCH_TERMS_NOTE,
+    common_notes = [C.PORTWATCH_TERMS_NOTE,
                     "AIS-derived estimates, preliminary and subject to revision. Port calls are vessel calls, not TEU.",
                     "null = no observation for that day (never zero-filled, never interpolated)."]
 
     choke_data, choke_primary = build_daily_file(choke, "chokepoints", since, CHOKEPOINT_OUT, CHOKEPOINT_MA7)
     port_data, port_primary = build_daily_file(ports, "ports", since, PORT_OUT, PORT_MA7)
     write_json(out_dir / "chokepoints_daily.json", envelope(
-        "chokepoints_daily", "REAL", GENERATOR, src, choke_data, status="OK", snapshot_date=snap_date,
+        "chokepoints_daily", "REAL", GENERATOR, src, choke_data, status="OK", snapshot_date=snap_date, attribution=C.PORTWATCH_ATTRIBUTION, transformation=C.PORTWATCH_TRANSFORMATION, terms_url=C.PORTWATCH_TERMS_URL,
         notes=common_notes + ["capacity_total = PortWatch field 'capacity' (unit as defined by PortWatch methodology)."]))
     write_json(out_dir / "ports_daily.json", envelope(
-        "ports_daily", "REAL", GENERATOR, src, port_data, status="OK", snapshot_date=snap_date,
+        "ports_daily", "REAL", GENERATOR, src, port_data, status="OK", snapshot_date=snap_date, attribution=C.PORTWATCH_ATTRIBUTION, transformation=C.PORTWATCH_TRANSFORMATION, terms_url=C.PORTWATCH_TERMS_URL,
         notes=common_notes + ["import/export are PortWatch modelled trade-volume estimates (metric tonnes per "
                               "PortWatch framing), not customs records."]))
 
@@ -266,13 +266,13 @@ def build(out_dir: Path = SIGNAL_OUT, snapshot_root: Path = SNAPSHOT_DIR, since:
     write_json(out_dir / "freshness.json", envelope(
         "freshness", "REAL", GENERATOR, src,
         {"fetched_at_utc": manifest["fetched_at_utc"], "snapshot_date": snap_date, "series": fresh,
-         "update_cadence": "PortWatch states weekly updates (Tuesdays 9 AM ET); data pages: portwatch.imf.org"},
-        status="OK", snapshot_date=snap_date, notes=["lag_days = fetch date - latest observation date."]))
+         "update_cadence": "PortWatch states weekly updates (Tuesdays 9 AM ET); this project refreshes manually and infrequently"},
+        status="OK", snapshot_date=snap_date, attribution=C.PORTWATCH_ATTRIBUTION, transformation=C.PORTWATCH_TRANSFORMATION, terms_url=C.PORTWATCH_TERMS_URL, notes=["lag_days = fetch date - latest observation date."]))
 
     names = {**C.CHOKEPOINTS, **C.PORTS}
     det = build_detection({**choke_primary, **port_primary}, names, snap_date)
     write_json(out_dir / "detection.json", envelope(
-        "detection", "DERIVED", GENERATOR, src, det, status="OK", snapshot_date=snap_date,
+        "detection", "DERIVED", GENERATOR, src, det, status="OK", snapshot_date=snap_date, attribution=C.PORTWATCH_ATTRIBUTION, transformation=C.PORTWATCH_TRANSFORMATION, terms_url=C.PORTWATCH_TERMS_URL,
         notes=["Derived from REAL PortWatch counts. Thresholds fixed in pipeline/constants.py before scoring.",
                AVAILABILITY_NOTE]))
     print(f"build_signal: OK from {rel(snap)}")

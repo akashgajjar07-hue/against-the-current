@@ -57,4 +57,4 @@ Base set: correlated delays, every COD accepted. Mean and CVaR95 (average of the
 - If a further experiment is run, register a refusal-aware planner rule as a comparator before seeing results.
 - Replace the most influential assumptions (refusal structure, truck slots, whether air units replace orders) with sourced values, and label them.
 
-<p class="foot">Protocol v2 SHA256 83adac84678b49ce... (frozen before results; deviations in protocol/DEVIATIONS.md). Maritime context: Source: IMF PortWatch (portwatch.imf.org); computed indicators DERIVED. Importer FICTIONAL; inputs ASSUMED; outputs SIMULATED.</p>
+<p class="foot">Protocol v2 SHA256 83adac84678b49ce... (frozen before results; deviations in protocol/DEVIATIONS.md). Maritime context: Source: International Monetary Fund, PortWatch, https://portwatch.imf.org (AIS data via the UN Global Platform); computed indicators DERIVED. Importer FICTIONAL; inputs ASSUMED; outputs SIMULATED.</p>

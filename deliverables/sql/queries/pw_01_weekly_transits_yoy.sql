@@ -1,4 +1,6 @@
--- DERIVED from IMF PortWatch (portwatch.imf.org) daily chokepoint transits (REAL).
+-- Source: International Monetary Fund, PortWatch, https://portwatch.imf.org (AIS data via the UN Global Platform)
+-- Material transformation: weekly means and 2019–2022 same-ISO-week baselines computed by the author; raw daily values are unaltered.
+-- DERIVED from International Monetary Fund, PortWatch daily chokepoint transits (REAL).
 -- Weekly transits per chokepoint (complete ISO weeks only: 7 observed days), change vs the same ISO week one year
 -- earlier, and ratio to the 2019-2022 same-ISO-week baseline (mean of the complete weeks available in those years).
 -- No gaps are filled: a week missing any day is dropped, not interpolated.

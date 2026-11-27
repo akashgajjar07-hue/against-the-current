@@ -152,12 +152,14 @@ def fetch_snapshot(since: str = C.DEFAULT_SINCE, snapshot_root: Path = SNAPSHOT_
 
     session = _session()
     manifest = {
-        "source": "IMF PortWatch (ArcGIS FeatureServer)",
+        "source": "International Monetary Fund, PortWatch (ArcGIS FeatureServer)",
         "fetched_at_utc": fetched_at,
         "snapshot_date": snap_date,
         "since": since,
         "terms": C.PORTWATCH_TERMS_NOTE,
-        "attribution": "IMF PortWatch",
+        "attribution": C.PORTWATCH_ATTRIBUTION,
+        "licence": C.PORTWATCH_TERMS,
+        "transformation_note": C.PORTWATCH_TRANSFORMATION,
         "user_agent": C.USER_AGENT,
         "files": {},
     }

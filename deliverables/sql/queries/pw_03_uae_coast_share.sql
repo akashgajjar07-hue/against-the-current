@@ -1,4 +1,6 @@
--- DERIVED from IMF PortWatch (portwatch.imf.org) daily port calls (REAL).
+-- Source: International Monetary Fund, PortWatch, https://portwatch.imf.org (AIS data via the UN Global Platform)
+-- Material transformation: weekly means and 2019–2022 same-ISO-week baselines computed by the author; raw daily values are unaltered.
+-- DERIVED from International Monetary Fund, PortWatch daily port calls (REAL).
 -- Weekly share of port calls at the east-coast port Fujairah (outside Hormuz) vs the Gulf-coast ports
 -- (Jebel Ali, Khalifa; inside Hormuz), all vessel types and container vessels, with the 2019-2022
 -- same-ISO-week baseline share. Complete weeks only (all 3 ports x 7 days observed).

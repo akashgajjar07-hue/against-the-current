@@ -1,7 +1,8 @@
 # Power BI guide: Against the Current
 
-> **Provenance.** Maritime counts are REAL (Source: IMF PortWatch (portwatch.imf.org)); indicators computed from
-> them are DERIVED. The importer, Meridian Gulf Trading LLC (KEZAD), is **FICTIONAL**: its inputs are ASSUMED and
+> **Provenance.** Maritime counts are REAL (Source: International Monetary Fund, PortWatch, https://portwatch.imf.org (AIS data via the UN Global Platform)); indicators computed from
+> them are DERIVED. Material transformation: weekly means and 2019–2022 same-ISO-week baselines computed by the author; raw daily values are unaltered. Used non-commercially under the IMF Special Terms for Statistical Data
+> (https://www.imf.org/en/about/copyright-and-terms); commercial reuse would require permission from copyright@imf.org. The importer, Meridian Gulf Trading LLC (KEZAD), is **FICTIONAL**: its inputs are ASSUMED and
 > every model result is SIMULATED. No page may present a simulated difference as a saving. Every visual title carries
 > its provenance label.
 
@@ -130,8 +131,8 @@ installed; otherwise Segoe UI. Visual borders off, corner radius 0.
 PortWatch)". Line chart: `week_start` x `Weekly transits` and `Baseline 2019-2022`, slicer on chokepoint. Card:
 `Ratio to baseline` for the latest week; card: `Data status`. Table: `pw_02_disruption_episodes` (episodes = ≥ 2
 consecutive weeks below 50% of baseline; descriptive, not the site's pre-registered detection). Second chart: east-coast
-container share vs baseline share (Fujairah only: Khor Fakkan is excluded because PortWatch's counts there reflect low AIS coverage, not terminal throughput). Footer text box: "Source: IMF PortWatch
-(portwatch.imf.org). Computed indicators DERIVED."
+container share vs baseline share (Fujairah only: Khor Fakkan is excluded because PortWatch's counts there reflect low AIS coverage, not terminal throughput). Footer text box: "Source: International Monetary Fund, PortWatch, https://portwatch.imf.org (AIS data via the UN Global Platform).
+Material transformation: weekly means and 2019–2022 same-ISO-week baselines computed by the author; raw daily values are unaltered."
 
 **Page 2 - Policy comparison (SIMULATED).** Banner text box: "Fictional importer. Inputs ASSUMED. Results SIMULATED.
 Not savings." Slicer: case. Clustered bar: `Mean cost (AED)` and `CVaR95 (AED)` by policy (sorted by

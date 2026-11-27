@@ -19,7 +19,7 @@ What I found (importer FICTIONAL, inputs ASSUMED, results SIMULATED; not savings
 The most useful question for a real importer turned out not to be "which algorithm?" but "how does your carrier decide
 on change-of-destination requests?"
 
-Maritime data: IMF PortWatch (portwatch.imf.org). Code drafted with AI assistance; framing, assumptions and
+Maritime data: Source: International Monetary Fund, PortWatch, https://portwatch.imf.org (AIS data via the UN Global Platform). Code drafted with AI assistance; framing, assumptions and
 interpretation are mine. [TODO(Akash): confirm this sentence matches contributions.md before posting.]
 
 [TODO(Akash): link to the site and repository]

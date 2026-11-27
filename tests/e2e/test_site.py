@@ -158,3 +158,16 @@ def test_static_html_is_readable_without_js():
     assert "<noscript>" in html
     assert ">—<" not in html
     assert "28 February 2026" in html
+
+
+IMF_ATTR = "Source: International Monetary Fund, PortWatch, https://portwatch.imf.org (AIS data via the UN Global Platform)"
+IMF_TRANSFORM = ("Material transformation: 7-day trailing means, robust z-scores against a fixed 2019–2022 baseline, "
+                 "and change-point detection computed by the author; raw daily values are unaltered.")
+
+
+def test_imf_attribution_and_transformation(page, site_url):
+    open_ready(page, site_url)
+    for sel in ["#choke-source", "#port-source", "#hormuz-note", "#datasets", ".site-footer"]:
+        assert IMF_ATTR in page.locator(sel).inner_text(), sel
+    for sel in ["#choke-source", "#detection-transform", "#kpi-00", "#datasets"]:
+        assert IMF_TRANSFORM in page.locator(sel).inner_text(), sel

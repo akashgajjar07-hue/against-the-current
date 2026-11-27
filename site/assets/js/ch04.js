@@ -51,7 +51,11 @@ export async function initCh04() {
   // datasets + sources
   table($("#datasets"), [
     { label: "Dataset", render: (d) => el("a", { href: d.url, rel: "noopener" }, d.name) },
-    { label: "Terms", render: (d) => d.terms },
+    { label: "Attribution and terms", render: (d) => [
+      d.attribution ? el("strong", {}, d.attribution) : "", d.attribution ? el("br") : "",
+      d.transformation ? el("span", {}, d.transformation) : "", d.transformation ? el("br") : "",
+      d.terms_url ? el("span", {}, "Terms: ", el("a", { href: d.terms_url, rel: "noopener" }, "IMF Copyright and Usage, Special Terms for Statistical Data"), ", reviewed 27 Nov 2026. Non-commercial use; commercial reuse would require permission from copyright@imf.org.") : d.terms,
+    ] },
   ], sources.data.datasets, "Datasets");
   table($("#sources"), [
     { label: "Source", render: (s) => el("a", { href: s.url, rel: "noopener" }, s.name) },

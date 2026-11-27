@@ -126,8 +126,10 @@ def build(out_dir: Path = EVIDENCE_OUT, src: Path = EVENTS_YAML) -> int:
         "sources", "REAL", GENERATOR, f"{rel(src)}",
         {"sources": src_rows, "count": len(src_rows),
          "datasets": [
-             {"name": "IMF PortWatch (Daily_Chokepoints_Data, Daily_Ports_Data)", "url": "https://portwatch.imf.org/",
-              "endpoint": C.ARCGIS_BASE, "terms": C.PORTWATCH_TERMS_NOTE},
+             {"name": "International Monetary Fund, PortWatch (Daily_Chokepoints_Data, Daily_Ports_Data)", "url": "https://portwatch.imf.org/",
+              "endpoint": C.ARCGIS_BASE, "attribution": C.PORTWATCH_ATTRIBUTION,
+              "transformation": C.PORTWATCH_TRANSFORMATION, "terms": C.PORTWATCH_TERMS_NOTE,
+              "terms_url": C.PORTWATCH_TERMS_URL},
              {"name": "Natural Earth", "url": "https://www.naturalearthdata.com/",
               "repo": "https://github.com/nvkelso/natural-earth-vector", "terms": "Public domain"},
              {"name": "searoute 1.6.0 (Python)", "url": "https://pypi.org/project/searoute",

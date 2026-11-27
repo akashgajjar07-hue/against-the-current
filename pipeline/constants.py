@@ -13,8 +13,27 @@ from __future__ import annotations
 ARCGIS_BASE = "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services"
 CHOKEPOINTS_LAYER_URL = f"{ARCGIS_BASE}/Daily_Chokepoints_Data/FeatureServer/0"
 PORTS_LAYER_URL = f"{ARCGIS_BASE}/Daily_Ports_Data/FeatureServer/0"
+PORTWATCH_ATTRIBUTION = "Source: International Monetary Fund, PortWatch, https://portwatch.imf.org (AIS data via the UN Global Platform)"
+PORTWATCH_TRANSFORMATION = (
+    "Material transformation: 7-day trailing means, robust z-scores against a fixed 2019\u20132022 baseline, "
+    "and change-point detection computed by the author; raw daily values are unaltered."
+)
+PORTWATCH_TERMS_URL = "https://www.imf.org/en/about/copyright-and-terms"
+PORTWATCH_TERMS = {
+    "terms_url": PORTWATCH_TERMS_URL,
+    "terms_section": "Special Terms for Statistical Data",
+    "reviewed": "2026-11-27",
+    "reuse": "Permitted with attribution; materially transformed data must be labelled as such.",
+    "use": "Non-commercial portfolio use.",
+    "commercial_reuse": "Would require permission from copyright@imf.org.",
+    "automated_download": "The IMF prohibits bulk download by automated technology without explicit permission. "
+                          "Refreshes are started manually by a human and are infrequent (no scheduled fetches).",
+    "attribution": PORTWATCH_ATTRIBUTION,
+}
 PORTWATCH_TERMS_NOTE = (
-    "ArcGIS item metadata for Daily_Chokepoints_Data (3da2b9ca97684916b75c4013f95d18ab) and Daily_Ports_Data (83b1bbc7b3354c5fb1f40673bb8f852e) sets licenseInfo to the IMF Copyright and Usage terms (https://www.imf.org/en/about/copyright-and-terms). Under the IMF terms for statistical data, users may download, extract, copy, create derivative works, publish and distribute the data, provided the IMF is credited as the source; data must not be altered in ways that affect accuracy, and materially transformed (derived) data must be labelled as such; commercial reuse needs permission (copyright@imf.org). Attribution: IMF PortWatch (portwatch.imf.org). This project is non-commercial and labels computed indicators DERIVED. Terms wording taken from IMF pages via search on 2026-11-27 (imf.org blocks automated fetches); verify on the live page."
+    f"{PORTWATCH_ATTRIBUTION}. Terms: IMF Copyright and Usage, Special Terms for Statistical Data "
+    f"({PORTWATCH_TERMS_URL}), reviewed 27 Nov 2026: reuse permitted with attribution; non-commercial portfolio use; "
+    "commercial reuse would require permission from copyright@imf.org; no automated bulk download (refreshes are manual)."
 )
 PAGE_SIZE = 1000  # Daily_Ports_Data maxRecordCount is 1000; never exceed it
 DEFAULT_SINCE = "2019-01-01"

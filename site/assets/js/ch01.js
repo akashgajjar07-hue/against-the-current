@@ -35,8 +35,9 @@ export async function initCh01() {
   };
   drawAll();
   document.addEventListener("atc:resize", drawAll);
-  $("#choke-source").textContent = `Source: IMF PortWatch (portwatch.imf.org), Daily_Chokepoints_Data · snapshot ${choke.meta.snapshot_date} · line = trailing 7-day mean (REAL); shaded = retrospective detection episode (DERIVED); gaps = no observation`;
-  $("#port-source").textContent = `Source: IMF PortWatch (portwatch.imf.org), Daily_Ports_Data · snapshot ${ports.meta.snapshot_date} · each panel on its own scale`;
+  $("#choke-source").replaceChildren(sourceLines(choke.meta, `Daily_Chokepoints_Data · snapshot ${choke.meta.snapshot_date} · line = trailing 7-day mean of REAL daily counts; top strip = retrospective detection episode (DERIVED); gaps = no observation`));
+  $("#port-source").replaceChildren(sourceLines(ports.meta, `Daily_Ports_Data · snapshot ${ports.meta.snapshot_date} · line = trailing 7-day mean · each panel on its own scale`));
+  $("#detection-transform").textContent = det.meta.transformation || "";
 
   detectionTable(det.data, [...CHOKES, ...PORTS]);
   hormuzNote(choke, evs);
@@ -60,7 +61,8 @@ function freshnessBadge(fresh) {
   box.replaceChildren(
     el("div", {}, prov("REAL", "IMF PortWatch")),
     el("p", {}, `Chokepoints to ${fmt.date(latest("chokepoints"))}`, el("br"), `Ports to ${fmt.date(latest("ports"))}`),
-    el("p", { class: "source-line" }, `Fetched ${fresh.data.fetched_at_utc.replace("T", " ").replace("Z", " UTC")} · lag up to ${maxLag} days · ${fresh.data.update_cadence.split(";")[0]}`),
+    el("p", { class: "source-line" }, `Fetched ${fresh.data.fetched_at_utc.replace("T", " ").replace("Z", " UTC")} · lag up to ${maxLag} days · ${fresh.data.update_cadence}`),
+    el("p", { class: "source-line" }, fresh.meta.attribution || ""),
   );
 }
 
@@ -233,11 +235,20 @@ function hormuzNote(choke, evs) {
   const box = $("#hormuz-note");
   box.replaceChildren(
     el("h4", { id: "h-hormuz-note" }, "Why the Hormuz line sits so close to zero"),
-    el("p", {}, "PortWatch (AIS-derived) shows a seven-day mean of about ", el("strong", {}, `${fmt.one(last.ma7)} transits a day`), ` to ${fmt.date(last.date)} `, prov("REAL"),
+    el("p", {}, "PortWatch (AIS-derived) shows a seven-day mean of about ", el("strong", {}, `${fmt.one(last.ma7)} transits a day`), ` to ${fmt.date(last.date)} `, prov("DERIVED"),
       ". UKMTO reported ", el("strong", {}, `${fmt.int(f.value)} ${f.unit}`), ` in the ${f.period} to ${fmt.date(f.period_end_date)} `, prov("REAL"), "."),
     el("p", {}, "AIS-based counts miss ships that transmit no AIS. These \"dark\" transits have been widely reported in this conflict",
       usni ? [" (", el("a", { href: usni.source_url, rel: "noopener" }, usni.source_name), ")"] : "",
       ". PortWatch therefore shows the direction and timing of the disruption, not exact traffic volumes."),
-    el("p", { class: "source-line" }, "UKMTO figure: ", el("a", { href: uk.source_url, rel: "noopener" }, uk.source_name), ` (published ${uk.published}) · PortWatch: site/data/signal/chokepoints_daily.json`),
+    el("p", { class: "source-line" }, "UKMTO figure: ", el("a", { href: uk.source_url, rel: "noopener" }, uk.source_name), ` (published ${uk.published}).`),
+    el("p", { class: "source-line" }, `PortWatch figure: ${choke.meta.attribution}. ${choke.meta.transformation}`),
   );
+}
+
+// Exact IMF attribution plus the material-transformation statement, both read from the signal file's meta.
+function sourceLines(meta, detail) {
+  const frag = document.createDocumentFragment();
+  frag.append(el("span", { class: "attribution" }, meta.attribution || "Source: International Monetary Fund, PortWatch"), el("br"),
+    el("span", {}, detail), el("br"), el("span", { class: "transformation" }, meta.transformation || ""));
+  return frag;
 }

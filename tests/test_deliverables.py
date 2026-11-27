@@ -83,7 +83,7 @@ def test_sql_scripts_run(capsys):
         assert (DELIV / "sql" / "output" / f"{name}.csv").exists()
     assert (DELIV / "powerbi" / "data" / "fact_results.csv").exists()
     if rq.find_snapshot()[0] is not None:
-        assert "IMF PortWatch (portwatch.imf.org)" in out
+        assert "Source: International Monetary Fund, PortWatch, https://portwatch.imf.org (AIS data via the UN Global Platform)" in out
         head = (DELIV / "sql" / "output" / "pw_01_weekly_transits_yoy.csv").read_text().splitlines()[0]
         assert "baseline_2019_2022" in head and "provenance" in head
 

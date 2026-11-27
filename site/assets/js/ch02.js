@@ -28,10 +28,11 @@ export async function initCh02() {
     const st1 = filled[0];
     const h = signalSeries(choke, st1.fill_from.portid, "n_total").lastObserved();
     st1.value = h?.ma7 ?? null;
+    st1.provenance = "DERIVED"; // a 7-day trailing mean of REAL daily counts (material transformation per IMF terms)
     st1.asOf = h?.date;
     const alert = det.data.series.find((x) => x.portid === st1.fill_from.portid)?.alerts.filter((a) => a.five_dates.event).at(-1);
     st1.inputs = [
-      { name: "latest 7-day mean (Hormuz)", value: h ? +h.ma7.toFixed(1) : null, provenance: "REAL", source: `IMF PortWatch · ${h?.date}` },
+      { name: "latest 7-day mean (Hormuz)", value: h ? +h.ma7.toFixed(1) : null, provenance: "DERIVED", source: `${choke.meta.attribution} · to ${h?.date} · ${choke.meta.transformation}` },
       ...(alert ? [{ name: "five dates of the matched alert", value: alert.five_dates, provenance: "DERIVED", source: "signal/detection.json" }] : []),
     ];
     const st2 = filled[1];
@@ -48,7 +49,7 @@ export async function initCh02() {
       if (!m || inp.value != null) continue;
       const last = signalSeries(ports, m[1], m[2]).lastObserved();
       inp.value = last ? +last.ma7.toFixed(1) : null;
-      inp.source = `IMF PortWatch · 7-day mean to ${last?.date}${m[1] === "port561" ? " · low AIS coverage, not a measure of terminal throughput" : ""}`;
+      inp.source = `${ports.meta.attribution} · 7-day mean to ${last?.date}${m[1] === "port561" ? " · low AIS coverage, not a measure of terminal throughput" : ""} · ${ports.meta.transformation}`;
     }
   }
 

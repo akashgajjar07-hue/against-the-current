@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "validated_at_utc": "2026-11-27T13:42:34Z",
+  "validated_at_utc": "2026-11-27T15:05:10Z",
   "snapshot": "data/snapshots/portwatch_2026-11-27",
   "since": "2019-01-01",
   "n_fail": 0,

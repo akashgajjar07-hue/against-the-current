@@ -1,6 +1,7 @@
-name: Weekly PortWatch refresh (opens a PR for human review)
+name: Manual PortWatch refresh (opens a PR for human review)
+# Started by a human only. The IMF prohibits bulk download by automated technology without explicit
+# permission (IMF Copyright and Usage, Special Terms for Statistical Data), so there is no schedule trigger.
 on:
-  schedule: [{ cron: "17 3 * * 1" }]
   workflow_dispatch:
 permissions: { contents: write, pull-requests: write }
 jobs:
@@ -15,5 +16,5 @@ jobs:
         with:
           branch: data/portwatch-refresh
           title: "Data: PortWatch snapshot refresh"
-          body: "Automated fetch + validation (golden checks passed). Review the diff before merging; merging redeploys the site."
+          body: "Manually started fetch + validation (golden checks passed). Review the diff before merging; merging redeploys the site."
           commit-message: "Data: refresh PortWatch snapshot"
