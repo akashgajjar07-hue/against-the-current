@@ -1,0 +1,2261 @@
+{
+ "meta": {
+  "id": "illustrative_k5",
+  "provenance": "DERIVED",
+  "generated_at": "2026-12-10T11:35:09Z",
+  "generator": "engine/atc/illustrative.py",
+  "source": "engine/atc/evaluate.py on engine/atc/scenarios.plan_scenario (Case B)",
+  "notes": [
+   "Fictional importer Meridian Gulf Trading LLC (KEZAD). All inputs ASSUMED; this is a deterministic illustration computed by the existing evaluator, NOT a published stochastic result and NOT cash savings.",
+   "Modelled cost = transport + holding + assumed shortage penalty over 8 weeks. 'Avoided' is the drop in that modelled cost versus no discretionary diversion; it is not money saved."
+  ],
+  "protocol_sha256": "83adac84678b49cea1430c476235da21f4d99682398510637f318fe433bc504d",
+  "case_config_sha256": "2023fd7242ed4683510c2b2d908ca8cadff6caca341b653b949792bd738b05aa",
+  "source_cases_json_sha256": "b1cb6cdd19ff387b76b77f044a5978794c64f4e92a56119c53323c4ce8baed01"
+ },
+ "data": {
+  "case": "B",
+  "assumptions": {
+   "demand": "weekly mean demand (drill 200, adhesive 1000, LED 400 per week), no variability",
+   "arrivals": {
+    "planned_weeks": {
+     "WAIT": 6,
+     "KF": 3,
+     "AIR": 2,
+     "INGULF": 3
+    },
+    "note": "WAIT 6, KF 3, INGULF 3; AIR 2 unused (no air freight)"
+   },
+   "diversions": "every requested diversion is accepted (unless a what-if block says otherwise)",
+   "air_freight": "none",
+   "fixed_movements": {
+    "K6": "stays on contracted routing, arrives planned week 3 (inside the Gulf)",
+    "K7": "forced Khor Fakkan discharge, arrives planned week 3, uses 1 of 3 truck slots"
+   },
+   "truck_slots": {
+    "total": 3,
+    "used_by_fixed": 1,
+    "discretionary": 2
+   },
+   "week_order": "arrivals land at the start of the week, then demand is served; holding cost on positive end-of-week stock, shortage penalty on negative end-of-week stock (backorders)",
+   "backlog_unit_weeks": "sum over weeks 1-8 of units short at week end (a unit short for 3 weeks counts 3); not a count of orders or customers",
+   "costs": {
+    "transport_wait_per_box": 4456,
+    "transport_kf_per_box": 5800,
+    "k6_drayage": 600,
+    "k7_discharge_and_truck": 4000
+   },
+   "skus": {
+    "A_drill": {
+     "name": "Cordless drill kit",
+     "weekly_demand": 200,
+     "on_hand": 300,
+     "holding_per_unit_week": 1.0,
+     "shortage_penalty_per_unit_week": 60
+    },
+    "B_adhes": {
+     "name": "Tile adhesive (bag)",
+     "weekly_demand": 1000,
+     "on_hand": 2500,
+     "holding_per_unit_week": 0.08,
+     "shortage_penalty_per_unit_week": 4
+    },
+    "C_LED": {
+     "name": "LED panel",
+     "weekly_demand": 400,
+     "on_hand": 600,
+     "holding_per_unit_week": 0.24,
+     "shortage_penalty_per_unit_week": 15
+    }
+   }
+  },
+  "containers": [
+   {
+    "id": "K1",
+    "contents": {
+     "A_drill": 800
+    },
+    "vessel": "VSL-N1",
+    "carrier": "CARRIER-N",
+    "refusal_group": "VSL-N1",
+    "eligibility_state": "E2",
+    "state_label": "Vessel waiting outside the strait",
+    "status": "selectable",
+    "fixed_option": null,
+    "uses_truck_slot_if_diverted": true,
+    "consumes_truck_slot_now": false
+   },
+   {
+    "id": "K2",
+    "contents": {
+     "B_adhes": 2000
+    },
+    "vessel": "VSL-S1",
+    "carrier": "CARRIER-S",
+    "refusal_group": "VSL-S1",
+    "eligibility_state": "E1",
+    "state_label": "Loaded; vessel not yet in the Gulf of Oman",
+    "status": "selectable",
+    "fixed_option": null,
+    "uses_truck_slot_if_diverted": true,
+    "consumes_truck_slot_now": false
+   },
+   {
+    "id": "K3",
+    "contents": {
+     "B_adhes": 2000
+    },
+    "vessel": "VSL-S1",
+    "carrier": "CARRIER-S",
+    "refusal_group": "VSL-S1",
+    "eligibility_state": "E1",
+    "state_label": "Loaded; vessel not yet in the Gulf of Oman",
+    "status": "selectable",
+    "fixed_option": null,
+    "uses_truck_slot_if_diverted": true,
+    "consumes_truck_slot_now": false
+   },
+   {
+    "id": "K4",
+    "contents": {
+     "C_LED": 1600
+    },
+    "vessel": "VSL-S2",
+    "carrier": "CARRIER-S",
+    "refusal_group": "VSL-S2",
+    "eligibility_state": "E2",
+    "state_label": "Vessel waiting outside the strait",
+    "status": "selectable",
+    "fixed_option": null,
+    "uses_truck_slot_if_diverted": true,
+    "consumes_truck_slot_now": false
+   },
+   {
+    "id": "K5",
+    "contents": {
+     "A_drill": 400,
+     "C_LED": 800
+    },
+    "vessel": "VSL-N1",
+    "carrier": "CARRIER-N",
+    "refusal_group": "VSL-N1",
+    "eligibility_state": "E2",
+    "state_label": "Vessel waiting outside the strait",
+    "status": "selectable",
+    "fixed_option": null,
+    "uses_truck_slot_if_diverted": true,
+    "consumes_truck_slot_now": false
+   },
+   {
+    "id": "K6",
+    "contents": {
+     "B_adhes": 1000,
+     "C_LED": 400
+    },
+    "vessel": "VSL-S3",
+    "carrier": "CARRIER-S",
+    "refusal_group": "VSL-S3",
+    "eligibility_state": "E4",
+    "state_label": "Inside the Gulf, en route to contracted port",
+    "status": "fixed",
+    "fixed_option": "WAIT",
+    "uses_truck_slot_if_diverted": false,
+    "consumes_truck_slot_now": false
+   },
+   {
+    "id": "K7",
+    "contents": {
+     "A_drill": 200,
+     "C_LED": 400
+    },
+    "vessel": "VSL-N2",
+    "carrier": "CARRIER-N",
+    "refusal_group": "VSL-N2",
+    "eligibility_state": "E3",
+    "state_label": "Carrier-imposed discharge at an east-coast port",
+    "status": "fixed",
+    "fixed_option": "KF",
+    "uses_truck_slot_if_diverted": false,
+    "consumes_truck_slot_now": true
+   }
+  ],
+  "baseline_no_discretionary_diversion": {
+   "modelled_cost": 114056,
+   "components": {
+    "transport": 26880,
+    "holding": 2176,
+    "shortage_penalty": 85000
+   },
+   "backlog_unit_weeks": {
+    "A_drill": 1000,
+    "B_adhes": 2500,
+    "C_LED": 1000
+   },
+   "end_of_week_net_stock": {
+    "A_drill": [
+     100,
+     -100,
+     -100,
+     -300,
+     -500,
+     500,
+     300,
+     100
+    ],
+    "B_adhes": [
+     1500,
+     500,
+     500,
+     -500,
+     -1500,
+     1500,
+     500,
+     -500
+    ],
+    "C_LED": [
+     200,
+     -200,
+     200,
+     -200,
+     -600,
+     1400,
+     1000,
+     600
+    ]
+   }
+  },
+  "singles": [
+   {
+    "ids": [
+     "K1"
+    ],
+    "modelled_cost": 62900,
+    "components": {
+     "transport": 28224,
+     "holding": 3676,
+     "shortage_penalty": 31000
+    },
+    "backlog_unit_weeks": {
+     "A_drill": 100,
+     "B_adhes": 2500,
+     "C_LED": 1000
+    },
+    "end_of_week_net_stock": {
+     "A_drill": [
+      100,
+      -100,
+      700,
+      500,
+      300,
+      500,
+      300,
+      100
+     ],
+     "B_adhes": [
+      1500,
+      500,
+      500,
+      -500,
+      -1500,
+      1500,
+      500,
+      -500
+     ],
+     "C_LED": [
+      200,
+      -200,
+      200,
+      -200,
+      -600,
+      1400,
+      1000,
+      600
+     ]
+    },
+    "modelled_cost_avoided": 51156,
+    "shared_refusal_group": false,
+    "if_requests_refused": [
+     {
+      "refused_group": "VSL-N1",
+      "requests_cancelled": [
+       "K1"
+      ],
+      "modelled_cost_avoided": 0,
+      "modelled_cost": 114056,
+      "components": {
+       "transport": 26880,
+       "holding": 2176,
+       "shortage_penalty": 85000
+      },
+      "backlog_unit_weeks": {
+       "A_drill": 1000,
+       "B_adhes": 2500,
+       "C_LED": 1000
+      },
+      "end_of_week_net_stock": {
+       "A_drill": [
+        100,
+        -100,
+        -100,
+        -300,
+        -500,
+        500,
+        300,
+        100
+       ],
+       "B_adhes": [
+        1500,
+        500,
+        500,
+        -500,
+        -1500,
+        1500,
+        500,
+        -500
+       ],
+       "C_LED": [
+        200,
+        -200,
+        200,
+        -200,
+        -600,
+        1400,
+        1000,
+        600
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "ids": [
+     "K2"
+    ],
+    "modelled_cost": 107720,
+    "components": {
+     "transport": 28224,
+     "holding": 2496,
+     "shortage_penalty": 77000
+    },
+    "backlog_unit_weeks": {
+     "A_drill": 1000,
+     "B_adhes": 500,
+     "C_LED": 1000
+    },
+    "end_of_week_net_stock": {
+     "A_drill": [
+      100,
+      -100,
+      -100,
+      -300,
+      -500,
+      500,
+      300,
+      100
+     ],
+     "B_adhes": [
+      1500,
+      500,
+      2500,
+      1500,
+      500,
+      1500,
+      500,
+      -500
+     ],
+     "C_LED": [
+      200,
+      -200,
+      200,
+      -200,
+      -600,
+      1400,
+      1000,
+      600
+     ]
+    },
+    "modelled_cost_avoided": 6336,
+    "shared_refusal_group": false,
+    "if_requests_refused": [
+     {
+      "refused_group": "VSL-S1",
+      "requests_cancelled": [
+       "K2"
+      ],
+      "modelled_cost_avoided": 0,
+      "modelled_cost": 114056,
+      "components": {
+       "transport": 26880,
+       "holding": 2176,
+       "shortage_penalty": 85000
+      },
+      "backlog_unit_weeks": {
+       "A_drill": 1000,
+       "B_adhes": 2500,
+       "C_LED": 1000
+      },
+      "end_of_week_net_stock": {
+       "A_drill": [
+        100,
+        -100,
+        -100,
+        -300,
+        -500,
+        500,
+        300,
+        100
+       ],
+       "B_adhes": [
+        1500,
+        500,
+        500,
+        -500,
+        -1500,
+        1500,
+        500,
+        -500
+       ],
+       "C_LED": [
+        200,
+        -200,
+        200,
+        -200,
+        -600,
+        1400,
+        1000,
+        600
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "ids": [
+     "K3"
+    ],
+    "modelled_cost": 107720,
+    "components": {
+     "transport": 28224,
+     "holding": 2496,
+     "shortage_penalty": 77000
+    },
+    "backlog_unit_weeks": {
+     "A_drill": 1000,
+     "B_adhes": 500,
+     "C_LED": 1000
+    },
+    "end_of_week_net_stock": {
+     "A_drill": [
+      100,
+      -100,
+      -100,
+      -300,
+      -500,
+      500,
+      300,
+      100
+     ],
+     "B_adhes": [
+      1500,
+      500,
+      2500,
+      1500,
+      500,
+      1500,
+      500,
+      -500
+     ],
+     "C_LED": [
+      200,
+      -200,
+      200,
+      -200,
+      -600,
+      1400,
+      1000,
+      600
+     ]
+    },
+    "modelled_cost_avoided": 6336,
+    "shared_refusal_group": false,
+    "if_requests_refused": [
+     {
+      "refused_group": "VSL-S1",
+      "requests_cancelled": [
+       "K3"
+      ],
+      "modelled_cost_avoided": 0,
+      "modelled_cost": 114056,
+      "components": {
+       "transport": 26880,
+       "holding": 2176,
+       "shortage_penalty": 85000
+      },
+      "backlog_unit_weeks": {
+       "A_drill": 1000,
+       "B_adhes": 2500,
+       "C_LED": 1000
+      },
+      "end_of_week_net_stock": {
+       "A_drill": [
+        100,
+        -100,
+        -100,
+        -300,
+        -500,
+        500,
+        300,
+        100
+       ],
+       "B_adhes": [
+        1500,
+        500,
+        500,
+        -500,
+        -1500,
+        1500,
+        500,
+        -500
+       ],
+       "C_LED": [
+        200,
+        -200,
+        200,
+        -200,
+        -600,
+        1400,
+        1000,
+        600
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "ids": [
+     "K4"
+    ],
+    "modelled_cost": 104360,
+    "components": {
+     "transport": 28224,
+     "holding": 3136,
+     "shortage_penalty": 73000
+    },
+    "backlog_unit_weeks": {
+     "A_drill": 1000,
+     "B_adhes": 2500,
+     "C_LED": 200
+    },
+    "end_of_week_net_stock": {
+     "A_drill": [
+      100,
+      -100,
+      -100,
+      -300,
+      -500,
+      500,
+      300,
+      100
+     ],
+     "B_adhes": [
+      1500,
+      500,
+      500,
+      -500,
+      -1500,
+      1500,
+      500,
+      -500
+     ],
+     "C_LED": [
+      200,
+      -200,
+      1800,
+      1400,
+      1000,
+      1400,
+      1000,
+      600
+     ]
+    },
+    "modelled_cost_avoided": 9696,
+    "shared_refusal_group": false,
+    "if_requests_refused": [
+     {
+      "refused_group": "VSL-S2",
+      "requests_cancelled": [
+       "K4"
+      ],
+      "modelled_cost_avoided": 0,
+      "modelled_cost": 114056,
+      "components": {
+       "transport": 26880,
+       "holding": 2176,
+       "shortage_penalty": 85000
+      },
+      "backlog_unit_weeks": {
+       "A_drill": 1000,
+       "B_adhes": 2500,
+       "C_LED": 1000
+      },
+      "end_of_week_net_stock": {
+       "A_drill": [
+        100,
+        -100,
+        -100,
+        -300,
+        -500,
+        500,
+        300,
+        100
+       ],
+       "B_adhes": [
+        1500,
+        500,
+        500,
+        -500,
+        -1500,
+        1500,
+        500,
+        -500
+       ],
+       "C_LED": [
+        200,
+        -200,
+        200,
+        -200,
+        -600,
+        1400,
+        1000,
+        600
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "ids": [
+     "K5"
+    ],
+    "modelled_cost": 56184,
+    "components": {
+     "transport": 28224,
+     "holding": 2960,
+     "shortage_penalty": 25000
+    },
+    "backlog_unit_weeks": {
+     "A_drill": 200,
+     "B_adhes": 2500,
+     "C_LED": 200
+    },
+    "end_of_week_net_stock": {
+     "A_drill": [
+      100,
+      -100,
+      300,
+      100,
+      -100,
+      500,
+      300,
+      100
+     ],
+     "B_adhes": [
+      1500,
+      500,
+      500,
+      -500,
+      -1500,
+      1500,
+      500,
+      -500
+     ],
+     "C_LED": [
+      200,
+      -200,
+      1000,
+      600,
+      200,
+      1400,
+      1000,
+      600
+     ]
+    },
+    "modelled_cost_avoided": 57872,
+    "shared_refusal_group": false,
+    "if_requests_refused": [
+     {
+      "refused_group": "VSL-N1",
+      "requests_cancelled": [
+       "K5"
+      ],
+      "modelled_cost_avoided": 0,
+      "modelled_cost": 114056,
+      "components": {
+       "transport": 26880,
+       "holding": 2176,
+       "shortage_penalty": 85000
+      },
+      "backlog_unit_weeks": {
+       "A_drill": 1000,
+       "B_adhes": 2500,
+       "C_LED": 1000
+      },
+      "end_of_week_net_stock": {
+       "A_drill": [
+        100,
+        -100,
+        -100,
+        -300,
+        -500,
+        500,
+        300,
+        100
+       ],
+       "B_adhes": [
+        1500,
+        500,
+        500,
+        -500,
+        -1500,
+        1500,
+        500,
+        -500
+       ],
+       "C_LED": [
+        200,
+        -200,
+        200,
+        -200,
+        -600,
+        1400,
+        1000,
+        600
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "pairs": [
+   {
+    "ids": [
+     "K2",
+     "K5"
+    ],
+    "modelled_cost": 49848,
+    "components": {
+     "transport": 29568,
+     "holding": 3280,
+     "shortage_penalty": 17000
+    },
+    "backlog_unit_weeks": {
+     "A_drill": 200,
+     "B_adhes": 500,
+     "C_LED": 200
+    },
+    "end_of_week_net_stock": {
+     "A_drill": [
+      100,
+      -100,
+      300,
+      100,
+      -100,
+      500,
+      300,
+      100
+     ],
+     "B_adhes": [
+      1500,
+      500,
+      2500,
+      1500,
+      500,
+      1500,
+      500,
+      -500
+     ],
+     "C_LED": [
+      200,
+      -200,
+      1000,
+      600,
+      200,
+      1400,
+      1000,
+      600
+     ]
+    },
+    "modelled_cost_avoided": 64208,
+    "shared_refusal_group": false,
+    "if_requests_refused": [
+     {
+      "refused_group": "VSL-S1",
+      "requests_cancelled": [
+       "K2"
+      ],
+      "modelled_cost_avoided": 57872,
+      "modelled_cost": 56184,
+      "components": {
+       "transport": 28224,
+       "holding": 2960,
+       "shortage_penalty": 25000
+      },
+      "backlog_unit_weeks": {
+       "A_drill": 200,
+       "B_adhes": 2500,
+       "C_LED": 200
+      },
+      "end_of_week_net_stock": {
+       "A_drill": [
+        100,
+        -100,
+        300,
+        100,
+        -100,
+        500,
+        300,
+        100
+       ],
+       "B_adhes": [
+        1500,
+        500,
+        500,
+        -500,
+        -1500,
+        1500,
+        500,
+        -500
+       ],
+       "C_LED": [
+        200,
+        -200,
+        1000,
+        600,
+        200,
+        1400,
+        1000,
+        600
+       ]
+      }
+     },
+     {
+      "refused_group": "VSL-N1",
+      "requests_cancelled": [
+       "K5"
+      ],
+      "modelled_cost_avoided": 6336,
+      "modelled_cost": 107720,
+      "components": {
+       "transport": 28224,
+       "holding": 2496,
+       "shortage_penalty": 77000
+      },
+      "backlog_unit_weeks": {
+       "A_drill": 1000,
+       "B_adhes": 500,
+       "C_LED": 1000
+      },
+      "end_of_week_net_stock": {
+       "A_drill": [
+        100,
+        -100,
+        -100,
+        -300,
+        -500,
+        500,
+        300,
+        100
+       ],
+       "B_adhes": [
+        1500,
+        500,
+        2500,
+        1500,
+        500,
+        1500,
+        500,
+        -500
+       ],
+       "C_LED": [
+        200,
+        -200,
+        200,
+        -200,
+        -600,
+        1400,
+        1000,
+        600
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "ids": [
+     "K3",
+     "K5"
+    ],
+    "modelled_cost": 49848,
+    "components": {
+     "transport": 29568,
+     "holding": 3280,
+     "shortage_penalty": 17000
+    },
+    "backlog_unit_weeks": {
+     "A_drill": 200,
+     "B_adhes": 500,
+     "C_LED": 200
+    },
+    "end_of_week_net_stock": {
+     "A_drill": [
+      100,
+      -100,
+      300,
+      100,
+      -100,
+      500,
+      300,
+      100
+     ],
+     "B_adhes": [
+      1500,
+      500,
+      2500,
+      1500,
+      500,
+      1500,
+      500,
+      -500
+     ],
+     "C_LED": [
+      200,
+      -200,
+      1000,
+      600,
+      200,
+      1400,
+      1000,
+      600
+     ]
+    },
+    "modelled_cost_avoided": 64208,
+    "shared_refusal_group": false,
+    "if_requests_refused": [
+     {
+      "refused_group": "VSL-S1",
+      "requests_cancelled": [
+       "K3"
+      ],
+      "modelled_cost_avoided": 57872,
+      "modelled_cost": 56184,
+      "components": {
+       "transport": 28224,
+       "holding": 2960,
+       "shortage_penalty": 25000
+      },
+      "backlog_unit_weeks": {
+       "A_drill": 200,
+       "B_adhes": 2500,
+       "C_LED": 200
+      },
+      "end_of_week_net_stock": {
+       "A_drill": [
+        100,
+        -100,
+        300,
+        100,
+        -100,
+        500,
+        300,
+        100
+       ],
+       "B_adhes": [
+        1500,
+        500,
+        500,
+        -500,
+        -1500,
+        1500,
+        500,
+        -500
+       ],
+       "C_LED": [
+        200,
+        -200,
+        1000,
+        600,
+        200,
+        1400,
+        1000,
+        600
+       ]
+      }
+     },
+     {
+      "refused_group": "VSL-N1",
+      "requests_cancelled": [
+       "K5"
+      ],
+      "modelled_cost_avoided": 6336,
+      "modelled_cost": 107720,
+      "components": {
+       "transport": 28224,
+       "holding": 2496,
+       "shortage_penalty": 77000
+      },
+      "backlog_unit_weeks": {
+       "A_drill": 1000,
+       "B_adhes": 500,
+       "C_LED": 1000
+      },
+      "end_of_week_net_stock": {
+       "A_drill": [
+        100,
+        -100,
+        -100,
+        -300,
+        -500,
+        500,
+        300,
+        100
+       ],
+       "B_adhes": [
+        1500,
+        500,
+        2500,
+        1500,
+        500,
+        1500,
+        500,
+        -500
+       ],
+       "C_LED": [
+        200,
+        -200,
+        200,
+        -200,
+        -600,
+        1400,
+        1000,
+        600
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "ids": [
+     "K1",
+     "K4"
+    ],
+    "modelled_cost": 53204,
+    "components": {
+     "transport": 29568,
+     "holding": 4636,
+     "shortage_penalty": 19000
+    },
+    "backlog_unit_weeks": {
+     "A_drill": 100,
+     "B_adhes": 2500,
+     "C_LED": 200
+    },
+    "end_of_week_net_stock": {
+     "A_drill": [
+      100,
+      -100,
+      700,
+      500,
+      300,
+      500,
+      300,
+      100
+     ],
+     "B_adhes": [
+      1500,
+      500,
+      500,
+      -500,
+      -1500,
+      1500,
+      500,
+      -500
+     ],
+     "C_LED": [
+      200,
+      -200,
+      1800,
+      1400,
+      1000,
+      1400,
+      1000,
+      600
+     ]
+    },
+    "modelled_cost_avoided": 60852,
+    "shared_refusal_group": false,
+    "if_requests_refused": [
+     {
+      "refused_group": "VSL-N1",
+      "requests_cancelled": [
+       "K1"
+      ],
+      "modelled_cost_avoided": 9696,
+      "modelled_cost": 104360,
+      "components": {
+       "transport": 28224,
+       "holding": 3136,
+       "shortage_penalty": 73000
+      },
+      "backlog_unit_weeks": {
+       "A_drill": 1000,
+       "B_adhes": 2500,
+       "C_LED": 200
+      },
+      "end_of_week_net_stock": {
+       "A_drill": [
+        100,
+        -100,
+        -100,
+        -300,
+        -500,
+        500,
+        300,
+        100
+       ],
+       "B_adhes": [
+        1500,
+        500,
+        500,
+        -500,
+        -1500,
+        1500,
+        500,
+        -500
+       ],
+       "C_LED": [
+        200,
+        -200,
+        1800,
+        1400,
+        1000,
+        1400,
+        1000,
+        600
+       ]
+      }
+     },
+     {
+      "refused_group": "VSL-S2",
+      "requests_cancelled": [
+       "K4"
+      ],
+      "modelled_cost_avoided": 51156,
+      "modelled_cost": 62900,
+      "components": {
+       "transport": 28224,
+       "holding": 3676,
+       "shortage_penalty": 31000
+      },
+      "backlog_unit_weeks": {
+       "A_drill": 100,
+       "B_adhes": 2500,
+       "C_LED": 1000
+      },
+      "end_of_week_net_stock": {
+       "A_drill": [
+        100,
+        -100,
+        700,
+        500,
+        300,
+        500,
+        300,
+        100
+       ],
+       "B_adhes": [
+        1500,
+        500,
+        500,
+        -500,
+        -1500,
+        1500,
+        500,
+        -500
+       ],
+       "C_LED": [
+        200,
+        -200,
+        200,
+        -200,
+        -600,
+        1400,
+        1000,
+        600
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "ids": [
+     "K1",
+     "K5"
+    ],
+    "modelled_cost": 53828,
+    "components": {
+     "transport": 29568,
+     "holding": 5260,
+     "shortage_penalty": 19000
+    },
+    "backlog_unit_weeks": {
+     "A_drill": 100,
+     "B_adhes": 2500,
+     "C_LED": 200
+    },
+    "end_of_week_net_stock": {
+     "A_drill": [
+      100,
+      -100,
+      1100,
+      900,
+      700,
+      500,
+      300,
+      100
+     ],
+     "B_adhes": [
+      1500,
+      500,
+      500,
+      -500,
+      -1500,
+      1500,
+      500,
+      -500
+     ],
+     "C_LED": [
+      200,
+      -200,
+      1000,
+      600,
+      200,
+      1400,
+      1000,
+      600
+     ]
+    },
+    "modelled_cost_avoided": 60228,
+    "shared_refusal_group": true,
+    "if_requests_refused": [
+     {
+      "refused_group": "VSL-N1",
+      "requests_cancelled": [
+       "K1",
+       "K5"
+      ],
+      "modelled_cost_avoided": 0,
+      "modelled_cost": 114056,
+      "components": {
+       "transport": 26880,
+       "holding": 2176,
+       "shortage_penalty": 85000
+      },
+      "backlog_unit_weeks": {
+       "A_drill": 1000,
+       "B_adhes": 2500,
+       "C_LED": 1000
+      },
+      "end_of_week_net_stock": {
+       "A_drill": [
+        100,
+        -100,
+        -100,
+        -300,
+        -500,
+        500,
+        300,
+        100
+       ],
+       "B_adhes": [
+        1500,
+        500,
+        500,
+        -500,
+        -1500,
+        1500,
+        500,
+        -500
+       ],
+       "C_LED": [
+        200,
+        -200,
+        200,
+        -200,
+        -600,
+        1400,
+        1000,
+        600
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "ids": [
+     "K1",
+     "K2"
+    ],
+    "modelled_cost": 56564,
+    "components": {
+     "transport": 29568,
+     "holding": 3996,
+     "shortage_penalty": 23000
+    },
+    "backlog_unit_weeks": {
+     "A_drill": 100,
+     "B_adhes": 500,
+     "C_LED": 1000
+    },
+    "end_of_week_net_stock": {
+     "A_drill": [
+      100,
+      -100,
+      700,
+      500,
+      300,
+      500,
+      300,
+      100
+     ],
+     "B_adhes": [
+      1500,
+      500,
+      2500,
+      1500,
+      500,
+      1500,
+      500,
+      -500
+     ],
+     "C_LED": [
+      200,
+      -200,
+      200,
+      -200,
+      -600,
+      1400,
+      1000,
+      600
+     ]
+    },
+    "modelled_cost_avoided": 57492,
+    "shared_refusal_group": false,
+    "if_requests_refused": [
+     {
+      "refused_group": "VSL-N1",
+      "requests_cancelled": [
+       "K1"
+      ],
+      "modelled_cost_avoided": 6336,
+      "modelled_cost": 107720,
+      "components": {
+       "transport": 28224,
+       "holding": 2496,
+       "shortage_penalty": 77000
+      },
+      "backlog_unit_weeks": {
+       "A_drill": 1000,
+       "B_adhes": 500,
+       "C_LED": 1000
+      },
+      "end_of_week_net_stock": {
+       "A_drill": [
+        100,
+        -100,
+        -100,
+        -300,
+        -500,
+        500,
+        300,
+        100
+       ],
+       "B_adhes": [
+        1500,
+        500,
+        2500,
+        1500,
+        500,
+        1500,
+        500,
+        -500
+       ],
+       "C_LED": [
+        200,
+        -200,
+        200,
+        -200,
+        -600,
+        1400,
+        1000,
+        600
+       ]
+      }
+     },
+     {
+      "refused_group": "VSL-S1",
+      "requests_cancelled": [
+       "K2"
+      ],
+      "modelled_cost_avoided": 51156,
+      "modelled_cost": 62900,
+      "components": {
+       "transport": 28224,
+       "holding": 3676,
+       "shortage_penalty": 31000
+      },
+      "backlog_unit_weeks": {
+       "A_drill": 100,
+       "B_adhes": 2500,
+       "C_LED": 1000
+      },
+      "end_of_week_net_stock": {
+       "A_drill": [
+        100,
+        -100,
+        700,
+        500,
+        300,
+        500,
+        300,
+        100
+       ],
+       "B_adhes": [
+        1500,
+        500,
+        500,
+        -500,
+        -1500,
+        1500,
+        500,
+        -500
+       ],
+       "C_LED": [
+        200,
+        -200,
+        200,
+        -200,
+        -600,
+        1400,
+        1000,
+        600
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "ids": [
+     "K1",
+     "K3"
+    ],
+    "modelled_cost": 56564,
+    "components": {
+     "transport": 29568,
+     "holding": 3996,
+     "shortage_penalty": 23000
+    },
+    "backlog_unit_weeks": {
+     "A_drill": 100,
+     "B_adhes": 500,
+     "C_LED": 1000
+    },
+    "end_of_week_net_stock": {
+     "A_drill": [
+      100,
+      -100,
+      700,
+      500,
+      300,
+      500,
+      300,
+      100
+     ],
+     "B_adhes": [
+      1500,
+      500,
+      2500,
+      1500,
+      500,
+      1500,
+      500,
+      -500
+     ],
+     "C_LED": [
+      200,
+      -200,
+      200,
+      -200,
+      -600,
+      1400,
+      1000,
+      600
+     ]
+    },
+    "modelled_cost_avoided": 57492,
+    "shared_refusal_group": false,
+    "if_requests_refused": [
+     {
+      "refused_group": "VSL-N1",
+      "requests_cancelled": [
+       "K1"
+      ],
+      "modelled_cost_avoided": 6336,
+      "modelled_cost": 107720,
+      "components": {
+       "transport": 28224,
+       "holding": 2496,
+       "shortage_penalty": 77000
+      },
+      "backlog_unit_weeks": {
+       "A_drill": 1000,
+       "B_adhes": 500,
+       "C_LED": 1000
+      },
+      "end_of_week_net_stock": {
+       "A_drill": [
+        100,
+        -100,
+        -100,
+        -300,
+        -500,
+        500,
+        300,
+        100
+       ],
+       "B_adhes": [
+        1500,
+        500,
+        2500,
+        1500,
+        500,
+        1500,
+        500,
+        -500
+       ],
+       "C_LED": [
+        200,
+        -200,
+        200,
+        -200,
+        -600,
+        1400,
+        1000,
+        600
+       ]
+      }
+     },
+     {
+      "refused_group": "VSL-S1",
+      "requests_cancelled": [
+       "K3"
+      ],
+      "modelled_cost_avoided": 51156,
+      "modelled_cost": 62900,
+      "components": {
+       "transport": 28224,
+       "holding": 3676,
+       "shortage_penalty": 31000
+      },
+      "backlog_unit_weeks": {
+       "A_drill": 100,
+       "B_adhes": 2500,
+       "C_LED": 1000
+      },
+      "end_of_week_net_stock": {
+       "A_drill": [
+        100,
+        -100,
+        700,
+        500,
+        300,
+        500,
+        300,
+        100
+       ],
+       "B_adhes": [
+        1500,
+        500,
+        500,
+        -500,
+        -1500,
+        1500,
+        500,
+        -500
+       ],
+       "C_LED": [
+        200,
+        -200,
+        200,
+        -200,
+        -600,
+        1400,
+        1000,
+        600
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "ids": [
+     "K4",
+     "K5"
+    ],
+    "modelled_cost": 58680,
+    "components": {
+     "transport": 29568,
+     "holding": 4112,
+     "shortage_penalty": 25000
+    },
+    "backlog_unit_weeks": {
+     "A_drill": 200,
+     "B_adhes": 2500,
+     "C_LED": 200
+    },
+    "end_of_week_net_stock": {
+     "A_drill": [
+      100,
+      -100,
+      300,
+      100,
+      -100,
+      500,
+      300,
+      100
+     ],
+     "B_adhes": [
+      1500,
+      500,
+      500,
+      -500,
+      -1500,
+      1500,
+      500,
+      -500
+     ],
+     "C_LED": [
+      200,
+      -200,
+      2600,
+      2200,
+      1800,
+      1400,
+      1000,
+      600
+     ]
+    },
+    "modelled_cost_avoided": 55376,
+    "shared_refusal_group": false,
+    "if_requests_refused": [
+     {
+      "refused_group": "VSL-S2",
+      "requests_cancelled": [
+       "K4"
+      ],
+      "modelled_cost_avoided": 57872,
+      "modelled_cost": 56184,
+      "components": {
+       "transport": 28224,
+       "holding": 2960,
+       "shortage_penalty": 25000
+      },
+      "backlog_unit_weeks": {
+       "A_drill": 200,
+       "B_adhes": 2500,
+       "C_LED": 200
+      },
+      "end_of_week_net_stock": {
+       "A_drill": [
+        100,
+        -100,
+        300,
+        100,
+        -100,
+        500,
+        300,
+        100
+       ],
+       "B_adhes": [
+        1500,
+        500,
+        500,
+        -500,
+        -1500,
+        1500,
+        500,
+        -500
+       ],
+       "C_LED": [
+        200,
+        -200,
+        1000,
+        600,
+        200,
+        1400,
+        1000,
+        600
+       ]
+      }
+     },
+     {
+      "refused_group": "VSL-N1",
+      "requests_cancelled": [
+       "K5"
+      ],
+      "modelled_cost_avoided": 9696,
+      "modelled_cost": 104360,
+      "components": {
+       "transport": 28224,
+       "holding": 3136,
+       "shortage_penalty": 73000
+      },
+      "backlog_unit_weeks": {
+       "A_drill": 1000,
+       "B_adhes": 2500,
+       "C_LED": 200
+      },
+      "end_of_week_net_stock": {
+       "A_drill": [
+        100,
+        -100,
+        -100,
+        -300,
+        -500,
+        500,
+        300,
+        100
+       ],
+       "B_adhes": [
+        1500,
+        500,
+        500,
+        -500,
+        -1500,
+        1500,
+        500,
+        -500
+       ],
+       "C_LED": [
+        200,
+        -200,
+        1800,
+        1400,
+        1000,
+        1400,
+        1000,
+        600
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "ids": [
+     "K2",
+     "K4"
+    ],
+    "modelled_cost": 98024,
+    "components": {
+     "transport": 29568,
+     "holding": 3456,
+     "shortage_penalty": 65000
+    },
+    "backlog_unit_weeks": {
+     "A_drill": 1000,
+     "B_adhes": 500,
+     "C_LED": 200
+    },
+    "end_of_week_net_stock": {
+     "A_drill": [
+      100,
+      -100,
+      -100,
+      -300,
+      -500,
+      500,
+      300,
+      100
+     ],
+     "B_adhes": [
+      1500,
+      500,
+      2500,
+      1500,
+      500,
+      1500,
+      500,
+      -500
+     ],
+     "C_LED": [
+      200,
+      -200,
+      1800,
+      1400,
+      1000,
+      1400,
+      1000,
+      600
+     ]
+    },
+    "modelled_cost_avoided": 16032,
+    "shared_refusal_group": false,
+    "if_requests_refused": [
+     {
+      "refused_group": "VSL-S1",
+      "requests_cancelled": [
+       "K2"
+      ],
+      "modelled_cost_avoided": 9696,
+      "modelled_cost": 104360,
+      "components": {
+       "transport": 28224,
+       "holding": 3136,
+       "shortage_penalty": 73000
+      },
+      "backlog_unit_weeks": {
+       "A_drill": 1000,
+       "B_adhes": 2500,
+       "C_LED": 200
+      },
+      "end_of_week_net_stock": {
+       "A_drill": [
+        100,
+        -100,
+        -100,
+        -300,
+        -500,
+        500,
+        300,
+        100
+       ],
+       "B_adhes": [
+        1500,
+        500,
+        500,
+        -500,
+        -1500,
+        1500,
+        500,
+        -500
+       ],
+       "C_LED": [
+        200,
+        -200,
+        1800,
+        1400,
+        1000,
+        1400,
+        1000,
+        600
+       ]
+      }
+     },
+     {
+      "refused_group": "VSL-S2",
+      "requests_cancelled": [
+       "K4"
+      ],
+      "modelled_cost_avoided": 6336,
+      "modelled_cost": 107720,
+      "components": {
+       "transport": 28224,
+       "holding": 2496,
+       "shortage_penalty": 77000
+      },
+      "backlog_unit_weeks": {
+       "A_drill": 1000,
+       "B_adhes": 500,
+       "C_LED": 1000
+      },
+      "end_of_week_net_stock": {
+       "A_drill": [
+        100,
+        -100,
+        -100,
+        -300,
+        -500,
+        500,
+        300,
+        100
+       ],
+       "B_adhes": [
+        1500,
+        500,
+        2500,
+        1500,
+        500,
+        1500,
+        500,
+        -500
+       ],
+       "C_LED": [
+        200,
+        -200,
+        200,
+        -200,
+        -600,
+        1400,
+        1000,
+        600
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "ids": [
+     "K3",
+     "K4"
+    ],
+    "modelled_cost": 98024,
+    "components": {
+     "transport": 29568,
+     "holding": 3456,
+     "shortage_penalty": 65000
+    },
+    "backlog_unit_weeks": {
+     "A_drill": 1000,
+     "B_adhes": 500,
+     "C_LED": 200
+    },
+    "end_of_week_net_stock": {
+     "A_drill": [
+      100,
+      -100,
+      -100,
+      -300,
+      -500,
+      500,
+      300,
+      100
+     ],
+     "B_adhes": [
+      1500,
+      500,
+      2500,
+      1500,
+      500,
+      1500,
+      500,
+      -500
+     ],
+     "C_LED": [
+      200,
+      -200,
+      1800,
+      1400,
+      1000,
+      1400,
+      1000,
+      600
+     ]
+    },
+    "modelled_cost_avoided": 16032,
+    "shared_refusal_group": false,
+    "if_requests_refused": [
+     {
+      "refused_group": "VSL-S1",
+      "requests_cancelled": [
+       "K3"
+      ],
+      "modelled_cost_avoided": 9696,
+      "modelled_cost": 104360,
+      "components": {
+       "transport": 28224,
+       "holding": 3136,
+       "shortage_penalty": 73000
+      },
+      "backlog_unit_weeks": {
+       "A_drill": 1000,
+       "B_adhes": 2500,
+       "C_LED": 200
+      },
+      "end_of_week_net_stock": {
+       "A_drill": [
+        100,
+        -100,
+        -100,
+        -300,
+        -500,
+        500,
+        300,
+        100
+       ],
+       "B_adhes": [
+        1500,
+        500,
+        500,
+        -500,
+        -1500,
+        1500,
+        500,
+        -500
+       ],
+       "C_LED": [
+        200,
+        -200,
+        1800,
+        1400,
+        1000,
+        1400,
+        1000,
+        600
+       ]
+      }
+     },
+     {
+      "refused_group": "VSL-S2",
+      "requests_cancelled": [
+       "K4"
+      ],
+      "modelled_cost_avoided": 6336,
+      "modelled_cost": 107720,
+      "components": {
+       "transport": 28224,
+       "holding": 2496,
+       "shortage_penalty": 77000
+      },
+      "backlog_unit_weeks": {
+       "A_drill": 1000,
+       "B_adhes": 500,
+       "C_LED": 1000
+      },
+      "end_of_week_net_stock": {
+       "A_drill": [
+        100,
+        -100,
+        -100,
+        -300,
+        -500,
+        500,
+        300,
+        100
+       ],
+       "B_adhes": [
+        1500,
+        500,
+        2500,
+        1500,
+        500,
+        1500,
+        500,
+        -500
+       ],
+       "C_LED": [
+        200,
+        -200,
+        200,
+        -200,
+        -600,
+        1400,
+        1000,
+        600
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "ids": [
+     "K2",
+     "K3"
+    ],
+    "modelled_cost": 109544,
+    "components": {
+     "transport": 29568,
+     "holding": 2976,
+     "shortage_penalty": 77000
+    },
+    "backlog_unit_weeks": {
+     "A_drill": 1000,
+     "B_adhes": 500,
+     "C_LED": 1000
+    },
+    "end_of_week_net_stock": {
+     "A_drill": [
+      100,
+      -100,
+      -100,
+      -300,
+      -500,
+      500,
+      300,
+      100
+     ],
+     "B_adhes": [
+      1500,
+      500,
+      4500,
+      3500,
+      2500,
+      1500,
+      500,
+      -500
+     ],
+     "C_LED": [
+      200,
+      -200,
+      200,
+      -200,
+      -600,
+      1400,
+      1000,
+      600
+     ]
+    },
+    "modelled_cost_avoided": 4512,
+    "shared_refusal_group": true,
+    "if_requests_refused": [
+     {
+      "refused_group": "VSL-S1",
+      "requests_cancelled": [
+       "K2",
+       "K3"
+      ],
+      "modelled_cost_avoided": 0,
+      "modelled_cost": 114056,
+      "components": {
+       "transport": 26880,
+       "holding": 2176,
+       "shortage_penalty": 85000
+      },
+      "backlog_unit_weeks": {
+       "A_drill": 1000,
+       "B_adhes": 2500,
+       "C_LED": 1000
+      },
+      "end_of_week_net_stock": {
+       "A_drill": [
+        100,
+        -100,
+        -100,
+        -300,
+        -500,
+        500,
+        300,
+        100
+       ],
+       "B_adhes": [
+        1500,
+        500,
+        500,
+        -500,
+        -1500,
+        1500,
+        500,
+        -500
+       ],
+       "C_LED": [
+        200,
+        -200,
+        200,
+        -200,
+        -600,
+        1400,
+        1000,
+        600
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "named_plans": [
+   {
+    "policy_id": "P2",
+    "label": "Planner rule (days of cover)",
+    "family": "rule",
+    "pair": [
+     "K1",
+     "K5"
+    ],
+    "modelled_cost_avoided_in_exercise": 60228,
+    "also_air_freights_in_full_policy": {
+     "A_drill": 200,
+     "C_LED": 300
+    }
+   },
+   {
+    "policy_id": "P2+",
+    "label": "Residual-exposure rule",
+    "family": "rule",
+    "pair": [
+     "K2",
+     "K5"
+    ],
+    "modelled_cost_avoided_in_exercise": 64208,
+    "also_air_freights_in_full_policy": {
+     "A_drill": 100,
+     "C_LED": 200
+    }
+   },
+   {
+    "policy_id": "P3",
+    "label": "Service-protect MIP",
+    "family": "optimiser",
+    "pair": [
+     "K3",
+     "K5"
+    ],
+    "modelled_cost_avoided_in_exercise": 64208,
+    "also_air_freights_in_full_policy": {
+     "A_drill": 100,
+     "C_LED": 200
+    }
+   },
+   {
+    "policy_id": "P5",
+    "label": "Stochastic MIP (mean)",
+    "family": "optimiser",
+    "pair": [
+     "K3",
+     "K5"
+    ],
+    "modelled_cost_avoided_in_exercise": 64208,
+    "also_air_freights_in_full_policy": {
+     "A_drill": 226,
+     "C_LED": 0
+    }
+   },
+   {
+    "policy_id": "P5r(0.3,independent)",
+    "label": "Refusal-aware stochastic MIP (0.3, independent)",
+    "family": "optimiser",
+    "pair": [
+     "K2",
+     "K5"
+    ],
+    "modelled_cost_avoided_in_exercise": 64208,
+    "also_air_freights_in_full_policy": {
+     "A_drill": 307,
+     "C_LED": 0
+    }
+   }
+  ],
+  "best_pairs": {
+   "ids": [
+    [
+     "K2",
+     "K5"
+    ],
+    [
+     "K3",
+     "K5"
+    ]
+   ],
+   "modelled_cost_avoided": 64208,
+   "extra_vs_days_of_cover_pair": 3980
+  },
+  "method": "python -m atc.illustrative; evaluate(Case B, policy, plan_scenario) for 1 + 5 + 10 discretionary choices and for the one-group-refused what-ifs; no solver, no random draws."
+ }
+}
