@@ -38,6 +38,6 @@ make serve        # http://localhost:8000
 **Other sources.** Natural Earth (public domain). `searoute` (Apache-2.0) gives schematic geometry, not navigation. Fonts: Barlow Condensed, DM Sans and DM Mono (SIL OFL 1.1, licences in `site/assets/fonts/licenses/`). Code: MIT.
 
 ## Built with AI assistance
-The code was drafted with AI assistance. Problem framing, assumptions, decisions and interpretation are the author's; see `deliverables/docs/contributions.md`. The critical reviews in `research/` are AI-generated, not professional validation.
+Produced with AI assistance (Claude Code). The critical reviews in `research/` are AI-generated, not professional validation.
 
 The two protocol commits carry a placeholder build identity from the research phase; their hashes are kept unchanged as pre-registration evidence.
