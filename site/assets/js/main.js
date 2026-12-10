@@ -4,6 +4,11 @@ import { initCh01 } from "./ch01.js";
 import { initCh02 } from "./ch02.js";
 import { initCh03 } from "./ch03.js";
 import { initCh04 } from "./ch04.js";
+import { initMode, revealForHash } from "./mode.js";
+import { initTwoSlots } from "./twoslot.js";
+import { initK5 } from "./k5.js";
+import { initLab } from "./lab.js";
+import { initBigChart } from "./bigchart.js";
 
 // ---- chapter nav: aria-current follows the chapter in view; normal scrolling, never hijacked ----
 function initNav() {
@@ -51,10 +56,12 @@ async function run(name, fn) {
 }
 
 async function boot() {
+  initMode();
   initNav();
   await inlinePatterns().catch((e) => console.error("patterns", e));
   await Promise.all([
     run("00", initCh00), run("01", initCh01), run("02", initCh02), run("03", initCh03), run("04", initCh04),
+    run("two-slots", initTwoSlots), run("k5-journey", initK5), run("lab", initLab), run("bigchart", initBigChart),
   ]);
   $("#load-status").textContent = "All chapters loaded.";
   // Charts, fonts and images change heights; re-apply the deep link once layout is final.
@@ -62,6 +69,7 @@ async function boot() {
     Promise.all([document.fonts.ready, ...[...document.images].map((i) => (i.complete ? null : i.decode().catch(() => null)))]),
     new Promise((r) => setTimeout(r, 4000)),
   ]);
+  revealForHash();
   await revealHash();
   document.documentElement.dataset.ready = "true";
 }

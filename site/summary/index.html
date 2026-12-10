@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Against the Current: 60-second summary</title>
+<meta name="description" content="A one-minute read: a fictional UAE importer, three verified findings with their conditions, one two-slot illustration, and the skills on show.">
+<meta name="theme-color" content="#F4F2EC">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Against the Current: 60-second summary">
+<meta property="og:description" content="Wait, divert or fly stock? A fictional UAE importer, simulated decisions, and a test every optimiser failed.">
+<meta property="og:image" content="https://akashgajjar07-hue.github.io/against-the-current/assets/img/og-image.png">
+<meta property="og:url" content="https://akashgajjar07-hue.github.io/against-the-current/summary/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23181C20'/%3E%3Crect x='3' y='6' width='10' height='5' fill='%23FF5A1F'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/dm-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/port.css">
+<style>
+.sum { max-width: 960px; margin: 0 auto; padding: var(--sp-6) var(--grid-margin) var(--sp-8); }
+.sum h1 { font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem); text-transform: uppercase; line-height: .95; margin: .5rem 0 1rem; }
+.sum h2 { font-size: var(--fs-display-5); text-transform: uppercase; border-top: 6px solid var(--c-graphite); padding-top: .75rem; margin: 2.25rem 0 .75rem; }
+.sum .back { display: inline-block; margin-bottom: 1rem; font-weight: 600; min-height: 44px; line-height: 44px; }
+.sum img.model { width: 100%; max-width: 520px; height: auto; display: block; }
+.sum ol.f { padding-left: 1.25rem; display: grid; gap: 1rem; } .sum ol.f li { padding-left: .25rem; }
+.sum .ladder { list-style: none; padding: 0; display: grid; gap: .5rem; } .sum .ladder li { display: grid; grid-template-columns: 11rem 1fr 5rem; gap: .75rem; align-items: center; }
+.sum .ladder i { display: block; height: 16px; background: var(--c-graphite); border: 1.5px solid var(--c-graphite); } .sum .ladder .hi i { background: var(--c-orange); }
+.sum nav.chs { display: flex; flex-wrap: wrap; gap: .5rem; } .sum nav.chs a { border: 2px solid var(--c-graphite); padding: .5rem .9rem; font-weight: 700; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; background: var(--c-porcelain); color: var(--c-graphite); }
+@media (max-width: 560px) { .sum .ladder li { grid-template-columns: 1fr 4rem; } .sum .ladder li i { grid-column: 1 / -1; order: 3; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<main id="main" class="sum" tabindex="-1">
+  <a class="back" href="../">← Back to the full publication</a>
+  <p class="t-kicker">Against the Current · Project 04 · historical snapshot, 27 November 2026</p>
+  <h1>Wait, divert or fly it in?</h1>
+  <img class="model" src="../assets/img/illustrations/hero-model.svg" width="769" height="483" alt="An architectural scale model: a ship with one orange box waits beside a narrow channel; cranes, trucks and a warehouse stand on the land." >
+  <p class="t-small t-muted">Illustrative model, not a real place or vessel.</p>
+
+  <h2>The problem</h2>
+  <p class="t-lead">A fictional UAE importer has seven containers at sea and about 1.5 to 2.5 weeks of stock on the shelves. Ships are delayed. It can wait, ask carriers to unload on the east coast and truck the boxes in (only three truck slots exist), or buy emergency stock by air. Which plan protects availability without wasting money?</p>
+  <p class="t-small">The shipping data are real (IMF PortWatch). The importer, boxes, costs and every result are assumed or simulated. Nothing here is a saving.</p>
+
+  <h2>Three findings, with their conditions</h2>
+  <ol class="f">
+    <li><strong>Observed.</strong> The seven-day mean of ships crossing the Strait of Hormuz was 2.7 a day on 22 November 2026, against about 68 a day for the same weeks in 2019 to 2022. AIS counts miss ships with their signal off, so read the direction, not the exact volume. <span class="prov prov-real">Real</span></li>
+    <li><strong>Conditional advantage.</strong> In the model, a stronger diversion plan can cost a few percent less on average than the best simple rule, but only under assumed carrier refusal rates, which are unmeasured. It is a model score, not cash saved. <span class="prov prov-simulated">Simulated</span></li>
+    <li><strong>Every optimiser failed its own test.</strong> 0 of 16 primary evaluations met all the criteria fixed before any result was computed. <span class="prov prov-simulated">Simulated</span></li>
+  </ol>
+
+  <h2>Two slots, five boxes</h2>
+  <p>Only two truck slots are left, so two of five boxes can be diverted. Modelled cost avoided against diverting nothing (a deterministic teaching calculation, not cash saved):</p>
+  <ul class="ladder" aria-label="Modelled cost avoided by chosen pair, AED">
+    <li class="hi"><span>K2 + K5 (also K3 + K5)</span><i style="width:100%"></i><b class="t-mono">64,208</b></li>
+    <li><span>K1 + K4</span><i style="width:94.8%"></i><b class="t-mono">60,852</b></li>
+    <li><span>K1 + K5</span><i style="width:93.8%"></i><b class="t-mono">60,228</b></li>
+    <li><span>K2 + K3</span><i style="width:7%"></i><b class="t-mono">4,512</b></li>
+  </ul>
+  <p>The days-of-cover rule picks K1 + K5 (60,228). The stronger rule already picks K2 + K5 (64,208), so the 3,980 gap does not need an optimiser. K1 and K5 share a ship, so one refusal cancels both requests. These are modelled rules, not tested human planners. <a href="../#two-slots">Try it yourself</a>.</p>
+
+  <h2>Skills on show</h2>
+  <ul>
+    <li>Inventory planning: weeks of cover, backlog unit-weeks (<a href="../#02">chapter 02</a>)</li>
+    <li>Transport and cost trade-offs: wait, divert, air (<a href="../#03">chapter 03</a>)</li>
+    <li>Financial risk and statistics: paired comparisons, downside cost (<a href="../#03">chapter 03</a>)</li>
+    <li>Professional deliverables: Excel, SQL, Power BI guide, management memo (<a href="../#toolkit">planner's toolkit</a>)</li>
+  </ul>
+
+  <h2>Limits you should know</h2>
+  <ul>
+    <li>All inputs about the importer are assumptions and no practitioner has validated them.</li>
+    <li>The refusal rate is unmeasured; the optimiser knew it and the rules did not.</li>
+    <li>Confidence intervals show simulation noise, not real-world uncertainty.</li>
+    <li>Detection lags (61 days for the Red Sea holdout, 6 for Hormuz) are retrospective, not a demonstrated live alert.</li>
+    <li>Data are a fixed snapshot (27 November 2026); nothing refreshes automatically.</li>
+  </ul>
+
+  <h2>Go deeper</h2>
+  <nav class="chs" aria-label="Chapters">
+    <a href="../#00">00 Breaking Point</a><a href="../#01">01 Port Signal</a><a href="../#02">02 Domino Effect</a><a href="../#03">03 Response Lab</a><a href="../#04">04 Evidence Room</a>
+  </nav>
+  <p class="t-small" style="margin-top:2rem">Source: International Monetary Fund, PortWatch, https://portwatch.imf.org (AIS data via the UN Global Platform). Material transformation: 7-day trailing means, robust z-scores against a fixed 2019–2022 baseline, and change-point detection computed by the author; raw daily values are unaltered. The code, drafts and critical reviews were produced with AI assistance (Claude Code).</p>
+</main>
+</body>
+</html>
