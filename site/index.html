@@ -160,6 +160,7 @@
       <h3>When would a detector have known?</h3>
       <p>A robust z-score compares each day's seven-day mean with a fixed 2019–2022 seasonal baseline. Alert rule: <span class="t-mono" data-bind="alert-rule">a run of consecutive days beyond a fixed robust-z threshold (parameters in site/data/signal/detection.json)</span>. This is a <strong>retrospective</strong> test on data published later, not a live warning system.</p>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Detection episodes"><table id="detection-table" class="data-table"></table></div>
+      <p class="t-small"><strong>How to read the lags.</strong> The Red Sea holdout compares the event date (17 Nov 2023) with the first day a Bab el-Mandeb drop met the alert rule (17 Jan 2024): 61 calendar days. The Hormuz example compares 28 Feb 2026 (a secondary-source event date) with 6 Mar 2026: 6 calendar days. Both are retrospective: the data were fetched in the 27 Nov 2026 snapshot, when each observation was actually published is not known, and no decision date was recorded (shown as unknown). Neither lag shows that a live alert would have reached a planner in time. The fixed 2019–2022 baseline can read structural growth as a persistent surge, and missing days are never counted as zero.</p>
       <p class="source-line" id="detection-transform">Material transformation: 7-day trailing means, robust z-scores against a fixed 2019–2022 baseline, and change-point detection computed by the author; raw daily values are unaltered.</p>
     </div>
     <aside class="span-rail flow">
@@ -263,8 +264,8 @@
 
   <div class="grid section">
     <figure class="span-wide chart-figure" id="fig-scatter">
-      <figcaption><span class="fig-title">Average cost against bad-week cost</span>
-        <span class="fig-take">Mean cost against CVaR95 (the average of the worst 5% of futures). Lower-left is better on both.</span></figcaption>
+      <figcaption><span class="fig-title">Average modelled cost against bad-case cost (eight-week totals)</span>
+        <span class="fig-take">Mean = average modelled eight-week total across all simulated futures (it includes assumed holding and shortage penalties, so it is not a cash figure). CVaR95 = average of the most expensive 5% of those eight-week totals; P6 is optimised for CVaR90 but reported here at CVaR95. Lower-left means lower on both.</span></figcaption>
       <p class="sim-ribbon">Simulated scenario — not observed data</p>
       <div class="chart" id="scatter"></div>
       <details class="data-toggle"><summary>View data table</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Policy results"><table id="policy-table" class="data-table"></table></div><p><a href="#" class="csv-link" data-csv="policies">Download CSV</a></p></details>
@@ -371,8 +372,7 @@
       <h3>AI explanation evaluation</h3>
       <div id="ai-eval"></div>
       <h3>Who did what</h3>
-      <p>The code was drafted with AI assistance. Problem framing, assumptions, decisions and interpretation are the author's. The critical reviews in the repository are AI-generated, not professional validation. Practitioner validation is still pending.</p>
-      <p><a href="https://github.com/akashgajjar07-hue/against-the-current/blob/main/deliverables/docs/contributions.md">Contribution statement</a></p>
+      <p>The code, drafts and critical reviews in this project were produced with AI assistance (Claude Code). The reviews are AI-generated, not professional validation. Practitioner validation is still pending.</p>
     </aside>
   </div>
 

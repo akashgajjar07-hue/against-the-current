@@ -37,9 +37,9 @@ export async function initCh03() {
       el("dl", {},
         el("dt", {}, "Containers diverted"), el("dd", {}, m.diverted.length ? m.diverted.join(", ") : "none"),
         el("dt", {}, "Air freight (units)"), el("dd", {}, Object.keys(m.air).length ? Object.entries(m.air).map(([k, v]) => `${names[k] || k} ${fmt.int(v)}`).join(", ") : "none"),
-        el("dt", {}, "Mean cost, all requests accepted"), el("dd", {}, fmt.aed(r.mean)),
-        el("dt", {}, "Bad-week cost (CVaR95)"), el("dd", {}, fmt.aed(r.cvar95)),
-        el("dt", {}, `Mean cost, ${fmt.pct0(q03?.q)} of requests refused`), el("dd", {}, refused ? fmt.aed(refused.mean) : "not evaluated"),
+        el("dt", {}, "Average modelled 8-week cost, all requests accepted"), el("dd", {}, fmt.aed(r.mean)),
+        el("dt", {}, "Bad-case 8-week cost (CVaR95: average of the worst 5% of futures)"), el("dd", {}, fmt.aed(r.cvar95)),
+        el("dt", {}, `Average modelled 8-week cost, ${fmt.pct0(q03?.q)} of requests refused`), el("dd", {}, refused ? fmt.aed(refused.mean) : "not evaluated"),
         el("dt", {}, "Demand served"), el("dd", {}, fmt.pct(r.fill)),
       ),
       el("p", { class: "source-line" }, `Case B · results_base.json (N=${fmt.int(rb.data.scenario_set.N)} futures) · frontier.json at q=${q03?.q} · `, prov("SIMULATED")),
@@ -184,7 +184,7 @@ function scatter(C, meta, caseId) {
   const x = d3.scaleLinear().domain(d3.extent(ids, (id) => P[id].mean)).nice().range([m.l, w - m.r]);
   const y = d3.scaleLinear().domain(d3.extent(ids, (id) => P[id].cvar95)).nice().range([h - m.b, m.t]);
   const svg = d3.select(box).append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img")
-    .attr("aria-label", `Case ${caseId}: mean cost against CVaR95 for ${ids.length} policies. ${ids.map((id) => `${id} ${fmt.int(P[id].mean)} / ${fmt.int(P[id].cvar95)}`).join("; ")}.`);
+    .attr("aria-label", `Case ${caseId}: average modelled cost against CVaR95 (average of the worst 5% of eight-week totals) for ${ids.length} policies. ${ids.map((id) => `${id} ${fmt.int(P[id].mean)} / ${fmt.int(P[id].cvar95)}`).join("; ")}.`);
   svg.append("rect").attr("class", "panel-bg").attr("x", m.l).attr("y", m.t).attr("width", w - m.l - m.r).attr("height", h - m.t - m.b);
   svg.append("g").attr("class", "grid-line").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(w - m.l - m.r)).tickFormat(""));
   // place labels with simple collision avoidance
@@ -205,8 +205,8 @@ function scatter(C, meta, caseId) {
   }
   svg.append("g").attr("class", "axis").attr("transform", `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(narrow ? 3 : 6).tickFormat(fmt.int).tickSizeOuter(0));
   svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(fmt.int).tickSizeOuter(0));
-  svg.append("text").attr("class", "chart-label").attr("x", (m.l + w - m.r) / 2).attr("y", h - 6).attr("text-anchor", "middle").text("Mean cost, AED");
-  svg.append("text").attr("class", "chart-label").attr("transform", `translate(12,${(m.t + h - m.b) / 2}) rotate(-90)`).attr("text-anchor", "middle").text("CVaR95, AED");
+  svg.append("text").attr("class", "chart-label").attr("x", (m.l + w - m.r) / 2).attr("y", h - 6).attr("text-anchor", "middle").text("Average modelled 8-week cost, AED");
+  svg.append("text").attr("class", "chart-label").attr("transform", `translate(12,${(m.t + h - m.b) / 2}) rotate(-90)`).attr("text-anchor", "middle").text("Worst-5% average of 8-week totals (CVaR95), AED");
   const kx = narrow ? m.l : w - m.r + 12, ky = narrow ? 12 : m.t + 12;
   const keyLines = narrow ? ["□ planner rule   ● optimiser", `P0 off scale: mean ${fmt.int(P.P0.mean)}`]
     : ["□ planner rule", "● optimiser", "", "P0 off scale:", `mean ${fmt.int(P.P0.mean)}`];
@@ -215,7 +215,7 @@ function scatter(C, meta, caseId) {
   const rows = C.order.map((id) => ({ id, ...P[id] }));
   table($("#policy-table"), [
     { label: "Policy", render: (r) => r.id },
-    { label: "Mean", num: true, render: (r) => fmt.int(r.mean) },
+    { label: "Mean modelled cost", num: true, render: (r) => fmt.int(r.mean) },
     { label: "CVaR95", num: true, render: (r) => fmt.int(r.cvar95) },
     { label: "Fill", num: true, render: (r) => fmt.pct(r.fill) },
     { label: "vs P2 (95% CI)", num: true, render: (r) => `${fmt.signed(r.paired.P2.diff_mean)} ± ${fmt.int(r.paired.P2.ci95_half)}` },
@@ -322,7 +322,7 @@ function economics(E, caseId, names) {
     { label: "Experiment", render: (r) => r.t.treatment.label },
     { label: "Air units", num: true, render: (r) => `${fmt.int(r.t.air_units_total)} (was ${fmt.int(Object.values(r.untreated.air).reduce((a, b) => a + b, 0))})` },
     { label: "Diverted", render: (r) => `${r.t.policy.diverted || "none"}${r.t.diversion_changed ? " · changed" : ""}` },
-    { label: "Mean cost (treated)", num: true, render: (r) => fmt.int(r.t.metrics.treated?.mean) },
+    { label: "Mean modelled cost (treated)", num: true, render: (r) => fmt.int(r.t.metrics.treated?.mean) },
     { label: "", rowHeader: false, render: () => prov("SIMULATED") },
   ];
   table($("#economics"), cols, rows.filter((r) => r.eid !== "E-E"), `Case ${caseId} · separate experiments E-A to E-D, each re-optimised`);
