@@ -28,3 +28,22 @@ This file was written **after** the results. Nothing in the YAML, and no criteri
 ## F. Criterion behaviour worth knowing (recorded, NOT changed)
 - **v2 (iii) floor of 0.70 per-SKU fill is unreachable for Case A tile adhesive** for any plan that diverts at most one adhesive box. Adhesive fill is 68.7% for P2+, P4, P5 and P6, and 51.5% for P2. Every Case A policy therefore fails v2 (iii), including the plan that is itself reference H (P2+). This is a property of the pre-registered criterion and stands as written.
 - **v1 (iii)** fails in 7 of 8 policy × case cells, always on LED fill against P2's LED fill. This is the same mechanism as in the original review: P2 over-protects LED.
+
+## G. Post-hoc interpretation correction (added 2026-12-10; no result, hash, seed or criterion changed)
+Written after the results and after the site was published. This corrects **wording only**; section F above is kept
+unchanged as the original record.
+- **What was wrong.** Section F and the hand-written summary in `engine/RESULTS.md` (item 3) said the v2 (iii)
+  0.70 per-SKU floor is "unreachable" for Case A tile adhesive. That overstated it. Section F's own qualifier
+  ("for any plan that diverts at most one adhesive box") is the accurate part.
+- **What the exports show.** In `engine/RESULTS.md` section 2A, the service-first plan P3 (lexicographic: fewest unit-weeks
+  short, then cost) diverts K2, K3 and K5 and reaches adhesive fill 77.9% (drill 74.2%, LED 85.1%), above 0.70. The four
+  primary Case A optimiser variants (P5, P6, P5r(0.3), P6r(0.3)) reach 68.7% or 51.5% and miss the floor; P2+ is at 68.7%
+  and P2 at 51.5%.
+- **What P3 does and does not show.** P3 costs more on the modelled objective (mean 110,254 against 79,656 for P5, with CVaR95
+  255,263 against 157,196). P3 is not one of the 16 primary evaluations, and no claim is made that it passes the complete
+  acceptance test. The comparison is a cost trade-off, not a tested causal proof of why the cost-minimising plans miss the floor.
+- **Corrected in:** the hand-written summary in `engine/RESULTS.md` and the matching template string in
+  `engine/atc/experiments/results_md.py` (checked: regenerating the file from `engine/results/raw_results.json`
+  without the solver reproduces `RESULTS.md` byte for byte), and `deliverables/docs/decision-gap-journal.md` G5.
+- **Unchanged:** protocol YAML and its SHA256, `raw_results.json`, every `site/data/model/*.json` export, seeds, thresholds
+  and all 16 primary acceptance outcomes (all FAIL).

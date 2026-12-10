@@ -22,8 +22,10 @@ cells (P5, P6, P5r(0.3), P6r(0.3) x Case A/B x v1/v2) FAIL. They are reported as
    right-hand side of the frontier overstates the gap against a planner who knows the refusal rate. The
    correlated-refusal result also depends on the ASSUMED vessel grouping: P2's two diversions in Case B (K1, K5)
    share vessel VSL-N1, so one refusal kills both.
-3. **Acceptance.** v1 (iii) fails in 7 of 8 cells on LED fill against P2. v2 (iii) fails for every Case A policy,
-   because the 0.70 adhesive floor is unreachable there (P2+ itself sits at 68.7%). Closest to passing: **Case B
+3. **Acceptance.** v1 (iii) fails in 7 of 8 cells on LED fill against P2. v2 (iii) fails for every one of the four primary Case A optimiser variants,
+   because none of them reaches the 0.70 adhesive floor (the four primary optimisers sit at 51.5% or 68.7%; P2+ sits at 68.7%).
+   The floor is reachable in principle: the service-first plan P3 reaches 77.9% adhesive (drill 74.2%, LED 85.1%) by diverting
+   both adhesive boxes, at higher modelled cost; P3 is not one of the 16 primary evaluations and was not run through the full acceptance test. Closest to passing: **Case B
    P5r(0.3) under v2** passes (i) (advantage 6.32% vs P2+), (ii) (CVaR ratio 0.821) and (iii), but fails (iv)
    robustness: it holds in S1 and S4, not in S2 (longer closure) or S3 (demand CV 0.5). Case B P5 passes v2 (i)-(iii)
    and fails (iv) 1/4.
