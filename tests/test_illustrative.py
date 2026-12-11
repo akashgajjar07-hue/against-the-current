@@ -140,3 +140,37 @@ def test_provenance_and_unfrozen_inputs():
 def test_export_is_deterministic_and_current():
     fresh = illustrative.build(generated_at=DOC["meta"]["generated_at"])
     assert fresh == DOC, "illustrative_k5.json is stale: run `uv run python -m atc.illustrative`"
+
+
+def hand_receipts(diverted, refused_groups=()):
+    """Units landing each week per SKU, straight from container contents and planned lane weeks (no evaluator)."""
+    arr = {s: [0] * 8 for s in SKUS}
+    for cid, c in CONT.items():
+        if not c["decidable"]:
+            opt = c["options_allowed"][0]
+        else:
+            opt = "KF" if cid in diverted and c["refusal_group"] not in refused_groups else "WAIT"
+        wk = LANE_WEEK[c["arrival_lane"][opt]]
+        for s, q in c["contents"].items():
+            arr[s][wk - 1] += q
+    return arr
+
+
+def test_receipts_by_week_match_independent_hand_calculation_everywhere():
+    assert D["baseline_no_discretionary_diversion"]["receipts_by_week"] == hand_receipts(())
+    n = 0
+    for e in D["singles"] + D["pairs"]:
+        assert e["receipts_by_week"] == hand_receipts(e["ids"]), e["ids"]
+        for w in e["if_requests_refused"]:
+            assert w["receipts_by_week"] == hand_receipts(e["ids"], (w["refused_group"],)), (e["ids"], w["refused_group"])
+            n += 1
+    assert n > 10
+
+
+def test_receipts_reconcile_with_net_stock():
+    for e in [D["baseline_no_discretionary_diversion"]] + D["singles"] + D["pairs"]:
+        for s, v in SKUS.items():
+            net = v["on_hand"]
+            for t in range(8):
+                net += e["receipts_by_week"][s][t] - v["weekly_demand"]
+                assert net == e["end_of_week_net_stock"][s][t]

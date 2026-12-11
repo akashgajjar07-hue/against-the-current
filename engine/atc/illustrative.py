@@ -42,6 +42,19 @@ def _eval(case, sc, diverted, refused_groups=()):
     return evaluate(case, dict(route=route, air={}), s2, keep_traj=True)
 
 
+def _receipts(case, traj):
+    """Units received per week per SKU, recovered from the evaluator's own weekly net stock:
+    net_t = net_(t-1) + receipts_t - demand (arrivals land first, then demand is served)."""
+    out = {}
+    for s, v in case.skus.items():
+        prev, rec = float(v["oh"]), []
+        for x in traj[s][0]:
+            rec.append(round(float(x) - prev + v["d"]))
+            prev = float(x)
+        out[s] = rec
+    return out
+
+
 def _outcome(case, res):
     return dict(
         modelled_cost=round(float(res["total"][0])),
@@ -49,6 +62,7 @@ def _outcome(case, res):
                         shortage_penalty=round(float(res["pen"][0]))),
         backlog_unit_weeks={s: round(float(res["short_by_sku"][s][0])) for s in case.skus},
         end_of_week_net_stock={s: [round(float(x)) for x in res["traj"][s][0]] for s in case.skus},
+        receipts_by_week=_receipts(case, res["traj"]),
     )
 
 

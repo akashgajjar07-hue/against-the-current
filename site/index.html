@@ -19,6 +19,10 @@
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/port.css">
+<link rel="stylesheet" href="assets/css/art.css">
+<link rel="stylesheet" href="assets/css/engine.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="preload" as="image" href="assets/img/port-signal/hero-960.webp" imagesrcset="assets/img/port-signal/hero-960.webp 960w, assets/img/port-signal/hero-1600.webp 1600w" imagesizes="(max-width: 800px) 100vw, min(1600px, 96vw)">
 <script src="assets/vendor/d3.min.js" defer></script>
 <script type="module" src="assets/js/main.js"></script>
 </head>
@@ -31,7 +35,6 @@
     <a class="wordmark" href="#00"><span class="wordmark-title">Against the Current</span>
       <span class="wordmark-sub">Project 04 · The Intelligent Chain</span></a>
     <span class="masthead-flag t-mono"><span class="prov prov-simulated"><span class="sr-only">Provenance: </span>Simulated</span> fictional importer</span>
-    <div class="mode" role="group" aria-label="Reading depth"><button class="mode-btn" type="button" data-mode="simple" aria-pressed="true">Simple</button><button class="mode-btn" type="button" data-mode="expert" aria-pressed="false">Expert</button></div>
   </div>
   <nav class="chapter-nav" aria-label="Chapters">
     <ol>
@@ -52,96 +55,156 @@
 
 <!-- ============================ 00 ============================ -->
 <section class="chapter ch-00" id="00" aria-labelledby="h-00" data-chapter="00">
-  <div class="hero">
-    <div class="hero-text">
-      <p class="t-kicker">00 · Breaking Point</p>
-      <h1 id="h-00">The ships are delayed. The shelves are still emptying.</h1>
-      <p class="t-lead">A fictional UAE importer faces uncertain arrivals. It can wait, request a diversion or buy emergency stock. Which plan protects availability without unnecessary expense?</p>
-      <p class="hero-cta"><a class="btn btn-primary" href="#two-slots">Choose two containers</a> <a class="btn btn-secondary" href="summary/">60-second summary</a></p>
-      <ul class="evidence-labels" aria-label="What kind of evidence this is">
-        <li><span class="prov prov-real">Real</span> ship counts (IMF PortWatch)</li>
-        <li><span class="prov prov-assumed">Assumed</span> importer, boxes and costs</li>
-        <li><span class="prov prov-simulated">Simulated</span> every cost result</li>
-      </ul>
+  <div class="ps-hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="t-kicker hero-k">00 · Breaking point</p>
+        <h1 id="h-00">The ships are delayed. The shelves are still emptying.</h1>
+        <p class="t-lead hero-lead">When ships are delayed, businesses still need to serve their customers. Explore how an importer in the UAE could respond by changing shipping routes, prioritising inventory and managing extra costs.</p>
+        <p class="hero-cta"><a class="btn btn-primary" href="#two-slots">Make the call</a> <a class="btn btn-secondary" href="summary/">60-second summary</a></p>
+        <ul class="evidence-labels" aria-label="What kind of evidence this is">
+          <li><span class="prov prov-real">Real</span> ship counts (IMF PortWatch)</li>
+          <li><span class="prov prov-assumed">Assumed</span> the importer and its prices</li>
+          <li><span class="prov prov-simulated">Simulated</span> every cost result</li>
+        </ul>
+      </div>
+      <figure class="ps-hero-fig" aria-labelledby="ps-hero-cap">
+        <div class="ps-stage">
+          <img src="assets/img/port-signal/hero-960.webp"
+               srcset="assets/img/port-signal/hero-960.webp 960w, assets/img/port-signal/hero-1600.webp 1600w"
+               sizes="(max-width: 900px) 100vw, 62vw" width="1600" height="900" fetchpriority="high" decoding="async"
+               alt="Illustrative scale model of one supply chain: container ships queue in a narrow channel beside a clock, cranes stand on a port quay, an orange container truck drives a coastal road to a warehouse with half-empty racks, and a plane waits at an airport.">
+          <ol class="ps-pins" aria-hidden="true">
+            <li style="--x:31%;--y:33%" data-n="1">1</li>
+            <li style="--x:15%;--y:49%" data-n="2">2</li>
+            <li style="--x:59%;--y:50%" data-n="3">3</li>
+            <li style="--x:79%;--y:30%" data-n="4">4</li>
+            <li style="--x:73%;--y:80%" data-n="5">5</li>
+          </ol>
+        </div>
+        <figcaption id="ps-hero-cap" class="ps-cap"><span class="ps-tag">Illustration</span> A fictional supply chain. It is not a map, a real port or a real ship.</figcaption>
+      </figure>
     </div>
-    <figure class="hero-art">
-      <img src="assets/img/illustrations/hero-model.svg" width="769" height="483" alt="An architectural scale model: a ship with one orange box waits in open water beside a narrow channel, while cranes, trucks and a warehouse stand on laser-cut land." fetchpriority="high">
-      <figcaption class="source-line">Illustrative model, not a real place or vessel.</figcaption>
-    </figure>
+    <ol class="ps-legend" aria-label="How a delay at sea becomes an empty shelf">
+      <li data-n="1"><strong>Ships wait.</strong> Container ships queue outside a closed strait. Nobody knows when they will arrive.</li>
+      <li data-n="2"><strong>Another port.</strong> A carrier may agree to unload a box at an east-coast port outside the strait.</li>
+      <li data-n="3"><strong>A truck.</strong> The box is driven inland. Only three truck slots are available.</li>
+      <li data-n="4"><strong>The shelves.</strong> Customers keep buying, so the warehouse empties while the ships wait.</li>
+      <li data-n="5"><strong>A plane.</strong> Emergency stock can be flown in at a much higher price. It is new stock, not the same box.</li>
+    </ol>
+    <details class="research" id="how-built">
+      <summary>How this study is built</summary>
+      <dl class="research-grid">
+        <div><dt><span class="prov prov-real">Real</span> Ship counts</dt><dd>Daily ship counts for sea straits and ports from IMF PortWatch, which tracks ships by satellite signal. The data is a fixed snapshot and is refreshed by hand. Ships that switch their tracker off are missed, so read the direction of a change, not the exact volume. <a href="#01">See the data</a></dd></div>
+        <div><dt><span class="prov prov-assumed">Assumed</span> The importer</dt><dd>Meridian Gulf Trading LLC is invented: three products, seven containers on five ships and three truck slots. Costs and penalties are documented assumptions that no practitioner has validated. <a href="#limitations">Limitations</a></dd></div>
+        <div><dt><span class="prov prov-simulated">Simulated</span> The decisions</dt><dd>Planning rules and optimisers are scored on the same ten thousand simulated futures, with carrier refusal tested at fixed rates. The test they had to pass was written down before any result was seen. <a href="#03">Findings</a> · <a href="#04">Evidence Room</a></dd></div>
+      </dl>
+    </details>
   </div>
 
-  <div class="grid section shelf-clock-sec">
-    <div class="span-major flow">
-      <h2 class="t-display-4">The shelf clock</h2>
-      <p class="t-lead">Before any ship moves, the importer's shelves are already counting down. Stock on hand divided by average weekly demand gives weeks of cover.</p>
-      <ul class="shelf-clock" aria-label="Weeks of cover at the start">
-        <li class="is-low"><span class="sc-n t-mono">1.5</span><span class="sc-u">weeks</span><strong>Cordless drill kits</strong><span class="t-small">300 on hand, 200 sold a week</span></li>
-        <li><span class="sc-n t-mono">2.5</span><span class="sc-u">weeks</span><strong>Tile adhesive</strong><span class="t-small">2,500 bags on hand, 1,000 sold a week</span></li>
-        <li class="is-low"><span class="sc-n t-mono">1.5</span><span class="sc-u">weeks</span><strong>LED panels</strong><span class="t-small">600 on hand, 400 sold a week</span></li>
-      </ul>
-      <p class="t-small t-muted">Two of the three products are below two weeks. Opening stock and demand are assumptions for a fictional importer.</p>
+  <!-- Act 2: the warehouse -->
+  <div class="band" id="warehouse" aria-labelledby="h-wh">
+    <div class="band-head">
+      <p class="t-kicker">The warehouse</p>
+      <h2 id="h-wh" class="t-display-3">The shelves start emptying</h2>
+      <p class="t-lead">Meridian Gulf Trading is a made-up importer in the UAE. It sells three products. Customers keep buying while the ships wait, so the stock on its shelves falls every day.</p>
     </div>
-    <aside class="span-minor"><p class="sim-ribbon">Assumed inputs, not a real company</p><p>Meridian Gulf Trading LLC is invented. Its stock, boxes, costs and customers are modelling assumptions. The shipping data is real; every result is simulated and none is a saving.</p></aside>
+    <div id="warehouse-day" class="day"><p>This demonstration needs JavaScript. Without new deliveries, the importer's 300 drill kits and 600 LED panels run out after about 10.5 days. Its 2,500 bags of tile adhesive last about 17.5 days.</p></div>
+    <ul class="shelf-clock" aria-label="Weeks of stock at the start">
+      <li class="is-low"><span class="sc-n t-mono">1.5</span><span class="sc-u">weeks of stock</span><strong>Cordless drill kits</strong><span class="t-small">300 in stock, 200 sold a week</span></li>
+      <li><span class="sc-n t-mono">2.5</span><span class="sc-u">weeks of stock</span><strong>Tile adhesive</strong><span class="t-small">2,500 bags in stock, 1,000 sold a week</span></li>
+      <li class="is-low"><span class="sc-n t-mono">1.5</span><span class="sc-u">weeks of stock</span><strong>LED panels</strong><span class="t-small">600 in stock, 400 sold a week</span></li>
+    </ul>
+    <p class="t-small t-muted">Weeks of stock is the stock in hand divided by average weekly sales. These numbers are assumptions for a fictional importer.</p>
+  </div>
+
+  <!-- Act 3: choices -->
+  <div class="ps-ways band" aria-labelledby="h-ways">
+    <div class="ps-ways-head">
+      <h2 id="h-ways" class="t-display-3">Three ways to respond</h2>
+      <p class="t-lead">Each response trades time, cost and certainty. The prices are the model's assumed inputs. None is a market quote, and none is the recommended answer.</p>
+    </div>
+    <ul class="ps-ways-list">
+      <li>
+        <img src="assets/img/port-signal/choice-wait.webp" width="519" height="690" loading="lazy" decoding="async" alt="Illustration: container ships queue in a channel beside a clock, near a port warehouse.">
+        <h3><span class="t-mono">01</span> Wait</h3>
+        <p>Keep the original route and let the ship queue. When it arrives is uncertain, and stock may run out first.</p>
+        <p class="ps-input"><span class="prov prov-assumed">Assumed</span> <span class="t-mono">AED 4,456</span> per container</p>
+      </li>
+      <li>
+        <img src="assets/img/port-signal/choice-divert.webp" width="519" height="690" loading="lazy" decoding="async" alt="Illustration: a crane lifts an orange container from a ship towards a waiting truck at a port.">
+        <h3><span class="t-mono">02</span> Divert</h3>
+        <p>Ask the carrier to unload at an east-coast port, then truck the box inland. The carrier may say no, and truck slots are limited.</p>
+        <p class="ps-input"><span class="prov prov-assumed">Assumed</span> <span class="t-mono">AED 5,800</span> per container</p>
+      </li>
+      <li>
+        <img src="assets/img/port-signal/choice-air.webp" width="519" height="690" loading="lazy" decoding="async" alt="Illustration: pallets of emergency stock are loaded into a cargo aircraft beside an airport hangar.">
+        <h3><span class="t-mono">03</span> Fly urgent stock</h3>
+        <p>Buy separate emergency stock and fly it in. It is the fastest option, but it is charged by weight and the goods cost extra.</p>
+        <p class="ps-input"><span class="prov prov-assumed">Assumed</span> <span class="t-mono">AED 18</span> per kg, up to 1,200 kg</p>
+      </li>
+    </ul>
+    <p class="ps-cap"><span class="ps-tag">Illustration</span> Not to scale. A price per container and a price per kilogram cannot be compared directly. Only the model's full eight-week count can compare whole plans.</p>
+  </div>
+
+  <!-- Acts 4 and 5: the Consequence Engine -->
+  <div class="ps-flag band" id="two-slots" aria-labelledby="h-two">
+    <div class="ps-flag-head">
+      <figure class="ps-flag-art">
+        <img src="assets/img/port-signal/journey-03.webp" width="270" height="490" loading="lazy" decoding="async" alt="Illustration: an orange container truck leaves a port where three truck bays stand side by side.">
+      </figure>
+      <div class="ps-flag-intro">
+        <p class="t-kicker">Your decision</p>
+        <h2 id="h-two" class="t-display-2">Every shipment is a decision</h2>
+        <p class="t-lead">Five of the importer's containers are still at sea. A truck slot lets a box skip the queue, but only two slots are left. Choose none, one or two, then watch what reaches the shelves.</p>
+        <p class="ps-howto">Select a box to request its diversion; select it again to take it back. The warehouse, the weekly arrivals and the costs all come from the project's own verified calculation.</p>
+      </div>
+    </div>
+    <div id="twoslot" class="eng"><p>This exercise needs JavaScript. In short: of the ten possible pairs, K2 + K5 and K3 + K5 score best in the model (AED 64,208 of modelled cost avoided against waiting with everything). The days-of-cover rule picks K1 + K5 (60,228), and the stronger rule also picks K2 + K5.</p></div>
+    <p class="source-line"><span class="prov prov-derived">Derived</span> site/data/teaching/illustrative_k5.json · a deterministic calculation by engine/atc/illustrative.py · an assumed fictional manifest, not a published stochastic result</p>
   </div>
 
   <div class="grid section">
     <div class="span-full flow">
-      <h2 class="t-display-4">Three ways to respond</h2>
-      <ul class="options3">
-        <li><img src="assets/img/illustrations/opt-wait.svg" width="240" height="120" alt="A container ship waiting at anchor"><h3>Wait</h3><p>Keep the contracted route and let the ship queue. Assumed cost: <strong>AED 4,456 per container</strong> (storage charges plus delivery).</p></li>
-        <li><img src="assets/img/illustrations/opt-divert.svg" width="240" height="120" alt="A box moves from a quay onto a truck"><h3>Divert</h3><p>Ask the carrier to unload on the east coast and truck the box in. Needs approval. Assumed cost: <strong>AED 5,800 per container</strong>, and only three truck slots exist.</p></li>
-        <li><img src="assets/img/illustrations/opt-air.svg" width="240" height="120" alt="A plane beside the most urgent boxes"><h3>Fly the urgent items</h3><p>Buy emergency stock by air. Assumed cost: <strong>AED 18 per kilogram</strong>, up to 1,200 kg. Charged by weight, not per box.</p></li>
-      </ul>
-      <p class="t-small t-muted">The three prices use different units on purpose. They are not directly comparable until a model counts what each plan leaves on the shelf.</p>
-    </div>
-  </div>
-
-  <div class="grid section">
-    <div class="span-full flow">
-      <h2 class="t-display-4">Three findings, each with its condition</h2>
+      <h2 class="t-display-4">What we found, in three lines</h2>
       <div class="findings3">
-        <article class="finding"><p class="t-kicker"><span class="prov prov-real">Real</span> observed</p>
-          <div class="kpi-strip" id="kpi-00" aria-live="polite"><p class="kpi-fallback">Daily IMF PortWatch transit counts for the Strait of Hormuz, compared with the 2019–2022 average for the same weeks.</p></div></article>
-        <article class="finding prov-block-simulated"><p class="t-kicker"><span class="prov prov-simulated">Simulated</span> conditional</p>
-          <p class="finding-lead">In the model, a stronger diversion plan can lower the average modelled cost.</p>
-          <p>It depends on how often carriers refuse the request, and the refusal rate is not measured. In the model's flagship case the cheaper plan beats the best simple rule by a few percent. That is a model score under assumed inputs, not a saving.</p></article>
-        <article class="finding prov-block-simulated"><p class="t-kicker"><span class="prov prov-simulated">Simulated</span> test result</p>
-          <p class="finding-lead">No tested optimiser met every pre-registered criterion.</p>
-          <p id="finding-text" class="finding-text">No optimiser passed the acceptance test it registered before any result was seen.</p></article>
+        <article class="finding"><p class="t-kicker"><span class="prov prov-real">Real</span> What was observed</p>
+          <div class="kpi-strip" id="kpi-00" aria-live="polite"><p class="kpi-fallback">Daily IMF PortWatch ship counts for the Strait of Hormuz, compared with the 2019–2022 average for the same weeks.</p></div></article>
+        <article class="finding prov-block-simulated"><p class="t-kicker"><span class="prov prov-simulated">Simulated</span> It depends</p>
+          <p class="finding-lead">A cleverer plan can cost a little less on average.</p>
+          <p>That depends on how often carriers refuse a diversion, and nobody has measured that. In the main case the cheaper plan beats the best simple rule by a few percent. It is a model score under assumed inputs, not a saving.</p></article>
+        <article class="finding prov-block-simulated"><p class="t-kicker"><span class="prov prov-simulated">Simulated</span> The test</p>
+          <p class="finding-lead">None of the 16 tests met all four requirements.</p>
+          <p id="finding-text" class="finding-text">No optimiser passed the test it set itself before any result was seen.</p></article>
       </div>
       <p class="t-small">Reported closure of the strait: <a href="#" class="evidence-link" data-event="hormuz-strikes-closure"><time data-bind="hormuz-date" datetime="2026-02-28">28 February 2026</time></a> (secondary-source date).</p>
       <p class="source-line">engine/RESULTS.md · site/data/model/frontier.json, acceptance.json · PortWatch snapshot in site/data/signal/</p>
     </div>
   </div>
 
-  <div class="grid section cta-band">
-    <div class="span-major flow"><h2 class="t-display-4">Two slots, five boxes</h2>
-      <p class="t-lead">Only two truck slots are left. Which two boxes would you divert? It takes about two minutes and the model scores your choice against the alternatives.</p></div>
-    <div class="span-minor"><a class="btn btn-primary" href="#two-slots">Choose two containers</a></div>
-  </div>
-
   <div class="grid section">
     <div class="span-wide">
-      <h2 class="t-display-4">The 60-second path</h2>
+      <h2 class="t-display-4">Where to next</h2>
       <ol class="path-list">
-        <li><a href="#01"><span class="num">01</span> <span><strong>Port Signal.</strong> Real vessel counts, and when a simple detector would have flagged the closure.</span></a></li>
+        <li><a href="#01"><span class="num">01</span> <span><strong>Port Signal.</strong> Real ship counts, and when a simple detector would have raised the alarm.</span></a></li>
         <li><a href="#02"><span class="num">02</span> <span><strong>The Domino Effect.</strong> Follow one box, K5, from the strait to the shelf.</span></a></li>
-        <li><a href="#03"><span class="num">03</span> <span><strong>Response Lab.</strong> Pick two boxes, compare strategies, move the refusal dial.</span></a></li>
-        <li><a href="#04"><span class="num">04</span> <span><strong>Evidence Room.</strong> Method, assumptions, failed tests, corrections, sources and a planner's toolkit.</span></a></li>
+        <li><a href="#03"><span class="num">03</span> <span><strong>Response Lab.</strong> What the research found: cost, risk and carrier refusal.</span></a></li>
+        <li><a href="#04"><span class="num">04</span> <span><strong>Evidence Room.</strong> Method, assumptions, failed tests, corrections and a planner's toolkit.</span></a></li>
       </ol>
-      <p class="skills-line">Skills on show: <a href="#03">inventory planning</a>, <a href="#02">transport choices</a>, <a href="#03">cost and downside risk</a>, <a href="#04">statistical evidence</a>, <a href="#toolkit">Excel, SQL and a management memo</a>.</p>
+      <p class="skills-line">Skills on show: <a href="#warehouse">inventory planning</a>, <a href="#two-slots">choosing between transport options</a>, <a href="#safer">cost and downside risk</a>, <a href="#04">statistical evidence</a>, <a href="#toolkit">Excel, SQL and a management memo</a>.</p>
     </div>
     <aside class="span-rail legend" aria-labelledby="h-legend">
       <h3 id="h-legend">How to read every number</h3>
       <dl class="legend-list">
         <div><dt><span class="prov prov-real">Real</span></dt><dd>Observed and sourced (IMF PortWatch, dated reports).</dd></div>
-        <div><dt><span class="prov prov-derived">Derived</span></dt><dd>Computed from real data or from the model's own engine.</dd></div>
+        <div><dt><span class="prov prov-derived">Derived</span></dt><dd>Worked out from real data or from the model's own engine.</dd></div>
         <div><dt><span class="prov prov-assumed">Assumed</span></dt><dd>A documented modelling assumption.</dd></div>
         <div><dt><span class="prov prov-simulated">Simulated</span></dt><dd>A model output. Never a fact.</dd></div>
       </dl>
     </aside>
   </div>
 </section>
+
 
 <!-- ============================ 01 ============================ -->
 <section class="chapter ch-01" id="01" aria-labelledby="h-01" data-chapter="01">
@@ -186,7 +249,9 @@
     </aside>
   </div>
 
-  <div class="grid section expert-only">
+  <details class="research" id="more-signal">
+    <summary>See all four straits and ports, and how the alert rule works</summary>
+  <div class="grid section">
     <figure class="span-full chart-figure" id="fig-choke">
       <figcaption><span class="fig-title">Daily transits at four chokepoints</span>
         <span class="fig-take" id="choke-take">Seven-day mean of vessels crossing each chokepoint.</span></figcaption>
@@ -203,7 +268,7 @@
     </figure>
   </div>
 
-  <div class="grid section expert-only">
+  <div class="grid section">
     <figure class="span-full chart-figure" id="fig-ports">
       <figcaption><span class="fig-title">Daily port calls at four UAE ports</span>
         <span class="fig-take">Gulf-coast ports (inside the strait) against east-coast ports (outside it).</span></figcaption>
@@ -212,7 +277,7 @@
     </figure>
   </div>
 
-  <div class="grid section expert-only">
+  <div class="grid section">
     <div class="span-wide flow">
       <h3>When would a detector have known?</h3>
       <p>A robust z-score compares each day's seven-day mean with a fixed 2019–2022 seasonal baseline. Alert rule: <span class="t-mono" data-bind="alert-rule">a run of consecutive days beyond a fixed robust-z threshold (parameters in site/data/signal/detection.json)</span>. This is a <strong>retrospective</strong> test on data published later, not a live warning system.</p>
@@ -225,6 +290,7 @@
       <p>Each alert keeps five dates apart: the <em>event</em>, the first <em>observation</em>, when the data became <em>available</em>, when the detector <em>fired</em>, and when a planner could <em>decide</em>. Availability is the snapshot date unless the publication history is known.</p>
     </aside>
   </div>
+  </details>
 </section>
 
 <!-- ============================ 02 ============================ -->
@@ -246,21 +312,23 @@
   </div>
 
   <div class="grid section">
-    <div class="span-wide flow">
+    <div class="span-full flow">
       <h3>Shelf countdown, week by week</h3>
       <p>Move through eight weeks and compare K5 waiting with K5 diverted. Everything else stays the same: average demand, planned arrival dates, no air freight, and the fixed boxes K6 and K7.</p>
       <div id="shelf-countdown" class="shelf"><p class="t-small">Needs JavaScript. The figures come from site/data/teaching/illustrative_k5.json.</p></div>
       <p class="t-small"><span class="prov prov-derived">Derived</span> A deterministic teaching calculation by the project's own engine, not a published stochastic result. In the baseline, drill kits and LED panels each carry 1,000 backlog unit-weeks; with K5 diverted that falls to 200 each. Adhesive is unchanged at 2,500.</p>
     </div>
-    <aside class="span-rail flow"><h3>Planned is not guaranteed</h3><p>Each route has an assumed spread of arrival weeks. The outlined bar is the planned week. Air freight is separately bought stock, not a faster K5.</p></aside>
+    
   </div>
 
   <div class="grid section">
-    <div class="span-full"><div id="arrival-dist" class="dists"></div></div>
+    <div class="span-full flow"><h3>A planned date is not a promise</h3><p>Each route has an assumed spread of arrival weeks. The outlined bar is the planned week. Air freight is separately bought stock, not a faster K5.</p><div id="arrival-dist" class="dists"></div></div>
   </div>
 
-  <div class="grid section expert-only"><div class="span-full flow"><h3>The original ten-stage chain</h3><p class="t-small t-muted">Stages 1 and 2 are observed; the rest run through the fictional importer's assumptions and the model.</p></div></div>
-  <div class="grid section expert-only">
+  <details class="research" id="more-chain">
+    <summary>See the full ten-stage chain, the manifest and the stock charts</summary>
+  <div class="grid section"><div class="span-full flow"><h3>The original ten-stage chain</h3><p class="t-small t-muted">Stages 1 and 2 are observed; the rest run through the fictional importer's assumptions and the model.</p></div></div>
+  <div class="grid section">
     <div class="span-full">
       <div class="domino-rail">
         <img src="assets/img/illustrations/domino-chain.svg" width="1600" height="240" alt="Ten slabs in a row: the first two solid (observed), the rest dashed (simulated), each one tipping the next from the strait to the importer's response.">
@@ -270,7 +338,7 @@
     </div>
   </div>
 
-  <div class="grid section expert-only">
+  <div class="grid section">
     <div class="span-wide stage-panel surface-panel" id="stage-panel" role="tabpanel" aria-live="polite"></div>
     <aside class="span-rail flow">
       <h3>Reading a stage</h3>
@@ -279,7 +347,7 @@
     </aside>
   </div>
 
-  <div class="grid section expert-only">
+  <div class="grid section">
     <div class="span-full flow">
       <h3>The manifest: what can actually be decided</h3>
       <p>Not every box can be rerouted. A container's eligibility depends on where its vessel is and what the carrier has already done.</p>
@@ -288,7 +356,7 @@
     </div>
   </div>
 
-  <div class="grid section expert-only">
+  <div class="grid section">
     <figure class="span-full chart-figure" id="fig-inventory">
       <figcaption><span class="fig-title">Stock on the plan dates, eight weeks</span>
         <span class="fig-take">End-of-week net inventory per product, planner rule against the recommended plan. Below zero means orders waiting.</span></figcaption>
@@ -297,6 +365,7 @@
       <p class="source-line">site/data/model/results_base.json · deterministic trajectory on planning dates (Case B)</p>
     </figure>
   </div>
+  </details>
 </section>
 
 <!-- ============================ 03 ============================ -->
@@ -304,42 +373,45 @@
   <div class="grid chapter-head">
     <div class="span-major">
       <p class="t-kicker">03 — Response Lab</p>
-      <h2 id="h-03" class="t-display-2">Make the call</h2>
-      <p class="t-lead">Make the call: pick two boxes, see how a carrier refusal changes the answer, and compare strategies like for like.</p>
-      <p class="claim-history expert-only" id="claim-history">How the claim changed: a first comparison against the planner's rule (superseded) → a smaller gap against a stronger rule → an advantage that depends on carrier refusals.</p>
+      <h2 id="h-03" class="t-display-2">What the research found</h2>
+      <p class="t-lead">Cheaper is not always safer, and a carrier can say no. Four short experiments from the project's simulations show why.</p>
     </div>
   </div>
 
-  <div class="grid section" id="two-slots">
+  <div class="grid section" id="safer">
     <div class="span-full flow">
-      <p class="t-kicker">The flagship exercise</p>
-      <h2 class="t-display-3">Two slots, five boxes</h2>
-      <p class="t-lead">The fictional importer has seven boxes on five ships. K6 is already inside the Gulf and K7 is forced onto a truck, so only K1 to K5 can be diverted, and only two truck slots are left. Choose two.</p>
-      <div id="twoslot" class="twoslot"><p>This exercise needs JavaScript. In short: of the ten possible pairs, K2 + K5 and K3 + K5 score best in the model (AED 64,208 of modelled cost avoided against waiting with everything); the days-of-cover rule picks K1 + K5 (60,228); the stronger rule also picks K2 + K5.</p></div>
-      <p class="source-line">site/data/teaching/illustrative_k5.json · deterministic, generated by engine/atc/illustrative.py · assumed fictional manifest · an illustration, not a published stochastic result</p>
+      <h2 class="t-display-4">Cheaper doesn't always mean safer</h2>
+      <p class="t-lead">The plan that costs least on average is not the plan that behaves best when things go badly.</p>
+      <div id="safer-chart" class="safer"><p class="t-small">This chart needs JavaScript. Average-cost optimiser against the days-of-cover rule, Case B: AED 10,471 cheaper on average, but AED 22,058 dearer in the worst 5% of simulated outcomes.</p></div>
+      <div class="safer-read">
+        <p><strong>On average</strong> is the mean modelled cost over all 10,000 simulated futures.</p>
+        <p><strong>When things go badly</strong> is the mean modelled cost of the most expensive 5% of those futures. Experts call it CVaR95.</p>
+        <p class="t-small t-muted">Modelled cost adds transport, storage and an assumed penalty for each customer order left waiting. It is not cash.</p>
+      </div>
+      <p class="source-line"><span class="prov prov-simulated">Simulated</span> site/data/model/results_base.json · Case B · delays move together, every diversion request accepted · 10,000 simulated futures</p>
     </div>
   </div>
 
   <div class="grid section">
     <div class="span-major flow">
-      <h3>Ask the carrier first</h3>
+      <h3>In real life, you ask the carrier first</h3>
       <ol class="decision-tree">
-        <li><strong>Check eligibility.</strong> A box already inside the Gulf, or already discharged by the carrier, cannot be freely rerouted.</li>
-        <li><strong>Send an inquiry.</strong> A change of destination is a request. Approval is conditional on the carrier, and the carrier can say no.</li>
-        <li><strong>If yes:</strong> expect possible fees, deadlines and practical limits (the assumed model charges AED 5,800 per diverted box and uses one of three truck slots).</li>
-        <li><strong>If no:</strong> the box stays on its contracted route and waits at the assumed AED 4,456.</li>
+        <li><strong>Check the box can move.</strong> A box already inside the Gulf, or already unloaded by the carrier, cannot be freely rerouted.</li>
+        <li><strong>Send an enquiry.</strong> Changing the destination is a request. The carrier decides, and can say no.</li>
+        <li><strong>If yes:</strong> expect fees, deadlines and practical limits. The model charges AED 5,800 per diverted box and uses one of three truck slots.</li>
+        <li><strong>If no:</strong> the box stays on its original route and waits, at the assumed AED 4,456.</li>
       </ol>
-      <p class="t-small">One carrier's public US request form (<a href="https://www.hapag-lloyd.com/en/services-information/offices-localinfo/north-america/usa/local-info/cod-request-form.html" rel="noopener">Hapag-Lloyd, USA</a>) treats a change of destination as an inquiry needing approval. It is one example for one country, not UAE-wide terms, and the real refusal rate is unmeasured.</p>
+      <p class="t-small">One carrier's public US request form (<a href="https://www.hapag-lloyd.com/en/services-information/offices-localinfo/north-america/usa/local-info/cod-request-form.html" rel="noopener">Hapag-Lloyd, USA</a>) treats a change of destination as an enquiry that needs approval. It is one example for one country, not UAE-wide terms, and the real refusal rate has not been measured.</p>
     </div>
-    <aside class="span-minor flow"><p class="sim-ribbon">Simulated scenario</p><h3>Why only two slots?</h3><p>Three confirmed truck slots exist for this importer in the window, and K7's carrier-imposed discharge already uses one.</p></aside>
+    <aside class="span-minor flow"><p class="sim-ribbon">Simulated scenario</p><h3>Why only two slots?</h3><p>Three truck slots are confirmed for this importer in the window. The carrier's own unloading of K7 already uses one.</p></aside>
   </div>
 
   <div class="grid section">
     <div class="span-full flow">
       <h2 class="t-display-4">What if carriers refuse?</h2>
-      <p>Move the dial. It only offers the eleven refusal rates that were actually tested. Case B with a 30% independent refusal rate is the default view.</p>
+      <p class="t-lead">Move the dial to change how often carriers refuse. It only offers the eleven refusal rates that were actually tested, never a made-up one in between.</p>
       <div id="dial" class="dial"></div>
-      <p class="source-line">site/data/model/frontier.json · simulated, N=10,000 futures per point, paired comparison</p>
+      <p class="source-line">site/data/model/frontier.json · simulated, 10,000 futures per point, paired comparison</p>
     </div>
   </div>
 
@@ -367,8 +439,10 @@
     </div>
   </div>
 
-  <div class="grid section expert-only"><div class="span-full flow"><h2 class="t-display-4">Full results (Expert)</h2><p class="t-small">The original charts and tables: every policy, the whole refusal frontier, forest plots, the acceptance matrix and the air-freight economics.</p></div></div>
-  <div class="grid section expert-only">
+  <details class="research" id="more-results">
+    <summary>See the full results: every policy, the whole refusal frontier and the acceptance matrix</summary>
+    <div class="grid section"><p class="claim-history" id="claim-history">How the claim changed: a first comparison against the planner's rule (superseded) → a smaller gap against a stronger rule → an advantage that depends on carrier refusals.</p></div>
+<div class="grid section">
     <figure class="span-major intervention-art">
       <img src="assets/img/illustrations/intervention-point.svg" width="1300" height="820" alt="One container, three paths: wait at anchorage, divert to an east-coast port and truck inland, or fly the most urgent stock.">
       <figcaption class="source-line">Illustrative, not to scale.</figcaption>
@@ -379,7 +453,7 @@
     </div>
   </div>
 
-  <div class="grid section expert-only">
+  <div class="grid section">
     <figure class="span-full chart-figure" id="fig-frontier">
       <figcaption><span class="fig-title">The Refusal Frontier</span>
         <span class="fig-take" id="frontier-take">How much cheaper the optimiser is than the best planner rule, as carriers refuse more diversion requests.</span></figcaption>
@@ -391,7 +465,7 @@
       <div class="frontier-panels" id="frontier"></div>
       <p class="frontier-readout t-mono" id="frontier-readout" aria-live="polite"></p>
       <ul class="caveats">
-        <li>The planner rules don't know the refusal rate; a refusal-aware rule was not in the protocol. The right-hand side overstates the gap against a planner who knows q.</li>
+        <li>The planner rules don't know the refusal rate; a simple rule that is told the refusal rate was not in the protocol. The right-hand side overstates the gap against a planner who knows q.</li>
         <li>At high refusal rates the optimiser wins mainly by buying more air freight.</li>
         <li>Correlated refusal depends on an assumed grouping of containers by vessel.</li>
       </ul>
@@ -400,7 +474,7 @@
     </figure>
   </div>
 
-  <div class="grid section expert-only">
+  <div class="grid section">
     <figure class="span-wide chart-figure" id="fig-scatter">
       <figcaption><span class="fig-title">Average modelled cost against bad-case cost (eight-week totals)</span>
         <span class="fig-take">Mean = average modelled eight-week total across all simulated futures (it includes assumed holding and shortage penalties, so it is not a cash figure). CVaR95 = average of the most expensive 5% of those eight-week totals; P6 is optimised for CVaR90 but reported here at CVaR95. Lower-left means lower on both.</span></figcaption>
@@ -412,7 +486,7 @@
     <aside class="span-rail flow" id="policy-key"></aside>
   </div>
 
-  <div class="grid section expert-only">
+  <div class="grid section">
     <figure class="span-major chart-figure" id="fig-paired">
       <figcaption><span class="fig-title">Paired difference against the planner rule</span>
         <span class="fig-take">Same ten thousand futures for every policy. Left of zero is cheaper than P2.</span></figcaption>
@@ -427,7 +501,7 @@
     </figure>
   </div>
 
-  <div class="grid section expert-only">
+  <div class="grid section">
     <div class="span-full flow">
       <h2 class="t-display-4">The test it set itself</h2>
       <p>Before any result was computed, the protocol fixed four criteria an optimiser had to pass. Here is the outcome, numbers included.</p>
@@ -438,7 +512,7 @@
     </div>
   </div>
 
-  <div class="grid section expert-only">
+  <div class="grid section">
     <div class="span-full flow">
       <h2 class="t-display-4">What air freight really costs</h2>
       <p id="econ-lead">The base model charges air freight by weight only. These separate experiments add costs the base model leaves out.</p>
@@ -451,7 +525,10 @@
       <p class="source-line">site/data/model/economics.json</p>
     </div>
   </div>
+
+  </details>
 </section>
+
 
 <!-- ============================ 04 ============================ -->
 <section class="chapter ch-04 surface-dark" id="04" aria-labelledby="h-04" data-chapter="04">
@@ -468,7 +545,7 @@
       <h3 id="limitations">Limitations that matter</h3>
       <ul class="limits">
         <li>The importer, its boxes, costs, penalties, arrival chances and ship groupings are all assumed. No practitioner has validated them.</li>
-        <li>The refusal rate q is unmeasured. The refusal-aware optimiser knows q; the planner rules do not; a refusal-aware rule was not tested.</li>
+        <li>The carrier refusal rate is unmeasured. The optimiser is told the rate; the simple planning rules are not, and a simple rule that is told was not tested.</li>
         <li>Confidence intervals measure Monte Carlo sampling wobble, not real-world uncertainty in the inputs.</li>
         <li>Case B's best diversion pair is a near-tie that changes with the penalty scale and the sampling seed.</li>
         <li>Khor Fakkan congestion and east-coast security risk, and any Oman options, are not modelled beyond the assumed arrival weeks.</li>
@@ -478,6 +555,26 @@
       </ul>
     </div>
     <aside class="span-minor flow"><h3>Superseded claims</h3><p>An earlier headline claimed a much larger cost advantage over the days-of-cover rule. It was replaced by a smaller gap against a stronger rule, then by a refusal-dependent one. The history is kept in the corrections list below.</p></aside>
+  </div>
+
+  <div class="grid section" id="skills">
+    <div class="span-full flow">
+      <h3>What you can try for yourself</h3>
+      <p>Each skill below is something the project actually does, not a claim. Follow the link to the place it happens.</p>
+      <table class="data-table skills-table"><caption class="sr-only">Capabilities and where this project demonstrates them</caption>
+        <thead><tr><th scope="col">Capability</th><th scope="col">Where to see it</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Inventory management</th><td><a href="#warehouse">Shelves emptying, day by day</a>; <a href="#two-slots">replenished week by week</a></td></tr>
+          <tr><th scope="row">Transport planning</th><td><a href="#h-ways">Wait, divert or fly urgent stock</a></td></tr>
+          <tr><th scope="row">Resource allocation</th><td><a href="#two-slots">Three truck slots, five candidate boxes</a></td></tr>
+          <tr><th scope="row">Availability and demand analysis</th><td><a href="#compare">Share of demand met, product by product</a></td></tr>
+          <tr><th scope="row">Cost and service trade-offs</th><td><a href="#safer">Cheaper on average, dearer when things go badly</a></td></tr>
+          <tr><th scope="row">Risk management</th><td><a href="#dial">Carrier refusal, tested at eleven rates</a></td></tr>
+          <tr><th scope="row">Decision analysis</th><td><a href="#verdict">Sixteen pre-registered tests</a></td></tr>
+          <tr><th scope="row">Data analysis</th><td><a href="#fig-big">Real ship counts and a retrospective alert test</a></td></tr>
+          <tr><th scope="row">Analytical tools</th><td><a href="#toolkit">Excel, SQL, Power BI guide, management memo</a></td></tr>
+        </tbody></table>
+    </div>
   </div>
 
   <div class="grid section" id="toolkit">
@@ -519,12 +616,11 @@
         <li><strong>Every optimiser failed its own test.</strong> <span data-bind="acc-fail">All</span> pre-registered acceptance cells fail. They are reported as failures, not reframed.</li>
         <li><strong>Wrong route premise.</strong> Asia–UAE cargo was first assumed to transit Suez. It transits Hormuz. The map and route table were rebuilt.</li>
         <li><strong>The data lag claim.</strong> An early draft claimed PortWatch lagged about seven weeks. The current snapshot lags <span data-bind="lag">a few</span> days. The claim was removed.</li>
-        <li><strong>Typography overlap.</strong> Display type collided with illustrations at narrow widths in an earlier layout. Display type is now kept out of drawings, and screenshots are reviewed at 390px.</li>
       </ol>
     </div>
   </div>
 
-  <details class="library"><summary>Assumptions register</summary>
+  <details class="research"><summary>Assumptions register</summary>
   <div class="grid section">
     <div class="span-full flow">
       <h3>Assumptions register</h3>
@@ -534,7 +630,7 @@
   </div>
 </details>
 
-  <details class="library"><summary>Event timeline and AI evaluation</summary>
+  <details class="research"><summary>Event timeline and AI evaluation</summary>
   <div class="grid section">
     <div class="span-wide flow">
       <h3>Timeline</h3>
@@ -549,7 +645,7 @@
   </div>
 </details>
 
-  <details class="library"><summary>Sources and datasets</summary>
+  <details class="research"><summary>Sources and datasets</summary>
   <div class="grid section">
     <div class="span-full flow">
       <h3>Sources</h3>

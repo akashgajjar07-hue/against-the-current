@@ -48,17 +48,12 @@ class Watch:
         page.on("response", lambda r: self.problems.append(f"HTTP {r.status}: {r.url}") if r.status >= 400 else None)
 
 
-def with_mode(url, mode):
-    base, _, frag = url.partition("#")
-    sep = "&" if "?" in base else "?"
-    return f"{base}{sep}mode={mode}" + (f"#{frag}" if frag else "")
-
-
-def open_ready(page, url, mode="expert"):
-    """Existing tests exercise the full (Expert) layer; the Simple layer is covered in test_port_signal.py."""
+def open_ready(page, url, details=True):
+    """Load the page and wait until every chapter has rendered. By default the local disclosures are opened so their
+    text is inspectable; pass details=False to test the closed (default) state."""
     watch = Watch(page)
-    page.goto(with_mode(url, mode) if mode else url)
+    page.goto(url)
     page.wait_for_function("document.documentElement.dataset.ready === 'true'", timeout=30000)
-    if mode == "expert":  # evidence-library disclosures start closed; open them so their text is inspectable
+    if details:
         page.evaluate("document.querySelectorAll('details').forEach(d => d.open = true)")
     return watch

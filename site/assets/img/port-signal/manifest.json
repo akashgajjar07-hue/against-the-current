@@ -1,0 +1,136 @@
+{
+ "generator": "design/port-signal/scripts/prepare_assets.py",
+ "note": "Illustrative AI-generated artwork. Not maps, not charts, not documentary images.",
+ "files": [
+  {
+   "file": "hero-1600.webp",
+   "source": "global_supply_chain_bottleneck_diorama.png",
+   "crop": null,
+   "width": 1600,
+   "height": 900,
+   "bytes": 220528,
+   "sha256": "89f22ac3f80d4bb5e60b957af281018b29553d538b9da9dfca9b1dd7a86536b8"
+  },
+  {
+   "file": "hero-960.webp",
+   "source": "global_supply_chain_bottleneck_diorama.png",
+   "crop": null,
+   "width": 960,
+   "height": 540,
+   "bytes": 98258,
+   "sha256": "d0033dc1cb35ab4b4fc8c49d0d7d38f1c1ef502089bae5bc077fd4d9aea71903"
+  },
+  {
+   "file": "choice-wait.webp",
+   "source": "wait_divert_air_supply_chain_shift.png",
+   "crop": [
+    28,
+    114,
+    547,
+    804
+   ],
+   "width": 519,
+   "height": 690,
+   "bytes": 75216,
+   "sha256": "96f73d40235fcd72e7cd7593b0e0ec29568df9f4a1f17ec162f9ce0a80851365"
+  },
+  {
+   "file": "choice-divert.webp",
+   "source": "wait_divert_air_supply_chain_shift.png",
+   "crop": [
+    577,
+    114,
+    1096,
+    804
+   ],
+   "width": 519,
+   "height": 690,
+   "bytes": 80422,
+   "sha256": "26b488897b636a75fd8c103e38629fd54e0a88ae18ab9b166cd3326424be7bee"
+  },
+  {
+   "file": "choice-air.webp",
+   "source": "wait_divert_air_supply_chain_shift.png",
+   "crop": [
+    1126,
+    114,
+    1645,
+    804
+   ],
+   "width": 519,
+   "height": 690,
+   "bytes": 60782,
+   "sha256": "ad51e755f6293f0aca52a2c90a772ac57b04d454b36185cd65a4711d4ce73fa1"
+  },
+  {
+   "file": "journey-01.webp",
+   "source": "orange_container_journey_ship_to_shelf.png",
+   "crop": [
+    28,
+    240,
+    330,
+    730
+   ],
+   "width": 302,
+   "height": 490,
+   "bytes": 32010,
+   "sha256": "91646093e4d3aadf6d726a1433821afc865e8e2a21941026eaef55dbc4f09ac4"
+  },
+  {
+   "file": "journey-02.webp",
+   "source": "orange_container_journey_ship_to_shelf.png",
+   "crop": [
+    380,
+    240,
+    652,
+    730
+   ],
+   "width": 272,
+   "height": 490,
+   "bytes": 28290,
+   "sha256": "6fa679a68274922cfa0ebacef3dec107bae8a495af30ac60064b25bfabe5b84b"
+  },
+  {
+   "file": "journey-03.webp",
+   "source": "orange_container_journey_ship_to_shelf.png",
+   "crop": [
+    702,
+    240,
+    972,
+    730
+   ],
+   "width": 270,
+   "height": 490,
+   "bytes": 30730,
+   "sha256": "5238c9dc74b396b6d78f0a7cedb52bde4e02a74a67998ac537d65af1106e1019"
+  },
+  {
+   "file": "journey-04.webp",
+   "source": "orange_container_journey_ship_to_shelf.png",
+   "crop": [
+    1020,
+    240,
+    1305,
+    730
+   ],
+   "width": 285,
+   "height": 490,
+   "bytes": 31144,
+   "sha256": "ee6b556c97c3528d82df3c25bfae031957266573512b2fc786858b3188d03468"
+  },
+  {
+   "file": "journey-05.webp",
+   "source": "orange_container_journey_ship_to_shelf.png",
+   "crop": [
+    1352,
+    240,
+    1646,
+    730
+   ],
+   "width": 294,
+   "height": 490,
+   "bytes": 25950,
+   "sha256": "f26d9f900f86d515281e70b3d9ce0af139ff1017e5a2fe615e442b42757d4562"
+  }
+ ]
+}

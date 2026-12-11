@@ -1,8 +1,23 @@
 // 00 The Breaking Point: event date, headline finding, KPI strip. All values read from site/data JSON.
-import { load, $, el, fmt, prov, bind, openPopover } from "./util.js";
+import { load, $, $$, el, fmt, prov, bind, openPopover } from "./util.js";
 import { signalSeries, baselineSamePeriod } from "./signal.js";
 
+// Hero: legend items and numbered pins highlight each other (hover / focus / tap). Purely visual.
+function initHeroLegend() {
+  const pins = $$(".ps-pins li"), items = $$(".ps-legend li");
+  const on = (n) => { for (const x of [...pins, ...items]) x.classList.toggle("is-on", x.dataset.n === n); };
+  for (const li of items) {
+    li.tabIndex = 0;
+    li.addEventListener("mouseenter", () => on(li.dataset.n));
+    li.addEventListener("focus", () => on(li.dataset.n));
+    li.addEventListener("click", () => on(li.dataset.n));
+    li.addEventListener("mouseleave", () => on(null));
+    li.addEventListener("blur", () => on(null));
+  }
+}
+
 export async function initCh00() {
+  initHeroLegend();
   const [events, rb, fr, acc, choke, fresh] = await Promise.all([
     load("evidence/events.json"), load("model/results_base.json"), load("model/frontier.json"),
     load("model/acceptance.json"), load("signal/chokepoints_daily.json"), load("signal/freshness.json"),
@@ -35,10 +50,10 @@ export async function initCh00() {
   for (const c of Object.values(acc.data.cases)) for (const pol of Object.values(c.primary)) for (const v of ["v1", "v2"]) cells.push(pol[v].passed);
   const nFail = cells.filter((x) => !x).length;
   $("#finding-text").replaceChildren(
-    "No optimiser passed the test it registered before any result was seen: ", el("strong", {}, `${nFail} of ${cells.length}`), " acceptance cells failed. ",
-    "Its edge over a planner's rule of thumb depended on how carriers refuse diversion requests. With vessel-level refusals it stayed ",
-    el("strong", {}, `${fmt.pct0(Math.min(...corrRel))}–${fmt.pct0(Math.max(...corrRel))}`), " cheaper than the best rule. With independent refusals at ",
-    el("strong", {}, `${fmt.pct0(Math.min(...indepFlat))}–${fmt.pct0(Math.max(...indepFlat))}`), " (Case A) the difference was not material.",
+    "No optimiser passed the test it set itself before any result was seen (", el("strong", {}, `${nFail} of ${cells.length}`), " failed). ",
+    "Its edge over a simple rule of thumb depended on how carriers refuse requests. If a refusal takes out a whole ship, it stayed ",
+    el("strong", {}, `${fmt.pct0(Math.min(...corrRel))}–${fmt.pct0(Math.max(...corrRel))}`), " cheaper than the best rule. If each request is refused separately, at ",
+    el("strong", {}, `${fmt.pct0(Math.min(...indepFlat))}–${fmt.pct0(Math.max(...indepFlat))}`), " refusal (Case A), there was no meaningful difference.",
   );
 
   // --- KPI strip: Hormuz now vs baseline (REAL / DERIVED) + simulated headline ---
@@ -64,7 +79,7 @@ export async function initCh00() {
       el("span", { class: "source-line" }, `Same day-of-year window, ${base?.years ?? "—"} baseline years · AIS-based: misses "dark" transits, so read direction, not volume · ${choke.meta.transformation}`)),
     el("div", { class: "kpi" },
       el("span", { class: "t-kpi" }, `${nFail}/${cells.length}`),
-      el("span", { class: "kpi-clause" }, "pre-registered acceptance cells failed"),
+      el("span", { class: "kpi-clause" }, "tests failed, out of the 16 the project set itself"),
       prov("SIMULATED"),
       el("span", { class: "source-line" }, "acceptance.json · fictional importer")),
   );

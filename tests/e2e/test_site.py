@@ -38,7 +38,7 @@ def test_title_and_no_api_keys(page, site_url):
 
 def test_deep_link_03(page, site_url):
     page.set_viewport_size({"width": 1440, "height": 900})
-    open_ready(page, site_url + "#03")
+    open_ready(page, site_url + "#03", details=False)  # opening disclosures above the target afterwards would move it (WebKit has no scroll anchoring)
     top = page.evaluate("document.getElementById('03').getBoundingClientRect().top")
     assert -5 <= top <= 120, top
     assert page.locator(".chapter-nav a[data-ch='03']").get_attribute("aria-current") == "page"

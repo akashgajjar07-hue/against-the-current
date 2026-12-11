@@ -37,8 +37,8 @@
   <a class="back" href="../">← Back to the full publication</a>
   <p class="t-kicker">Against the Current · Project 04 · historical snapshot, 27 November 2026</p>
   <h1>Wait, divert or fly it in?</h1>
-  <img class="model" src="../assets/img/illustrations/hero-model.svg" width="769" height="483" alt="An architectural scale model: a ship with one orange box waits beside a narrow channel; cranes, trucks and a warehouse stand on the land." >
-  <p class="t-small t-muted">Illustrative model, not a real place or vessel.</p>
+  <img class="model" src="../assets/img/port-signal/hero-960.webp" srcset="../assets/img/port-signal/hero-960.webp 960w, ../assets/img/port-signal/hero-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" width="960" height="540" alt="Illustrative scale model of one supply chain: container ships queue in a narrow channel beside a closed strait, with cranes, trucks, a warehouse and an airport on the land." >
+  <p class="t-small t-muted">Illustration of a fictional supply chain, not a real place or vessel.</p>
 
   <h2>The problem</h2>
   <p class="t-lead">A fictional UAE importer has seven containers at sea and about 1.5 to 2.5 weeks of stock on the shelves. Ships are delayed. It can wait, ask carriers to unload on the east coast and truck the boxes in (only three truck slots exist), or buy emergency stock by air. Which plan protects availability without wasting money?</p>
@@ -50,6 +50,9 @@
     <li><strong>Conditional advantage.</strong> In the model, a stronger diversion plan can cost a few percent less on average than the best simple rule, but only under assumed carrier refusal rates, which are unmeasured. It is a model score, not cash saved. <span class="prov prov-simulated">Simulated</span></li>
     <li><strong>Every optimiser failed its own test.</strong> 0 of 16 primary evaluations met all the criteria fixed before any result was computed. <span class="prov prov-simulated">Simulated</span></li>
   </ol>
+
+  <h2>Cheaper does not always mean safer</h2>
+  <p>In Case B, the average-cost optimiser is AED 10,471 cheaper on average than the days-of-cover rule (modelled cost 71,523 against 81,994). In the worst 5% of simulated futures it is AED 22,058 dearer (161,299 against 139,241). If a bad outcome would hurt the business badly, the cheaper-on-average plan is not automatically the safer one. <span class="prov prov-simulated">Simulated</span></p>
 
   <h2>Two slots, five boxes</h2>
   <p>Only two truck slots are left, so two of five boxes can be diverted. Modelled cost avoided against diverting nothing (a deterministic teaching calculation, not cash saved):</p>

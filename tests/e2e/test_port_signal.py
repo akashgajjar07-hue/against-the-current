@@ -1,4 +1,4 @@
-"""Port Signal redesign: Simple layer, two-slot exercise, K5 journey, dial, comparison, verdict, summary page."""
+"""Flagship site: warehouse, Consequence Engine, K5 journey, dial, graphs, verdict, summary page, disclosures."""
 import itertools
 import json
 import re
@@ -6,13 +6,15 @@ from pathlib import Path
 
 import pytest
 
-from conftest import open_ready
+from conftest import Watch, open_ready
 
 ROOT = Path(__file__).resolve().parents[2]
 TEACH = json.loads((ROOT / "site/data/teaching/illustrative_k5.json").read_text())["data"]
 FR = json.loads((ROOT / "site/data/model/frontier.json").read_text())["data"]
 RB = json.loads((ROOT / "site/data/model/results_base.json").read_text())["data"]
 DECIDABLE = ["K1", "K2", "K3", "K4", "K5"]
+BASE = TEACH["baseline_no_discretionary_diversion"]
+SKUS = ["A_drill", "B_adhes", "C_LED"]
 
 
 def num(txt):
@@ -20,63 +22,146 @@ def num(txt):
 
 
 def pick(page, ids):
-    page.click("#two-slots", position={"x": 2, "y": 2})
     for i in ids:
-        page.click(f"#twoslot .ts-card[data-id='{i}']")
+        page.click(f"#twoslot .eng-box[data-id='{i}']")
 
 
-def test_simple_is_default_and_hides_expert(page, site_url):
-    open_ready(page, site_url, mode=None)
-    assert page.evaluate("document.documentElement.dataset.mode") == "simple"
-    assert not page.locator("#fig-choke").is_visible()
-    assert page.locator("#bigchart svg").is_visible()
-    page.click(".mode-btn[data-mode='expert']")
+def shelf_numbers(page, which):
+    """On-shelf quantity per product from the written text of the nth warehouse in the run section."""
+    wh = page.locator("#twoslot .eng-whs .wh").nth(which)
+    return [num(t) for t in wh.locator(".wh-qty").all_inner_texts()]
+
+
+def test_no_global_mode_switch_remains(page, site_url):
+    page.add_init_script("localStorage.setItem('atc-mode','expert')")
+    open_ready(page, site_url, details=False)
+    assert page.locator(".mode-toggle, .mode-btn, #mode-status, [data-mode]").count() == 0
+    assert page.evaluate("document.documentElement.dataset.mode") is None
+    assert page.locator("body").evaluate("b => b.className.includes('mode')") is False
+
+
+def test_disclosures_start_closed_and_deep_links_open_them(page, site_url):
+    open_ready(page, site_url, details=False)
+    assert page.locator("details.research[open]").count() == 0
+    open_ready(page, site_url + "#fig-choke", details=False)
     assert page.locator("#fig-choke").is_visible()
-    page.click(".mode-btn[data-mode='simple']")
-    assert not page.locator("#fig-choke").is_visible()
+    assert page.locator("#more-signal").get_attribute("open") is not None
 
 
-def test_expert_deep_link_switches_mode(page, site_url):
-    open_ready(page, site_url + "#fig-choke", mode=None)
-    assert page.evaluate("document.documentElement.dataset.mode") == "expert"
+def test_day_demo_matches_the_arithmetic(page, site_url):
+    open_ready(page, site_url, details=False)
+    day = page.locator("#warehouse-day")
+    day.scroll_into_view_if_needed()
+    facts = day.locator(".day-facts").inner_text()
+    assert "10.5 days" in facts and "71 bags" in facts and "day 17" in facts
+    page.fill("#day-range", "0")
+    page.dispatch_event("#day-range", "input")
+    assert [num(t) for t in day.locator(".wh-qty").all_inner_texts()] == [300, 2500, 600]
+    page.click("#warehouse-day [data-day='17']")
+    q = [num(t) for t in day.locator(".wh-qty").all_inner_texts()]
+    assert q[1] == 71 and q[0] == 0 and q[2] == 0
+    assert "different calculation" in day.inner_text()  # not confused with the eight-week case
+
+
+def test_zero_selection_equals_baseline(page, site_url):
+    open_ready(page, site_url, details=False)
+    assert num(page.locator(".eng-big").inner_text()) == 0
+    assert page.locator(".eng-count strong").inner_text() == "2"
+    page.fill("#wk-range", "8"); page.dispatch_event("#wk-range", "input")
+    assert shelf_numbers(page, 0) == shelf_numbers(page, 1)
+
+
+@pytest.mark.parametrize("box", DECIDABLE)
+def test_single_selection_matches_export(page, site_url, box):
+    open_ready(page, site_url, details=False)
+    pick(page, [box])
+    s = next(x for x in TEACH["singles"] if x["ids"] == [box])
+    assert num(page.locator(".eng-big").inner_text()) == s["modelled_cost_avoided"]
+    assert page.locator(".eng-count strong").inner_text() == "1"
 
 
 @pytest.mark.parametrize("pair", list(itertools.combinations(DECIDABLE, 2)), ids="+".join)
 def test_all_ten_pairs(page, site_url, pair):
-    open_ready(page, site_url, mode=None)
+    open_ready(page, site_url, details=False)
     pick(page, pair)
     want = next(p for p in TEACH["pairs"] if tuple(p["ids"]) == pair)["modelled_cost_avoided"]
-    assert num(page.locator(".ts-big .t-mono").inner_text()) == want
-    assert page.locator("#ts-left").inner_text() == "0"
+    assert num(page.locator(".eng-big").inner_text()) == want
+    assert page.locator(".eng-count strong").inner_text() == "0"
 
 
 def test_third_pick_gives_message_and_reset_works(page, site_url):
-    open_ready(page, site_url, mode=None)
+    open_ready(page, site_url, details=False)
     pick(page, ["K1", "K2", "K3"])
-    assert "Both slots are full" in page.locator(".ts-status").inner_text()
-    assert page.locator("#twoslot .ts-card[aria-pressed='true']").count() == 2
+    assert "Both slots are full" in page.locator(".eng-status").inner_text()
+    assert page.locator("#twoslot .eng-box[aria-pressed='true']").count() == 2
     page.click("#twoslot >> text=Reset")
-    assert page.locator("#twoslot .ts-card[aria-pressed='true']").count() == 0
-    assert page.locator("#ts-left").inner_text() == "2"
-    # locked boxes are not buttons
-    assert page.locator("#twoslot button.ts-card[data-id='K6'], #twoslot button.ts-card[data-id='K7']").count() == 0
+    assert page.locator("#twoslot .eng-box[aria-pressed='true']").count() == 0
+    assert page.locator(".eng-count strong").inner_text() == "2"
+    # K6 and K7 are not choices
+    assert page.locator("#twoslot button[data-id='K6'], #twoslot button[data-id='K7']").count() == 0
 
 
-def test_vessel_twist_and_best_pair_credit(page, site_url):
-    open_ready(page, site_url, mode=None)
-    pick(page, ["K1", "K5"])
-    assert "Same ship" in page.locator(".ts-twist h4").inner_text()
-    page.click("text=What if the carrier says no?")
-    assert "0 AED avoided" in page.locator(".ts-what-if").inner_text()
-    page.click("#twoslot .ts-card[data-id='K1']")
-    page.click("#twoslot .ts-card[data-id='K2']")  # K5 + K2
-    assert "Different ships" in page.locator(".ts-twist h4").inner_text()
-    body = page.locator(".ts-compare").inner_text()
-    assert "Stronger rule" in body and "60,228" in body and "64,208" in body and "not something only an optimiser can do" in body
+@pytest.mark.parametrize("pair", list(itertools.combinations(DECIDABLE, 2)), ids="+".join)
+def test_refusal_scenarios_match_export(page, site_url, pair):
+    open_ready(page, site_url, details=False)
+    pick(page, pair)
+    entry = next(p for p in TEACH["pairs"] if tuple(p["ids"]) == pair)
+    # all accepted is the default
+    assert num(page.locator(".eng-big").inner_text()) == entry["modelled_cost_avoided"]
+    answers = page.locator(".eng-answer button")
+    for r in entry["if_requests_refused"]:
+        page.click(f".eng-answer button:text-is('{r['refused_group']} says no')")
+        assert num(page.locator(".eng-big").inner_text()) == r["modelled_cost_avoided"], r["refused_group"]
+    if answers.count() == 3:  # two ships: "every request refused" is offered and equals the baseline
+        page.click(".eng-answer button:text-is('Every request refused')")
+        assert num(page.locator(".eng-big").inner_text()) == 0
+        page.fill("#wk-range", "8"); page.dispatch_event("#wk-range", "input")
+        assert shelf_numbers(page, 0) == shelf_numbers(page, 1)
+
+
+@pytest.mark.parametrize("week", range(0, 9))
+def test_weekly_stock_and_receipts_match_export(page, site_url, week):
+    open_ready(page, site_url, details=False)
+    pick(page, ["K2", "K5"])
+    page.fill("#wk-range", str(week)); page.dispatch_event("#wk-range", "input")
+    pair = next(p for p in TEACH["pairs"] if p["ids"] == ["K2", "K5"])
+    for which, data in ((0, BASE), (1, pair)):
+        wh = page.locator("#twoslot .eng-whs .wh").nth(which)
+        for i, s in enumerate(SKUS):
+            net = TEACH["assumptions"]["skus"][s]["on_hand"] if week == 0 else data["end_of_week_net_stock"][s][week - 1]
+            assert num(wh.locator(".wh-qty").nth(i).inner_text()) == max(net, 0), (which, s, week)
+            waiting = wh.locator(".wh-wait").nth(i)
+            if net < 0:
+                assert num(waiting.inner_text()) == -net and waiting.is_visible()
+            else:
+                assert not waiting.is_visible()
+            got = 0 if week == 0 else data["receipts_by_week"][s][week - 1]
+            sub = wh.locator(".wh-sub").nth(i)
+            assert (sub.is_visible() and num(sub.inner_text()) == got) if got else not sub.is_visible()
+
+
+def test_week_controls_keyboard_and_reduced_motion(browser, site_url):
+    ctx = browser.new_context(reduced_motion="reduce")
+    pg = ctx.new_page()
+    open_ready(pg, site_url, details=False)
+    pg.focus("#twoslot .eng-box[data-id='K4']")
+    pg.keyboard.press("Space")
+    assert pg.get_attribute("#twoslot .eng-box[data-id='K4']", "aria-pressed") == "true"
+    pg.keyboard.press("Enter")
+    assert pg.get_attribute("#twoslot .eng-box[data-id='K4']", "aria-pressed") == "false"
+    pg.click("#twoslot >> text=Next week")
+    assert "week 4 of 8" in pg.locator(".wk-out").inner_text()
+    pg.click("#twoslot >> text=Back")
+    assert "week 3 of 8" in pg.locator(".wk-out").inner_text()
+    pg.click("#twoslot >> text=Play")
+    pg.wait_for_function("document.querySelector('.wk-out').textContent.includes('week 4')", timeout=4000)
+    pg.click("#twoslot >> text=Pause")
+    assert pg.evaluate("getComputedStyle(document.querySelector('.tl-chip')).transitionDuration") in ("0s", "0.001s")
+    ctx.close()
 
 
 def test_k5_journey_and_shelf_countdown(page, site_url):
-    open_ready(page, site_url, mode=None)
+    open_ready(page, site_url, details=False)
     page.click("#k5-next")
     assert "Stage 2" in page.locator(".k5-caption").inner_text()
     page.click("#k5-journey [data-acc='0']")
@@ -85,57 +170,69 @@ def test_k5_journey_and_shelf_countdown(page, site_url):
     page.click("#k5-journey [data-acc='1']")
     page.click("#shelf-countdown [data-w='8']")
     k5 = next(s for s in TEACH["singles"] if s["ids"] == ["K5"])
-    txt = page.locator(".shelf-grid").inner_text()
-    assert f"{abs(k5['end_of_week_net_stock']['B_adhes'][7]):,} waiting" in txt  # adhesive week 8 unchanged
-    assert "k5 diverted" in txt.lower() and "k5 waits" in txt.lower()
+    wh = page.locator("#shelf-countdown .wh").nth(1)
+    for i, s in enumerate(SKUS):
+        assert num(wh.locator(".wh-qty").nth(i).inner_text()) == max(k5["end_of_week_net_stock"][s][7], 0)
+    t = page.locator("#shelf-countdown").inner_text().lower()
+    assert "k5 diverted" in t and "k5 waits" in t
 
 
 def test_dial_default_and_all_44_points(page, site_url):
-    open_ready(page, site_url, mode=None)
-    out = page.locator("#dial .dial-out").inner_text().lower()
-    assert "meaningful modelled cost advantage" in out.lower() and "88,310" in out and "85,500" in out and "−2,809" in out
+    open_ready(page, site_url, details=False)
+    out = page.locator("#dial .dial-out").inner_text()
+    assert "88,310" in out and "85,500" in out and "2,809" in out
     for cid, model in itertools.product("AB", ("independent", "correlated")):
         page.click(f"#dial .chart-controls button >> nth={0 if cid == 'A' else 1}")
         page.click(f"#dial button:text-is('{'Independent refusals' if model == 'independent' else 'Same-ship refusals'}')")
         pts = FR["cases"][cid]["models"][model]["points"]
-        assert page.locator("#dial .dial-btns button").count() == 11
+        assert page.locator("#dial .dial-btns button").count() == 11  # only the eleven tested rates exist
         for i, p in enumerate(pts):
             page.click(f"#dial .dial-btns button[data-i='{i}']")
             t = page.locator("#dial .dial-out").inner_text().lower()
-            want = {"optimiser_material": "Meaningful modelled cost advantage", "no_material_difference": "No meaningful difference established", "heuristic_better": "The rule is meaningfully cheaper"}[p["label"]]
-            assert want.lower() in t, (cid, model, p["q"])
-            assert f"{p['eval']['P5r']['mean']:,}" in t and f"{p['eval'][p['best_heuristic']]['mean']:,}" in t
+            assert f"{p['eval']['P5r']['mean']:,}" in t and f"{p['eval'][p['best_heuristic']]['mean']:,}" in t, (cid, model, p["q"])
+
+
+def test_cheaper_is_not_safer_graph_uses_the_data(page, site_url):
+    open_ready(page, site_url, details=False)
+    p = RB["cases"]["B"]["policies"]
+    assert p["P2"]["mean"] - p["P5"]["mean"] == 10471 and p["P5"]["cvar95"] - p["P2"]["cvar95"] == 22058
+    t = page.locator("#safer").inner_text().replace(",", "")
+    for v in (p["P2"]["mean"], p["P5"]["mean"], p["P2"]["cvar95"], p["P5"]["cvar95"], 10471, 22058):
+        assert str(v) in t, v
+    assert "Cheaper doesn't always mean safer" in t.replace("’", "'")
 
 
 def test_compare_values_match_exports(page, site_url):
-    open_ready(page, site_url, mode=None)
+    open_ready(page, site_url, details=False)
     t = page.locator("#compare .cmp-grid").inner_text().replace(",", "")
     for pid in ("P2", "P5"):
         assert str(RB["cases"]["B"]["policies"][pid]["mean"]) in t
-    page.select_option("#cmp-b", "P0")  # P0 available, not silently dropped
+    page.select_option("#cmp-b", "P0")
     assert str(RB["cases"]["B"]["policies"]["P0"]["cvar95"]) in page.locator("#compare .cmp-grid").inner_text().replace(",", "")
-    assert "q = 0" in page.locator("#compare .ts-scope").inner_text()
 
 
 def test_emergency_and_verdict(page, site_url):
-    open_ready(page, site_url, mode=None)
-    e = page.locator("#emergency").inner_text()
-    assert "266 units" in e and "0 units" in e
+    open_ready(page, site_url, details=False)
+    assert "266 units" in page.locator("#emergency").inner_text()
     v = page.locator("#verdict").inner_text()
     assert "0 of 16" in v and "of 8" in v
 
 
-def test_no_cvar_bad_week_wording_in_simple(page, site_url):
-    open_ready(page, site_url, mode=None)
-    body = page.locator("body").inner_text().lower()
-    assert "bad-week" not in body and "bad week" not in body
-    assert "safest" not in body
+def test_research_wording_guards(page, site_url):
+    open_ready(page, site_url, details=False)
+    body = page.locator("body").inner_text()
+    low = body.lower()
+    assert "about 6%" not in low and "safest" not in low and "16.2%" not in body.split("Superseded")[0]
+    assert "normal range" not in low.replace('no unsupported "normal range"', "")
+    # jargon stays inside disclosures: the visible (closed) page never shows these
+    visible = page.evaluate("document.body.innerText")
+    assert "P5r" not in visible and "refusal-aware" not in visible.lower()
 
 
 @pytest.mark.parametrize("width", [1440, 390])
-def test_simple_axe_and_overflow(page, site_url, width):
+def test_axe_and_overflow(page, site_url, width):
     page.set_viewport_size({"width": width, "height": 900})
-    watch = open_ready(page, site_url, mode=None)
+    watch = open_ready(page, site_url)
     assert page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 0
     page.add_script_tag(path=str(ROOT / "tests/e2e/vendor/axe.min.js"))
     res = page.evaluate("axe.run(document, {runOnly: ['wcag2a','wcag2aa']}).then(r => r.violations.filter(v => ['serious','critical'].includes(v.impact)).map(v => ({id: v.id, n: v.nodes.length, t: v.nodes[0].target})))")
@@ -144,10 +241,12 @@ def test_simple_axe_and_overflow(page, site_url, width):
 
 
 def test_summary_page(page, site_url):
-    watch = open_ready(page, site_url + "summary/", mode=None) if False else None
+    watch = Watch(page)
     page.goto(site_url + "summary/")
     body = page.locator("body").inner_text()
-    for must in ["64,208", "60,228", "0 of 16", "61 days", "not cash"]:
+    for must in ["64,208", "60,228", "0 of 16", "61 days", "not cash", "10,471", "22,058", "3,980"]:
         assert must in body, must
     assert "16.2" not in body
+    assert "port-signal/hero-" in page.locator("img.model").evaluate("i => i.currentSrc")
     assert page.locator("a[href='../#two-slots']").count() >= 1
+    assert watch.problems == []

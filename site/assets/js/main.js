@@ -4,8 +4,8 @@ import { initCh01 } from "./ch01.js";
 import { initCh02 } from "./ch02.js";
 import { initCh03 } from "./ch03.js";
 import { initCh04 } from "./ch04.js";
-import { initMode, revealForHash } from "./mode.js";
-import { initTwoSlots } from "./twoslot.js";
+import { initDisclosures, revealForHash } from "./reveal.js";
+import { initEngine, initDayDemo } from "./engine.js";
 import { initK5 } from "./k5.js";
 import { initLab } from "./lab.js";
 import { initBigChart } from "./bigchart.js";
@@ -40,9 +40,12 @@ async function revealHash() {
   if (!t) return;
   // The browser's own (smooth) anchor scroll ran before the charts existed; override it without animation.
   const html = document.documentElement;
+  // Lazy images above the target would shift it when they load: load them first (bounded wait).
+  document.images.length && document.querySelectorAll("img[loading=lazy]").forEach((i) => { i.loading = "eager"; });
+  await Promise.race([Promise.all([...document.images].map((i) => (i.complete ? null : i.decode().catch(() => null)))), new Promise((r) => setTimeout(r, 2500))]);
   html.style.scrollBehavior = "auto";
   const frame = () => new Promise((r) => requestAnimationFrame(() => r()));
-  for (let i = 0; i < 3; i++) { t.scrollIntoView({ block: "start" }); await frame(); }
+  for (let i = 0; i < 4; i++) { t.scrollIntoView({ block: "start" }); await frame(); }
   html.style.scrollBehavior = "";
 }
 
@@ -56,12 +59,12 @@ async function run(name, fn) {
 }
 
 async function boot() {
-  initMode();
+  initDisclosures();
   initNav();
   await inlinePatterns().catch((e) => console.error("patterns", e));
   await Promise.all([
     run("00", initCh00), run("01", initCh01), run("02", initCh02), run("03", initCh03), run("04", initCh04),
-    run("two-slots", initTwoSlots), run("k5-journey", initK5), run("lab", initLab), run("bigchart", initBigChart),
+    run("two-slots", initEngine), run("warehouse", initDayDemo), run("k5-journey", initK5), run("lab", initLab), run("bigchart", initBigChart),
   ]);
   $("#load-status").textContent = "All chapters loaded.";
   // Charts, fonts and images change heights; re-apply the deep link once layout is final.

@@ -1,7 +1,9 @@
 // Chapter 02 additions: the K5 journey strip, the shelf countdown, and arrival-week distributions.
 // K5 is an ASSUMED manifest row (not a real ship). Values come from teaching/illustrative_k5.json and model/cases.json.
 import { load, $, el, fmt } from "./util.js";
-import { stageArt, box, palette } from "./art.js";
+import { warehouse, SKUS } from "./warehouse.js";
+import { box, palette } from "./art.js";
+const ALT = ["Ship N1 waits outside the strait with two containers on board, K1 and K5.", "A crane and a request: the carrier is asked to unload K5 on the east coast.", "Three truck bays stand ready at the port; only two are free for your choice.", "The orange box reaches the warehouse and goes onto the racks.", "Stock on the shelf means customer orders can be filled."];
 
 const SKU = { A_drill: "Drill kits", B_adhes: "Tile adhesive", C_LED: "LED panels" };
 
@@ -34,7 +36,7 @@ export async function initK5() {
       : `Nothing changes: ${fmt.int(wait.backlog_unit_weeks.A_drill)} unit-weeks of drill kits and LED panels wait, because K5 is late.`],
   ];
   const strip = el("ol", { class: "k5-strip" }, STAGES.map(([k, title], i) =>
-    el("li", { class: "k5-stage", "data-i": i }, el("span", { class: "k5-art", html: stageArt[k]() }), el("span", { class: "k5-n t-mono" }, `0${i + 1}`), el("span", { class: "k5-t" }, title))));
+    el("li", { class: "k5-stage", "data-i": i }, el("span", { class: "k5-art" }, el("img", { src: `assets/img/port-signal/journey-0${i + 1}.webp`, alt: ALT[i], loading: "lazy", decoding: "async", width: 300, height: 490 })), el("span", { class: "k5-n t-mono" }, `0${i + 1}`), el("span", { class: "k5-t" }, title))));
   const marker = el("span", { class: "k5-marker", "aria-hidden": "true", html: `<svg viewBox="-20 -22 40 36">${box(-10, -10, -2, 20, 20, 12, palette.or, { ribs: 3 })}</svg>` });
   const rail = el("div", { class: "k5-rail" }, strip, marker);
   const caption = el("div", { class: "k5-caption", "aria-live": "polite" });
@@ -63,28 +65,22 @@ export async function initK5() {
   const wk = el("input", { type: "range", min: 1, max: 8, step: 1, value: 3, id: "shelf-week", "aria-valuetext": "Week 3", oninput: (e) => { week = +e.target.value; renderShelves(); } });
   const weekBtns = el("div", { class: "shelf-weeks", role: "group", "aria-label": "Jump to week" }, [1, 2, 3, 4, 5, 6, 7, 8].map((w) =>
     el("button", { class: "btn btn-secondary btn-sm", type: "button", "aria-pressed": String(w === 3), "data-w": w, onclick: () => { week = w; wk.value = w; renderShelves(); } }, `Wk ${w}`)));
-  const grid = el("div", { class: "shelf-grid" });
+  const whWait = warehouse({ title: "K5 waits", tag: "Original plan", compact: true });
+  const whAlt = warehouse({ title: "K5 diverted", tag: "", compact: true });
+  const grid = el("div", { class: "shelf-grid eng-whs" }, whWait.el, whAlt.el);
   sc.replaceChildren(
     el("div", { class: "shelf-head" }, el("label", { for: "shelf-week" }, "Week ", el("strong", { id: "shelf-wk-n" }, "3"), " of 8"), wk), weekBtns, grid,
-    el("p", { class: "t-small t-muted" }, "Net stock at the end of the week: above zero is stock on the shelf, below zero is orders waiting. Same demand and arrival dates in both columns; only K5's route differs. Planned weeks and average demand, no air freight, no refusals other than the one you chose."));
+    el("p", { class: "t-small t-muted" }, "Shelf stock at the end of the week. Orders that could not be filled are shown as orders waiting. Same demand and arrival dates in both warehouses; only K5's route differs. Planned weeks and average demand, no air freight, no refusals other than the one you chose."));
 
-  function receipts(traj, s) { return traj[s].map((v, i) => v - (i ? traj[s][i - 1] : onHand[s]) + dem[s]); }
   function renderShelves() {
     $("#shelf-wk-n").textContent = String(week); wk.setAttribute("aria-valuetext", `Week ${week}`);
     weekBtns.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.w === week)));
-    const alt = accepted ? k5 : wait; // "divert K5" or (carrier says no) which equals waiting
-    grid.replaceChildren(...Object.keys(SKU).map((s) => {
-      const a = wait.end_of_week_net_stock[s], b = alt.end_of_week_net_stock[s];
-      const scale = Math.max(...a.map(Math.abs), ...k5.end_of_week_net_stock[s].map(Math.abs), onHand[s]);
-      const cell = (v, r, label) => el("div", { class: `shelf-cell ${v < 0 ? "is-short" : v === 0 ? "is-zero" : ""}` },
-        el("span", { class: "shelf-lab" }, label),
-        el("span", { class: "shelf-bar", "aria-hidden": "true" }, el("i", { style: `--w:${Math.min(100, Math.abs(v) / scale * 50)}%;--dir:${v < 0 ? "-1" : "1"}` })),
-        el("span", { class: "shelf-val t-mono" }, v < 0 ? `${fmt.int(-v)} waiting` : v === 0 ? "exactly 0" : `${fmt.int(v)} on shelf`),
-        el("span", { class: "shelf-rc t-small" }, `+${fmt.int(r)} arrives, −${fmt.int(dem[s])} demand`));
-      return el("div", { class: "shelf-row" }, el("h4", {}, SKU[s], el("span", { class: "t-small t-muted" }, ` ${fmt.int(onHand[s])} on hand at start, ${(onHand[s] / dem[s]).toFixed(1)} weeks of cover`)),
-        el("div", { class: "shelf-pair" }, cell(a[week - 1], receipts(wait.end_of_week_net_stock, s)[week - 1], "K5 waits"),
-          cell(b[week - 1], receipts(alt.end_of_week_net_stock, s)[week - 1], accepted ? "K5 diverted" : "K5 diversion refused")));
-    }));
+    const alt = accepted ? k5 : wait; // carrier says no: K5 stays on its ship, which equals waiting
+    const at = (d) => Object.fromEntries(SKUS.map((k) => [k.id, d.end_of_week_net_stock[k.id][week - 1]]));
+    const rc = (d) => Object.fromEntries(SKUS.map((k) => [k.id, d.receipts_by_week[k.id][week - 1]]));
+    whWait.update({ net: at(wait), receipts: rc(wait) });
+    whAlt.update({ net: at(alt), receipts: rc(alt) });
+    whAlt.el.querySelector(".wh-title").textContent = accepted ? "K5 diverted" : "K5 diversion refused";
   }
 
   // ---------- arrival-week distributions ----------
