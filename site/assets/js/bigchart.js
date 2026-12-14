@@ -59,7 +59,7 @@ export async function initBigChart() {
     svg.append("path").datum(rows).attr("fill", "none").attr("stroke", C.navy).attr("stroke-width", 2.5)
       .attr("d", d3.line().defined((r) => r.ma7 != null).x((r) => x(r.t)).y((r) => y(r.ma7)));
     svg.append("circle").attr("cx", x(last.t)).attr("cy", y(last.ma7)).attr("r", 5).attr("fill", C.highlight).attr("stroke", C.navy).attr("stroke-width", 1.5);
-    if (W >= 520) svg.append("text").attr("x", x(last.t) - 10).attr("y", y(last.ma7) - 12).attr("text-anchor", "end").attr("class", "chart-label chart-label-burnt").text(`${fmt.date(last.date)}: ${fmt.one(last.ma7)} a day${base ? `, ${Math.round(100 * last.ma7 / base.mean)}% of the 2019–22 average` : ""}`);
+    if (W >= 520) svg.append("text").attr("x", x(last.t)).attr("y", y(last.ma7) - 72).attr("text-anchor", "end").attr("class", "chart-label chart-label-burnt").text(`${fmt.date(last.date)}: ${fmt.one(last.ma7)} a day${base ? `, ${Math.round(100 * last.ma7 / base.mean)}% of the 2019–22 average` : ""}`);
     svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 520 ? 3 : 7).tickFormat(d3.utcFormat(since < "2022" ? "%Y" : "%b %y")).tickSizeOuter(0));
     svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSizeOuter(0));
     styleAxes(svg);

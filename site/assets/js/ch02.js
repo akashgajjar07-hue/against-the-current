@@ -61,7 +61,7 @@ export async function initCh02() {
     role: "tab", id: `stage-tab-${s.n}`, "aria-controls": "stage-panel", "aria-selected": String(i === 0), tabindex: i === 0 ? "0" : "-1",
     "aria-label": `Stage ${s.n}: ${s.title} (${s.provenance.toLowerCase()})`, type: "button",
     onclick: () => select(i),
-  }));
+  }, el("span", { class: "dm-n" }, String(s.n)), el("span", { class: "dm-t" }, s.title)));
   hit.replaceChildren(...tabs);
   hit.addEventListener("keydown", (e) => {
     if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key)) return;

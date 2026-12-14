@@ -72,7 +72,7 @@ export function drawMaps(geo, places, routes) {
   svg1.append("rect").attr("width", W).attr("height", H).attr("fill", C.sea);
   svg1.append("g").selectAll("path").data(geo.region.features).join("path").attr("d", path).attr("fill", C.land).attr("stroke", C.landEdge).attr("stroke-width", 0.8);
   svg1.append("g").selectAll("path").data(geo.region.features.filter((f) => f.properties.name === "United Arab Emirates")).join("path").attr("d", path).attr("fill", C.uae).attr("stroke", C.uaeEdge).attr("stroke-width", 1);
-  for (const [t, lon, lat, cls] of [["Arabian Sea", 65, 13.5, "water"], ["Persian Gulf", 51.6, 27.4, "water"], ["Gulf of Oman", 60.6, 23.4, "water"], ["Red Sea", 38.2, 19.5, "water"], ["Saudi Arabia", 44.5, 24.5, "land"], ["Iran", 54.5, 31.3, "land"], ["Oman", 56.5, 20.3, "land"], ["Yemen", 46.5, 15.6, "land"], ["India", 77.2, 22, "land"], ["Pakistan", 69.5, 29, "land"], ["Egypt", 31.8, 27, "land"]]) {
+  for (const [t, lon, lat, cls] of [["Arabian Sea", 65, 13.5, "water"], ["Persian Gulf", 51.6, 27.4, "water"], ["Gulf of Oman", 62.2, 23.2, "water"], ["Red Sea", 38.2, 19.5, "water"], ["Saudi Arabia", 44.5, 24.5, "land"], ["Iran", 54.5, 31.3, "land"], ["Oman", 56.5, 20.3, "land"], ["Yemen", 46.5, 15.6, "land"], ["India", 77.2, 22, "land"], ["Pakistan", 69.5, 29, "land"], ["Egypt", 31.8, 27, "land"]]) {
     const [x, y] = proj([lon, lat]); label(svg1, x, y, t, { anchor: "middle", cls: cls });
   }
   const gR = svg1.append("g"), gA = svg1.append("g"), gP = svg1.append("g");
@@ -94,9 +94,9 @@ export function drawMaps(geo, places, routes) {
   }
   render1();
   for (const id of ["hormuz", "suez", "bab_el_mandeb"]) { const p = pl[id]; const [x, y] = proj([p.lon, p.lat]); if (x < 0 || x > W || y < 0 || y > H) continue; marker(gP, "chokepoint", x, y); label(gP, x + (id === "hormuz" ? 10 : 10), y + (id === "hormuz" ? -9 : 4), p.name, { cls: "strong" }); }
-  for (const id of ["khor_fakkan", "salalah", "jeddah"]) { const p = pl[id]; const [x, y] = proj([p.lon, p.lat]); marker(gP, "port", x, y); label(gP, x + (id === "jeddah" ? -9 : 9), y + (id === "khor_fakkan" ? 18 : 4), p.name, { anchor: id === "jeddah" ? "end" : "start" }); }
+  for (const id of ["khor_fakkan", "salalah", "jeddah"]) { const p = pl[id]; const [x, y] = proj([p.lon, p.lat]); marker(gP, "port", x, y); label(gP, x + (id === "jeddah" ? -9 : 9), y + (id === "khor_fakkan" ? 14 : 4), p.name, { anchor: id === "jeddah" ? "end" : "start" }); }
   { const [x, y] = proj([pl.jebel_ali.lon, pl.jebel_ali.lat]); marker(gP, "port", x, y); label(gP, x - 9, y + 4, "Jebel Ali", { anchor: "end" }); label(svg1, x - 40, y + 30, "UAE", { anchor: "middle", cls: "uae" }); }
-  label(svg1, W - 12, proj([76, 7])[1], "To Shanghai and Asia →", { anchor: "end", cls: "route-note" });
+  label(svg1, W - 12, proj([76, 4])[1], "To Shanghai and Asia →", { anchor: "end", cls: "route-note" });
   label(svg1, 12, proj([30, 31.4])[1], "← To Europe via Suez", { cls: "route-note" });
   host.append(p1);
 
@@ -119,7 +119,7 @@ export function drawMaps(geo, places, routes) {
   svg2.append("g").selectAll("path").data(geo.region.features).join("path").attr("d", path2).attr("fill", C.land).attr("stroke", C.landEdge).attr("stroke-width", 0.8);
   svg2.append("g").selectAll("path").data(geo.region.features.filter((f) => f.properties.name === "United Arab Emirates")).join("path").attr("d", path2).attr("fill", C.uae).attr("stroke", C.uaeEdge).attr("stroke-width", 1);
   svg2.append("g").selectAll("path").data(geo.uae_detail_borders.features).join("path").attr("d", path2).attr("fill", "none").attr("stroke", "#8AA6B3").attr("stroke-width", 1).attr("stroke-dasharray", "3 3");
-  for (const [t, lon, lat, cls] of [["Persian Gulf", 52.3, 25.9, "water"], ["Gulf of Oman", 57.6 - 0.45, 24.55, "water"], ["UAE", 54.2, 23.9, "uae"], ["Saudi Arabia", 52.6, 23.3, "land"], ["Oman", 56.2, 23.35, "land"], ["Iran", 53.4, 27.05, "land"]]) { const [x, y] = proj2([lon, lat]); label(svg2, x, y, t, { anchor: "middle", cls }); }
+  for (const [t, lon, lat, cls] of [["Persian Gulf", 52.3, 25.9, "water"], ["Gulf of Oman", 57.3, 23.95, "water"], ["UAE", 54.2, 23.9, "uae"], ["Saudi Arabia", 52.6, 23.3, "land"], ["Oman", 56.2, 23.35, "land"], ["Iran", 53.4, 27.05, "land"]]) { const [x, y] = proj2([lon, lat]); label(svg2, x, y, t, { anchor: "middle", cls }); }
   const gC = svg2.append("g"), gS = svg2.append("g"), gAr = svg2.append("g"), gM = svg2.append("g"), gT = svg2.append("g");
   const showCor = ["kfk_khl_landbridge"];
   function render2() {

@@ -325,3 +325,11 @@ html { scroll-padding-top: 0; }
 }
 .dial-plot svg { max-width: 100%; border: 1px solid var(--c-line); }
 .eng-ship-note { color: var(--c-burnt); background: var(--c-porcelain); padding: .1rem .3rem; }
+@media (min-width: 641px) and (max-width: 900px) { .map-stage svg text { font-size: 18px; } }
+@media (max-width: 640px) { .sg-hint { display: none; } }
+
+.domino-hit { position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: .5rem; padding-bottom: .5rem; }
+.domino-hit button { display: grid; gap: .25rem; align-content: start; text-align: left; padding: .5rem; background: var(--c-porcelain); border: 1px solid var(--c-line); color: var(--c-navy); }
+.domino-hit button:nth-child(n+3) { border-style: dashed; border-color: var(--c-mist); }
+.domino-hit button[aria-selected="true"] { background: var(--c-water); }
+.dm-n { font: 500 .875rem var(--f-mono); } .dm-t { font-size: .8125rem; line-height: 1.3; }
