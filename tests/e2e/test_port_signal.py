@@ -274,3 +274,25 @@ def test_playback_fits_one_screen_and_restarts_at_week_zero(page, site_url, widt
         assert shown.get_attribute("aria-label") == "Original plan"
     page.click("#twoslot .eng-box[data-id='K2']")  # any change of choice goes back to week 0
     assert page.locator(".wk-out").inner_text() == "start"
+
+
+def test_timeline_chip_labels_stay_readable_in_every_state(page, site_url):
+    """Every box label must keep AA contrast at every week: original, diverted, refused and fixed."""
+    open_ready(page, site_url, details=False)
+    ratios = """() => [...document.querySelectorAll('#twoslot .tl-chip')].map((c) => {
+      const lum = (v) => v.match(/[\\d.]+/g).slice(0, 3).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; })
+        .reduce((t, x, i) => t + x * [0.2126, 0.7152, 0.0722][i], 0);
+      const s = getComputedStyle(c), [a, b] = [lum(s.color), lum(s.backgroundColor)];
+      return [c.dataset.id, c.textContent, (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)];
+    })"""
+    def check():
+        for week in (0, 3, 6, 8):
+            page.eval_on_selector("#wk-range", "(e, w) => { e.value = w; e.dispatchEvent(new Event('input')); }", week)
+            page.wait_for_timeout(400)  # background-colour transition
+            for cid, text, ratio in page.evaluate(ratios):
+                assert text.strip() == cid and ratio >= 4.5, (week, cid, text, ratio)
+    check()
+    pick(page, ["K2", "K5"])
+    check()
+    page.click("#twoslot .eng-answer button:has-text('says no')")
+    check()

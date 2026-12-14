@@ -624,7 +624,7 @@ input[type="range"] { width: 100%; accent-color: var(--c-navy); min-height: 44px
 .tl-chip { top: 6px; height: 30px; width: 10.4%; left: calc((var(--w, 6) - 1) * 12.5% + 1%); min-width: 34px; border: 1.5px solid #5F7C8A; background: #fff; color: var(--c-navy);
   font: 700 .875rem/1 var(--f-display); letter-spacing: .04em; box-shadow: 0 1px 2px rgba(18,55,70,.15); transition: left .6s var(--ease-in-out), background .3s, box-shadow .3s; }
 .tl-chip::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: #5F7C8A; }
-.tl-chip.is-landed { background: #EAF5F6; border-color: #007C83; }
+.tl-chip.is-landed { background: #EAF5F6; border-color: #007C83; color: var(--c-navy); }
 .tl-chip.is-landed::before { background: #007C83; }
 .tl-chip.is-chosen { background: #FFF1E5; border: 1.5px solid var(--c-orange); color: var(--c-navy); }
 .tl-chip.is-chosen::before { background: var(--c-orange); }
