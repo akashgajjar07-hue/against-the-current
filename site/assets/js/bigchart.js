@@ -54,13 +54,13 @@ export async function initBigChart() {
     if (id === "chokepoint6" && closure && closure.date >= since) {
       const cx = x(new Date(`${closure.date}T00:00:00Z`));
       svg.append("line").attr("x1", cx).attr("x2", cx).attr("y1", m.t).attr("y2", H - m.b).attr("stroke", C.navy).attr("stroke-width", 1.5);
-      svg.append("text").attr("x", cx + 6).attr("y", m.t + 12).attr("class", "chart-label").text(`${fmt.date(closure.date)}: closure reported`);
+      svg.append("text").attr("x", W < 520 ? cx - 6 : cx + 6).attr("y", m.t + 12).attr("text-anchor", W < 520 ? "end" : "start").attr("class", "chart-label").text(`${fmt.date(closure.date)}: closure reported`);
     }
     svg.append("path").datum(rows).attr("fill", "none").attr("stroke", C.navy).attr("stroke-width", 2.5)
       .attr("d", d3.line().defined((r) => r.ma7 != null).x((r) => x(r.t)).y((r) => y(r.ma7)));
     svg.append("circle").attr("cx", x(last.t)).attr("cy", y(last.ma7)).attr("r", 5).attr("fill", C.highlight).attr("stroke", C.navy).attr("stroke-width", 1.5);
     if (W >= 520) svg.append("text").attr("x", x(last.t) - 10).attr("y", y(last.ma7) - 12).attr("text-anchor", "end").attr("class", "chart-label chart-label-burnt").text(`${fmt.date(last.date)}: ${fmt.one(last.ma7)} a day${base ? `, ${Math.round(100 * last.ma7 / base.mean)}% of the 2019–22 average` : ""}`);
-    svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 520 ? 4 : 7).tickFormat(d3.utcFormat(since < "2022" ? "%Y" : "%b %y")).tickSizeOuter(0));
+    svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 520 ? 3 : 7).tickFormat(d3.utcFormat(since < "2022" ? "%Y" : "%b %y")).tickSizeOuter(0));
     svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSizeOuter(0));
     styleAxes(svg);
     svg.append("text").attr("class", "chart-label").attr("transform", `translate(12,${(m.t + H - m.b) / 2}) rotate(-90)`).attr("text-anchor", "middle").text(unit);
@@ -81,7 +81,7 @@ function timeline(D, snapshot) {
   root.replaceChildren(...rows.map(([title, h, pid, conf]) => {
     const s = h.series.find((x) => x.portid === pid), f = s.five_dates;
     const t0 = new Date(`${f.event}T00:00:00Z`), t1 = new Date(`${f.observation}T00:00:00Z`);
-    const span = (t1 - t0) / 86400000, W = 640, H = 124, pad = 24;
+    const span = (t1 - t0) / 86400000, W = Math.min(640, Math.max(320, root.clientWidth || 640)), H = 124, pad = 24;
     const x = (t) => pad + ((t - t0) / (t1 - t0)) * (W - 2 * pad - 20);
     const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}: event ${f.event}, first alert ${f.observation}, ${span} calendar days later."><line x1="${pad}" x2="${W - pad - 20}" y1="62" y2="62" stroke="#123746" stroke-width="3"/>
       <circle cx="${x(t0)}" cy="62" r="7" fill="#fff" stroke="#123746" stroke-width="2"/><circle cx="${x(t1)}" cy="62" r="7" fill="#F97316" stroke="#123746" stroke-width="2"/>

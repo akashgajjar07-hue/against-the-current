@@ -238,7 +238,6 @@ a { color: #0B6C77; }
 .sw-box { width: .7rem; height: .7rem; border: 2px solid var(--c-navy); background: var(--c); }
 
 /* ---- Maritime Modern: no dark surfaces ---- */
-:root { --grid-max: 1280px; }
 .wh-roof, .wh-compact .wh-roof { background: var(--c-water); color: var(--c-navy); border-bottom: 1px solid var(--c-line); }
 .wh-roof * { color: inherit; }
 .eng-costs { background: var(--c-porcelain); color: var(--fg); border: 1px solid var(--c-line); border-top: 4px solid var(--c-positive); --focus-color: var(--c-navy); }
@@ -280,3 +279,49 @@ html { scroll-padding-top: 0; }
 .eng-costs .eng-big { color: var(--c-positive); }
 .cb-bar { background: var(--c-ground); }
 .cb-h, .k-h::before { background: var(--c-gold); }
+
+/* ---- cost versus risk ---- */
+.sf-grid { background: var(--c-porcelain); border: 1px solid var(--c-line); padding: clamp(1rem, 3vw, 2rem); }
+.sf-group h3 { font-size: 1.25rem; margin: 0; }
+.sf-row { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) 4.5rem; gap: .75rem; align-items: center; margin: .5rem 0; font-size: .9375rem; }
+.sf-track { display: block; height: 20px; background: var(--c-ground); }
+.sf-track i { display: block; height: 100%; }
+.sf-row.is-a i { background: var(--c-navy); } .sf-row.is-b i { background: var(--c-mist); box-shadow: inset 0 0 0 1px var(--c-navy); }
+.sf-call { margin: 1rem 0 0; font-weight: 600; border-left: 4px solid var(--c-line); padding-left: .75rem; }
+.sf-call strong { display: block; font: 500 clamp(2.5rem, 2rem + 1.5vw, 3.5rem)/1.1 var(--f-mono); }
+.sf-call.is-good { color: var(--c-positive); border-color: var(--c-positive); } .sf-call.is-bad { color: var(--c-burnt); border-color: var(--c-burnt); }
+.sf-who { display: block; font-weight: 400; font-size: .875rem; color: var(--fg-muted); }
+.sf-take { max-width: var(--measure); font-size: 1.125rem; }
+/* ---- strategy grid and availability ---- */
+.sg-wrap { display: block; overflow-x: auto; background: var(--c-porcelain); border: 1px solid var(--c-line); }
+.sg { width: 100%; min-width: 760px; border-collapse: collapse; font-size: .875rem; }
+.sg th, .sg td { padding: .6rem .5rem; border-bottom: 1px solid var(--c-line); text-align: left; vertical-align: top; }
+.sg tbody th { width: 14rem; }
+.sg .is-a, .sg .is-b { background: var(--c-water); }
+.sg-hint { display: block; font-weight: 400; color: var(--fg-muted); font-size: .8125rem; }
+.sg-tag { display: inline-block; margin-left: .35rem; padding: 0 .3rem; border: 1px solid var(--c-navy); font: 500 .75rem/1.4 var(--f-mono); }
+.sg-bar { display: block; height: 8px; margin-top: .3rem; background: var(--c-ground); } .sg-bar i { display: block; height: 100%; background: var(--c-navy); }
+.av-list { list-style: none; padding: 0; margin: .5rem 0 1rem; }
+.av-list li { display: grid; grid-template-columns: 8rem minmax(0, 1fr) 12rem; gap: .75rem; align-items: center; padding: .35rem 0; }
+.av-track { position: relative; height: 18px; background: linear-gradient(var(--c-navy), var(--c-navy)) 50% 0 / 1px 100% no-repeat var(--c-porcelain); }
+.av-track i { position: absolute; top: 2px; bottom: 2px; }
+.is-up .av-track i { left: 50%; background: var(--c-positive); } .is-down .av-track i { right: 50%; background: var(--c-burnt); }
+.is-up .av-v { color: var(--c-positive); } .is-down .av-v { color: var(--c-burnt); }
+@media (max-width: 640px) { .av-list li { grid-template-columns: 1fr; gap: .2rem; } }
+.day-play { display: flex; gap: .5rem; margin: .5rem 0; } .day-play .btn, .day-marks .btn { min-height: 44px; }
+
+.map-list { display: none; margin: .5rem 0; padding-left: 1.1rem; font-size: .9375rem; }
+@media (max-width: 640px) {
+  .map-list { display: block; }
+  .map-stage svg text { display: none; }
+  .map-stage svg text.strong, .map-stage svg text.key, .map-stage svg text.importer { display: inline; font-size: 30px; }
+}
+@media (max-width: 640px) {
+  .sg { min-width: 0; table-layout: fixed; }
+  .sg td:not(.is-a):not(.is-b), .sg thead th:not(.is-a):not(.is-b) { display: none; }
+  .sg tbody th { width: 46%; }
+  .sg th, .sg td { overflow-wrap: anywhere; }
+  .sg thead th { font-size: .6875rem; }
+}
+.dial-plot svg { max-width: 100%; border: 1px solid var(--c-line); }
+.eng-ship-note { color: var(--c-burnt); background: var(--c-porcelain); padding: .1rem .3rem; }

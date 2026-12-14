@@ -72,7 +72,7 @@ export function drawMaps(geo, places, routes) {
   svg1.append("rect").attr("width", W).attr("height", H).attr("fill", C.sea);
   svg1.append("g").selectAll("path").data(geo.region.features).join("path").attr("d", path).attr("fill", C.land).attr("stroke", C.landEdge).attr("stroke-width", 0.8);
   svg1.append("g").selectAll("path").data(geo.region.features.filter((f) => f.properties.name === "United Arab Emirates")).join("path").attr("d", path).attr("fill", C.uae).attr("stroke", C.uaeEdge).attr("stroke-width", 1);
-  for (const [t, lon, lat, cls] of [["Arabian Sea", 65, 13.5, "water"], ["Persian Gulf", 51.6, 27.4, "water"], ["Gulf of Oman", 58.6, 24.8, "water"], ["Red Sea", 38.2, 19.5, "water"], ["Saudi Arabia", 44.5, 24.5, "land"], ["Iran", 54.5, 31.3, "land"], ["Oman", 56.5, 20.3, "land"], ["Yemen", 46.5, 15.6, "land"], ["India", 77.2, 22, "land"], ["Pakistan", 69.5, 29, "land"], ["Egypt", 31.8, 27, "land"]]) {
+  for (const [t, lon, lat, cls] of [["Arabian Sea", 65, 13.5, "water"], ["Persian Gulf", 51.6, 27.4, "water"], ["Gulf of Oman", 60.6, 23.4, "water"], ["Red Sea", 38.2, 19.5, "water"], ["Saudi Arabia", 44.5, 24.5, "land"], ["Iran", 54.5, 31.3, "land"], ["Oman", 56.5, 20.3, "land"], ["Yemen", 46.5, 15.6, "land"], ["India", 77.2, 22, "land"], ["Pakistan", 69.5, 29, "land"], ["Egypt", 31.8, 27, "land"]]) {
     const [x, y] = proj([lon, lat]); label(svg1, x, y, t, { anchor: "middle", cls: cls });
   }
   const gR = svg1.append("g"), gA = svg1.append("g"), gP = svg1.append("g");
@@ -108,7 +108,7 @@ export function drawMaps(geo, places, routes) {
   let mode = "both";
   const modes = [["both", "Compare both"], ["original", "Original route"], ["divert", "East-coast diversion"]];
   const ctl2 = el("div", { class: "map-ctl", role: "group", "aria-label": "Choose the route to highlight" },
-    modes.map(([m, t]) => el("button", { class: "map-chip", type: "button", "aria-pressed": String(m === mode), "data-mode": m, onclick: () => { mode = m; ctl2.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode))); render2(); } }, t)));
+    modes.map(([m, t]) => el("button", { class: "map-chip", type: "button", "aria-pressed": String(m === mode), "data-view": m, onclick: () => { mode = m; ctl2.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === mode))); render2(); } }, t)));
   const p2 = panel({
     id: "map-uae", title: "Original route versus east-coast diversion", take: "If the strait is blocked, a carrier may unload at Khor Fakkan instead. The boxes then reach the importer by truck, and only three truck slots are available.", controls: ctl2,
     legend: legendList([[swatch("line", C.petrol), "Original sea route"], [swatch("line", C.orange), "Diverted sea route"], [swatch("dash", C.orange), "Bonded truck corridor (schematic line)"], [swatch("dashgrey", C.grey), "Other corridors, in operation"], [swatch("dotgrey", C.grey), "Rail link under construction"], [swatch("diamond", C.petrol), "Strait"], [swatch("dot", "#fff"), "Port"], [swatch("square", C.orange), "Importer (fictional)"], [swatch("box", "#fff"), "Inland site"]]),
@@ -146,12 +146,22 @@ export function drawMaps(geo, places, routes) {
     p2.querySelector(".map-info").textContent = `${txt} Derived, schematic geometry; not for navigation.`;
   }
   render2();
-  const pts = [["hormuz", "chokepoint", -12, -2, "end"], ["khor_fakkan", "port", 12, -4, "start"], ["fujairah", "port", 12, 16, "start"], ["jebel_ali", "port", 12, -9, "start"], ["khalifa_port", "port", -10, 19, "end"], ["kezad", "importer", 12, 22, "start"], ["sohar", "port", 12, 4, "start"], ["icad", "inland", -10, 18, "end"]];
+  const pts = [["hormuz", "chokepoint", -12, -2, "end"], ["khor_fakkan", "port", 12, -4, "start"], ["fujairah", "port", 12, 16, "start"], ["jebel_ali", "port", 12, -9, "start"], ["khalifa_port", "port", -10, 19, "end"], ["kezad", "importer", matchMedia("(max-width: 640px)").matches ? -14 : 12, matchMedia("(max-width: 640px)").matches ? 40 : 22, matchMedia("(max-width: 640px)").matches ? "end" : "start"], ["sohar", "port", 12, 4, "start"], ["icad", "inland", -10, 18, "end"]];
   for (const [id, kind, dx, dy, an] of pts) {
     const p = pl[id], [x, y] = proj2([p.lon, p.lat]);
     marker(gM, kind, x, y);
-    label(gT, x + dx, y + dy, id === "kezad" ? "Importer at KEZAD (fictional)" : id === "icad" ? "ICAD" : p.name, { anchor: an, cls: kind === "importer" ? "importer" : kind === "chokepoint" ? "strong" : "" });
+    label(gT, x + dx, y + dy, id === "kezad" ? "Importer at KEZAD (fictional)" : id === "icad" ? "ICAD" : p.name, { anchor: an, cls: kind === "importer" ? "importer" : kind === "chokepoint" ? "strong" : id === "khor_fakkan" || id === "jebel_ali" ? "key" : "" });
   }
   { const [x, y] = proj2([pl.hormuz.lon, pl.hormuz.lat]); label(gT, x - 12, y + 16, "Reported closure from 28 Feb 2026", { anchor: "end", cls: "alert" }); }
   host.append(p2);
+
+  // Small screens get the routes as text, beside the simplified maps.
+  const list = (items) => el("ul", { class: "map-list" }, items.map((t) => el("li", {}, t)));
+  p1.querySelector(".map-info").after(list([
+    "Original route: Asia, through the Strait of Hormuz, to Jebel Ali and Khalifa Port on the Gulf coast.",
+    "Diversion: Asia to Khor Fakkan on the east coast, outside the strait.",
+    "Context: Europe reaches the Gulf through the Suez Canal and also passes Hormuz."]));
+  p2.querySelector(".map-info").after(list([
+    "Through Hormuz: ship to Jebel Ali on the Gulf coast.",
+    "Two ways in, second: ship to Khor Fakkan, then truck inland to the fictional importer at KEZAD (schematic)."]));
 }

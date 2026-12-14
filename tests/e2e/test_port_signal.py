@@ -226,7 +226,7 @@ def test_research_wording_guards(page, site_url):
     assert "normal range" not in low.replace('no unsupported "normal range"', "")
     # jargon stays inside disclosures: the visible (closed) page never shows these
     visible = page.evaluate("document.body.innerText")
-    assert "P5r" not in visible and "refusal-aware" not in visible.lower()
+    assert "P5r" not in visible  # "Refusal-aware optimiser" is the agreed plain name
 
 
 @pytest.mark.parametrize("width", [1440, 390])

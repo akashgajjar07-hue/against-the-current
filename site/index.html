@@ -388,11 +388,7 @@
       <h2 class="t-display-4">Cheaper doesn't always mean safer</h2>
       <p class="t-lead">The plan that costs least on average is not the plan that behaves best when things go badly.</p>
       <div id="safer-chart" class="safer"><p class="t-small">This chart needs JavaScript. Average-cost optimiser against the days-of-cover rule, Case B: AED 10,471 cheaper on average, but AED 22,058 dearer in the worst 5% of simulated outcomes.</p></div>
-      <div class="safer-read">
-        <p><strong>On average</strong> is the mean modelled cost over all 10,000 simulated futures.</p>
-        <p><strong>When things go badly</strong> is the mean modelled cost of the most expensive 5% of those futures. Experts call it CVaR95.</p>
-        <p class="t-small t-muted">Modelled cost adds transport, storage and an assumed penalty for each customer order left waiting. It is not cash.</p>
-      </div>
+      <p class="t-small t-muted">Modelled cost adds transport, storage and an assumed penalty for each customer order left waiting. It is not cash. The average of the worst 5% is known as CVaR95.</p>
       <p class="source-line"><span class="prov prov-simulated">Simulated</span> site/data/model/results_base.json · Case B · delays move together, every diversion request accepted · 10,000 simulated futures</p>
     </div>
   </div>
@@ -596,6 +592,7 @@
     </div>
   </div>
 
+  <details class="research" id="ev-method"><summary>How this was measured, and the pre-registered protocol</summary>
   <div class="grid section">
     <div class="span-major flow">
       <h3>Method, in plain English</h3>
@@ -612,7 +609,9 @@
       <p class="t-small">Commit <code>1480b1a</code>, "Freeze experiment protocol v2 (before results)". Deviations and clarifications, written after the results, are declared in <a href="https://github.com/akashgajjar07-hue/against-the-current/blob/main/protocol/DEVIATIONS.md">protocol/DEVIATIONS.md</a>.</p>
     </aside>
   </div>
+  </details>
 
+  <details class="research" id="ev-corrections"><summary>Corrections and failed experiments</summary>
   <div class="grid section">
     <div class="span-full flow">
       <h3>Failed experiments and corrections</h3>
@@ -624,6 +623,7 @@
       </ol>
     </div>
   </div>
+  </details>
 
   <details class="research"><summary>Assumptions register</summary>
   <div class="grid section">
@@ -666,7 +666,7 @@
   <div class="grid">
     <div class="span-major flow">
       <p class="t-display-5">Against the Current</p>
-      <p class="t-small">Project 04 of <em>The Intelligent Chain</em> by Akash Gajjar. Maritime observations: <strong>Source: International Monetary Fund, PortWatch, https://portwatch.imf.org (AIS data via the UN Global Platform)</strong>. Material transformation: 7-day trailing means, robust z-scores against a fixed 2019–2022 baseline, and change-point detection computed by the author; raw daily values are unaltered. Used under the IMF Special Terms for Statistical Data, non-commercially. Meridian Gulf Trading LLC is fictional; its inputs are assumed and its outcomes simulated. Nothing here is a measure of commercial savings.</p>
+      <p class="t-small">Project 04 of <em>The Intelligent Chain</em> by Akash Gajjar. Maritime observations: <strong>Source: International Monetary Fund, PortWatch, https://portwatch.imf.org (AIS data via the UN Global Platform)</strong>. Material transformation: 7-day trailing means, robust z-scores against a fixed 2019–2022 baseline, and change-point detection computed by the author; raw daily values are unaltered. Used under the IMF Special Terms for Statistical Data, non-commercially. Meridian Gulf Trading LLC is fictional; its inputs are assumed and its outcomes simulated. Nothing here is cash saved.</p>
     </div>
     <div class="span-minor flow">
       <p><a href="https://github.com/akashgajjar07-hue/against-the-current">Repository on GitHub</a></p>

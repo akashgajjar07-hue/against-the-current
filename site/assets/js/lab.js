@@ -5,7 +5,7 @@ import { load, $, el, fmt } from "./util.js";
 
 const PLAIN = {
   P0: "Wait with everything", P2: "Days-of-cover rule", "P2+": "Stronger rule", P3: "Service-first optimiser", P4: "Plan-date optimiser",
-  P5: "Average-cost optimiser", P6: "Downside-risk optimiser", "P5r(0.3,independent)": "Optimiser told 30% will be refused",
+  P5: "Average-cost optimiser", P6: "Downside-protecting optimiser", "P5r(0.3,independent)": "Refusal-aware optimiser",
   "P6r(0.3,independent)": "Downside optimiser told 30% will be refused", "P5r(0.3,correlated)": "Optimiser told 30% will be refused (same-ship)",
 };
 const PRIMARY = ["P0", "P2", "P2+", "P5", "P6", "P5r(0.3,independent)"];
@@ -43,34 +43,46 @@ function compare(R, POL) {
       return s;
     };
     const metrics = [
-      ["mean", "Average modelled 8-week cost", "Average over 10,000 simulated futures. Includes assumed holding and shortage penalties, so it is a model score, not cash."],
-      ["cvar95", "Worst-5% eight-week cost", "Average of the most expensive 5% of those futures (CVaR95)."],
-      ["spend", "Direct spend in the model", "Transport plus air freight only. Not a full business cost."],
+      ["mean", "Average modelled cost (eight weeks)", "Includes assumed holding and shortage penalties. A model score, not cash.", fmt.int],
+      ["cvar95", "Worst-5% cost", "Average of the most expensive 5% of simulated eight-week totals.", fmt.int],
+      ["spend", "Direct spending in the model: container route costs plus air freight", "Not goods purchases, storage or shortage penalties.", fmt.int],
+      ["fill", "Share of demand served straight from stock", "Weeks 1 to 8. Late orders are not counted as met, and not assumed lost.", fmt.pct],
     ];
-    const row = (m, label, hint) => {
-      const va = P[a][m], vb = P[b][m], mx = Math.max(va, vb);
-      return el("div", { class: "cmp-metric" }, el("h4", {}, label), el("p", { class: "t-small t-muted" }, hint),
-        [[a, va, "A"], [b, vb, "B"]].map(([id, v, k]) => el("div", { class: `cmp-bar cmp-${k}` }, el("span", { class: "cmp-name" }, PLAIN[id], code(id)),
-          el("span", { class: "cmp-track", role: "img", "aria-label": `${PLAIN[id]}: AED ${fmt.int(v)}` }, el("i", { style: `width:${v / mx * 100}%` })), el("span", { class: "t-mono" }, fmt.int(v)))));
+    const cols = PRIMARY.filter((i) => ids.includes(i));
+    const gridRow = ([m, label, hint, f]) => {
+      const mx = Math.max(...cols.map((i) => P[i][m]));
+      return el("tr", {}, el("th", { scope: "row" }, label, el("span", { class: "sg-hint" }, hint)),
+        cols.map((i) => el("td", { class: i === a ? "is-a" : i === b ? "is-b" : "", "data-policy": i, "data-metric": m },
+          el("span", { class: "t-mono" }, f(P[i][m])), el("span", { class: "sg-bar", "aria-hidden": "true" }, el("i", { style: `width:${mx ? P[i][m] / mx * 100 : 0}%` })))));
     };
-    const fillRow = (key, label) => {
-      const g = (id) => key === "fill" ? P[id].fill : P[id].fill_by_sku[key];
-      return el("div", { class: "cmp-fill" }, el("span", {}, label), [a, b].map((id, k) => el("span", { class: `cmp-track cmp-${k ? "B" : "A"}` }, el("i", { style: `width:${g(id) * 100}%` }), el("b", { class: "t-mono" }, fmt.pct(g(id))))));
+    const extra = [a, b].filter((i) => !cols.includes(i));
+    const diffs = Object.keys(SKU).map((s) => [s, (P[b].fill_by_sku[s] - P[a].fill_by_sku[s]) * 100]);
+    const dmax = Math.max(1, ...diffs.map(([, d]) => Math.abs(d)));
+    const diffRow = ([s, d]) => {
+      const r = Math.round(d * 10) / 10, word = r > 0 ? "better" : r < 0 ? "worse" : "no change";
+      return el("li", { class: r > 0 ? "is-up" : r < 0 ? "is-down" : "", "data-sku": s }, el("span", { class: "av-name" }, SKU[s]),
+        el("span", { class: "av-track", "aria-hidden": "true" }, el("i", { style: `width:${Math.abs(d) / dmax * 50}%` })),
+        el("span", { class: "av-v t-mono" }, `${r > 0 ? "+" : r < 0 ? "−" : ""}${Math.abs(r).toFixed(1)} points, ${word}`));
     };
+    const ups = diffs.filter(([, d]) => d >= 0.05).map(([s]) => SKU[s].toLowerCase()), downs = diffs.filter(([, d]) => d <= -0.05).map(([s]) => SKU[s].toLowerCase());
+    const trade = a === b ? "Pick two different strategies to see the difference."
+      : `${PLAIN[b]}, compared with ${PLAIN[a]}: ${ups.length ? `more demand served from stock for ${ups.join(" and ")}` : "no product served better"}; ${downs.length ? `less for ${downs.join(" and ")}` : "none served worse"}. Demand not served that week waits; it is not treated as a lost sale.`;
     root.replaceChildren(
-      el("p", { class: "ts-scope" }, el("strong", {}, "Same test for every strategy: "), `Case ${cid}, delays correlated, every diversion request accepted (q = 0), the same 10,000 futures. This holds even for the optimiser that is told the refusal rate, which was designed for a 30% refusal world; its result in that world is in the dial above.`),
+      el("p", { class: "ts-scope" }, el("strong", {}, "Same test for every strategy: "), `Case ${cid}, delays correlated, every diversion request accepted (q = 0), the same 10,000 futures. This holds even for the refusal-aware optimiser, which was designed for a 30% refusal world.`),
       el("div", { class: "chart-controls", role: "group", "aria-label": "Case" },
         ["A", "B"].map((c) => el("button", { class: "btn btn-secondary btn-sm", type: "button", "aria-pressed": String(c === cid), onclick: () => { cid = c; draw(); } }, c === "B" ? "Case B · flagship" : "Case A · reproduction"))),
       el("div", { class: "cmp-pick" }, el("label", {}, "Strategy A ", sel(a, (v) => (a = v), "a")), el("label", {}, "Strategy B ", sel(b, (v) => (b = v), "b"))),
-      el("div", { class: "cmp-grid" }, metrics.map(([m, l, h]) => row(m, l, h))),
-      el("div", { class: "cmp-service" }, el("h4", {}, "Service: share of demand met straight from stock"),
-        el("p", { class: "t-small t-muted" }, "Weeks 1 to 8. Late orders are not counted as met that week, and they are not assumed lost."),
-        el("div", { class: "cmp-key t-small" }, el("span", { class: "k-a" }, `A: ${PLAIN[a]}`), el("span", { class: "k-b" }, `B: ${PLAIN[b]}`)),
-        fillRow("fill", "All products"), Object.keys(SKU).map((s) => fillRow(s, SKU[s]))),
+      el("div", { class: "cmp-grid sg-wrap", tabindex: "0", role: "region", "aria-label": "Strategy grid" },
+        el("table", { class: "sg" }, el("thead", {}, el("tr", {}, el("td", {}), cols.map((i) => el("th", { scope: "col", class: i === a ? "is-a" : i === b ? "is-b" : "" }, PLAIN[i], i === a ? el("span", { class: "sg-tag" }, "A") : i === b ? el("span", { class: "sg-tag" }, "B") : "")))),
+          el("tbody", {}, metrics.map(gridRow)))),
+      extra.length ? el("p", { class: "t-small sg-extra" }, extra.map((i) => `${PLAIN[i]}: average AED ${fmt.int(P[i].mean)}, worst-5% AED ${fmt.int(P[i].cvar95)}, direct spending AED ${fmt.int(P[i].spend)}, served ${fmt.pct(P[i].fill)}. `)) : "",
+      el("div", { class: "av" }, el("h4", {}, `Which products are better or worse off with ${PLAIN[b]}?`),
+        el("p", { class: "t-small t-muted" }, "Change in the share of demand served from stock, percentage points, B minus A."),
+        el("ul", { class: "av-list" }, diffs.map(diffRow)), el("p", {}, trade)),
       el("dl", { class: "cmp-plan" }, [[a, "A"], [b, "B"]].map(([id, k]) => el("div", {}, el("dt", {}, `${k}: ${PLAIN[id]}`),
         el("dd", {}, `Diverts ${meta[id].diverted.length ? meta[id].diverted.join(" + ") : "nothing"}; air freight: ${airText(meta[id].air)}.`)))),
       a !== b && ["P2+", "P3"].every((x) => [a, b].includes(x)) ? el("p", { class: "t-small" }, "P2+ and P3 score the same in Case B's base test but are different methods, and they pick different adhesive boxes (K2 versus K3). They are not merged.") : "",
-      el("p", { class: "t-small t-muted" }, "Differences between averages are Monte Carlo estimates under assumed inputs, not realised savings."));
+      el("p", { class: "t-small t-muted" }, "Differences between averages are Monte Carlo estimates under assumed inputs, not realised cash."));
   };
   draw();
 }
@@ -172,20 +184,28 @@ function verdict(A) {
 function safer(R) {
   const root = $("#safer-chart");
   if (!root) return;
-  const P = R.cases.B.policies, a = P.P2, b = P.P5;
-  const rows = [
-    ["On average", "mean", "Average modelled 8-week cost"],
-    ["When things go badly", "cvar95", "Average of the worst 5% of simulated futures"],
-  ];
-  const max = Math.max(...rows.flatMap(([, k]) => [a[k], b[k]]));
-  const groups = rows.map(([title, k, sub]) => {
-    const diff = b[k] - a[k], cheaper = diff < 0;
-    const bar = (name, v, cls) => el("div", { class: `sf-row ${cls}` }, el("span", { class: "sf-name" }, name),
-      el("span", { class: "sf-track", role: "img", "aria-label": `${name}: AED ${fmt.int(v)}` }, el("i", { style: `width:${v / max * 100}%` })), el("span", { class: "sf-v t-num" }, fmt.int(v)));
-    return el("div", { class: "sf-group" }, el("h4", {}, title), el("p", { class: "t-small t-muted" }, sub),
-      bar("Days-of-cover rule", a[k], "is-a"), bar("Average-cost optimiser", b[k], "is-b"),
-      el("p", { class: `sf-call ${cheaper ? "is-good" : "is-bad"}` }, el("strong", { class: "t-num" }, `AED ${fmt.int(Math.abs(diff))}`), cheaper ? " cheaper" : " more expensive", ` for the optimiser`));
-  });
-  root.replaceChildren(el("div", { class: "sf-grid" }, groups),
-    el("p", { class: "sf-take" }, el("strong", {}, "The commercial takeaway: "), `the optimiser's modelled cost is ${fmt.aed(a.mean - b.mean)} lower on average, but in the worst 5% of outcomes it is ${fmt.aed(b.cvar95 - a.cvar95)} higher. If a bad outcome would hurt the business badly, the cheaper-on-average plan is not automatically the safer one.`));
+  const P = R.cases.B.policies, ids = PRIMARY.filter((i) => P[i]);
+  let a = "P2", b = "P5";
+  const draw = () => {
+    const max = Math.max(...ids.flatMap((i) => [P[i].mean, P[i].cvar95])); // one scale for both panels, whatever is picked
+    const panel = (title, k, sub, where) => {
+      const d = P[b][k] - P[a][k];
+      const bar = (id, cls) => el("div", { class: `sf-row ${cls}` }, el("span", { class: "sf-name" }, PLAIN[id]),
+        el("span", { class: "sf-track", role: "img", "aria-label": `${PLAIN[id]}: AED ${fmt.int(P[id][k])}` }, el("i", { style: `width:${P[id][k] / max * 100}%` })), el("span", { class: "sf-v t-num" }, fmt.int(P[id][k])));
+      return el("div", { class: "sf-group" }, el("h3", {}, title), el("p", { class: "t-small t-muted" }, sub), bar(a, "is-a"), bar(b, "is-b"),
+        el("p", { class: `sf-call ${d < 0 ? "is-good" : d > 0 ? "is-bad" : ""}` }, el("strong", { class: "t-num" }, fmt.int(Math.abs(d))), ` AED ${d < 0 ? "lower" : d > 0 ? "higher" : "difference"} ${where}`,
+          el("span", { class: "sf-who" }, `${PLAIN[b]} against ${PLAIN[a]}`)));
+    };
+    const dm = P[b].mean - P[a].mean, dw = P[b].cvar95 - P[a].cvar95;
+    const lesson = a === b ? "Pick two different strategies."
+      : dm * dw < 0 ? `The lesson for a business: ${PLAIN[dm < 0 ? b : a]} is cheaper on average, but ${PLAIN[dm < 0 ? a : b]} holds up better when things go badly. Decide how much a bad outcome would hurt before choosing.`
+        : `The lesson for a business: under these assumptions ${PLAIN[dm < 0 ? b : a]} is no worse on either measure.`;
+    const pick = (cur, set, label) => el("label", {}, `${label} `, el("select", { id: `sf-${label === "Compare" ? "a" : "b"}`, onchange: (e) => { set(e.target.value); draw(); $(`#sf-${label === "Compare" ? "a" : "b"}`).focus(); } },
+      ids.map((i) => el("option", { value: i, selected: i === cur }, PLAIN[i]))));
+    root.replaceChildren(el("div", { class: "cmp-pick" }, pick(a, (v) => (a = v), "Compare"), pick(b, (v) => (b = v), "with")),
+      el("div", { class: "sf-grid" }, panel("On average", "mean", "Average modelled eight-week cost", "on average"),
+        panel("When things go badly", "cvar95", "Average of the worst 5% of simulated futures", "in the worst 5%")),
+      el("p", { class: "sf-take" }, lesson));
+  };
+  draw();
 }

@@ -39,10 +39,18 @@ export async function initDayDemo() {
   const wh = warehouse({ title: "The importer's warehouse", tag: "Daily demonstration", caps: open });
   let day = 0;
   const label = el("output", { class: "day-out t-num", for: "day-range" });
-  const range = el("input", { id: "day-range", type: "range", min: "0", max: "21", step: "1", value: "0", "aria-valuetext": "Day 0", oninput: () => set(+range.value) });
+  const range = el("input", { id: "day-range", type: "range", min: "0", max: "21", step: "1", value: "0", "aria-valuetext": "Day 0", oninput: () => { halt(); set(+range.value); } });
+  let timer = 0;
+  const playBtn = el("button", { class: "btn btn-primary btn-sm", type: "button", id: "day-play", "aria-pressed": "false", onclick: () => (timer ? halt() : run()) }, "Play");
+  function halt() { clearInterval(timer); timer = 0; playBtn.textContent = "Play"; playBtn.setAttribute("aria-pressed", "false"); }
+  function run() {
+    if (day >= 21) set(0);
+    playBtn.textContent = "Pause"; playBtn.setAttribute("aria-pressed", "true");
+    timer = setInterval(() => { set(day + 1); if (day >= 21) halt(); }, 500);
+  }
   const marks = el("div", { class: "day-marks" }, [
     ["Day 0", 0], [`Day ${Math.floor(outDay.A_drill)}`, Math.floor(outDay.A_drill)], ["Day 17", 17], ["Day 21", 21],
-  ].map(([t, d]) => el("button", { class: "btn btn-secondary btn-sm", type: "button", "data-day": d, onclick: () => set(d) }, t)));
+  ].map(([t, d]) => el("button", { class: "btn btn-secondary btn-sm", type: "button", "data-day": d, onclick: () => { halt(); set(d); } }, t)));
   const facts = el("ul", { class: "day-facts" },
     el("li", {}, el("strong", {}, "Drill kits and LED panels"), ` run out after about ${fmt.one(outDay.A_drill)} days. They are the first to go.`),
     el("li", {}, el("strong", {}, "Tile adhesive"), ` lasts longer: it still has ${fmt.int(open.B_adhes - perDay.B_adhes * 17)} bags left on day 17.`));
@@ -52,6 +60,7 @@ export async function initDayDemo() {
       el("div", { class: "day-side" },
         el("p", { class: "day-q" }, "Slide through the days. What is left on the shelves?"),
         el("div", { class: "day-ctl" }, el("label", { for: "day-range" }, "Day"), range, label),
+        el("div", { class: "day-play" }, playBtn, el("button", { class: "btn btn-secondary btn-sm", type: "button", id: "day-reset", onclick: () => { halt(); set(0); } }, "Reset")),
         marks, facts,
         el("p", { class: "t-small t-muted" }, "This example assumes customers buy the same amount every day and no new stock arrives. It is a simple first look. The eight-week case further down uses planned arrival dates and is a different calculation."))));
   function set(d) {
