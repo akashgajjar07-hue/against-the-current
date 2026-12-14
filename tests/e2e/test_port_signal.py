@@ -168,6 +168,8 @@ def test_k5_journey_and_shelf_countdown(page, site_url):
     page.click("#k5-next"); page.click("#k5-next")
     assert "week 6" in page.locator(".k5-caption").inner_text()
     page.click("#k5-journey [data-acc='1']")
+    if not page.eval_on_selector("#k5-weeks", "e => e.open"):
+        page.click("#k5-weeks > summary")
     page.click("#shelf-countdown [data-w='8']")
     k5 = next(s for s in TEACH["singles"] if s["ids"] == ["K5"])
     wh = page.locator("#shelf-countdown .wh").nth(1)

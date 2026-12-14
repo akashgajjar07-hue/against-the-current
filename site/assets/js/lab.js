@@ -1,7 +1,6 @@
 // Response Lab (Simple layer): strategy comparison, refusal dial, emergency stock, verdict.
 // Every number is read from site/data/model/*.json. Nothing is interpolated; the dial offers exactly the 11 tested q values.
-import { C } from "./charts.js";
-import { load, $, el, fmt } from "./util.js";
+import { d3, load, $, el, fmt } from "./util.js";
 
 const PLAIN = {
   P0: "Wait with everything", P2: "Days-of-cover rule", "P2+": "Stronger rule", P3: "Service-first optimiser", P4: "Plan-date optimiser",
@@ -97,8 +96,10 @@ function dial(F) {
   const draw = () => {
     const pts = F.cases[cid].models[model].points, p = pts[qi];
     const best = p.best_heuristic, A = p.eval[best], O = p.eval.P5r, d = p.paired_P5r_vs_best;
-    const meaningful = p.label === "optimiser_material";
-    const rule = PLAIN[best];
+    const rule = PLAIN[best], cheaper = d.diff_mean < 0;
+    const share = p.q === 0 ? "If no requests are refused" : p.q === 1 ? "If every request is refused" : `If ${Math.round(p.q * 10)} in 10 requests are refused`;
+    const implication = `${share}, the optimiser’s plan is about ${fmt.pct(Math.abs(p.rel_advantage))} (AED ${fmt.int(Math.abs(d.diff_mean))}) ${cheaper ? "cheaper" : "dearer"} than the best simple rule — ${p.label === "no_material_difference" ? "not a meaningful difference" : "a meaningful difference"}.`;
+    const plot = el("div", { class: "dial-svg" });
     root.replaceChildren(
       el("div", { class: "chart-controls", role: "group", "aria-label": "Case" }, ["A", "B"].map((c) => el("button", { class: "btn btn-secondary btn-sm", type: "button", "aria-pressed": String(c === cid), onclick: () => { cid = c; draw(); } }, c === "B" ? "Case B · flagship" : "Case A · reproduction")),
         Object.keys(MODEL).map((m) => el("button", { class: "btn btn-secondary btn-sm", type: "button", "aria-pressed": String(m === model), onclick: () => { model = m; draw(); } }, m === "independent" ? "Independent refusals" : "Same-ship refusals"))),
@@ -106,39 +107,61 @@ function dial(F) {
       el("div", { class: "dial-ctl" }, el("p", { class: "dial-lab" }, "If this share of diversion requests is refused: ", el("strong", { class: "t-mono" }, fmt.pct0(p.q))),
         el("div", { class: "dial-btns", role: "group", "aria-label": "Share of diversion requests refused" }, qs.map((q, i) => el("button", { class: "btn btn-secondary btn-sm", type: "button", "aria-pressed": String(i === qi), "data-i": i, onclick: () => { qi = i; draw(); root.querySelector(`[data-i="${i}"]`).focus(); } }, `${Math.round(q * 100)}%`))),
         el("p", { class: "t-small t-muted" }, "Only these eleven tested points exist. Nothing is drawn or estimated between them.")),
-      el("div", { class: `dial-out ${meaningful ? "is-yes" : "is-no"}`, "aria-live": "polite" },
+      el("div", { class: `dial-out ${p.label === "optimiser_material" ? "is-yes" : "is-no"}`, "aria-live": "polite" },
+        el("p", { class: "dial-say" }, implication),
         el("p", { class: "dial-verdict" }, LABEL[p.label]),
-        el("p", { class: "dial-nums" }, `Best simple rule at this refusal rate: ${rule}, average modelled cost AED ${fmt.int(A.mean)}. The optimiser that knows the refusal rate: AED ${fmt.int(O.mean)}. That is AED ${fmt.int(Math.abs(d.diff_mean))} ${d.diff_mean < 0 ? "lower" : "higher"} (${fmt.pct(Math.abs(p.rel_advantage))} of the rule's cost).`),
+        el("p", { class: "dial-nums" }, `Average modelled cost: best simple rule (${rule}) AED ${fmt.int(A.mean)}; the optimiser that knows the refusal rate AED ${fmt.int(O.mean)}.`),
         el("p", { class: "t-small" }, `The simulation's own margin of error runs from ${fmt.signed(d.ci_low)} to ${fmt.signed(d.ci_high)} AED. It reflects sampling wobble, not real-world uncertainty.`),
-        el("details", { class: "research" }, el("summary", {}, "How this was calculated"), el("p", { class: "t-small" }, `Paired difference ${fmt.signed(d.diff_mean)} ± ${fmt.int(d.ci95_half)} AED (95% confidence interval), the optimiser being cheaper in ${fmt.pct0(d.p_better)} of futures. Best rule: ${best}. Optimiser: refusal-aware stochastic MIP assuming ${fmt.pct0(p.q)} refusal.`)),
-        el("p", { class: "t-small" }, `Optimiser plan: diverts ${p.P5r.diverted}; air freight ${airText(p.P5r.air)}. ${rule} diverts and flies what its rule says, because it does not know the refusal rate.`)),
-      dotplot(pts, qi),
+        el("details", { class: "research" }, el("summary", {}, "How this was calculated"), el("div", {},
+          el("p", { class: "t-small" }, `Paired difference ${fmt.signed(d.diff_mean)} ± ${fmt.int(d.ci95_half)} AED (95% confidence interval), the optimiser being cheaper in ${fmt.pct0(d.p_better)} of futures. Best rule: ${best}. Optimiser: refusal-aware stochastic MIP assuming ${fmt.pct0(p.q)} refusal.`),
+          el("p", { class: "t-small" }, `Optimiser plan: diverts ${p.P5r.diverted}; air freight ${airText(p.P5r.air)}. ${rule} diverts and flies what its rule says, because it does not know the refusal rate.`)))),
+      plot,
+      el("ul", { class: "dot-key", "aria-label": "Chart key" },
+        el("li", {}, el("i", { class: "k-yes" }), "Meaningful difference (filled teal)"),
+        el("li", {}, el("i", { class: "k-no" }), "No meaningful difference (hollow navy)"),
+        pts.some((x) => x.label === "heuristic_better") ? el("li", {}, el("i", { class: "k-rule" }), "The rule is meaningfully cheaper (filled orange)") : "",
+        el("li", {}, "Whiskers: 95% confidence interval")),
       el("ul", { class: "caveats" },
         el("li", {}, "Fairness note: the optimiser is told the refusal rate; the two simple rules are not, and a simple rule that is told was not tested."),
         el("li", {}, "At high refusal rates much of the optimiser's edge is extra air freight."),
         el("li", {}, `"Meaningful" means the confidence interval excludes zero and the advantage is at least ${Math.round(mat * 100)}% of the rule's cost. It is not a general quality verdict.`),
+        el("li", {}, "Points are not monotone, and that is shown as it is."),
         cid === "B" ? el("li", {}, "Case B's best diversion pair is a near-tie that flips with the penalty scale and sampling seed; no single pair is uniquely best.") : ""));
+    dotplot(plot, pts, qi);
   };
-  function dotplot(pts, sel) {
-    const W = 640, H = 250, m = { l: 56, r: 12, t: 14, b: 52 };
-    const lo = Math.min(...pts.map((p) => p.paired_P5r_vs_best.ci_low), ...pts.map((p) => -mat * p.eval[p.best_heuristic].mean)) * 1.1;
-    const hi = Math.max(...pts.map((p) => p.paired_P5r_vs_best.ci_high), ...pts.map((p) => mat * p.eval[p.best_heuristic].mean), 0) * 1.1;
-    const x = (i) => m.l + (i / (pts.length - 1)) * (W - m.l - m.r), y = (v) => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
-    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Optimiser that knows the refusal rate, minus best rule, by tested refusal rate, with 95% intervals and the 2% materiality band. Negative means the optimiser is cheaper."><title>Optimiser minus best rule at each tested refusal rate</title>`;
-    s += `<polygon points="${pts.map((p, i) => `${x(i)},${y(mat * p.eval[p.best_heuristic].mean)}`).join(" ")} ${[...pts].reverse().map((p, i) => `${x(pts.length - 1 - i)},${y(-mat * p.eval[p.best_heuristic].mean)}`).join(" ")}" fill="#9FB9C6" fill-opacity=".35"/>`;
-    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(0)}" y2="${y(0)}" stroke="#123746" stroke-width="1.5"/>`;
+  // Advantage as a share of the rule's mean cost; up = optimiser cheaper. Estimate and both interval ends use the same transform.
+  const adv = (p) => {
+    const d = p.paired_P5r_vs_best, H = p.eval[p.best_heuristic].mean;
+    return { est: -d.diff_mean / H * 100, lo: -d.ci_high / H * 100, hi: -d.ci_low / H * 100 };
+  };
+  function dotplot(host, pts, sel) {
+    const W = Math.max(280, Math.min(960, host.clientWidth || 720)), H = W < 520 ? 320 : 360, m = { l: 46, r: 12, t: 34, b: 50 };
+    const all = cid === "A" || cid === "B" ? Object.values(F.cases[cid].models).flatMap((x) => x.points).map(adv) : [];
+    const lo = Math.min(0, Math.floor(d3.min(all, (v) => v.lo) / 5) * 5), hi = Math.ceil(d3.max(all, (v) => v.hi) / 5) * 5;
+    const x = (i) => m.l + 10 + (i / (pts.length - 1)) * (W - m.l - m.r - 20), y = d3.scaleLinear().domain([lo, hi]).range([H - m.b, m.t]);
+    const svg = d3.select(host).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
+      .attr("aria-label", "How much cheaper the optimiser is than the best simple rule, in percent, at each of the eleven tested refusal rates, with 95% intervals. Up means the optimiser is cheaper.");
+    for (let t = lo; t <= hi; t += 5) {
+      svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(t)).attr("y2", y(t)).attr("stroke", t === 0 ? "#123746" : "#DDE8ED").attr("stroke-width", t === 0 ? 1.5 : 1);
+      svg.append("text").attr("class", "dot-tick").attr("data-tick", t).attr("x", m.l - 8).attr("y", y(t) + 4.5).attr("text-anchor", "end").text(`${t}%`);
+    }
+    svg.append("line").attr("class", "dot-threshold").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(mat * 100)).attr("y2", y(mat * 100)).attr("stroke", "#123746").attr("stroke-width", 1.5).attr("stroke-dasharray", "7 5");
+    svg.append("text").attr("class", "dot-tick").attr("x", m.l).attr("y", 16).text(`Dashed line: meaningful-difference threshold (${Math.round(mat * 100)}%)`);
     pts.forEach((p, i) => {
-      const d = p.paired_P5r_vs_best, on = i === sel, yes = p.label === "optimiser_material";
-      s += `<line x1="${x(i)}" x2="${x(i)}" y1="${y(d.ci_low)}" y2="${y(d.ci_high)}" stroke="#123746" stroke-width="${on ? 2.5 : 1.2}"/>`;
-      s += `<circle cx="${x(i)}" cy="${y(d.diff_mean)}" r="${on ? 8 : 5}" fill="${yes ? C.highlight : C.surface}" stroke="#123746" stroke-width="${on ? 2.5 : 1.5}"/>`;
-      s += `<text x="${x(i)}" y="${H - 34}" text-anchor="middle" class="chart-label">${Math.round(p.q * 100)}%</text>`;
+      const v = adv(p), on = i === sel;
+      const g = svg.append("g").attr("class", `dot-pt ${p.label}${on ? " is-sel" : ""}`).attr("data-q", p.q).attr("data-est", v.est).attr("data-lo", v.lo).attr("data-hi", v.hi);
+      if (on) g.append("rect").attr("x", x(i) - 12).attr("y", m.t - 4).attr("width", 24).attr("height", H - m.t - m.b + 8).attr("fill", "#F97316").attr("opacity", 0.14);
+      for (const [y1, y2, x1, x2] of [[v.lo, v.hi, 0, 0], [v.lo, v.lo, -5, 5], [v.hi, v.hi, -5, 5]]) g.append("line").attr("x1", x(i) + x1).attr("x2", x(i) + x2).attr("y1", y(y1)).attr("y2", y(y2)).attr("stroke", "#123746").attr("stroke-width", 1.5);
+      g.append("circle").attr("cx", x(i)).attr("cy", y(v.est)).attr("r", on ? 8 : 5.5)
+        .attr("fill", p.label === "optimiser_material" ? "#007C83" : p.label === "heuristic_better" ? "#F97316" : "#fff").attr("stroke", "#123746").attr("stroke-width", on ? 3 : p.label === "no_material_difference" ? 2 : 1)
+        .append("title").text(`${fmt.pct0(p.q)} refused: ${v.est.toFixed(1)}% (${v.lo.toFixed(1)} to ${v.hi.toFixed(1)}). ${LABEL[p.label]}.`);
+      if (on) g.append("text").attr("class", "dot-val").attr("x", x(i)).attr("y", y(v.hi) - 9).attr("text-anchor", "middle").text(`${v.est.toFixed(1)}%`);
+      if (W >= 520 || i % 2 === 0) svg.append("text").attr("class", "dot-tick").attr("x", x(i)).attr("y", H - 28).attr("text-anchor", "middle").text(`${Math.round(p.q * 100)}%`);
     });
-    s += `<text x="${m.l - 6}" y="${y(0) + 4}" text-anchor="end" class="chart-label">0</text><text x="${m.l - 6}" y="${m.t + 10}" text-anchor="end" class="chart-label">${fmt.signed(hi)}</text><text x="${m.l - 6}" y="${H - m.b}" text-anchor="end" class="chart-label">${fmt.signed(lo)}</text>`;
-    s += `<text x="${(m.l + W - m.r) / 2}" y="${H - 8}" text-anchor="middle" class="chart-label">Share of diversion requests refused (tested points only)</text></svg>`;
-    return el("figure", { class: "dial-plot" }, el("div", { html: s }),
-      el("figcaption", { class: "t-small" }, "Each dot: optimiser minus best rule, AED (below zero = optimiser cheaper), with its 95% interval. Orange dot = meaningful advantage; white = no meaningful difference established. Shaded band = ±2% of the rule's cost. Points are not monotone, and that is shown as it is."));
+    svg.append("text").attr("class", "dot-tick").attr("x", (m.l + W - m.r) / 2).attr("y", H - 6).attr("text-anchor", "middle").text("Share of requests refused (tested points)");
   }
   draw();
+  document.addEventListener("atc:resize", draw);
 }
 
 // ---------------- emergency stock ----------------
@@ -168,12 +191,24 @@ function verdict(A) {
   const n = cells.length, pass = cells.filter((c) => c.r.passed).length;
   const v2 = cells.filter((c) => c.v === "v2");
   const count = (k) => v2.filter((c) => c.r[k].passed).length;
-  const tests = [["i", "Is it cheaper than the better rule, by a margin that matters?"], ["ii", "Is its worst-5% cost no worse than 5% above the rule's?"], ["iii", "Does every product keep a decent service level?"], ["iv", "Does that hold in at least 3 of 4 stress tests?"]];
+  const tests = [["i", "Cheaper than the better rule, by a margin that matters"], ["ii", "Worst-5% cost no more than 5% above the rule’s"], ["iii", "Every product keeps a decent service level"], ["iv", "Still holds in at least 3 of 4 stress tests"]];
   const b = A.cases.B.primary;
+  const variants = ["P5", "P6", "P5r(0.3,independent)", "P6r(0.3,independent)"];
+  const SHORTV = ["Average-cost optimiser", "Downside-protecting optimiser", "Refusal-aware optimiser", "Downside optimiser told 30% will be refused"];
+  const cols = ["A", "B"].flatMap((cid) => variants.map((pid, i) => ({ cid, pid, n: i + 1, r: A.cases[cid].primary[pid].v2 })));
+  const mark = (ok) => [el("span", { class: "vg-mark", "aria-hidden": "true" }, ok ? "✓" : "✗"), el("span", { class: "vg-word" }, ok ? "Pass" : "Fail")];
   root.replaceChildren(
-    el("p", { class: "verdict-big" }, el("span", { class: "t-mono" }, `${pass} of ${n}`), " primary policy, case and protocol evaluations passed all four tests."),
-    el("p", {}, "The tests were fixed before any result was computed. Each optimiser variant was tried in both cases under both versions of the protocol."),
-    el("ol", { class: "verdict-tests" }, tests.map(([k, q]) => el("li", {}, el("span", {}, q), el("strong", { class: "t-mono" }, `${count(k)} of ${v2.length}`), el("span", { class: "t-small t-muted" }, "revised-protocol evaluations passing")))),
+    el("p", {}, "The tests were fixed before any result was computed. Each column is one optimiser in one case, under the revised protocol (v2)."),
+    el("div", { class: "vg-wrap", tabindex: "0", role: "region", "aria-label": "Verdict grid" }, el("table", { class: "vg" },
+      el("colgroup", {}, el("col", { class: "vg-c0" }), cols.map(() => el("col", {})), el("col", { class: "vg-cn" })),
+      el("thead", {}, el("tr", {}, el("td", {}), el("th", { scope: "colgroup", colspan: 4 }, "Case A"), el("th", { scope: "colgroup", colspan: 4 }, "Case B"), el("td", {})),
+        el("tr", {}, el("th", { scope: "col" }, "Test"), cols.map((c) => el("th", { scope: "col", title: `Case ${c.cid}: ${SHORTV[c.n - 1]}` }, String(c.n))), el("th", { scope: "col" }, "Passed"))),
+      el("tbody", {}, tests.map(([k, q]) => el("tr", { "data-test": k }, el("th", { scope: "row" }, q),
+        cols.map((c) => el("td", { class: c.r[k].passed ? "is-pass" : "is-fail", "data-case": c.cid, "data-policy": c.pid }, mark(c.r[k].passed))),
+        el("td", { class: "vg-total t-mono" }, `${count(k)} of ${v2.length}`)))))),
+    el("p", { class: "t-small" }, "✓ pass · ✗ fail. Column numbers:"),
+    el("ol", { class: "vg-key" }, SHORTV.map((t) => el("li", {}, t))),
+    el("p", { class: "verdict-big" }, el("span", { class: "t-mono" }, `${pass} of ${n}`), " met all four (both protocol versions)."),
     el("p", { class: "t-small" }, `Closest calls, with no criterion that ranks them: Case B's optimiser that is told the refusal rate passes 3 of 4 revised tests but holds in only ${b["P5r(0.3,independent)"].v2.iv.n_hold} of 4 stress tests (${b["P5r(0.3,independent)"].v2.iv.required} needed). Case B's average-cost optimiser also passes 3 of 4 (it holds in ${b.P5.v2.iv.n_hold}).`),
     el("p", { class: "t-small" }, "Service nuance: the 70% adhesive floor in Case A is reachable (a service-first plan reaches 77.9%), but none of the tested cost or risk optimisers reached it, and the service-first plan costs more. It was not run through the full test."),
     el("h4", {}, "A planner's checklist before recommending any plan"),
@@ -187,12 +222,9 @@ function safer(R) {
   const P = R.cases.B.policies, ids = PRIMARY.filter((i) => P[i]);
   let a = "P2", b = "P5";
   const draw = () => {
-    const max = Math.max(...ids.flatMap((i) => [P[i].mean, P[i].cvar95])); // one scale for both panels, whatever is picked
-    const panel = (title, k, sub, where) => {
+    const call = (title, k, where) => {
       const d = P[b][k] - P[a][k];
-      const bar = (id, cls) => el("div", { class: `sf-row ${cls}` }, el("span", { class: "sf-name" }, PLAIN[id]),
-        el("span", { class: "sf-track", role: "img", "aria-label": `${PLAIN[id]}: AED ${fmt.int(P[id][k])}` }, el("i", { style: `width:${P[id][k] / max * 100}%` })), el("span", { class: "sf-v t-num" }, fmt.int(P[id][k])));
-      return el("div", { class: "sf-group" }, el("h3", {}, title), el("p", { class: "t-small t-muted" }, sub), bar(a, "is-a"), bar(b, "is-b"),
+      return el("div", { class: "sf-group" }, el("h3", {}, title),
         el("p", { class: `sf-call ${d < 0 ? "is-good" : d > 0 ? "is-bad" : ""}` }, el("strong", { class: "t-num" }, fmt.int(Math.abs(d))), ` AED ${d < 0 ? "lower" : d > 0 ? "higher" : "difference"} ${where}`,
           el("span", { class: "sf-who" }, `${PLAIN[b]} against ${PLAIN[a]}`)));
     };
@@ -202,10 +234,49 @@ function safer(R) {
         : `The lesson for a business: under these assumptions ${PLAIN[dm < 0 ? b : a]} is no worse on either measure.`;
     const pick = (cur, set, label) => el("label", {}, `${label} `, el("select", { id: `sf-${label === "Compare" ? "a" : "b"}`, onchange: (e) => { set(e.target.value); draw(); $(`#sf-${label === "Compare" ? "a" : "b"}`).focus(); } },
       ids.map((i) => el("option", { value: i, selected: i === cur }, PLAIN[i]))));
+    const plot = el("div", { class: "sf-slope" });
     root.replaceChildren(el("div", { class: "cmp-pick" }, pick(a, (v) => (a = v), "Compare"), pick(b, (v) => (b = v), "with")),
-      el("div", { class: "sf-grid" }, panel("On average", "mean", "Average modelled eight-week cost", "on average"),
-        panel("When things go badly", "cvar95", "Average of the worst 5% of simulated futures", "in the worst 5%")),
+      plot,
+      el("table", { class: "sf-table" }, el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Modelled cost, AED"), el("th", { scope: "col" }, "On average"), el("th", { scope: "col" }, "Average of the worst 5%"))),
+        el("tbody", {}, [[a, "is-a"], [b, "is-b"]].map(([id, cls]) => el("tr", { class: cls, "data-policy": id }, el("th", { scope: "row" }, el("i", { "aria-hidden": "true" }), PLAIN[id]), el("td", { class: "t-num" }, fmt.int(P[id].mean)), el("td", { class: "t-num" }, fmt.int(P[id].cvar95)))))),
+      el("div", { class: "sf-grid" }, call("On average", "mean", "on average"), call("When things go badly", "cvar95", "in the worst 5%")),
       el("p", { class: "sf-take" }, lesson));
+    slope(plot);
   };
+  function slope(plot) {
+    const W = Math.max(280, Math.min(960, plot.clientWidth || 720)), H = W < 520 ? 320 : 380, m = { t: 48, r: W < 520 ? 66 : 150, b: 20, l: W < 520 ? 66 : 150 };
+    const vals = [a, b].flatMap((i) => [P[i].mean, P[i].cvar95]), pad = (d3.max(vals) - d3.min(vals)) * 0.12 || 1;
+    const ys = d3.scaleLinear().domain([d3.min(vals) - pad, d3.max(vals) + pad]).range([H - m.b, m.t]); // both lines share this scale
+    const x0 = m.l, x1 = W - m.r;
+    const svg = d3.select(plot).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
+      .attr("aria-label", `${[a, b].map((i) => `${PLAIN[i]}: AED ${fmt.int(P[i].mean)} on average, AED ${fmt.int(P[i].cvar95)} in the worst 5%`).join(". ")}.`);
+    for (const [x, t] of [[x0, "On average"], [x1, W < 520 ? "Worst 5%" : "Average of the worst 5%"]]) {
+      svg.append("line").attr("x1", x).attr("x2", x).attr("y1", m.t - 12).attr("y2", H - m.b).attr("stroke", "#B5CBD5");
+      svg.append("text").attr("class", "sf-axis").attr("x", x).attr("y", 20).attr("text-anchor", "middle").text(t);
+    }
+    const lines = a === b ? [[a, "#123746", null]] : [[a, "#123746", null], [b, "#B84316", "9 5"]];
+    for (const [id, colour, dash] of lines) {
+      const y0 = ys(P[id].mean), y1 = ys(P[id].cvar95);
+      svg.append("line").attr("class", "sf-line").attr("data-policy", id).attr("x1", x0).attr("x2", x1).attr("y1", y0).attr("y2", y1).attr("stroke", colour).attr("stroke-width", 3.5).attr("stroke-dasharray", dash);
+      const other = id === a ? b : a;
+      for (const [x, y, k, dx, an] of [[x0, y0, "mean", -12, "end"], [x1, y1, "cvar95", 12, "start"]]) {
+        const above = P[id][k] >= P[other][k];
+        svg.append("circle").attr("cx", x).attr("cy", y).attr("r", 6).attr("fill", colour);
+        svg.append("text").attr("class", "sf-val").attr("x", x + dx).attr("y", y + (a === b ? 5 : above ? -3 : 13)).attr("text-anchor", an).attr("fill", colour).text(fmt.int(P[id][k]));
+      }
+    }
+    const d0 = P[b].mean - P[a].mean, d1 = P[b].cvar95 - P[a].cvar95;
+    if (d0 * d1 < 0) {
+      const t = d0 / (d0 - d1), cx = x0 + (x1 - x0) * t, cy = ys(P[a].mean) + (ys(P[a].cvar95) - ys(P[a].mean)) * t;
+      const cheap = d0 < 0 ? b : a;
+      svg.append("circle").attr("class", "sf-cross").attr("cx", cx).attr("cy", cy).attr("r", 9).attr("fill", "none").attr("stroke", "#123746").attr("stroke-width", 2);
+      const g = svg.append("g").attr("class", "sf-cross-label");
+      const tx = Math.max(x0 + 110, Math.min(x1 - 110, cx)), ty = Math.max(m.t + 4, cy - 76);
+      g.append("text").attr("x", tx).attr("y", ty).attr("text-anchor", "middle").text(`${PLAIN[cheap]}:`);
+      g.append("text").attr("x", tx).attr("y", ty + 17).attr("text-anchor", "middle").text("cheaper on average, dearer when things go badly");
+      if (W < 520) g.select("text:last-child").text("cheaper on average,").clone().attr("y", ty + 34).text("dearer when things go badly");
+    }
+  }
+  document.addEventListener("atc:resize", () => draw());
   draw();
 }

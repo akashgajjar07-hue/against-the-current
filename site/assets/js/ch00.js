@@ -56,7 +56,12 @@ export async function initCh00() {
     el("strong", {}, `${fmt.pct0(Math.min(...indepFlat))}–${fmt.pct0(Math.max(...indepFlat))}`), " refusal (Case A), there was no meaningful difference.",
   );
 
-  // --- KPI strip: Hormuz now vs baseline (REAL / DERIVED) + simulated headline ---
+  // --- finding cards: one large number each, all read from the exports ---
+  const p30 = fr.data.cases.B.models.independent.points.find((p) => p.q === 0.3);
+  $("#finding-avg").textContent = fmt.pct(p30.rel_advantage);
+  $("#finding-tests").textContent = `${cells.length - nFail} of ${cells.length}`;
+
+  // --- Hormuz now vs baseline (REAL / DERIVED) ---
   const kpi = $("#kpi-00");
   if (choke.meta.status !== "OK") {
     kpi.replaceChildren(el("p", { class: "no-data" }, "No data · PortWatch snapshot not available"));
@@ -67,20 +72,8 @@ export async function initCh00() {
   const base = baselineSamePeriod(h, last.date);
   const fH = fresh.data.series.find((s) => s.portid === "chokepoint6");
   kpi.replaceChildren(
-    el("div", { class: "kpi" },
-      el("span", { class: "t-kpi" }, fmt.one(last.ma7)),
-      el("span", { class: "kpi-clause" }, "ships a day through Hormuz, seven-day mean"),
-      prov("DERIVED"),
-      el("span", { class: "source-line" }, `${choke.meta.attribution} · to ${fmt.date(last.date)} · lag ${fH?.lag_days ?? "—"} days`)),
-    el("div", { class: "kpi" },
-      el("span", { class: "t-kpi" }, base ? fmt.pct0(last.ma7 / base.mean) : "—"),
-      el("span", { class: "kpi-clause" }, `of the 2019–2022 average for the same weeks (${base ? fmt.one(base.mean) : "—"} a day)`),
-      prov("DERIVED"),
-      el("span", { class: "source-line" }, `Same day-of-year window, ${base?.years ?? "—"} baseline years · AIS-based: misses "dark" transits, so read direction, not volume · ${choke.meta.transformation}`)),
-    el("div", { class: "kpi" },
-      el("span", { class: "t-kpi" }, `${nFail}/${cells.length}`),
-      el("span", { class: "kpi-clause" }, "tests failed, out of the 16 the project set itself"),
-      prov("SIMULATED"),
-      el("span", { class: "source-line" }, "acceptance.json · fictional importer")),
-  );
+    el("p", { class: "finding-num t-mono" }, base ? fmt.pct0(last.ma7 / base.mean) : "—"),
+    el("p", { class: "finding-lead" }, `of the 2019–2022 average for the same weeks: ${fmt.one(last.ma7)} ships a day through Hormuz against ${base ? fmt.one(base.mean) : "—"}.`),
+    el("p", {}, prov("DERIVED")),
+    el("span", { class: "source-line" }, `${choke.meta.attribution} · seven-day mean to ${fmt.date(last.date)} · lag ${fH?.lag_days ?? "—"} days · AIS-based: misses "dark" transits, so read direction, not volume · ${choke.meta.transformation}`));
 }

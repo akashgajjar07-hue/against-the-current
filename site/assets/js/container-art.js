@@ -5,6 +5,7 @@
 const SKINS = {
   neutral: { top: "#E4E7E6", side: "#BFC9CE", end: "#A3B2BA", rib: "#8E9DA6", ribHi: "#EEF1F1", line: "#1B4A5C" },
   orange:  { top: "#F48A52", side: "#E8642B", end: "#C9501D", rib: "#B84316", ribHi: "#F9A274", line: "#1B4A5C" },
+  fixed:   { top: "#4FA3AA", side: "#12868D", end: "#006970", rib: "#00585E", ribHi: "#8CC9CD", line: "#123746" },
   locked:  { top: "#E2DFD6", side: "#CFCBC0", end: "#BCB7AA", rib: "#A9A497", ribHi: "#ECE9E1", line: "#6A6F72" },
 };
 
@@ -15,7 +16,7 @@ const poly = (pts, fill, extra = "") => `<polygon points="${pts.map((p) => pt(P(
 const line = (a, b, stroke, w = 1, extra = "") => { const [x1, y1] = P(...a), [x2, y2] = P(...b); return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${stroke}" stroke-width="${w}" ${extra}/>`; };
 
 /**
- * @param {{skin?: "neutral"|"orange"|"locked", plate?: string, hatch?: boolean}} o
+ * @param {{skin?: "neutral"|"orange"|"fixed"|"locked", plate?: string, hatch?: boolean}} o
  * @returns {string} an <svg> string, aria-hidden (the ID is always given in HTML beside it)
  */
 export function containerSVG({ skin = "neutral", plate = "", hatch = false } = {}) {

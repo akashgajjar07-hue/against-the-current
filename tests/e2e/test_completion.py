@@ -23,7 +23,8 @@ def test_arrival_bars_sit_on_their_week_and_match_data(page, site_url):
     for b in bars:
         assert abs(b["x"] + b["w"] / 2 - (x0 + (b["week"] - lo + 0.5) * cw)) < 0.01
         assert b["p"] == next(d["p"] for d in dist[b["route"]] if d["week"] == b["week"])
-    page.click("#k5-journey ~ * [data-w='5'], [data-w='5']")
+    page.click("#k5-weeks > summary")
+    page.click("#shelf-countdown [data-w='5']")
     assert page.get_attribute("#arrival-dist .arr-now", "data-week") == "5"
 
 

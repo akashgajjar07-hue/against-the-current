@@ -13,6 +13,7 @@ const SERIES = [
   ["ports", "port362", "portcalls", "Fujairah (east coast)", "port calls per day"],
   ["ports", "port561", "portcalls", "Khor Fakkan (east coast)", "port calls per day"],
 ];
+const shortDate = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 const RANGES = [["2025-01-01", "Since 2025"], ["2019-01-01", "Since 2019"]];
 
 export async function initBigChart() {
@@ -33,6 +34,10 @@ export async function initBigChart() {
       el("div", { class: "bc-ctl" },
         el("label", {}, "Show ", el("select", { onchange: (e) => { cur = +e.target.value; draw(); } }, SERIES.map((x, i) => el("option", { value: i, selected: i === cur }, x[3])))),
         el("span", { class: "chart-controls", role: "group", "aria-label": "Time range" }, RANGES.map(([v, l]) => el("button", { class: "btn btn-secondary btn-sm", type: "button", "aria-pressed": String(v === since), onclick: () => { since = v; draw(); } }, l)))),
+      base ? el("div", { class: "bc-callout", "data-pct": Math.round(100 * (last.ma7 / base.mean - 1)) },
+        el("p", { class: "bc-call-n t-mono" }, `${last.ma7 < base.mean ? "−" : "+"}${Math.abs(Math.round(100 * (last.ma7 / base.mean - 1)))}%`),
+        el("p", { class: "bc-call-t" }, `vs the 2019–22 average for the same weeks (${fmt.one(last.ma7)} a day on ${shortDate(last.date)} vs ${fmt.one(base.mean)}). ${name}, seven-day mean.`),
+        el("p", { class: "t-small t-muted" }, "AIS-based: ships with AIS switched off are missed. Read timing and direction, not exact volume.")) : "",
       el("div", { class: "bc-svg", id: "bc-svg" }),
       lowCov ? el("p", { class: "coverage-flag" }, "Low AIS coverage: these counts are far below the terminal's real traffic. Read direction only.") : "",
       el("div", { class: "bc-cards" },
@@ -51,15 +56,15 @@ export async function initBigChart() {
       svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(base.mean)).attr("y2", y(base.mean)).attr("stroke", C.muted).attr("stroke-dasharray", "6 4");
       if (W >= 520) svg.append("text").attr("x", W - m.r + 6).attr("y", y(base.mean) + 4).attr("class", "chart-label").text("2019–22 same weeks");
     }
-    if (id === "chokepoint6" && closure && closure.date >= since) {
+    if (closure && closure.date >= since) {
       const cx = x(new Date(`${closure.date}T00:00:00Z`));
+      svg.append("rect").attr("class", "bc-after").attr("x", cx).attr("y", m.t).attr("width", Math.max(0, W - m.r - cx)).attr("height", H - m.b - m.t).attr("fill", "#F97316").attr("opacity", 0.09);
       svg.append("line").attr("x1", cx).attr("x2", cx).attr("y1", m.t).attr("y2", H - m.b).attr("stroke", C.navy).attr("stroke-width", 1.5);
-      svg.append("text").attr("x", W < 520 ? cx - 6 : cx + 6).attr("y", m.t + 12).attr("text-anchor", W < 520 ? "end" : "start").attr("class", "chart-label").text(`${fmt.date(closure.date)}: closure reported`);
+      svg.append("text").attr("x", cx + 6).attr("y", m.t + 12).attr("class", "chart-label").text(W < 520 ? `Closed ${shortDate(closure.date)}` : `${fmt.date(closure.date)}: closure reported`);
     }
     svg.append("path").datum(rows).attr("fill", "none").attr("stroke", C.navy).attr("stroke-width", 2.5)
       .attr("d", d3.line().defined((r) => r.ma7 != null).x((r) => x(r.t)).y((r) => y(r.ma7)));
     svg.append("circle").attr("cx", x(last.t)).attr("cy", y(last.ma7)).attr("r", 5).attr("fill", C.highlight).attr("stroke", C.navy).attr("stroke-width", 1.5);
-    if (W >= 520) svg.append("text").attr("x", x(last.t)).attr("y", y(last.ma7) - 72).attr("text-anchor", "end").attr("class", "chart-label chart-label-burnt").text(`${fmt.date(last.date)}: ${fmt.one(last.ma7)} a day${base ? `, ${Math.round(100 * last.ma7 / base.mean)}% of the 2019–22 average` : ""}`);
     svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 520 ? 3 : 7).tickFormat(d3.utcFormat(since < "2022" ? "%Y" : "%b %y")).tickSizeOuter(0));
     svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSizeOuter(0));
     styleAxes(svg);
@@ -70,25 +75,23 @@ export async function initBigChart() {
   timeline(det.data, det.meta.snapshot_date);
 }
 
-// True-scale timeline: each holdout has its own labelled date axis (no shared evenly spaced axis).
+// Detection lags compared on one shared day scale (retrospective; no planner decision date is known).
 function timeline(D, snapshot) {
   const root = $("#detect-timeline");
   if (!root) return;
   const rows = [
-    ["Red Sea, 2023 to 2024 (formal holdout)", D.holdouts.find((h) => h.id === "red_sea_2023"), "chokepoint4", "Event date from a verified source"],
-    ["Hormuz, 2026 (qualitative example, not a formal holdout)", D.holdouts.find((h) => h.id === "hormuz_2026"), "chokepoint6", "Event date from a secondary-confidence source"],
-  ];
-  root.replaceChildren(...rows.map(([title, h, pid, conf]) => {
-    const s = h.series.find((x) => x.portid === pid), f = s.five_dates;
-    const t0 = new Date(`${f.event}T00:00:00Z`), t1 = new Date(`${f.observation}T00:00:00Z`);
-    const span = (t1 - t0) / 86400000, W = Math.min(640, Math.max(320, root.clientWidth || 640)), H = 124, pad = 24;
-    const x = (t) => pad + ((t - t0) / (t1 - t0)) * (W - 2 * pad - 20);
-    const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}: event ${f.event}, first alert ${f.observation}, ${span} calendar days later."><line x1="${pad}" x2="${W - pad - 20}" y1="62" y2="62" stroke="#123746" stroke-width="3"/>
-      <circle cx="${x(t0)}" cy="62" r="7" fill="#fff" stroke="#123746" stroke-width="2"/><circle cx="${x(t1)}" cy="62" r="7" fill="#F97316" stroke="#123746" stroke-width="2"/>
-      <text x="${x(t0)}" y="38" class="chart-label" text-anchor="start">Event ${fmt.date(f.event)}</text><text x="${x(t1)}" y="38" class="chart-label" text-anchor="end">First alert ${fmt.date(f.observation)}</text>
-      <text x="${(x(t0) + x(t1)) / 2}" y="86" class="chart-label chart-label-burnt" text-anchor="middle">${span} calendar days</text>
-      <text x="${x(t1)}" y="112" class="chart-label" text-anchor="end">Planner decision date: unknown</text></svg>`;
-    return el("div", { class: "tl-row" }, el("h4", {}, title), el("div", { html: svg }),
-      el("p", { class: "t-small t-muted" }, `${conf}. Retrospective: the data used were fetched in the ${fmt.date(snapshot)} snapshot, when each observation was actually published is not known, and no real-time alert or decision is demonstrated.`));
-  }));
+    ["Hormuz example", "A qualitative example, not a formal holdout. Event date from a secondary-confidence source.", D.holdouts.find((h) => h.id === "hormuz_2026"), "chokepoint6"],
+    ["Red Sea holdout", "The formal holdout. Event date from a verified source.", D.holdouts.find((h) => h.id === "red_sea_2023"), "chokepoint4"],
+  ].map(([name, note, h, pid]) => {
+    const f = h.series.find((x) => x.portid === pid).five_dates;
+    return { name, note, f, days: (new Date(`${f.observation}T00:00:00Z`) - new Date(`${f.event}T00:00:00Z`)) / 86400000 };
+  });
+  const max = Math.max(...rows.map((r) => r.days));
+  root.replaceChildren(
+    el("h4", {}, "Days from the event to the first alert"),
+    el("ul", { class: "lag-list" }, rows.map((r) => el("li", { "data-days": r.days },
+      el("p", { class: "lag-head" }, `${r.name}: `, el("strong", {}, `${r.days} days`)),
+      el("span", { class: "lag-track", "aria-hidden": "true" }, el("i", { style: `width:${(r.days / max) * 100}%` })),
+      el("p", { class: "t-small t-muted" }, `Event ${fmt.date(r.f.event)}, first alert ${fmt.date(r.f.observation)}. ${r.note}`)))),
+    el("p", { class: "t-small" }, `Both bars share one scale, in calendar days. Planner decision date: unknown. Retrospective: the data used were fetched in the ${fmt.date(snapshot)} snapshot, when each observation was actually published is not known, and no real-time alert or decision is demonstrated.`));
 }

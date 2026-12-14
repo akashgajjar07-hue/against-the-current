@@ -115,12 +115,18 @@ export async function initEngine() {
       cards.set(c.id, b);
       return b;
     })))));
-  const fixed = el("ul", { class: "eng-fixed" },
-    ["K6", "K7"].map((id) => el("li", {},
-      el("span", { class: "eng-tok eng-tok-sm", html: containerSVG({ skin: "locked", plate: id, hatch: true }) }),
-      el("p", {}, el("strong", {}, `${id} is not your choice. `),
-        id === "K6" ? `It is already inside the Gulf on ${byId.K6.vessel} and keeps its contracted route (${contents(byId.K6)}).`
-          : `The carrier is discharging it at Khor Fakkan on ${byId.K7.vessel}. It already uses one truck slot (${contents(byId.K7)}).`))));
+  // ---------- already decided (fixed movements): arrival weeks come from the export's "arrivals" ----------
+  const fixedWeek = (id) => base.arrivals.find((a) => a.id === id).arrival_week;
+  const LOCK = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="7" width="10" height="7.5" rx="1" fill="currentColor"/></svg>';
+  const FIXED_TEXT = { K7: "The carrier is unloading it at Khor Fakkan. It already uses truck slot 1.", K6: "Already inside the Gulf. It stays on its contracted route." };
+  const fixed = el("div", { class: "eng-fixed" },
+    el("h4", {}, "Already decided — not your choice"),
+    el("ul", {}, ["K7", "K6"].map((id) => el("li", { id: `fix-${id}`, class: "fix-card", "data-id": id, "data-week": fixedWeek(id) },
+      el("span", { class: "eng-tok eng-tok-sm", html: containerSVG({ skin: "fixed", plate: id }) }),
+      el("div", {},
+        el("p", { class: "fix-head" }, el("strong", {}, id), el("span", { class: "fix-lock", html: `${LOCK} Locked` })),
+        el("p", {}, FIXED_TEXT[id]),
+        el("p", { class: "fix-what" }, `${contents(byId[id])} · arrives week ${fixedWeek(id)}`))))));
 
   // ---------- truck slots ----------
   const bays = el("ol", { class: "eng-bays", "aria-label": `${D.assumptions.truck_slots.total} truck slots at the east-coast port` });
@@ -133,11 +139,11 @@ export async function initEngine() {
 
   // ---------- timeline ----------
   const tlRows = D.containers.map((c) => el("li", { class: "tl-row", "data-id": c.id },
-    el("span", { class: "tl-name" }, el("strong", {}, c.id), el("span", { class: "tl-ship t-mono" }, c.vessel), el("span", { class: "tl-state" })),
+    el("span", { class: "tl-name" }, el("strong", {}, c.id), el("span", { class: "tl-ship t-mono" }, c.vessel), c.status === "fixed" ? el("span", { class: "tl-fix" }, "fixed delivery") : "", el("span", { class: "tl-state" })),
     el("span", { class: "tl-track" }, el("span", { class: "tl-chip", "data-id": c.id }, c.id))));
   const tlHead = el("div", { class: "tl-head", "aria-hidden": "true" }, el("span", {}), el("span", { class: "tl-weeks" }, Array.from({ length: WEEKS }, (_, i) => el("span", {}, `W${i + 1}`))));
   const timeline = el("div", { class: "tl-wrap" }, tlHead, el("ol", { class: "tl-rows" }, tlRows), el("span", { class: "tl-now", "aria-hidden": "true" }),
-    el("ul", { class: "tl-legend", "aria-label": "Key" }, el("li", {}, el("i"), "Original route, still at sea"), el("li", { class: "l-div" }, el("i"), "Diverted by you"), el("li", { class: "l-fix" }, el("i"), "Fixed movement (K6, K7)"), el("li", { class: "l-ref" }, el("i"), "Refused, stays on ship"), el("li", { class: "l-land" }, el("i"), "Has reached the warehouse")));
+    el("ul", { class: "tl-legend", "aria-label": "Key" }, el("li", {}, el("i"), "Original route, still at sea"), el("li", { class: "l-div" }, el("i"), "Diverted by you"), el("li", { class: "l-fix" }, el("i"), "Fixed delivery (K6, K7): arrives in every scenario"), el("li", { class: "l-ref" }, el("i"), "Refused, stays on ship"), el("li", { class: "l-land" }, el("i"), "Has reached the warehouse")));
 
   // ---------- week control ----------
   const wk = el("output", { class: "wk-out", for: "wk-range" });
@@ -156,11 +162,12 @@ export async function initEngine() {
     el("div", { class: "eng-top" },
       el("section", { class: "eng-pick", "aria-labelledby": "eng-pick-h" },
         el("h3", { id: "eng-pick-h", class: "eng-h" }, "1. Choose boxes to divert"),
-        shipList, fixed),
+        shipList),
       el("section", { class: "eng-slots", "aria-labelledby": "eng-slots-h" },
         el("h3", { id: "eng-slots-h", class: "eng-h" }, "2. Fill the truck slots"),
         el("p", { class: "eng-count" }, left, ` of ${free} free slots left`),
         bays,
+        fixed,
         el("div", { class: "eng-actions" }, resetBtn),
         status,
         el("h3", { class: "eng-h eng-h2" }, "3. Ask the carrier"),
@@ -223,8 +230,7 @@ export async function initEngine() {
     }
     bays.replaceChildren(
       el("li", { class: "eng-bay is-fixed" }, el("span", { class: "eng-bay-n t-mono" }, "Slot 1"),
-        el("span", { class: "eng-tok eng-tok-sm", html: containerSVG({ skin: "locked", plate: "K7" }) }),
-        el("span", { class: "eng-bay-t" }, el("strong", {}, "K7"), " · already placed by the carrier")),
+        el("span", { class: "eng-bay-t" }, "Already used by ", el("a", { href: "#fix-K7" }, "K7"), " (below)")),
       ...Array.from({ length: free }, (_, i) => {
         const id = S.sel[i], gone = id && scen().cancelled.includes(id);
         return el("li", { class: `eng-bay ${id ? (gone ? "is-refused" : "is-filled") : "is-free"}${id && id === flyId ? " is-new" : ""}` },
@@ -260,7 +266,7 @@ export async function initEngine() {
       chip.classList.toggle("is-refused", gone);
       chip.classList.toggle("is-fixed", c.status === "fixed");
       chip.classList.toggle("is-arriving", w === S.week && S.week > 0);
-      const stateText = gone ? "Refused: waits on its ship" : chosen ? "Diverted to Khor Fakkan" : c.status === "fixed" ? (c.fixed_option === "KF" ? "Fixed: already at Khor Fakkan" : "Fixed: already in the Gulf") : "Stays on original route";
+      const stateText = gone ? "Refused: waits on its ship" : chosen ? "Diverted to Khor Fakkan" : c.status === "fixed" ? `Fixed delivery · arrives week ${w}` : "Stays on original route";
       chip.closest(".tl-row").querySelector(".tl-state").textContent = stateText;
       chip.closest(".tl-row").classList.toggle("is-arriving", w === S.week && S.week > 0);
       chip.title = `${c.id}: ${gone ? "refused, waits" : chosen ? "diverted" : c.status === "fixed" ? "fixed" : "waits"}, planned week ${w}`;

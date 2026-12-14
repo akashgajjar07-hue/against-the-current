@@ -37,6 +37,7 @@
   <nav class="chapter-nav" aria-label="Chapters">
     <ol>
       <li><a href="#00" data-ch="00"><span class="num">00</span> Breaking Point</a></li>
+      <li><a href="#two-slots" data-ch="two-slots" class="nav-try">Try it</a></li>
       <li><a href="#01" data-ch="01"><span class="num">01</span> Port Signal</a></li>
       <li><a href="#02" data-ch="02"><span class="num">02</span> The Domino Effect</a></li>
       <li><a href="#03" data-ch="03"><span class="num">03</span> Response Lab</a></li>
@@ -108,12 +109,7 @@
       <p class="t-lead">Meridian Gulf Trading is a made-up importer in the UAE. It sells three products. Customers keep buying while the ships wait, so the stock on its shelves falls every day.</p>
     </div>
     <div id="warehouse-day" class="day"><p>This demonstration needs JavaScript. Without new deliveries, the importer's 300 drill kits and 600 LED panels run out after about 10.5 days. Its 2,500 bags of tile adhesive last about 17.5 days.</p></div>
-    <ul class="shelf-clock" aria-label="Weeks of stock at the start">
-      <li class="is-low"><span class="sc-n t-mono">1.5</span><span class="sc-u">weeks of stock</span><strong>Cordless drill kits</strong><span class="t-small">300 in stock, 200 sold a week</span></li>
-      <li><span class="sc-n t-mono">2.5</span><span class="sc-u">weeks of stock</span><strong>Tile adhesive</strong><span class="t-small">2,500 bags in stock, 1,000 sold a week</span></li>
-      <li class="is-low"><span class="sc-n t-mono">1.5</span><span class="sc-u">weeks of stock</span><strong>LED panels</strong><span class="t-small">600 in stock, 400 sold a week</span></li>
-    </ul>
-    <p class="t-small t-muted">Weeks of stock is the stock in hand divided by average weekly sales. These numbers are assumptions for a fictional importer.</p>
+    <p class="weeks-line"><strong>Weeks of stock at the start:</strong> drill kits <span class="t-mono">1.5</span> · tile adhesive <span class="t-mono">2.5</span> · LED panels <span class="t-mono">1.5</span>. <span class="t-muted">Stock in hand divided by average weekly sales; assumed for a fictional importer.</span></p>
   </div>
 
   <!-- Act 3: choices -->
@@ -169,9 +165,11 @@
         <article class="finding"><p class="t-kicker"><span class="prov prov-real">Real</span> What was observed</p>
           <div class="kpi-strip" id="kpi-00" aria-live="polite"><p class="kpi-fallback">Daily IMF PortWatch ship counts for the Strait of Hormuz, compared with the 2019–2022 average for the same weeks.</p></div></article>
         <article class="finding prov-block-simulated"><p class="t-kicker"><span class="prov prov-simulated">Simulated</span> It depends</p>
+          <p class="finding-num t-mono" id="finding-avg"></p>
           <p class="finding-lead">A cleverer plan can cost a little less on average.</p>
-          <p>That depends on how often carriers refuse a diversion, and nobody has measured that. In the main case the cheaper plan beats the best simple rule by a few percent. It is a model score under assumed inputs, not a saving.</p></article>
+          <p>That depends on how often carriers refuse a diversion, and nobody has measured that. The figure is the gap to the best simple rule at 30% refusal (Case B). It is a model score under assumed inputs, not a saving.</p></article>
         <article class="finding prov-block-simulated"><p class="t-kicker"><span class="prov prov-simulated">Simulated</span> The test</p>
+          <p class="finding-num t-mono" id="finding-tests"></p>
           <p class="finding-lead">None of the 16 tests met all four requirements.</p>
           <p id="finding-text" class="finding-text">No optimiser passed the test it set itself before any result was seen.</p></article>
       </div>
@@ -316,6 +314,9 @@
     </div>
   </div>
 
+  <details class="research" id="k5-weeks">
+    <summary>See K5’s eight weeks</summary>
+  <p><a href="#two-slots">Choose the boxes yourself in the exercise</a>.</p>
   <div class="grid section">
     <div class="span-full flow">
       <h3>Shelf countdown, week by week</h3>
@@ -325,6 +326,8 @@
     </div>
     
   </div>
+
+  </details>
 
   <div class="grid section">
     <div class="span-full flow"><h3>A planned date is not a promise</h3><p>Each route has an assumed spread of arrival weeks. The outlined bar is the planned week. Air freight is separately bought stock, not a faster K5.</p><div id="arrival-dist" class="dists"></div></div>
@@ -408,7 +411,7 @@
 
   <div class="grid section">
     <div class="span-full flow">
-      <h2 class="t-display-4">What if carriers refuse?</h2>
+      <h2 class="t-display-4">Does the optimiser still win when carriers refuse requests?</h2>
       <p class="t-lead">Move the dial to change how often carriers refuse. It only offers the eleven refusal rates that were actually tested, never a made-up one in between.</p>
       <div id="dial" class="dial"></div>
       <p class="source-line">site/data/model/frontier.json · simulated, 10,000 futures per point, paired comparison</p>
@@ -440,7 +443,7 @@
   </div>
 
   <details class="research" id="more-results">
-    <summary>See the full results: every policy, the whole refusal frontier and the acceptance matrix</summary>
+    <summary>See the full results: policies, refusals and tests</summary>
     <div class="grid section"><p class="claim-history" id="claim-history">How the claim changed: a first comparison against the planner's rule (superseded) → a smaller gap against a stronger rule → an advantage that depends on carrier refusals.</p></div>
 <div class="grid section">
     <div class="span-minor flow">
@@ -665,7 +668,7 @@
     </div>
     <div class="span-minor flow">
       <p><a href="https://github.com/akashgajjar07-hue/against-the-current">Repository on GitHub</a></p>
-      <p class="t-small">Fonts: Barlow Condensed, DM Sans, DM Mono (SIL OFL 1.1). Map: Natural Earth. Charts: D3 v7. Code: MIT.</p>
+      <p class="t-small">Fonts: Manrope, DM Sans, DM Mono (SIL OFL 1.1). Map: Natural Earth. Charts: D3 v7. Code: MIT.</p>
     </div>
   </div>
 </footer>

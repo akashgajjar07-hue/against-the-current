@@ -1,5 +1,6 @@
 // Two maps, both drawn from the project's verified geometry (site/data/geo/*): a regional network map and a focused UAE diversion map.
-// Route lines are the searoute geometry (DERIVED, schematic); inland corridors are SCHEMATIC straight lines with sourced status.
+// Route lines are the searoute geometry (DERIVED, schematic). Truck legs are SCHEMATIC straight lines between places in places.json;
+// the sourced Khor Fakkan corridor record ends at Khalifa Port, and it is drawn here to the importer's zone (KEZAD) beside it.
 // Nothing is invented: labels for seas and countries are cartographic captions only and carry no data.
 import { d3, $, el, fmt } from "./util.js";
 
@@ -18,6 +19,7 @@ function rewind(fc) {
   }
 }
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const NOTE = "Schematic, not for navigation.";
 
 /** Direction arrows along a path, at the given fractions of its length (points the way the cargo travels: coordinate order). */
 function arrows(g, pathNode, color, fracs, size = 7) {
@@ -31,137 +33,168 @@ function arrows(g, pathNode, color, fracs, size = 7) {
   }
 }
 const marker = (g, kind, x, y) => {
-  if (kind === "chokepoint") g.append("path").attr("class", "map-pt choke").attr("d", "M0,-7L7,0L0,7L-7,0Z").attr("transform", `translate(${x},${y})`);
-  else if (kind === "importer") g.append("rect").attr("class", "map-pt importer").attr("x", x - 7).attr("y", y - 7).attr("width", 14).attr("height", 14).attr("transform", `rotate(45 ${x} ${y})`);
+  if (kind === "closed") {
+    g.append("path").attr("class", "map-pt closed").attr("d", "M0,-9L9,0L0,9L-9,0Z").attr("transform", `translate(${x},${y})`);
+    g.append("path").attr("d", "M-3,-3L3,3M3,-3L-3,3").attr("stroke", "#fff").attr("stroke-width", 2).attr("transform", `translate(${x},${y})`);
+  } else if (kind === "importer") g.append("rect").attr("class", "map-pt importer").attr("x", x - 7).attr("y", y - 7).attr("width", 14).attr("height", 14);
   else if (kind === "inland") g.append("rect").attr("class", "map-pt inland").attr("x", x - 5).attr("y", y - 5).attr("width", 10).attr("height", 10);
   else g.append("circle").attr("class", "map-pt port").attr("cx", x).attr("cy", y).attr("r", 5.5);
 };
 const label = (g, x, y, text, o = {}) => g.append("text").attr("class", `map-lbl${o.cls ? " " + o.cls : ""}`).attr("x", x).attr("y", y).attr("text-anchor", o.anchor || "start").text(text);
+const leader = (g, x1, y1, x2, y2) => g.append("line").attr("class", "map-leader").attr("x1", x1).attr("y1", y1).attr("x2", x2).attr("y2", y2);
 
-function panel({ id, title, take, controls, legend }) {
+function panel({ id, title, take, controls, after, legend }) {
   return el("figure", { class: "map-panel", id },
     el("figcaption", {}, el("span", { class: "fig-title" }, title), el("span", { class: "fig-take" }, take)),
-    controls, el("div", { class: "map-stage" }), el("p", { class: "map-info", "aria-live": "polite" }), legend);
+    controls, el("div", { class: "map-stage" }), el("p", { class: "map-info", "aria-live": "polite" }), after || "", legend);
 }
 const swatch = (kind, color) => el("span", { class: `sw sw-${kind}`, style: `--c:${color}`, "aria-hidden": "true" });
 const legendList = (items) => el("ul", { class: "map-legend", "aria-label": "Map key" }, items.map(([sw, text]) => el("li", {}, sw, text)));
+const LEGEND = () => [[swatch("line", C.petrol), "Sea route"], [swatch("dash", C.petrol), "Truck route (schematic)"], [swatch("dot", "#fff"), "Port"], [swatch("square", C.orange), "Importer (fictional)"], [swatch("diamond", C.red), "Closed strait (reported)"]];
 
+/** Route chooser shared by both maps: the route not chosen is dimmed, never removed. */
+function chooser(onPick) {
+  const modes = [["both", "Both routes"], ["original", "Original route"], ["divert", "East-coast diversion"]];
+  const ctl = el("div", { class: "map-ctl", role: "group", "aria-label": "Choose the route to highlight" },
+    modes.map(([m, t]) => el("button", { class: "map-chip", type: "button", "aria-pressed": String(m === "both"), "data-view": m,
+      onclick: () => { ctl.querySelectorAll("button[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === m))); onPick(m); } }, t)));
+  return ctl;
+}
+
+function base(host, W, H, proj, geo, label_) {
+  const svg = d3.select(host).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", label_);
+  const path = d3.geoPath(proj);
+  svg.append("rect").attr("width", W).attr("height", H).attr("fill", C.sea);
+  svg.append("g").selectAll("path").data(geo.region.features).join("path").attr("d", path).attr("fill", C.land).attr("stroke", C.landEdge).attr("stroke-width", 0.8);
+  svg.append("g").selectAll("path").data(geo.region.features.filter((f) => f.properties.name === "United Arab Emirates")).join("path").attr("d", path).attr("fill", C.uae).attr("stroke", C.uaeEdge).attr("stroke-width", 1);
+  return { svg, path };
+}
+
+function route(g, gA, d, colour, width, { dim, dash, stops = [0.5] } = {}) {
+  g.append("path").attr("class", "map-casing").attr("d", d).attr("fill", "none").attr("stroke", "#fff").attr("stroke-width", width + 4).attr("stroke-linecap", "round").attr("opacity", dim ? 0.3 : 1);
+  const ln = g.append("path").attr("class", "map-route2").attr("d", d).attr("fill", "none").attr("stroke", colour).attr("stroke-width", width).attr("stroke-dasharray", dash || null).attr("opacity", dim ? 0.2 : 1);
+  if (!dim) arrows(gA, ln.node(), colour, stops);
+  return ln;
+}
+
+let lastArgs = null;
 export function drawMaps(geo, places, routes) {
+  if (!lastArgs) document.addEventListener("atc:resize", () => { const w = $("#map").clientWidth; if (w && w !== lastArgs.width) drawMaps(...lastArgs.args); });
   const host = $("#map");
   host.replaceChildren();
+  lastArgs = { args: [geo, places, routes], width: host.clientWidth };
   rewind(geo.region); rewind(geo.uae_detail_land);
   const feat = Object.fromEntries(routes.sea_routes.features.map((f) => [f.properties.id, f]));
-  const cor = Object.fromEntries(routes.inland_corridors.features.map((f) => [f.properties.id, f]));
   const pl = Object.fromEntries(places.map((p) => [p.id, p]));
+  const line = (...ids) => ({ type: "LineString", coordinates: ids.map((i) => [pl[i].lon, pl[i].lat]) });
+  const nm = (id) => `${fmt.int(feat[id].properties.distance_nm)} nautical miles, about ${feat[id].properties.days_at_assumed_speed} days at an assumed ${feat[id].properties.assumed_speed_kn} knots`;
 
   // ============================================================ 1. regional network
-  const W = 960, H = 600;
-  const proj = d3.geoMercator().fitExtent([[0, 0], [W, H]], { type: "MultiPoint", coordinates: [[30, 1], [80, 1], [80, 33], [30, 33]] });
-  proj.clipExtent([[0, 0], [W, H]]);
-  const path = d3.geoPath(proj);
-  const on = { sha_jea: true, sha_kfk: true, rtm_jea_suez: false };
-  const ctl = el("div", { class: "map-ctl", role: "group", "aria-label": "Choose which routes to show" },
-    Object.entries(ROUTE).map(([id, r]) => el("button", { class: "map-chip", type: "button", "data-route": id, "aria-pressed": String(on[id]), style: `--c:${r.color}`, onclick: (e) => { on[id] = !on[id]; e.currentTarget.setAttribute("aria-pressed", String(on[id])); render1(); } }, swatch("line", r.color), r.name)));
+  const notes = [
+    ["1", "Ships arrive from Asia."],
+    ["2", "Strait of Hormuz: closure reported from 28 Feb 2026 (secondary-source date)."],
+    ["3a", "Original route: through the strait to the Gulf ports."],
+    ["3b", "Diversion: unload at Khor Fakkan, then truck inland."]];
   const p1 = panel({
-    id: "map-region", title: "How ships reach the UAE", take: "Ships from Asia normally run through the Strait of Hormuz to reach Jebel Ali and Khalifa. Khor Fakkan and Fujairah lie outside the strait, on the Gulf of Oman.", controls: ctl,
-    legend: legendList([[swatch("line", C.petrol), "Original route, through Hormuz"], [swatch("line", C.orange), "Diversion route, to the east coast"], [swatch("diamond", C.petrol), "Strait (chokepoint)"], [swatch("dot", "#fff"), "Port"], [swatch("arrow", C.petrol), "Direction of travel"]]),
+    id: "map-region", title: "How ships reach the UAE", take: "Normally through the Strait of Hormuz. The diversion stops outside it.",
+    controls: chooser((m) => { mode1 = m; render1(); }),
+    after: el("ol", { class: "map-notes" }, notes.map(([n, t]) => el("li", {}, el("span", { class: "map-num" }, n), t))),
+    legend: legendList([[swatch("line", C.petrol), "Original sea route"], [swatch("line", C.orange), "Diversion sea route"], [swatch("diamond", C.red), "Closed strait (reported)"]]),
   });
+  host.append(p1);
   const stage1 = p1.querySelector(".map-stage");
-  const svg1 = d3.select(stage1).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
-    .attr("aria-label", "Regional map. The original route from Asia runs through the Strait of Hormuz to Jebel Ali. The diversion route stops at Khor Fakkan, outside the strait. Europe routes arrive via Suez.");
-  svg1.append("rect").attr("width", W).attr("height", H).attr("fill", C.sea);
-  svg1.append("g").selectAll("path").data(geo.region.features).join("path").attr("d", path).attr("fill", C.land).attr("stroke", C.landEdge).attr("stroke-width", 0.8);
-  svg1.append("g").selectAll("path").data(geo.region.features.filter((f) => f.properties.name === "United Arab Emirates")).join("path").attr("d", path).attr("fill", C.uae).attr("stroke", C.uaeEdge).attr("stroke-width", 1);
-  for (const [t, lon, lat, cls] of [["Arabian Sea", 65, 13.5, "water"], ["Persian Gulf", 51.6, 27.4, "water"], ["Gulf of Oman", 62.2, 23.2, "water"], ["Red Sea", 38.2, 19.5, "water"], ["Saudi Arabia", 44.5, 24.5, "land"], ["Iran", 54.5, 31.3, "land"], ["Oman", 56.5, 20.3, "land"], ["Yemen", 46.5, 15.6, "land"], ["India", 77.2, 22, "land"], ["Pakistan", 69.5, 29, "land"], ["Egypt", 31.8, 27, "land"]]) {
-    const [x, y] = proj([lon, lat]); label(svg1, x, y, t, { anchor: "middle", cls: cls });
-  }
-  const gR = svg1.append("g"), gA = svg1.append("g"), gP = svg1.append("g");
+  const W = Math.max(300, Math.round(stage1.clientWidth || 960)), narrow = W < 900;
+  const H = Math.round(W * (W < 640 ? 1.05 : narrow ? 0.8 : 0.58));
+  // The view always lies inside the land data (30–80° E, 0–35° N), so no blank strips show at the edges.
+  const [lon0, lon1, latMid] = narrow ? [46, 66, 22] : [30.4, 79.6, 19];
+  const proj = d3.geoMercator().center([(lon0 + lon1) / 2, latMid]).scale(W / ((lon1 - lon0) * Math.PI / 180)).translate([W / 2, H / 2]);
+  proj.clipExtent([[0, 0], [W, H]]);
+  const { svg: svg1, path } = base(stage1, W, H, proj, geo, "Regional map. 1, ships arrive from Asia. 2, the Strait of Hormuz, reported closed from 28 February 2026. 3a, the original route through the strait to the Gulf ports. 3b, the diversion to Khor Fakkan, outside the strait, then by truck inland.");
+  const captions = narrow ? [["Iran", 54.5, 29.6, "land"], ["Saudi Arabia", 48.8, 20.5, "land"], ["Oman", 56.3, 20.5, "land"], ["Arabian Sea", 62, 15.5, "water"]]
+    : [["Arabian Sea", 65, 13.5, "water"], ["Red Sea", 38.2, 19.5, "water"], ["Saudi Arabia", 44.5, 24.5, "land"], ["Iran", 54.5, 31.3, "land"], ["Oman", 56.5, 20.3, "land"], ["Yemen", 46.5, 15.6, "land"], ["India", 76.5, 22, "land"], ["Pakistan", 69.5, 29, "land"], ["Egypt", 33, 27, "land"]];
+  for (const [t, lon, lat, cls] of captions) { const [x, y] = proj([lon, lat]); label(svg1, x, y, t, { anchor: "middle", cls }); }
+  const gR = svg1.append("g"), gA = svg1.append("g"), gM = svg1.append("g");
+  let mode1 = "both";
   function render1() {
     gR.selectAll("*").remove(); gA.selectAll("*").remove();
-    for (const id of ["rtm_jea_suez", "sha_jea", "sha_kfk"]) {
-      if (!on[id]) continue;
-      const r = ROUTE[id];
-      const casing = gR.append("path").attr("d", path(feat[id])).attr("fill", "none").attr("stroke", "#fff").attr("stroke-width", id === "rtm_jea_suez" ? 5 : id === "sha_jea" ? 10 : 0).attr("stroke-linecap", "round").attr("opacity", 0.9);
-      const line = gR.append("path").attr("class", "map-route2").attr("d", path(feat[id])).attr("stroke", r.color).attr("stroke-width", id === "rtm_jea_suez" ? 2.2 : id === "sha_jea" ? 7 : 3)
-        .attr("stroke-dasharray", id === "rtm_jea_suez" ? "2 6" : null);
-      line.append("title").text(`${feat[id].properties.label} · ${fmt.int(feat[id].properties.distance_nm)} nm (DERIVED, schematic)`);
-      if (!reduced() && id !== "rtm_jea_suez") gA.append("path").attr("class", "map-flow").attr("d", path(feat[id])).attr("stroke", "#fff");
-      arrows(gA, line.node(), id === "sha_kfk" ? "#fff" : r.color, id === "sha_jea" ? [0.3, 0.62, 0.92] : id === "sha_kfk" ? [0.45] : [0.3], id === "sha_kfk" ? 5 : 7);
-      void casing;
-    }
-    const lines = Object.keys(on).filter((k) => on[k]).map((id) => { const p = feat[id].properties; return `${ROUTE[id].short}: ${fmt.int(p.distance_nm)} nautical miles, about ${p.days_at_assumed_speed} days at an assumed ${p.assumed_speed_kn} knots`; });
-    p1.querySelector(".map-info").textContent = lines.length ? `${lines.join(" · ")}. Derived, schematic geometry; not for navigation.` : "Choose a route above to see its length.";
+    const dim = (m) => mode1 !== "both" && mode1 !== m;
+    route(gR, gA, path(feat.sha_jea), C.petrol, 7, { dim: dim("original"), stops: narrow ? [0.82] : [0.3, 0.7] });
+    route(gR, gA, path(feat.sha_kfk), C.orange, 3, { dim: dim("divert"), stops: [0.8] });
+    route(gR, gA, path(line("khor_fakkan", "kezad")), C.orange, 3, { dim: dim("divert"), dash: "7 5", stops: [] });
+    p1.querySelector(".map-info").textContent = `${{ both: "Ships from Asia reach the Gulf through Hormuz; the diversion stops short, on the east coast.",
+      original: `Original: through the Strait of Hormuz to Jebel Ali, ${nm("sha_jea")}.`,
+      divert: `Diversion: to Khor Fakkan, ${nm("sha_kfk")}, then truck inland.` }[mode1]} ${NOTE}`;
   }
   render1();
-  for (const id of ["hormuz", "suez", "bab_el_mandeb"]) { const p = pl[id]; const [x, y] = proj([p.lon, p.lat]); if (x < 0 || x > W || y < 0 || y > H) continue; marker(gP, "chokepoint", x, y); label(gP, x + (id === "hormuz" ? 10 : 10), y + (id === "hormuz" ? -9 : 4), p.name, { cls: "strong" }); }
-  for (const id of ["khor_fakkan", "salalah", "jeddah"]) { const p = pl[id]; const [x, y] = proj([p.lon, p.lat]); marker(gP, "port", x, y); label(gP, x + (id === "jeddah" ? -9 : 9), y + (id === "khor_fakkan" ? 14 : 4), p.name, { anchor: id === "jeddah" ? "end" : "start" }); }
-  { const [x, y] = proj([pl.jebel_ali.lon, pl.jebel_ali.lat]); marker(gP, "port", x, y); label(gP, x - 9, y + 4, "Jebel Ali", { anchor: "end" }); label(svg1, x - 40, y + 30, "UAE", { anchor: "middle", cls: "uae" }); }
-  label(svg1, W - 12, proj([76, 4])[1], "To Shanghai and Asia →", { anchor: "end", cls: "route-note" });
-  label(svg1, 12, proj([30, 31.4])[1], "← To Europe via Suez", { cls: "route-note" });
-  host.append(p1);
+  { // highlight box around Hormuz
+    const [x0, y0] = proj([55.6, 27.4]), [x1, y1] = proj([57.5, 25.9]);
+    gM.append("rect").attr("class", "map-highlight").attr("x", x0).attr("y", y0).attr("width", x1 - x0).attr("height", y1 - y0);
+    const [hx, hy] = proj([pl.hormuz.lon, pl.hormuz.lat]); marker(gM, "closed", hx, hy);
+  }
+  const badge = (n, lon, lat, dx, dy) => {
+    const [x, y] = proj([lon, lat]), k = narrow ? 0.75 : 1;
+    if (dx || dy) { leader(gM, x, y, x + dx * k, y + dy * k); gM.append("circle").attr("cx", x).attr("cy", y).attr("r", 3.5).attr("fill", C.petrol); }
+    const g = gM.append("g").attr("class", "map-badge").attr("data-n", n).attr("transform", `translate(${x + dx * k},${y + dy * k})`);
+    g.append("circle").attr("r", 14);
+    g.append("text").attr("text-anchor", "middle").attr("y", 4.5).text(n);
+  };
+  badge("1", 62.4, 21.45, 0, 0);
+  badge("2", pl.hormuz.lon, pl.hormuz.lat, 62, -48);
+  badge("3a", 55.25, 25.65, -84, 50);
+  badge("3b", pl.khor_fakkan.lon, pl.khor_fakkan.lat, 66, 40);
+  if (!narrow) {
+    for (const [id, dx, dy, an] of [["suez", 10, 4, "start"], ["salalah", 9, 4, "start"]]) { const [x, y] = proj([pl[id].lon, pl[id].lat]); marker(gM, "port", x, y); label(gM, x + dx, y + dy, pl[id].name, { anchor: an }); }
+    label(svg1, W - 12, H - 12, "To Shanghai and Asia →", { anchor: "end", cls: "route-note" });
+  }
 
   // ============================================================ 2. UAE diversion
-  const W2 = 960, H2 = 600, B = { lon: [51.4, 57.0], lat: [22.9, 27.3] };
-  const proj2 = d3.geoMercator().fitExtent([[0, 0], [W2, H2]], { type: "MultiPoint", coordinates: [[B.lon[0], B.lat[0]], [B.lon[1], B.lat[0]], [B.lon[1], B.lat[1]], [B.lon[0], B.lat[1]]] });
+  let mode = "both", others = false;
+  const ctl2 = chooser((m) => { mode = m; render2(); });
+  const toggle = el("button", { class: "map-chip map-toggle", type: "button", "aria-pressed": "false", onclick: () => { others = !others; toggle.setAttribute("aria-pressed", String(others)); render2(); } }, "Show other corridors");
+  ctl2.append(toggle);
+  const extraKey = el("ul", { class: "map-legend map-legend-extra", "aria-label": "Key to other corridors", hidden: true },
+    [[swatch("dashgrey", C.grey), "Other truck and rail corridors, in operation"], [swatch("dotgrey", C.grey), "Rail link under construction"], [swatch("box", "#fff"), "Inland site (ICAD)"]].map(([sw, t]) => el("li", {}, sw, t)));
+  const p2 = panel({ id: "map-uae", title: "Original route versus east-coast diversion", take: "If the strait is blocked, a carrier may unload at Khor Fakkan. The boxes then go by truck, with only three truck slots.", controls: ctl2, legend: legendList(LEGEND()) });
+  p2.append(extraKey);
+  host.append(p2);
+  const stage2 = p2.querySelector(".map-stage");
+  const W2 = Math.max(300, Math.round(stage2.clientWidth || 960)), slim = W2 < 640;
+  const H2 = Math.round(W2 * (slim ? 1.02 : 0.58));
+  const [blon, blat] = slim ? [[53.7, 57.25], [23.7, 27.1]] : [[51.4, 57.6], [23.4, 27.1]];
+  const proj2 = d3.geoMercator().fitExtent([[0, 0], [W2, H2]], { type: "MultiPoint", coordinates: [[blon[0], blat[0]], [blon[1], blat[0]], [blon[1], blat[1]], [blon[0], blat[1]]] });
   proj2.clipExtent([[0, 0], [W2, H2]]);
-  const path2 = d3.geoPath(proj2);
-  let mode = "both";
-  const modes = [["both", "Compare both"], ["original", "Original route"], ["divert", "East-coast diversion"]];
-  const ctl2 = el("div", { class: "map-ctl", role: "group", "aria-label": "Choose the route to highlight" },
-    modes.map(([m, t]) => el("button", { class: "map-chip", type: "button", "aria-pressed": String(m === mode), "data-view": m, onclick: () => { mode = m; ctl2.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === mode))); render2(); } }, t)));
-  const p2 = panel({
-    id: "map-uae", title: "Original route versus east-coast diversion", take: "If the strait is blocked, a carrier may unload at Khor Fakkan instead. The boxes then reach the importer by truck, and only three truck slots are available.", controls: ctl2,
-    legend: legendList([[swatch("line", C.petrol), "Original sea route"], [swatch("line", C.orange), "Diverted sea route"], [swatch("dash", C.orange), "Bonded truck corridor (schematic line)"], [swatch("dashgrey", C.grey), "Other corridors, in operation"], [swatch("dotgrey", C.grey), "Rail link under construction"], [swatch("diamond", C.petrol), "Strait"], [swatch("dot", "#fff"), "Port"], [swatch("square", C.orange), "Importer (fictional)"], [swatch("box", "#fff"), "Inland site"]]),
-  });
-  const svg2 = d3.select(p2.querySelector(".map-stage")).append("svg").attr("viewBox", `0 0 ${W2} ${H2}`).attr("role", "img")
-    .attr("aria-label", "UAE map. The original route passes through the Strait of Hormuz and down the Gulf to Jebel Ali. The diversion route unloads at Khor Fakkan on the Gulf of Oman and continues by a schematic truck corridor to Khalifa Port, next to the importer's zone.");
-  svg2.append("rect").attr("width", W2).attr("height", H2).attr("fill", C.sea);
-  svg2.append("g").selectAll("path").data(geo.region.features).join("path").attr("d", path2).attr("fill", C.land).attr("stroke", C.landEdge).attr("stroke-width", 0.8);
-  svg2.append("g").selectAll("path").data(geo.region.features.filter((f) => f.properties.name === "United Arab Emirates")).join("path").attr("d", path2).attr("fill", C.uae).attr("stroke", C.uaeEdge).attr("stroke-width", 1);
-  svg2.append("g").selectAll("path").data(geo.uae_detail_borders.features).join("path").attr("d", path2).attr("fill", "none").attr("stroke", "#8AA6B3").attr("stroke-width", 1).attr("stroke-dasharray", "3 3");
-  for (const [t, lon, lat, cls] of [["Persian Gulf", 52.3, 25.9, "water"], ["Gulf of Oman", 57.3, 23.95, "water"], ["UAE", 54.2, 23.9, "uae"], ["Saudi Arabia", 52.6, 23.3, "land"], ["Oman", 56.2, 23.35, "land"], ["Iran", 53.4, 27.05, "land"]]) { const [x, y] = proj2([lon, lat]); label(svg2, x, y, t, { anchor: "middle", cls }); }
-  const gC = svg2.append("g"), gS = svg2.append("g"), gAr = svg2.append("g"), gM = svg2.append("g"), gT = svg2.append("g");
-  const showCor = ["kfk_khl_landbridge"];
+  const { svg: svg2, path: path2 } = base(stage2, W2, H2, proj2, geo, "UAE map. The original route passes through the Strait of Hormuz and down the Gulf to Jebel Ali, then a short truck leg to the importer at KEZAD. The diversion unloads at Khor Fakkan on the Gulf of Oman and goes by truck straight to the importer.");
+  for (const [t, lon, lat, cls] of slim ? [["Persian Gulf", 54.5, 26.2, "water"], ["UAE", 55.3, 23.95, "uae"], ["Iran", 54.6, 26.95, "land"]] : [["Persian Gulf", 52.8, 26.1, "water"], ["Gulf of Oman", 57.05, 24.85, "water"], ["UAE", 53.6, 23.95, "uae"], ["Iran", 53.4, 26.95, "land"], ["Saudi Arabia", 52.2, 23.55, "land"]]) {
+    const [x, y] = proj2([lon, lat]); label(svg2, x, y, t, { anchor: "middle", cls });
+  }
+  const gC = svg2.append("g"), gS = svg2.append("g"), gAr = svg2.append("g"), gM2 = svg2.append("g");
+  // [place, marker, label dx, dy, anchor, text]; a leader line is drawn when the label sits away from its point.
+  const PTS = [["hormuz", "closed", -16, -2, "end", "Strait of Hormuz"], ["khor_fakkan", "port", slim ? -8 : 14, -10, slim ? "end" : "start", "Khor Fakkan"], ["fujairah", "port", 14, 16, "start", "Fujairah"],
+    ["jebel_ali", "port", slim ? 9 : 14, 2, "start", "Jebel Ali"], ["khalifa_port", "port", -12, -6, "end", slim ? "Khalifa" : "Khalifa Port"], ["kezad", "importer", slim ? 4 : -26, 46, slim ? "middle" : "end", slim ? "Importer (fictional)" : "Importer at KEZAD (fictional)"]];
+  const EXTRA = [["icad", "inland", -22, 30, "end", "ICAD"], ["sohar", "port", 12, 14, "start", "Sohar"]];
   function render2() {
-    gC.selectAll("*").remove(); gS.selectAll("*").remove(); gAr.selectAll("*").remove();
+    for (const g of [gC, gS, gAr, gM2]) g.selectAll("*").remove();
     const dim = (m) => mode !== "both" && mode !== m;
-    for (const f of routes.inland_corridors.features) {
-      const id = f.properties.id; if (showCor.includes(id)) continue;
-      gC.append("path").attr("d", path2(f)).attr("fill", "none").attr("stroke", C.grey).attr("stroke-width", 1.8).attr("stroke-dasharray", f.properties.status === "operational" ? "6 5" : "1.5 5").attr("stroke-linecap", "round").attr("opacity", mode === "both" ? 0.8 : 0.35)
+    extraKey.hidden = !others;
+    if (others) for (const f of routes.inland_corridors.features) {
+      if (f.properties.id === "kfk_khl_landbridge") continue;
+      gC.append("path").attr("class", "map-other").attr("d", path2(f)).attr("fill", "none").attr("stroke", C.grey).attr("stroke-width", 1.8).attr("stroke-dasharray", f.properties.status === "operational" ? "6 5" : "1.5 5").attr("stroke-linecap", "round")
         .append("title").text(`${f.properties.label} · ${f.properties.status.replace("_", " ")} as of ${f.properties.as_of} (schematic line)`);
     }
-    const draw = (id, colour, m, w) => {
-      gS.append("path").attr("d", path2(feat[id])).attr("fill", "none").attr("stroke", "#fff").attr("stroke-width", w + 4).attr("stroke-linecap", "round").attr("opacity", dim(m) ? 0.3 : 1);
-      const ln = gS.append("path").attr("d", path2(feat[id])).attr("fill", "none").attr("stroke", colour).attr("stroke-width", w).attr("stroke-linecap", "round").attr("opacity", dim(m) ? 0.22 : 1);
-      ln.append("title").text(`${feat[id].properties.label} · ${fmt.int(feat[id].properties.distance_nm)} nm (DERIVED, schematic)`);
-      if (!dim(m)) { if (!reduced()) gS.append("path").attr("class", "map-flow").attr("d", path2(feat[id])).attr("stroke", "#fff"); arrows(gAr, ln.node(), colour, id === "sha_jea" ? [0.45, 0.8, 0.96] : [0.5, 0.9]); }
-    };
-    draw("sha_jea", C.petrol, "original", 4); draw("sha_kfk", C.orange, "divert", 4);
-    const k = cor.kfk_khl_landbridge, kd = dim("divert");
-    gS.append("path").attr("d", path2(k)).attr("fill", "none").attr("stroke", "#fff").attr("stroke-width", 8).attr("stroke-linecap", "round").attr("opacity", kd ? 0.3 : 1);
-    const kl = gS.append("path").attr("d", path2(k)).attr("fill", "none").attr("stroke", C.orange).attr("stroke-width", 4).attr("stroke-dasharray", "9 6").attr("stroke-linecap", "round").attr("opacity", kd ? 0.22 : 1);
-    kl.append("title").text(`${k.properties.label} · ${k.properties.status} as of ${k.properties.as_of} (schematic line)`);
-    if (!kd) arrows(gAr, kl.node(), C.orange, [0.55]);
-    const txt = { both: "Both routes start in Asia and share the ocean crossing. The original route needs the Strait of Hormuz. The diversion unloads at Khor Fakkan, then trucks the boxes inland.", original: `Original: Shanghai to Jebel Ali through Hormuz, ${fmt.int(feat.sha_jea.properties.distance_nm)} nautical miles (about ${feat.sha_jea.properties.days_at_assumed_speed} days at an assumed 16 knots).`, divert: `Diversion: Shanghai to Khor Fakkan, ${fmt.int(feat.sha_kfk.properties.distance_nm)} nautical miles (about ${feat.sha_kfk.properties.days_at_assumed_speed} days at an assumed 16 knots), then a bonded truck corridor. Road distances are not sourced, so none are shown.` }[mode];
-    p2.querySelector(".map-info").textContent = `${txt} Derived, schematic geometry; not for navigation.`;
+    route(gS, gAr, path2(feat.sha_jea), C.petrol, 4, { dim: dim("original"), stops: slim ? [0.9] : [0.86, 0.93] });
+    route(gS, gAr, path2(line("jebel_ali", "kezad")), C.petrol, 3, { dim: dim("original"), dash: "6 4", stops: [] }).attr("data-leg", "original-truck");
+    route(gS, gAr, path2(feat.sha_kfk), C.orange, 4, { dim: dim("divert"), stops: [0.985] });
+    route(gS, gAr, path2(line("khor_fakkan", "kezad")), C.orange, 4, { dim: dim("divert"), dash: "9 6", stops: [0.55] }).attr("data-leg", "divert-truck");
+    for (const [id, kind, dx, dy, an, text] of [...PTS, ...(others ? EXTRA : [])]) {
+      const p = pl[id], [x, y] = proj2([p.lon, p.lat]);
+      if (Math.hypot(dx, dy) > 24) leader(gM2, x, y, x + (an === "end" ? dx + 4 : an === "start" ? dx - 4 : 0), y + (dy > 0 ? dy - 14 : dy + 3));
+      marker(gM2, kind, x, y);
+      label(gM2, x + dx, y + dy, text, { anchor: an, cls: kind === "importer" ? "importer" : kind === "closed" ? "strong" : "" }).attr("data-place", id);
+      if (id === "hormuz") label(gM2, x + dx, y + dy + 17, slim ? "Closed 28 Feb 2026" : "Reported closed from 28 Feb 2026", { anchor: an, cls: "alert" });
+    }
+    p2.querySelector(".map-info").textContent = `${{ both: "Navy: through Hormuz to the Gulf coast. Orange: unload at Khor Fakkan, then truck to the importer.",
+      original: `Original: Shanghai to Jebel Ali through Hormuz, ${nm("sha_jea")}, then a short truck leg to the importer.`,
+      divert: `Diversion: Shanghai to Khor Fakkan, ${nm("sha_kfk")}, then truck inland. Road distances are not sourced, so none are shown.` }[mode]} ${NOTE}`;
   }
   render2();
-  const pts = [["hormuz", "chokepoint", -12, -2, "end"], ["khor_fakkan", "port", 12, -4, "start"], ["fujairah", "port", 12, 16, "start"], ["jebel_ali", "port", 12, -9, "start"], ["khalifa_port", "port", -10, 19, "end"], ["kezad", "importer", matchMedia("(max-width: 640px)").matches ? -14 : 12, matchMedia("(max-width: 640px)").matches ? 40 : 22, matchMedia("(max-width: 640px)").matches ? "end" : "start"], ["sohar", "port", 12, 4, "start"], ["icad", "inland", -10, 18, "end"]];
-  for (const [id, kind, dx, dy, an] of pts) {
-    const p = pl[id], [x, y] = proj2([p.lon, p.lat]);
-    marker(gM, kind, x, y);
-    label(gT, x + dx, y + dy, id === "kezad" ? "Importer at KEZAD (fictional)" : id === "icad" ? "ICAD" : p.name, { anchor: an, cls: kind === "importer" ? "importer" : kind === "chokepoint" ? "strong" : id === "khor_fakkan" || id === "jebel_ali" ? "key" : "" });
-  }
-  { const [x, y] = proj2([pl.hormuz.lon, pl.hormuz.lat]); label(gT, x - 12, y + 16, "Reported closure from 28 Feb 2026", { anchor: "end", cls: "alert" }); }
-  host.append(p2);
-
-  // Small screens get the routes as text, beside the simplified maps.
-  const list = (items) => el("ul", { class: "map-list" }, items.map((t) => el("li", {}, t)));
-  p1.querySelector(".map-info").after(list([
-    "Original route: Asia, through the Strait of Hormuz, to Jebel Ali and Khalifa Port on the Gulf coast.",
-    "Diversion: Asia to Khor Fakkan on the east coast, outside the strait.",
-    "Context: Europe reaches the Gulf through the Suez Canal and also passes Hormuz."]));
-  p2.querySelector(".map-info").after(list([
-    "Through Hormuz: ship to Jebel Ali on the Gulf coast.",
-    "Two ways in, second: ship to Khor Fakkan, then truck inland to the fictional importer at KEZAD (schematic)."]));
 }

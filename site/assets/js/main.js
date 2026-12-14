@@ -23,15 +23,26 @@ function initNav() {
       else if (r > ol.scrollLeft + ol.clientWidth - 48) ol.scrollLeft = r - ol.clientWidth + 48;
     } else a.removeAttribute("aria-current");
   });
-  const visible = new Map();
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) visible.set(e.target.id, e.intersectionRatio);
-    let best = null, ratio = 0;
-    for (const [id, r] of visible) if (r > ratio) { best = id; ratio = r; }
-    if (best) set(best);
-  }, { rootMargin: "-72px 0px -45% 0px", threshold: [0, 0.05, 0.2, 0.5] });
-  $$("section.chapter").forEach((s) => io.observe(s));
-  set((location.hash || "#00").slice(1).slice(0, 2));
+  // Active chip = the zone under a line a third of the way down the viewport. "Try it" is a zone inside chapter 00.
+  const header = $("header.masthead");
+  const chapters = $$("section.chapter");
+  let current = null, frame = 0;
+  const tick = () => {
+    const probe = header.offsetHeight + (window.innerHeight - header.offsetHeight) / 3;
+    const exercise = document.getElementById("two-slots").getBoundingClientRect();
+    let id = chapters[0].id;
+    for (const s of chapters) if (s.getBoundingClientRect().top <= probe) id = s.id;
+    if (exercise.top <= probe && exercise.bottom > probe) id = "two-slots";
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) id = chapters.at(-1).id;
+    if (id !== current) set((current = id));
+  };
+  const queue = () => { frame ||= requestAnimationFrame(() => { frame = 0; tick(); }); };
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  document.addEventListener("atc:resize", queue);
+  new ResizeObserver(() => { document.documentElement.style.setProperty("--scroll-offset", `${header.offsetHeight}px`); queue(); }).observe(header);
+  new ResizeObserver(queue).observe(document.body);
+  tick();
 }
 
 async function revealHash() {
