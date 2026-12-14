@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Against the Current: The Port Model</title>
 <meta name="description" content="How should a UAE importer respond when its maritime route becomes unreliable? Real IMF PortWatch data, a fictional importer, simulated decisions and a pre-registered test that every optimiser failed.">
-<meta name="theme-color" content="#F4F2EC">
+<meta name="theme-color" content="#F5F9FB">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Against the Current">
 <meta property="og:description" content="When trade routes break, supply chains must adapt. Maritime disruption decision support for a fictional UAE importer: real PortWatch data, simulated decisions.">
@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="assets/css/art.css">
 <link rel="stylesheet" href="assets/css/engine.css">
 <link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/maritime.css">
 <link rel="preload" as="image" href="assets/img/port-signal/hero-960.webp" imagesrcset="assets/img/port-signal/hero-960.webp 960w, assets/img/port-signal/hero-1600.webp 1600w" imagesizes="(max-width: 800px) 100vw, min(1600px, 96vw)">
 <script src="assets/vendor/d3.min.js" defer></script>
 <script type="module" src="assets/js/main.js"></script>
@@ -235,19 +236,26 @@
     </div>
   </div>
 
-  <div class="grid section">
-    <figure class="span-wide chart-figure" id="fig-map">
-      <figcaption><span class="fig-title">Routes into the UAE</span>
-        <span class="fig-take">Cargo from Asia reaches Jebel Ali and Khalifa through Hormuz. East-coast ports sit outside the strait.</span></figcaption>
-      <div class="chart map-chart" id="map"></div>
-      <p class="source-line">Natural Earth (public domain) · searoute 1.6.0 (schematic, not for navigation) · site/data/geo/</p>
-    </figure>
-    <aside class="span-rail flow">
-      <h3>A correction</h3>
-      <p>An early draft of this project assumed Asia–UAE cargo moved through Suez. It doesn't. It comes across the Indian Ocean and through Hormuz. Suez and the Cape matter for Europe–Gulf trade, shown here for context.</p>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Sea routes table"><table id="route-table" class="data-table"></table></div>
-    </aside>
+  <div class="grid section" id="maps">
+    <div class="span-full flow">
+      <h2 class="t-display-4">Why a closed strait matters to the UAE</h2>
+      <p class="t-lead">Two maps: where the ships go normally, and what a diversion to the east coast looks like. Lines are schematic, drawn from the project's route data, and are not for navigation.</p>
+    </div>
+    <div class="span-full" id="fig-map"><div class="map-chart" id="map"></div>
+      <p class="source-line">Natural Earth (public domain) · searoute 1.6.0 (schematic, not for navigation) · corridor status from dated public sources · site/data/geo/</p></div>
   </div>
+
+  <details class="research" id="more-routes">
+    <summary>Route distances, the Suez correction and how the map was made</summary>
+    <div class="grid section">
+      <div class="span-rail flow">
+        <h3>A correction</h3>
+        <p>An early draft of this project assumed Asia–UAE cargo moved through Suez. It doesn't. It comes across the Indian Ocean and through Hormuz. Suez and the Cape matter for Europe–Gulf trade, shown here for context.</p>
+        <p class="t-small">Distances come from an offline sea-route network and exclude port approaches. Days use an assumed 16 knots. Inland corridors are straight lines between endpoints with sourced status; road and rail distances were not sourced, so none are shown.</p>
+      </div>
+      <div class="span-wide"><div class="table-scroll" tabindex="0" role="region" aria-label="Sea routes table"><table id="route-table" class="data-table"></table></div></div>
+    </div>
+  </details>
 
   <details class="research" id="more-signal">
     <summary>See all four straits and ports, and how the alert rule works</summary>

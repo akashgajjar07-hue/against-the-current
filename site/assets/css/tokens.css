@@ -7,18 +7,18 @@
 
 :root {
   /* ---- Brand (contract) ------------------------------------------------- */
-  --c-orange:    #FF5A1F; /* International Orange — fill & signal only; never text on light */
-  --c-graphite:  #181C20; /* Industrial Graphite — text, linework, dark chapters */
-  --c-concrete:  #F4F2EC; /* Architectural Concrete — default page ground */
-  --c-steel:     #A7B8C2; /* Harbour Steel — fill on light, text only on graphite */
+  --c-orange:    #F97316; /* International Orange — fill & signal only; never text on light */
+  --c-graphite:  #123746; /* Industrial Graphite — text, linework, dark chapters */
+  --c-concrete:  #F5F9FB; /* Architectural Concrete — default page ground */
+  --c-steel:     #9FB9C6; /* Harbour Steel — fill on light, text only on graphite */
   --c-porcelain: #FFFFFF; /* Porcelain — panels, tables, raised surfaces */
-  --c-burnt:     #A8320B; /* Burnt Signal — text-safe orange: links, emphasis */
+  --c-burnt:     #B84316; /* Burnt Signal — text-safe orange: links, emphasis */
 
   /* ---- Status (contract; never brand orange) ---------------------------- */
-  --s-normal:    #5E7686; /* ● deep steel — graphite label beside, white label on */
+  --s-normal:    #5F7C8A; /* ● deep steel — graphite label beside, white label on */
   --s-watch:     #E8B931; /* ▲ signal yellow — fill only, graphite edge + label */
-  --s-disrupted: #7A1F5C; /* ■ port plum — white label on */
-  --s-recovered: #1F6FB2; /* ✓ harbour blue — white label on */
+  --s-disrupted: #B84316; /* ■ port plum — white label on */
+  --s-recovered: #007C83; /* ✓ harbour blue — white label on */
 
   /* ---- Fonts (contract) ------------------------------------------------- */
   --f-display: "Barlow Condensed", "DM Sans", "Arial Narrow", "Roboto Condensed",
@@ -28,10 +28,10 @@
                "Liberation Mono", monospace;                   /* IDs & numbers only */
 
   /* ---- Derived neutrals (tints used for fills, never for body text) ----- */
-  --c-concrete-2: #E7E4DA; /* darker concrete: skeletons, cast shadows, land in maps */
-  --c-concrete-3: #D6D2C4; /* deepest concrete: iso cast shadows, track beds */
-  --c-graphite-2: #2A3036; /* raised surface on graphite chapters */
-  --c-ink-muted:  #4A535B; /* secondary text on concrete/porcelain (≥ 7:1) */
+  --c-concrete-2: #DCECF0; /* darker concrete: skeletons, cast shadows, land in maps */
+  --c-concrete-3: #D5E1E7; /* deepest concrete: iso cast shadows, track beds */
+  --c-graphite-2: #1B4A5C; /* raised surface on graphite chapters */
+  --c-ink-muted:  #3F5560; /* secondary text on concrete/porcelain (≥ 7:1) */
 
   /* ---- Semantic roles ---------------------------------------------------- */
   --bg:            var(--c-concrete);

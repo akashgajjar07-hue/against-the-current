@@ -95,7 +95,7 @@ function frontier(F, caseId) {
     pts.forEach((p) => {
       const x0 = x(Math.max(0, p.q - step / 2)), x1 = x(Math.min(1, p.q + step / 2));
       if (p.label === "optimiser_material") {
-        svg.append("rect").attr("x", x0).attr("y", m.t).attr("width", x1 - x0).attr("height", h - m.t - m.b).attr("fill", "#A7B8C2").attr("fill-opacity", 0.35);
+        svg.append("rect").attr("x", x0).attr("y", m.t).attr("width", x1 - x0).attr("height", h - m.t - m.b).attr("fill", "#9FB9C6").attr("fill-opacity", 0.35);
         svg.append("rect").attr("x", x0).attr("y", m.t).attr("width", x1 - x0).attr("height", h - m.t - m.b).attr("fill", "url(#atc-hatch)");
       } else if (p.label === "heuristic_better") {
         svg.append("rect").attr("x", x0).attr("y", m.t).attr("width", x1 - x0).attr("height", h - m.t - m.b).attr("fill", "url(#atc-dots)");
@@ -103,26 +103,26 @@ function frontier(F, caseId) {
     });
     // materiality band ±2% of best heuristic mean
     const band = d3.area().x((p) => x(p.q)).y0((p) => y(-F.materiality * p.eval[p.best_heuristic].mean)).y1((p) => y(F.materiality * p.eval[p.best_heuristic].mean));
-    svg.append("path").datum(pts).attr("d", band).attr("fill", "#F4F2EC").attr("fill-opacity", 0.85).attr("stroke", "#181C20").attr("stroke-width", 0.75).attr("stroke-dasharray", "1 3");
+    svg.append("path").datum(pts).attr("d", band).attr("fill", "#F5F9FB").attr("fill-opacity", 0.85).attr("stroke", "#123746").attr("stroke-width", 0.75).attr("stroke-dasharray", "1 3");
     // CI band
     const ci = d3.area().x((p) => x(p.q)).y0((p) => y(p.paired_P5r_vs_best.ci_low)).y1((p) => y(p.paired_P5r_vs_best.ci_high));
-    svg.append("path").datum(pts).attr("d", ci).attr("fill", "url(#atc-simulated-fill)").attr("stroke", "#181C20").attr("stroke-width", 1);
+    svg.append("path").datum(pts).attr("d", ci).attr("fill", "url(#atc-simulated-fill)").attr("stroke", "#123746").attr("stroke-width", 1);
     // zero line
-    svg.append("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "#181C20").attr("stroke-width", 1.5);
+    svg.append("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "#123746").attr("stroke-width", 1.5);
     // mean line
     const line = d3.line().x((p) => x(p.q)).y((p) => y(p.paired_P5r_vs_best.diff_mean));
-    svg.append("path").datum(pts).attr("d", line).attr("fill", "none").attr("stroke", "#181C20").attr("stroke-width", 2).attr("stroke-dasharray", "6 4");
+    svg.append("path").datum(pts).attr("d", line).attr("fill", "none").attr("stroke", "#123746").attr("stroke-width", 2).attr("stroke-dasharray", "6 4");
     // markers: shape by label (circle = material, square = no material difference, triangle = rule better)
     pts.forEach((p) => {
       const cx = x(p.q), cy = y(p.paired_P5r_vs_best.diff_mean);
-      if (p.label === "optimiser_material") svg.append("circle").attr("cx", cx).attr("cy", cy).attr("r", 4).attr("fill", "#181C20");
-      else if (p.label === "no_material_difference") svg.append("rect").attr("x", cx - 4).attr("y", cy - 4).attr("width", 8).attr("height", 8).attr("fill", "#FFFFFF").attr("stroke", "#181C20").attr("stroke-width", 1.5);
-      else svg.append("path").attr("d", d3.symbol(d3.symbolTriangle, 70)()).attr("transform", `translate(${cx},${cy})`).attr("fill", "#FFFFFF").attr("stroke", "#181C20");
+      if (p.label === "optimiser_material") svg.append("circle").attr("cx", cx).attr("cy", cy).attr("r", 4).attr("fill", "#123746");
+      else if (p.label === "no_material_difference") svg.append("rect").attr("x", cx - 4).attr("y", cy - 4).attr("width", 8).attr("height", 8).attr("fill", "#FFFFFF").attr("stroke", "#123746").attr("stroke-width", 1.5);
+      else svg.append("path").attr("d", d3.symbol(d3.symbolTriangle, 70)()).attr("transform", `translate(${cx},${cy})`).attr("fill", "#FFFFFF").attr("stroke", "#123746");
     });
     // q*
     if (M.q_star_interp != null) {
       const qx = x(M.q_star_interp);
-      svg.append("line").attr("x1", qx).attr("x2", qx).attr("y1", m.t).attr("y2", h - m.b).attr("stroke", "#181C20").attr("stroke-width", 1);
+      svg.append("line").attr("x1", qx).attr("x2", qx).attr("y1", m.t).attr("y2", h - m.b).attr("stroke", "#123746").attr("stroke-width", 1);
       svg.append("text").attr("class", "chart-label-burnt halo").attr("x", qx + 4).attr("y", h - m.b - 8).text(`q* ≈ ${M.q_star_interp.toFixed(2)}`);
     }
     // region labels (mono caps, inside)
@@ -134,7 +134,7 @@ function frontier(F, caseId) {
     svg.append("text").attr("class", "chart-label").attr("x", (m.l + w - m.r) / 2).attr("y", h - 6).attr("text-anchor", "middle").text("Probability a diversion request is refused (q)");
     svg.append("text").attr("class", "chart-label").attr("transform", `translate(12,${(m.t + h - m.b) / 2}) rotate(-90)`).attr("text-anchor", "middle").text("AED, P5r(q) − best rule");
     // selected marker + keyboard stepping
-    const sel = svg.append("circle").attr("r", 7).attr("fill", "#FF5A1F").attr("stroke", "#181C20").attr("stroke-width", 1.5);
+    const sel = svg.append("circle").attr("r", 7).attr("fill", "#F97316").attr("stroke", "#123746").attr("stroke-width", 1.5);
     let qi = Math.min(3, pts.length - 1);
     const show = (i) => {
       qi = i;
@@ -197,9 +197,9 @@ function scatter(C, meta, caseId) {
   });
   for (const p of placed) {
     const isRule = p.fam === "rule";
-    if (isRule) svg.append("rect").attr("x", p.cx - 5).attr("y", p.cy - 5).attr("width", 10).attr("height", 10).attr("fill", "#FFFFFF").attr("stroke", "#181C20").attr("stroke-width", 1.5);
-    else svg.append("circle").attr("cx", p.cx).attr("cy", p.cy).attr("r", 5).attr("fill", p.id === "P5r(0.3,independent)" ? "#FF5A1F" : "#181C20").attr("stroke", "#181C20");
-    if (Math.abs(p.ly - 4 - p.cy) > 2) svg.append("line").attr("x1", p.cx + 6).attr("x2", p.cx + 10).attr("y1", p.cy).attr("y2", p.ly - 4).attr("stroke", "#4A535B");
+    if (isRule) svg.append("rect").attr("x", p.cx - 5).attr("y", p.cy - 5).attr("width", 10).attr("height", 10).attr("fill", "#FFFFFF").attr("stroke", "#123746").attr("stroke-width", 1.5);
+    else svg.append("circle").attr("cx", p.cx).attr("cy", p.cy).attr("r", 5).attr("fill", p.id === "P5r(0.3,independent)" ? "#F97316" : "#123746").attr("stroke", "#123746");
+    if (Math.abs(p.ly - 4 - p.cy) > 2) svg.append("line").attr("x1", p.cx + 6).attr("x2", p.cx + 10).attr("y1", p.cy).attr("y2", p.ly - 4).attr("stroke", "#3F5560");
     const flip = p.cx > w - m.r - 90;
     svg.append("text").attr("class", `${p.id === "P5r(0.3,independent)" ? "chart-label-burnt" : "chart-label-mono"} halo`).attr("x", flip ? p.cx - 10 : p.cx + 10).attr("y", p.ly).attr("text-anchor", flip ? "end" : "start").text(p.id.replace(",independent", ",ind").replace(",correlated", ",cor"));
   }
@@ -238,12 +238,12 @@ function paired(C, caseId) {
   const svg = d3.select(box).append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img")
     .attr("aria-label", `Case ${caseId}: paired cost difference against P2. ${ids.map((id) => `${id} ${fmt.signed(P[id].paired.P2.diff_mean)} AED`).join("; ")}.`);
   svg.append("rect").attr("class", "panel-bg").attr("x", m.l).attr("y", m.t).attr("width", w - m.l - m.r).attr("height", h - m.t - m.b);
-  svg.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", m.t).attr("y2", h - m.b).attr("stroke", "#181C20").attr("stroke-width", 1.5);
+  svg.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", m.t).attr("y2", h - m.b).attr("stroke", "#123746").attr("stroke-width", 1.5);
   ids.forEach((id, i) => {
     const d = P[id].paired.P2, cy = m.t + rowH * (i + 0.5);
     svg.append("text").attr("class", "chart-label").attr("x", m.l - 8).attr("y", cy + 4).attr("text-anchor", "end").text(id.replace(",independent", ", ind.").replace(",correlated", ", corr."));
-    svg.append("line").attr("x1", x(d.ci_low)).attr("x2", x(d.ci_high)).attr("y1", cy).attr("y2", cy).attr("stroke", "#181C20").attr("stroke-width", 2);
-    svg.append("circle").attr("cx", x(d.diff_mean)).attr("cy", cy).attr("r", 4.5).attr("fill", id === "P5r(0.3,independent)" ? "#FF5A1F" : "#181C20").attr("stroke", "#181C20");
+    svg.append("line").attr("x1", x(d.ci_low)).attr("x2", x(d.ci_high)).attr("y1", cy).attr("y2", cy).attr("stroke", "#123746").attr("stroke-width", 2);
+    svg.append("circle").attr("cx", x(d.diff_mean)).attr("cy", cy).attr("r", 4.5).attr("fill", id === "P5r(0.3,independent)" ? "#F97316" : "#123746").attr("stroke", "#123746");
     svg.append("text").attr("class", "chart-label-mono").attr("x", w - m.r + 8).attr("y", cy + 4).text(narrow ? fmt.pct0(d.p_better) : `${fmt.pct0(d.p_better)} of futures`);
   });
   svg.append("g").attr("class", "axis").attr("transform", `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(narrow ? 3 : 6).tickFormat(fmt.signed).tickSizeOuter(0));

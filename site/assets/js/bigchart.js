@@ -47,17 +47,17 @@ export async function initBigChart() {
     const y = d3.scaleLinear().domain([0, d3.max([...rows.map((r) => r.ma7), base?.mean ?? 0]) * 1.08]).nice().range([H - m.b, m.t]);
     svg.append("g").attr("class", "grid-line").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(""));
     if (base) {
-      svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(base.mean)).attr("y2", y(base.mean)).attr("stroke", "#4A535B").attr("stroke-dasharray", "6 4");
+      svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(base.mean)).attr("y2", y(base.mean)).attr("stroke", "#3F5560").attr("stroke-dasharray", "6 4");
       if (W >= 520) svg.append("text").attr("x", W - m.r + 6).attr("y", y(base.mean) + 4).attr("class", "chart-label").text("2019–22 same weeks");
     }
     if (id === "chokepoint6" && closure && closure.date >= since) {
       const cx = x(new Date(`${closure.date}T00:00:00Z`));
-      svg.append("line").attr("x1", cx).attr("x2", cx).attr("y1", m.t).attr("y2", H - m.b).attr("stroke", "#181C20").attr("stroke-width", 1.5);
+      svg.append("line").attr("x1", cx).attr("x2", cx).attr("y1", m.t).attr("y2", H - m.b).attr("stroke", "#123746").attr("stroke-width", 1.5);
       svg.append("text").attr("x", cx + 6).attr("y", m.t + 12).attr("class", "chart-label").text(`${fmt.date(closure.date)}: closure reported`);
     }
-    svg.append("path").datum(rows).attr("fill", "none").attr("stroke", id === "chokepoint6" ? "#FF5A1F" : "#181C20").attr("stroke-width", 2.5)
+    svg.append("path").datum(rows).attr("fill", "none").attr("stroke", id === "chokepoint6" ? "#F97316" : "#123746").attr("stroke-width", 2.5)
       .attr("d", d3.line().defined((r) => r.ma7 != null).x((r) => x(r.t)).y((r) => y(r.ma7)));
-    svg.append("circle").attr("cx", x(last.t)).attr("cy", y(last.ma7)).attr("r", 5).attr("fill", "#FF5A1F").attr("stroke", "#181C20").attr("stroke-width", 1.5);
+    svg.append("circle").attr("cx", x(last.t)).attr("cy", y(last.ma7)).attr("r", 5).attr("fill", "#F97316").attr("stroke", "#123746").attr("stroke-width", 1.5);
     if (W >= 520) svg.append("text").attr("x", x(last.t) - 10).attr("y", y(last.ma7) - 12).attr("text-anchor", "end").attr("class", "chart-label chart-label-burnt").text(`${fmt.one(last.ma7)} on ${fmt.date(last.date)}`);
     svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 520 ? 4 : 7).tickFormat(d3.utcFormat(since < "2022" ? "%Y" : "%b %y")).tickSizeOuter(0));
     svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSizeOuter(0));
@@ -81,8 +81,8 @@ function timeline(D, snapshot) {
     const t0 = new Date(`${f.event}T00:00:00Z`), t1 = new Date(`${f.observation}T00:00:00Z`);
     const span = (t1 - t0) / 86400000, W = 640, H = 124, pad = 24;
     const x = (t) => pad + ((t - t0) / (t1 - t0)) * (W - 2 * pad - 20);
-    const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}: event ${f.event}, first alert ${f.observation}, ${span} calendar days later."><line x1="${pad}" x2="${W - pad - 20}" y1="62" y2="62" stroke="#181C20" stroke-width="3"/>
-      <circle cx="${x(t0)}" cy="62" r="7" fill="#fff" stroke="#181C20" stroke-width="2"/><circle cx="${x(t1)}" cy="62" r="7" fill="#FF5A1F" stroke="#181C20" stroke-width="2"/>
+    const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}: event ${f.event}, first alert ${f.observation}, ${span} calendar days later."><line x1="${pad}" x2="${W - pad - 20}" y1="62" y2="62" stroke="#123746" stroke-width="3"/>
+      <circle cx="${x(t0)}" cy="62" r="7" fill="#fff" stroke="#123746" stroke-width="2"/><circle cx="${x(t1)}" cy="62" r="7" fill="#F97316" stroke="#123746" stroke-width="2"/>
       <text x="${x(t0)}" y="38" class="chart-label" text-anchor="start">Event ${fmt.date(f.event)}</text><text x="${x(t1)}" y="38" class="chart-label" text-anchor="end">First alert ${fmt.date(f.observation)}</text>
       <text x="${(x(t0) + x(t1)) / 2}" y="86" class="chart-label chart-label-burnt" text-anchor="middle">${span} calendar days</text>
       <text x="${x(t1)}" y="112" class="chart-label" text-anchor="end">Planner decision date: unknown</text></svg>`;

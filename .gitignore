@@ -19,3 +19,5 @@ playwright-report/
 # secrets — never commit
 .env
 *.key
+# local completion-run artefacts (screenshots, checkpoints, handover)
+.local/

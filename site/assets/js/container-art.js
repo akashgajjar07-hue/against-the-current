@@ -3,8 +3,8 @@
 // Geometry: common isometric projection; long side faces front-left, door end faces front-right.
 
 const SKINS = {
-  neutral: { top: "#E4E7E6", side: "#BFC9CE", end: "#A3B2BA", rib: "#8E9DA6", ribHi: "#EEF1F1", line: "#2C3338" },
-  orange:  { top: "#F48A52", side: "#E8642B", end: "#C9501D", rib: "#A8320B", ribHi: "#F9A274", line: "#2C3338" },
+  neutral: { top: "#E4E7E6", side: "#BFC9CE", end: "#A3B2BA", rib: "#8E9DA6", ribHi: "#EEF1F1", line: "#1B4A5C" },
+  orange:  { top: "#F48A52", side: "#E8642B", end: "#C9501D", rib: "#B84316", ribHi: "#F9A274", line: "#1B4A5C" },
   locked:  { top: "#E2DFD6", side: "#CFCBC0", end: "#BCB7AA", rib: "#A9A497", ribHi: "#ECE9E1", line: "#6A6F72" },
 };
 
@@ -23,7 +23,7 @@ export function containerSVG({ skin = "neutral", plate = "", hatch = false } = {
   const parts = [];
   // contact shadow
   const [sx, sy] = P(L / 2 + 6, W / 2 + 6, 0);
-  parts.push(`<ellipse cx="${sx.toFixed(1)}" cy="${(sy + 4).toFixed(1)}" rx="${(L * 0.62).toFixed(1)}" ry="${(W * 0.42).toFixed(1)}" fill="#181C20" opacity=".10"/>`);
+  parts.push(`<ellipse cx="${sx.toFixed(1)}" cy="${(sy + 4).toFixed(1)}" rx="${(L * 0.62).toFixed(1)}" ry="${(W * 0.42).toFixed(1)}" fill="#123746" opacity=".10"/>`);
   // faces
   parts.push(poly([[0, W, 0], [L, W, 0], [L, W, H], [0, W, H]], c.side));
   parts.push(poly([[L, 0, 0], [L, W, 0], [L, W, H], [L, 0, H]], c.end));
@@ -54,7 +54,7 @@ export function containerSVG({ skin = "neutral", plate = "", hatch = false } = {
   if (hatch) for (let x = 10; x < L; x += 14) parts.push(line([x, W, 2], [Math.min(L, x + 12), W, H - 2], c.line, 0.9, 'opacity=".35"'));
   if (plate) {
     const [px, py] = P(L * 0.5, W, H * 0.5);
-    parts.push(`<g transform="translate(${px.toFixed(1)} ${py.toFixed(1)}) skewY(30)"><rect x="-15" y="-8" width="30" height="16" rx="2" fill="#FBFAF7" stroke="${c.line}" stroke-width="1"/><text x="0" y="4.2" text-anchor="middle" font-family="DM Mono, monospace" font-size="11" font-weight="500" fill="#181C20">${plate}</text></g>`);
+    parts.push(`<g transform="translate(${px.toFixed(1)} ${py.toFixed(1)}) skewY(30)"><rect x="-15" y="-8" width="30" height="16" rx="2" fill="#FFFFFF" stroke="${c.line}" stroke-width="1"/><text x="0" y="4.2" text-anchor="middle" font-family="DM Mono, monospace" font-size="11" font-weight="500" fill="#123746">${plate}</text></g>`);
   }
   // view box from projected extents
   const xs = [P(0, W)[0], P(L, 0)[0]], top = P(0, 0, H)[1], bot = P(L, W, 0)[1];

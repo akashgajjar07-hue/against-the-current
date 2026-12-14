@@ -3,7 +3,7 @@
 // site/data/teaching/illustrative_k5.json (deterministic, DERIVED). Nothing is recomputed here and animation never changes a result.
 import { load, $, el, fmt, table } from "./util.js";
 import { containerSVG } from "./container-art.js";
-import { warehouse, SKUS } from "./warehouse.js";
+import { warehouse, SKUS, capsFrom } from "./warehouse.js";
 
 const NAMES = { A_drill: "drill kits", B_adhes: "bags of tile adhesive", C_LED: "LED panels" };
 const SHORT = { A_drill: "Drill kits", B_adhes: "Tile adhesive", C_LED: "LED panels" };
@@ -36,7 +36,7 @@ export async function initDayDemo() {
   const open = Object.fromEntries(SKUS.map((k) => [k.id, sk[k.id].on_hand]));
   const perDay = Object.fromEntries(SKUS.map((k) => [k.id, sk[k.id].weekly_demand / 7]));
   const outDay = Object.fromEntries(SKUS.map((k) => [k.id, open[k.id] / perDay[k.id]]));
-  const wh = warehouse({ title: "The importer's warehouse", tag: "Daily demonstration" });
+  const wh = warehouse({ title: "The importer's warehouse", tag: "Daily demonstration", caps: open });
   let day = 0;
   const label = el("output", { class: "day-out t-num", for: "day-range" });
   const range = el("input", { id: "day-range", type: "range", min: "0", max: "21", step: "1", value: "0", "aria-valuetext": "Day 0", oninput: () => set(+range.value) });
@@ -80,6 +80,7 @@ export async function initEngine() {
   const PW = D.assumptions.arrivals.planned_weeks;
   const maxAvoid = D.best_pairs.modelled_cost_avoided;
   const open = Object.fromEntries(SKUS.map((k) => [k.id, D.assumptions.skus[k.id].on_hand]));
+  const caps = capsFrom(D);
   const S = { sel: [], refused: "none", week: 3, playing: false };
   let timer = null;
 
@@ -123,10 +124,11 @@ export async function initEngine() {
 
   // ---------- timeline ----------
   const tlRows = D.containers.map((c) => el("li", { class: "tl-row", "data-id": c.id },
-    el("span", { class: "tl-name" }, el("strong", {}, c.id), el("span", { class: "tl-ship t-mono" }, c.vessel)),
+    el("span", { class: "tl-name" }, el("strong", {}, c.id), el("span", { class: "tl-ship t-mono" }, c.vessel), el("span", { class: "tl-state" })),
     el("span", { class: "tl-track" }, el("span", { class: "tl-chip", "data-id": c.id }, c.id))));
   const tlHead = el("div", { class: "tl-head", "aria-hidden": "true" }, el("span", {}), el("span", { class: "tl-weeks" }, Array.from({ length: WEEKS }, (_, i) => el("span", {}, `W${i + 1}`))));
-  const timeline = el("div", { class: "tl-wrap" }, tlHead, el("ol", { class: "tl-rows" }, tlRows), el("span", { class: "tl-now", "aria-hidden": "true" }));
+  const timeline = el("div", { class: "tl-wrap" }, tlHead, el("ol", { class: "tl-rows" }, tlRows), el("span", { class: "tl-now", "aria-hidden": "true" }),
+    el("ul", { class: "tl-legend", "aria-label": "Key" }, el("li", {}, el("i"), "Original route, still at sea"), el("li", { class: "l-div" }, el("i"), "Diverted by you"), el("li", { class: "l-fix" }, el("i"), "Fixed movement (K6, K7)"), el("li", { class: "l-ref" }, el("i"), "Refused, stays on ship"), el("li", { class: "l-land" }, el("i"), "Has reached the warehouse")));
 
   // ---------- week control ----------
   const wk = el("output", { class: "wk-out", for: "wk-range" });
@@ -136,8 +138,8 @@ export async function initEngine() {
   const wkPlay = el("button", { class: "btn btn-primary btn-sm", type: "button", "aria-pressed": "false", onclick: () => (S.playing ? stop() : play()) }, "Play");
 
   // ---------- two warehouses ----------
-  const whBase = warehouse({ title: "Original plan", tag: "Everything waits", compact: true });
-  const whYou = warehouse({ title: "Your plan", tag: "", compact: true });
+  const whBase = warehouse({ title: "Original plan", tag: "No additional diversions", compact: true, caps });
+  const whYou = warehouse({ title: "Your plan", tag: "", compact: true, caps });
   const costs = el("div", { class: "eng-costs" });
   const why = el("div", { class: "eng-why" });
 
@@ -159,7 +161,7 @@ export async function initEngine() {
       el("div", { class: "wk-ctl" }, wkBack, el("label", { for: "wk-range", class: "wk-l" }, "Week"), wkRange, wk, wkNext, wkPlay),
       timeline,
       el("div", { class: "eng-whs" }, whBase.el, whYou.el),
-      el("p", { class: "t-small t-muted" }, "Week 0 is the start. Each week, planned arrivals land first and then customers buy. An icon is a fixed number of units; the exact numbers are written under each shelf.")),
+      el("p", { class: "t-small t-muted" }, "Week 0 is the start. Each week, planned arrivals land first and then customers buy. Shelves are drawn to scale, so a fuller shelf means more stock; the exact numbers are written under each one.")),
     el("section", { class: "eng-result", "aria-labelledby": "eng-res-h" },
       el("h3", { id: "eng-res-h", class: "eng-h" }, "5. See the consequences"),
       el("div", { class: "eng-result-grid" }, costs, why)));
@@ -248,6 +250,10 @@ export async function initEngine() {
       chip.classList.toggle("is-chosen", chosen && !gone);
       chip.classList.toggle("is-refused", gone);
       chip.classList.toggle("is-fixed", c.status === "fixed");
+      chip.classList.toggle("is-arriving", w === S.week && S.week > 0);
+      const stateText = gone ? "Refused: waits on its ship" : chosen ? "Diverted to Khor Fakkan" : c.status === "fixed" ? (c.fixed_option === "KF" ? "Fixed: already at Khor Fakkan" : "Fixed: already in the Gulf") : "Stays on original route";
+      chip.closest(".tl-row").querySelector(".tl-state").textContent = stateText;
+      chip.closest(".tl-row").classList.toggle("is-arriving", w === S.week && S.week > 0);
       chip.title = `${c.id}: ${gone ? "refused, waits" : chosen ? "diverted" : c.status === "fixed" ? "fixed" : "waits"}, planned week ${w}`;
       chip.setAttribute("aria-label", chip.title);
     }

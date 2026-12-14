@@ -1,7 +1,7 @@
 // Chapter 02 additions: the K5 journey strip, the shelf countdown, and arrival-week distributions.
 // K5 is an ASSUMED manifest row (not a real ship). Values come from teaching/illustrative_k5.json and model/cases.json.
 import { load, $, el, fmt } from "./util.js";
-import { warehouse, SKUS } from "./warehouse.js";
+import { warehouse, SKUS, capsFrom } from "./warehouse.js";
 import { box, palette } from "./art.js";
 const ALT = ["Ship N1 waits outside the strait with two containers on board, K1 and K5.", "A crane and a request: the carrier is asked to unload K5 on the east coast.", "Three truck bays stand ready at the port; only two are free for your choice.", "The orange box reaches the warehouse and goes onto the racks.", "Stock on the shelf means customer orders can be filled."];
 
@@ -65,8 +65,9 @@ export async function initK5() {
   const wk = el("input", { type: "range", min: 1, max: 8, step: 1, value: 3, id: "shelf-week", "aria-valuetext": "Week 3", oninput: (e) => { week = +e.target.value; renderShelves(); } });
   const weekBtns = el("div", { class: "shelf-weeks", role: "group", "aria-label": "Jump to week" }, [1, 2, 3, 4, 5, 6, 7, 8].map((w) =>
     el("button", { class: "btn btn-secondary btn-sm", type: "button", "aria-pressed": String(w === 3), "data-w": w, onclick: () => { week = w; wk.value = w; renderShelves(); } }, `Wk ${w}`)));
-  const whWait = warehouse({ title: "K5 waits", tag: "Original plan", compact: true });
-  const whAlt = warehouse({ title: "K5 diverted", tag: "", compact: true });
+  const caps = capsFrom(D);
+  const whWait = warehouse({ title: "K5 waits", tag: "Original plan", compact: true, caps });
+  const whAlt = warehouse({ title: "K5 diverted", tag: "", compact: true, caps });
   const grid = el("div", { class: "shelf-grid eng-whs" }, whWait.el, whAlt.el);
   sc.replaceChildren(
     el("div", { class: "shelf-head" }, el("label", { for: "shelf-week" }, "Week ", el("strong", { id: "shelf-wk-n" }, "3"), " of 8"), wk), weekBtns, grid,
@@ -83,16 +84,36 @@ export async function initK5() {
     whAlt.el.querySelector(".wh-title").textContent = accepted ? "K5 diverted" : "K5 diversion refused";
   }
 
-  // ---------- arrival-week distributions ----------
+  // ---------- arrival-week distributions: one shared week axis, one common probability scale ----------
   const dist = $("#arrival-dist");
   if (dist) {
-    const L = [["WAIT", "Keep waiting (contracted route)", CB.plan_weeks.WAIT], ["KF", "Divert to Khor Fakkan, then truck", CB.plan_weeks.KF], ["AIR", "Air freight (separately bought stock)", CB.plan_weeks.AIR]];
-    dist.replaceChildren(...L.map(([k, name, plan]) => el("div", { class: "dist" },
-      el("h4", {}, name), el("p", { class: "t-small" }, `Planned arrival: week ${plan}. Assumed chance of each arrival week:`),
-      el("ul", { class: "dist-bars" }, CB.distributions[k].map((d) => el("li", { class: d.week === plan ? "is-plan" : "" },
-        el("span", { class: "t-mono" }, `Wk ${d.week}${d.week >= 9 ? "+" : ""}`),
-        el("span", { class: "dist-bar", role: "img", "aria-label": `${Math.round(d.p * 100)}% chance, week ${d.week}` }, el("i", { style: `width:${d.p * 100}%` })),
-        el("span", { class: "t-mono t-small" }, fmt.pct0(d.p))))))));
+    const L = [["WAIT", "Keep waiting", "contracted route", CB.plan_weeks.WAIT, "#123746"], ["KF", "Divert, then truck from Khor Fakkan", "east-coast port", CB.plan_weeks.KF, "#F97316"], ["AIR", "Air freight", "separately bought stock", CB.plan_weeks.AIR, "#007C83"]];
+    const weeks = [...new Set(L.flatMap(([k]) => CB.distributions[k].map((d) => d.week)))].sort((a, b) => a - b);
+    const lo = Math.min(...weeks), hi = Math.max(...weeks), n = hi - lo + 1;
+    const W = 920, LAB = 290, X0 = LAB + 10, CW = (W - X0 - 20) / n, RH = 128, TOP = 8, BASE = 84, SC = 64 / Math.max(...L.flatMap(([k]) => CB.distributions[k].map((d) => d.p)));
+    let g = "";
+    for (let i = 0; i < n; i++) if (i % 2 === 0) g += `<rect x="${X0 + i * CW}" y="${TOP}" width="${CW}" height="${RH * L.length}" fill="#EEF5F8"/>`;
+    L.forEach(([k, name, sub, plan, col], r) => {
+      const y0 = TOP + r * RH, rows = CB.distributions[k];
+      const mode = rows.reduce((m, d) => (d.p > m.p ? d : m), rows[0]);
+      const early = rows.filter((d) => d.week <= plan).reduce((t, d) => t + d.p, 0);
+      const wmin = Math.min(...rows.map((d) => d.week)), wmax = Math.max(...rows.map((d) => d.week));
+      g += `<line x1="${LAB}" x2="${W - 10}" y1="${y0 + BASE}" y2="${y0 + BASE}" stroke="#9FB9C6"/>`;
+      g += `<text x="0" y="${y0 + 24}" font-size="16" font-weight="700" fill="#123746">${name}</text><text x="0" y="${y0 + 46}" font-size="13" fill="#4A6572">${sub}</text>`;
+      g += `<text x="0" y="${y0 + 68}" font-size="13" fill="#253C48">Most likely: week ${mode.week} (${fmt.pct0(mode.p)})</text><text x="0" y="${y0 + 86}" font-size="13" fill="#253C48">Possible: weeks ${wmin} to ${wmax}${wmax >= 9 ? "+" : ""}</text>`;
+      g += `<text x="0" y="${y0 + 104}" font-size="13" fill="#253C48">On time or early: ${fmt.pct0(early)}</text>`;
+      for (const d of rows) {
+        const x = X0 + (d.week - lo) * CW, h = d.p * SC, isPlan = d.week === plan;
+        g += `<rect x="${x + CW * 0.18}" y="${y0 + BASE - h}" width="${CW * 0.64}" height="${h}" fill="${col}" opacity="${isPlan ? 1 : 0.42}"><title>Week ${d.week}${d.week >= 9 ? " or later" : ""}: ${fmt.pct0(d.p)} assumed chance${isPlan ? " (planned week)" : ""}</title></rect>`;
+        g += `<text x="${x + CW / 2}" y="${y0 + BASE - h - 5}" font-size="13" text-anchor="middle" fill="#123746" font-weight="${isPlan ? 700 : 400}">${fmt.pct0(d.p)}</text>`;
+        if (isPlan) g += `<path d="M${x + CW / 2 - 6} ${y0 + BASE + 6}h12l-6 8z" fill="${col}"/><text x="${x + CW / 2}" y="${y0 + BASE + 27}" font-size="12" text-anchor="middle" fill="#123746">planned</text>`;
+      }
+    });
+    for (let i = 0; i < n; i++) g += `<text x="${X0 + i * CW + CW / 2}" y="${TOP + RH * L.length + 20}" font-size="13" text-anchor="middle" fill="#123746">${lo + i >= 9 ? "Week 9+" : `Week ${lo + i}`}</text>`;
+    const H = TOP + RH * L.length + 30;
+    dist.replaceChildren(el("figure", { class: "arr" },
+      el("figcaption", {}, el("span", { class: "prov prov-assumed" }, "Assumed"), " Every bar is an assumed chance of arriving in that week, not an observation. Bars share one scale, so heights compare directly across the three options."),
+      el("div", { class: "arr-svg", tabindex: "0", role: "region", "aria-label": "Arrival chances chart (scrolls sideways on small screens)", html: `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Assumed chance of each arrival week for each option. ${L.map(([k, name, , plan]) => `${name}: planned week ${plan}`).join("; ")}.">${g}</svg>` })));
   }
 
   setAcc(true); renderShelves();

@@ -1,7 +1,7 @@
 // Port Signal "architectural scale model" illustration kit. Pure SVG strings, 30-degree axonometric,
 // graphite outlines, matte fills. Orange is reserved for the protagonist box (K5) and actions.
 // Nothing here carries data: it is decoration with an alt text supplied by the caller.
-const C = { g: "#181C20", con: "#F4F2EC", por: "#FFFFFF", steel: "#A7B8C2", water: "#C9D6DA", water2: "#9FB5BC", or: "#FF5A1F", slab: "#E7E4DA", slab2: "#D6D2C4", ivory: "#ECE6D6" };
+const C = { g: "#123746", con: "#F5F9FB", por: "#FFFFFF", steel: "#9FB9C6", water: "#C9D6DA", water2: "#9FB5BC", or: "#F97316", slab: "#DCECF0", slab2: "#D5E1E7", ivory: "#ECE6D6" };
 const COS = Math.cos(Math.PI / 6), SIN = 0.5;
 const P = (x, y, z = 0) => [(x - y) * COS, (x + y) * SIN - z];
 const pts = (a) => a.map((p) => p.map((n) => n.toFixed(1)).join(",")).join(" ");
@@ -46,7 +46,7 @@ export function ship(x, y, z = 0, o = {}) {
   let s = box(x, y, z, 120, 34, 12, "#6E7B84");           // hull
   s += box(x + 100, y + 4, z + 12, 20, 26, 22, C.por);    // bridge
   s += box(x + 104, y + 8, z + 34, 12, 18, 6, C.steel);
-  const tints = ["#E9DFC9", "#CFC7B4", "#D9D3C2", "#C8B9A0"];
+  const tints = ["#E3EEF2", "#C5D6DE", "#D5E1E7", "#C8B9A0"];
   for (let r = 0; r < rows; r++) for (let i = 0; i < n; i++) {
     const hero = o.hero && r === rows - 1 && i === Math.floor(n / 2);
     s += box(x + 6 + i * 15, y + 3 + (r % 2) * 14, z + 12 + Math.floor(r / 2) * 9, 13, 13, 9, hero ? C.or : tints[(i + r) % 4], { sw: 1, id: hero ? "model-k5" : null });
@@ -88,8 +88,8 @@ export function heroModel() {
   g += slab(0, 0, 196, 196, 4, [C.por, C.slab, C.por, C.slab]);                // port side
   g += slab(264, 0, 196, 196, 4, [C.slab, C.por, C.slab, C.por]);              // east side
   g += warehouse(30, 18, Z);
-  for (let i = 0; i < 3; i++) g += box(30 + i * 17, 90, Z, 15, 11, 9, ["#E9DFC9", "#CFC7B4", "#D9D3C2"][i], { sw: 1 });
-  for (let i = 0; i < 3; i++) g += box(30 + i * 17, 104, Z, 15, 11, 9, ["#D9D3C2", "#E9DFC9", "#CFC7B4"][i], { sw: 1 });
+  for (let i = 0; i < 3; i++) g += box(30 + i * 17, 90, Z, 15, 11, 9, ["#E3EEF2", "#C5D6DE", "#D5E1E7"][i], { sw: 1 });
+  for (let i = 0; i < 3; i++) g += box(30 + i * 17, 104, Z, 15, 11, 9, ["#D5E1E7", "#E3EEF2", "#C5D6DE"][i], { sw: 1 });
   g += truck(30, 140, Z) + truck(70, 150, Z);
   g += crane(158, 70, Z) + crane(158, 120, Z);
   g += box(294, 30, Z, 60, 120, 1, C.slab2, { sw: 0.8 });                      // airstrip

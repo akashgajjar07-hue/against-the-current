@@ -112,12 +112,12 @@ function dial(F) {
     const hi = Math.max(...pts.map((p) => p.paired_P5r_vs_best.ci_high), ...pts.map((p) => mat * p.eval[p.best_heuristic].mean), 0) * 1.1;
     const x = (i) => m.l + (i / (pts.length - 1)) * (W - m.l - m.r), y = (v) => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
     let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Optimiser that knows the refusal rate, minus best rule, by tested refusal rate, with 95% intervals and the 2% materiality band. Negative means the optimiser is cheaper."><title>Optimiser minus best rule at each tested refusal rate</title>`;
-    s += `<polygon points="${pts.map((p, i) => `${x(i)},${y(mat * p.eval[p.best_heuristic].mean)}`).join(" ")} ${[...pts].reverse().map((p, i) => `${x(pts.length - 1 - i)},${y(-mat * p.eval[p.best_heuristic].mean)}`).join(" ")}" fill="#A7B8C2" fill-opacity=".35"/>`;
-    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(0)}" y2="${y(0)}" stroke="#181C20" stroke-width="1.5"/>`;
+    s += `<polygon points="${pts.map((p, i) => `${x(i)},${y(mat * p.eval[p.best_heuristic].mean)}`).join(" ")} ${[...pts].reverse().map((p, i) => `${x(pts.length - 1 - i)},${y(-mat * p.eval[p.best_heuristic].mean)}`).join(" ")}" fill="#9FB9C6" fill-opacity=".35"/>`;
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(0)}" y2="${y(0)}" stroke="#123746" stroke-width="1.5"/>`;
     pts.forEach((p, i) => {
       const d = p.paired_P5r_vs_best, on = i === sel, yes = p.label === "optimiser_material";
-      s += `<line x1="${x(i)}" x2="${x(i)}" y1="${y(d.ci_low)}" y2="${y(d.ci_high)}" stroke="#181C20" stroke-width="${on ? 2.5 : 1.2}"/>`;
-      s += `<circle cx="${x(i)}" cy="${y(d.diff_mean)}" r="${on ? 8 : 5}" fill="${yes ? "#FF5A1F" : "#FFFFFF"}" stroke="#181C20" stroke-width="${on ? 2.5 : 1.5}"/>`;
+      s += `<line x1="${x(i)}" x2="${x(i)}" y1="${y(d.ci_low)}" y2="${y(d.ci_high)}" stroke="#123746" stroke-width="${on ? 2.5 : 1.2}"/>`;
+      s += `<circle cx="${x(i)}" cy="${y(d.diff_mean)}" r="${on ? 8 : 5}" fill="${yes ? "#F97316" : "#FFFFFF"}" stroke="#123746" stroke-width="${on ? 2.5 : 1.5}"/>`;
       s += `<text x="${x(i)}" y="${H - 34}" text-anchor="middle" class="chart-label">${Math.round(p.q * 100)}%</text>`;
     });
     s += `<text x="${m.l - 6}" y="${y(0) + 4}" text-anchor="end" class="chart-label">0</text><text x="${m.l - 6}" y="${m.t + 10}" text-anchor="end" class="chart-label">${fmt.signed(hi)}</text><text x="${m.l - 6}" y="${H - m.b}" text-anchor="end" class="chart-label">${fmt.signed(lo)}</text>`;
