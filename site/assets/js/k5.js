@@ -1,5 +1,6 @@
 // Chapter 02 additions: the K5 journey strip, the shelf countdown, and arrival-week distributions.
 // K5 is an ASSUMED manifest row (not a real ship). Values come from teaching/illustrative_k5.json and model/cases.json.
+import { C } from "./charts.js";
 import { load, $, el, fmt } from "./util.js";
 import { warehouse, SKUS, capsFrom } from "./warehouse.js";
 import { box, palette } from "./art.js";
@@ -87,7 +88,7 @@ export async function initK5() {
   // ---------- arrival-week distributions: one shared week axis, one common probability scale ----------
   const dist = $("#arrival-dist");
   if (dist) {
-    const L = [["WAIT", "Keep waiting", "contracted route", CB.plan_weeks.WAIT, "#123746"], ["KF", "Divert, then truck from Khor Fakkan", "east-coast port", CB.plan_weeks.KF, "#F97316"], ["AIR", "Air freight", "separately bought stock", CB.plan_weeks.AIR, "#007C83"]];
+    const L = [["WAIT", "Keep waiting", "contracted route", CB.plan_weeks.WAIT, C.navy], ["KF", "Divert, then truck from Khor Fakkan", "east-coast port", CB.plan_weeks.KF, C.highlight], ["AIR", "Air freight", "separately bought stock", CB.plan_weeks.AIR, C.positive]];
     const weeks = [...new Set(L.flatMap(([k]) => CB.distributions[k].map((d) => d.week)))].sort((a, b) => a - b);
     const lo = Math.min(...weeks), hi = Math.max(...weeks), n = hi - lo + 1;
     const W = 920, LAB = 290, X0 = LAB + 10, CW = (W - X0 - 20) / n, RH = 128, TOP = 8, BASE = 84, SC = 64 / Math.max(...L.flatMap(([k]) => CB.distributions[k].map((d) => d.p)));

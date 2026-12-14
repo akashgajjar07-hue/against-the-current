@@ -1,5 +1,6 @@
 // Response Lab (Simple layer): strategy comparison, refusal dial, emergency stock, verdict.
 // Every number is read from site/data/model/*.json. Nothing is interpolated; the dial offers exactly the 11 tested q values.
+import { C } from "./charts.js";
 import { load, $, el, fmt } from "./util.js";
 
 const PLAIN = {
@@ -43,7 +44,7 @@ function compare(R, POL) {
     };
     const metrics = [
       ["mean", "Average modelled 8-week cost", "Average over 10,000 simulated futures. Includes assumed holding and shortage penalties, so it is a model score, not cash."],
-      ["cvar95", "Bad-case 8-week cost", "Average of the most expensive 5% of those futures (CVaR95)."],
+      ["cvar95", "Worst-5% eight-week cost", "Average of the most expensive 5% of those futures (CVaR95)."],
       ["spend", "Direct spend in the model", "Transport plus air freight only. Not a full business cost."],
     ];
     const row = (m, label, hint) => {
@@ -117,7 +118,7 @@ function dial(F) {
     pts.forEach((p, i) => {
       const d = p.paired_P5r_vs_best, on = i === sel, yes = p.label === "optimiser_material";
       s += `<line x1="${x(i)}" x2="${x(i)}" y1="${y(d.ci_low)}" y2="${y(d.ci_high)}" stroke="#123746" stroke-width="${on ? 2.5 : 1.2}"/>`;
-      s += `<circle cx="${x(i)}" cy="${y(d.diff_mean)}" r="${on ? 8 : 5}" fill="${yes ? "#F97316" : "#FFFFFF"}" stroke="#123746" stroke-width="${on ? 2.5 : 1.5}"/>`;
+      s += `<circle cx="${x(i)}" cy="${y(d.diff_mean)}" r="${on ? 8 : 5}" fill="${yes ? C.highlight : C.surface}" stroke="#123746" stroke-width="${on ? 2.5 : 1.5}"/>`;
       s += `<text x="${x(i)}" y="${H - 34}" text-anchor="middle" class="chart-label">${Math.round(p.q * 100)}%</text>`;
     });
     s += `<text x="${m.l - 6}" y="${y(0) + 4}" text-anchor="end" class="chart-label">0</text><text x="${m.l - 6}" y="${m.t + 10}" text-anchor="end" class="chart-label">${fmt.signed(hi)}</text><text x="${m.l - 6}" y="${H - m.b}" text-anchor="end" class="chart-label">${fmt.signed(lo)}</text>`;
@@ -155,7 +156,7 @@ function verdict(A) {
   const n = cells.length, pass = cells.filter((c) => c.r.passed).length;
   const v2 = cells.filter((c) => c.v === "v2");
   const count = (k) => v2.filter((c) => c.r[k].passed).length;
-  const tests = [["i", "Is it cheaper than the better rule, by a margin that matters?"], ["ii", "Is its bad-case cost no worse than 5% above the rule's?"], ["iii", "Does every product keep a decent service level?"], ["iv", "Does that hold in at least 3 of 4 stress tests?"]];
+  const tests = [["i", "Is it cheaper than the better rule, by a margin that matters?"], ["ii", "Is its worst-5% cost no worse than 5% above the rule's?"], ["iii", "Does every product keep a decent service level?"], ["iv", "Does that hold in at least 3 of 4 stress tests?"]];
   const b = A.cases.B.primary;
   root.replaceChildren(
     el("p", { class: "verdict-big" }, el("span", { class: "t-mono" }, `${pass} of ${n}`), " primary policy, case and protocol evaluations passed all four tests."),
@@ -164,7 +165,7 @@ function verdict(A) {
     el("p", { class: "t-small" }, `Closest calls, with no criterion that ranks them: Case B's optimiser that is told the refusal rate passes 3 of 4 revised tests but holds in only ${b["P5r(0.3,independent)"].v2.iv.n_hold} of 4 stress tests (${b["P5r(0.3,independent)"].v2.iv.required} needed). Case B's average-cost optimiser also passes 3 of 4 (it holds in ${b.P5.v2.iv.n_hold}).`),
     el("p", { class: "t-small" }, "Service nuance: the 70% adhesive floor in Case A is reachable (a service-first plan reaches 77.9%), but none of the tested cost or risk optimisers reached it, and the service-first plan costs more. It was not run through the full test."),
     el("h4", {}, "A planner's checklist before recommending any plan"),
-    el("ul", { class: "checklist" }, ["Check current stock and what each box really contains.", "Check whether the carrier will actually accept a change of destination, and on what terms.", "Check truck, port and handling capacity.", "Get real quotes, not the assumed ones used here.", "Test demand and arrival assumptions against your own data.", "Decide the service level each product needs.", "Look at the bad-case cost, not only the average.", "Write down every assumption; none of this has been validated with practitioners."].map((t) => el("li", {}, t))));
+    el("ul", { class: "checklist" }, ["Check current stock and what each box really contains.", "Check whether the carrier will actually accept a change of destination, and on what terms.", "Check truck, port and handling capacity.", "Get real quotes, not the assumed ones used here.", "Test demand and arrival assumptions against your own data.", "Decide the service level each product needs.", "Look at the worst-5% cost, not only the average.", "Write down every assumption; none of this has been validated with practitioners."].map((t) => el("li", {}, t))));
 }
 
 // ---------------- "Cheaper doesn't always mean safer" ----------------

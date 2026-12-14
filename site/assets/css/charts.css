@@ -1,0 +1,5 @@
+/* One chart family: see assets/js/charts.js for the matching JS constants. */
+.chart svg text, .fig svg text, .bc-svg text, .dial-plot text, .chart-figure text { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.domain { stroke: none; }
+.tick line, .gridline { stroke: var(--c-line); }
+.source-line { font-size: var(--fs-body-s); color: var(--fg-muted); text-align: left; margin-inline: 0; }

@@ -1,4 +1,5 @@
 // Port Signal (Simple layer): one large selectable chart, dated source card, and a true-scale detection timeline.
+import { C, styleAxes } from "./charts.js";
 import { d3, load, $, el, fmt, prov } from "./util.js";
 import { signalSeries, baselineSamePeriod } from "./signal.js";
 
@@ -47,20 +48,21 @@ export async function initBigChart() {
     const y = d3.scaleLinear().domain([0, d3.max([...rows.map((r) => r.ma7), base?.mean ?? 0]) * 1.08]).nice().range([H - m.b, m.t]);
     svg.append("g").attr("class", "grid-line").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(""));
     if (base) {
-      svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(base.mean)).attr("y2", y(base.mean)).attr("stroke", "#3F5560").attr("stroke-dasharray", "6 4");
+      svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(base.mean)).attr("y2", y(base.mean)).attr("stroke", C.muted).attr("stroke-dasharray", "6 4");
       if (W >= 520) svg.append("text").attr("x", W - m.r + 6).attr("y", y(base.mean) + 4).attr("class", "chart-label").text("2019–22 same weeks");
     }
     if (id === "chokepoint6" && closure && closure.date >= since) {
       const cx = x(new Date(`${closure.date}T00:00:00Z`));
-      svg.append("line").attr("x1", cx).attr("x2", cx).attr("y1", m.t).attr("y2", H - m.b).attr("stroke", "#123746").attr("stroke-width", 1.5);
+      svg.append("line").attr("x1", cx).attr("x2", cx).attr("y1", m.t).attr("y2", H - m.b).attr("stroke", C.navy).attr("stroke-width", 1.5);
       svg.append("text").attr("x", cx + 6).attr("y", m.t + 12).attr("class", "chart-label").text(`${fmt.date(closure.date)}: closure reported`);
     }
-    svg.append("path").datum(rows).attr("fill", "none").attr("stroke", id === "chokepoint6" ? "#F97316" : "#123746").attr("stroke-width", 2.5)
+    svg.append("path").datum(rows).attr("fill", "none").attr("stroke", C.navy).attr("stroke-width", 2.5)
       .attr("d", d3.line().defined((r) => r.ma7 != null).x((r) => x(r.t)).y((r) => y(r.ma7)));
-    svg.append("circle").attr("cx", x(last.t)).attr("cy", y(last.ma7)).attr("r", 5).attr("fill", "#F97316").attr("stroke", "#123746").attr("stroke-width", 1.5);
-    if (W >= 520) svg.append("text").attr("x", x(last.t) - 10).attr("y", y(last.ma7) - 12).attr("text-anchor", "end").attr("class", "chart-label chart-label-burnt").text(`${fmt.one(last.ma7)} on ${fmt.date(last.date)}`);
+    svg.append("circle").attr("cx", x(last.t)).attr("cy", y(last.ma7)).attr("r", 5).attr("fill", C.highlight).attr("stroke", C.navy).attr("stroke-width", 1.5);
+    if (W >= 520) svg.append("text").attr("x", x(last.t) - 10).attr("y", y(last.ma7) - 12).attr("text-anchor", "end").attr("class", "chart-label chart-label-burnt").text(`${fmt.date(last.date)}: ${fmt.one(last.ma7)} a day${base ? `, ${Math.round(100 * last.ma7 / base.mean)}% of the 2019–22 average` : ""}`);
     svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 520 ? 4 : 7).tickFormat(d3.utcFormat(since < "2022" ? "%Y" : "%b %y")).tickSizeOuter(0));
     svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSizeOuter(0));
+    styleAxes(svg);
     svg.append("text").attr("class", "chart-label").attr("transform", `translate(12,${(m.t + H - m.b) / 2}) rotate(-90)`).attr("text-anchor", "middle").text(unit);
   };
   draw();

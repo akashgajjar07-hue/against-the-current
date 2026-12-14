@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Against the Current — design tokens ("Port Signal")
+   Against the Current — design tokens ("Maritime Modern")
    Owner: Design agent. Names in the BRAND / STATUS / FONT blocks are fixed by
    docs/CONTRACTS.md §6 — do not rename. Everything else may be extended.
    Contrast for every text/background pair: docs/design-system.md §3.
@@ -7,11 +7,13 @@
 
 :root {
   /* ---- Brand (contract) ------------------------------------------------- */
-  --c-orange:    #F97316; /* International Orange — fill & signal only; never text on light */
-  --c-graphite:  #123746; /* Industrial Graphite — text, linework, dark chapters */
-  --c-concrete:  #F5F9FB; /* Architectural Concrete — default page ground */
-  --c-steel:     #9FB9C6; /* Harbour Steel — fill on light, text only on graphite */
+  --c-orange:    #F97316; /* Highlight orange — fill & signal only; never text on light */
+  --c-navy:  #123746; /* headings, chart lines and marks */
+  --c-ground:  #F5F9FB; /* page ground */
+  --c-mist:     #9FB9C6; /* mist, fills only */
   --c-porcelain: #FFFFFF; /* Porcelain — panels, tables, raised surfaces */
+  --c-positive:  #007C83; /* positive outcomes */
+  --c-gold:      #B8963E; /* charts only, sparingly */
   --c-burnt:     #B84316; /* Burnt Signal — text-safe orange: links, emphasis */
 
   /* ---- Status (contract; never brand orange) ---------------------------- */
@@ -21,31 +23,26 @@
   --s-recovered: #007C83; /* ✓ harbour blue — white label on */
 
   /* ---- Fonts (contract) ------------------------------------------------- */
-  --f-display: "Barlow Condensed", "DM Sans", "Arial Narrow", "Roboto Condensed",
-               "Helvetica Neue", Arial, sans-serif;            /* 600/700, ≥28px only */
+  --f-display: "Manrope", "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif; /* 600/700 */
   --f-body:    "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --f-mono:    "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas,
                "Liberation Mono", monospace;                   /* IDs & numbers only */
 
   /* ---- Derived neutrals (tints used for fills, never for body text) ----- */
-  --c-concrete-2: #DCECF0; /* darker concrete: skeletons, cast shadows, land in maps */
-  --c-concrete-3: #D5E1E7; /* deepest concrete: iso cast shadows, track beds */
-  --c-graphite-2: #1B4A5C; /* raised surface on graphite chapters */
-  --c-ink-muted:  #3F5560; /* secondary text on concrete/porcelain (≥ 7:1) */
+  --c-water: #DCECF0; /* darker concrete: skeletons, cast shadows, land in maps */
+  --c-line: #D5E1E7; /* deepest concrete: iso cast shadows, track beds */
+  --c-navy-2: #1B4A5C; /* raised surface on graphite chapters */
+  --c-ink-muted:  #4A6572; /* secondary text on concrete/porcelain (≥ 7:1) */
 
   /* ---- Semantic roles ---------------------------------------------------- */
-  --bg:            var(--c-concrete);
+  --bg:            var(--c-ground);
   --bg-raised:     var(--c-porcelain);
-  --bg-inverse:    var(--c-graphite);
-  --fg:            var(--c-graphite);
+  --fg:            #253C48;
   --fg-muted:      var(--c-ink-muted);
-  --fg-inverse:    var(--c-porcelain);
-  --fg-inverse-muted: var(--c-steel);
   --link:          var(--c-burnt);
-  --link-inverse:  var(--c-orange);
   --accent-fill:   var(--c-orange);
-  --rule:          var(--c-graphite);
-  --rule-soft:     var(--c-steel);      /* decorative separators only */
+  --rule:          var(--c-line);
+  --rule-soft:     var(--c-mist);      /* decorative separators only */
 
   /* ---- Spacing scale (4px base) ----------------------------------------- */
   --sp-0: 0;
@@ -61,28 +58,28 @@
   --sp-10: 8rem;    /* 128 */
 
   /* ---- Type scale -------------------------------------------------------- */
-  /* Display: Barlow Condensed, uppercase. Fluid between mobile and desktop. */
-  --fs-display-1: clamp(3.5rem, 2.2rem + 5.4vw, 6rem);     /* 56 → 96 */
-  --fs-display-2: clamp(2.75rem, 1.9rem + 3.6vw, 4.5rem);  /* 44 → 72 */
-  --fs-display-3: clamp(2.25rem, 1.7rem + 2.2vw, 3.5rem);  /* 36 → 56 */
-  --fs-display-4: clamp(2rem, 1.7rem + 1.1vw, 2.5rem);     /* 32 → 40 */
-  --fs-display-5: 1.75rem;                                  /* 28 (floor for Barlow) */
+  /* Headings: Manrope, sentence case. */
+  --fs-display-1: clamp(2.5rem, 1.6rem + 3.2vw, 4.25rem);  /* hero */
+  --fs-display-2: clamp(2rem, 1.5rem + 2vw, 3rem);         /* chapter title */
+  --fs-display-3: clamp(1.5rem, 1.25rem + 1vw, 2rem);      /* section heading */
+  --fs-display-4: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --fs-display-5: 1.375rem;
   /* Body: DM Sans */
-  --fs-body-l:  1.0625rem; /* 17 — running text */
-  --fs-body:    1rem;      /* 16 — UI, short text */
+  --fs-body-l:  1.125rem; /* 17 — running text */
+  --fs-body:    1.0625rem;      /* 16 — UI, short text */
   --fs-body-s:  0.875rem;  /* 14 — labels, captions, nav */
   /* Mono: DM Mono */
   --fs-mono-l:  0.8125rem; /* 13 — tables, IDs */
   --fs-mono:    0.75rem;   /* 12 — evidence chips */
   --fs-mono-s:  0.6875rem; /* 11 — provenance badges (caps) */
   /* KPI figures use DM Mono 500 at display sizes */
-  --fs-kpi:     clamp(2rem, 1.6rem + 1.6vw, 3rem);          /* 32 → 48 */
+  --fs-kpi:     clamp(2.5rem, 2rem + 1.6vw, 3.5rem);          /* 32 → 48 */
 
-  --lh-display: 0.95;
+  --lh-display: 1.08;
   --lh-tight:   1.15;
   --lh-ui:      1.3;
-  --lh-body:    1.55;
-  --tr-display: 0.005em;
+  --lh-body:    1.6;
+  --tr-display: -0.015em;
   --tr-kicker:  0.08em;
   --tr-badge:   0.06em;
   --measure:    66ch;  /* running-text line length */
@@ -100,18 +97,18 @@
   --span-full:  12;
 
   /* ---- Lines & focus ----------------------------------------------------- */
-  --hairline: 1px solid var(--c-graphite);
-  --hairline-soft: 1px solid var(--c-steel);
-  --rule-heavy: 4px solid var(--c-graphite);
-  --radius: 0; /* sharp corners everywhere — no exceptions */
+  --hairline: 1px solid var(--c-line);
+  --hairline-soft: 1px solid var(--c-line);
+  --rule-heavy: 1px solid var(--c-line);
+  --radius: 0; /* sharp corners; --radius-art is the one exception */
+  --radius-art: 6px;
   --focus-width: 2px;
   --focus-offset: 2px;
-  --focus-color: var(--c-graphite);          /* on light grounds (15.3–17.1:1) */
-  --focus-color-inverse: var(--c-orange);    /* on graphite grounds (5.49:1) */
+  --focus-color: var(--c-navy);          /* on light grounds (15.3–17.1:1) */
   --focus-ring: var(--focus-width) solid var(--focus-color);
   --target-min: 44px;  /* touch target; WCAG 2.5.8 floor is 24px */
   --nav-height: 56px;
-  --scroll-offset: 72px;
+  --scroll-offset: 112px;
 
   /* ---- Pattern geometry (mirrors site/assets/img/patterns.svg) ---------- */
   --hatch-gap: 4px;

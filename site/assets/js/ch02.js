@@ -1,4 +1,5 @@
 // 02 The Domino Effect: 10 stages from domino.json, assumption drawer, Case B manifest, inventory step charts.
+import { C } from "./charts.js";
 import { d3, load, $, el, fmt, prov, table, openDrawer, skuNames } from "./util.js";
 import { signalSeries } from "./signal.js";
 
@@ -147,11 +148,11 @@ function inventory(container, P, cmpId, recId, names) {
     svg.append("rect").attr("class", "panel-bg").attr("x", m.l).attr("y", m.t).attr("width", w - m.l - m.r).attr("height", h - m.t - m.b);
     const y0 = y(0);
     svg.append("rect").attr("x", m.l).attr("y", y0).attr("width", w - m.l - m.r).attr("height", Math.max(0, h - m.b - y0)).attr("fill", "url(#atc-dots)");
-    svg.append("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y0).attr("y2", y0).attr("stroke", "#123746").attr("stroke-width", 1.5);
+    svg.append("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y0).attr("y2", y0).attr("stroke", C.navy).attr("stroke-width", 1.5);
     const step = d3.line().curve(d3.curveStepAfter).x((d, i) => x(i + 0.5)).y((d) => y(d));
     const ext = (arr) => [...arr, arr.at(-1)];
-    svg.append("path").datum(ext(a[sku])).attr("fill", "none").attr("stroke", "#123746").attr("stroke-width", 1.5).attr("stroke-dasharray", "6 4").attr("d", step);
-    svg.append("path").datum(ext(b[sku])).attr("fill", "none").attr("stroke", "#F97316").attr("stroke-width", 2.5).attr("stroke-dasharray", "6 4").attr("d", step);
+    svg.append("path").datum(ext(a[sku])).attr("fill", "none").attr("stroke", C.navy).attr("stroke-width", 1.5).attr("stroke-dasharray", "6 4").attr("d", step);
+    svg.append("path").datum(ext(b[sku])).attr("fill", "none").attr("stroke", C.highlight).attr("stroke-width", 2.5).attr("stroke-dasharray", "6 4").attr("d", step);
     const lastA = a[sku].at(-1), lastB = b[sku].at(-1);
     const ya = y(lastA), yb = y(lastB);
     const sep = Math.abs(ya - yb) < 14 ? (ya < yb ? -7 : 7) : 0;

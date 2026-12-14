@@ -1,4 +1,5 @@
 // 01 Port Signal: map, route table, small multiples (REAL), detection episodes (DERIVED), freshness.
+import { C } from "./charts.js";
 import { d3, load, $, $$, el, fmt, prov, status, table, noData, bind, toggleGroup } from "./util.js";
 import { signalSeries } from "./signal.js";
 import { drawMaps } from "./maps.js";
@@ -49,7 +50,7 @@ function noDataFrame(container) {
   const frame = d3.select(container).append("div").attr("class", "no-data-frame");
   frame.append("p").attr("class", "no-data").text("No data · PortWatch snapshot not fetched or failed validation");
   frame.append("svg").attr("viewBox", "0 0 400 120").attr("role", "img").attr("aria-label", "No data")
-    .append("rect").attr("width", 400).attr("height", 120).attr("fill", "url(#atc-nodata)").attr("stroke", "#123746");
+    .append("rect").attr("width", 400).attr("height", 120).attr("fill", "url(#atc-nodata)").attr("stroke", C.navy);
 }
 
 function freshnessBadge(fresh) {
@@ -109,22 +110,22 @@ function multiples(container, file, ids, field, since, opt) {
       svg.append("g").selectAll("rect").data(eps).join("rect")
         .attr("x", (a) => x(new Date(`${a.run_start > since ? a.run_start : since}T00:00:00Z`)))
         .attr("width", (a) => Math.max(1.5, x(new Date(`${a.end}T00:00:00Z`)) - x(new Date(`${a.run_start > since ? a.run_start : since}T00:00:00Z`))))
-        .attr("y", m.t).attr("height", 6).attr("fill", "url(#atc-hatch)").attr("stroke", "#123746").attr("stroke-width", 0.5)
+        .attr("y", m.t).attr("height", 6).attr("fill", "url(#atc-hatch)").attr("stroke", C.navy).attr("stroke-width", 0.5)
         .append("title").text((a) => `Retrospective detection (${a.direction}) ${a.detection} → ${a.end}, extreme z ${a.extreme_z}`);
     }
     // event rules (REAL, dated)
     const evs = opt.evs.filter((e) => (e.series || []).includes(s.portid) && e.date >= since);
     svg.append("g").selectAll("line").data(evs).join("line")
       .attr("x1", (e) => x(new Date(`${e.date}T00:00:00Z`))).attr("x2", (e) => x(new Date(`${e.date}T00:00:00Z`)))
-      .attr("y1", m.t + 6).attr("y2", m.t + 14).attr("stroke", "#123746").attr("stroke-width", 1)
+      .attr("y1", m.t + 6).attr("y2", m.t + 14).attr("stroke", C.navy).attr("stroke-width", 1)
       .append("title").text((e) => `${e.date} · ${e.title}`);
     const line = d3.line().defined((r) => r.ma7 != null).x((r) => x(r.t)).y((r) => y(r.ma7));
     const hi = opt.highlight === s.portid;
-    svg.append("path").datum(rows).attr("fill", "none").attr("stroke", hi ? "#F97316" : "#123746").attr("stroke-width", hi ? 2 : 1.5).attr("d", line);
+    svg.append("path").datum(rows).attr("fill", "none").attr("stroke", hi ? C.highlight : C.navy).attr("stroke-width", hi ? 2 : 1.5).attr("d", line);
     svg.append("g").attr("class", "axis").attr("transform", `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(since < "2022" ? 4 : 3).tickFormat(d3.utcFormat(since < "2022" ? "%Y" : "%b %y")).tickSizeOuter(0));
     svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSizeOuter(0));
     if (hi && last) {
-      svg.append("circle").attr("cx", x(last.t)).attr("cy", y(last.ma7)).attr("r", 3.5).attr("fill", "#F97316").attr("stroke", "#123746");
+      svg.append("circle").attr("cx", x(last.t)).attr("cy", y(last.ma7)).attr("r", 3.5).attr("fill", C.highlight).attr("stroke", C.navy);
     }
   });
 }

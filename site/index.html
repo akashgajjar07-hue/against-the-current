@@ -12,17 +12,14 @@
 <meta property="og:image" content="https://akashgajjar07-hue.github.io/against-the-current/assets/img/og-image.png">
 <meta property="og:url" content="https://akashgajjar07-hue.github.io/against-the-current/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23181C20'/%3E%3Crect x='3' y='6' width='10' height='5' fill='%23FF5A1F'/%3E%3C/svg%3E">
-<link rel="preload" href="assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23007C83'/%3E%3Crect x='3' y='6' width='10' height='5' fill='%23F97316'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/manrope-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/dm-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/port.css">
-<link rel="stylesheet" href="assets/css/art.css">
-<link rel="stylesheet" href="assets/css/engine.css">
+<link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/layout.css">
-<link rel="stylesheet" href="assets/css/maritime.css">
+<link rel="stylesheet" href="assets/css/charts.css">
 <link rel="preload" as="image" href="assets/img/port-signal/hero-960.webp" imagesrcset="assets/img/port-signal/hero-960.webp 960w, assets/img/port-signal/hero-1600.webp 1600w" imagesizes="(max-width: 800px) 100vw, min(1600px, 96vw)">
 <script src="assets/vendor/d3.min.js" defer></script>
 <script type="module" src="assets/js/main.js"></script>
@@ -484,7 +481,7 @@
 
   <div class="grid section">
     <figure class="span-wide chart-figure" id="fig-scatter">
-      <figcaption><span class="fig-title">Average modelled cost against bad-case cost (eight-week totals)</span>
+      <figcaption><span class="fig-title">Average modelled cost against worst-5% cost (eight-week totals)</span>
         <span class="fig-take">Mean = average modelled eight-week total across all simulated futures (it includes assumed holding and shortage penalties, so it is not a cash figure). CVaR95 = average of the most expensive 5% of those eight-week totals; P6 is optimised for CVaR90 but reported here at CVaR95. Lower-left means lower on both.</span></figcaption>
       <p class="sim-ribbon">Simulated scenario — not observed data</p>
       <div class="chart" id="scatter"></div>
@@ -539,7 +536,7 @@
 
 
 <!-- ============================ 04 ============================ -->
-<section class="chapter ch-04 surface-dark" id="04" aria-labelledby="h-04" data-chapter="04">
+<section class="chapter ch-04" id="04" aria-labelledby="h-04" data-chapter="04">
   <div class="grid chapter-head">
     <div class="span-major">
       <p class="t-kicker">04 — Evidence Room</p>
@@ -665,7 +662,7 @@
 </section>
 </main>
 
-<footer class="site-footer surface-dark">
+<footer class="site-footer">
   <div class="grid">
     <div class="span-major flow">
       <p class="t-display-5">Against the Current</p>
