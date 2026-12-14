@@ -40,7 +40,8 @@ def test_fixed_deliveries_match_the_export(page, site_url):
         assert card.get_attribute("data-week") == str(weeks[cid])
         assert f"arrives week {weeks[cid]}" in card.inner_text()
         row = page.locator(f"#twoslot .tl-row[data-id='{cid}']")
-        assert "fixed delivery" in row.inner_text()
+        assert row.inner_text().lower().count("fixed delivery") == 1
+        assert f"arrives week {weeks[cid]}" in row.inner_text()
         assert f"planned week {weeks[cid]}" in row.locator(".tl-chip").get_attribute("title")
     assert page.locator(".eng-bays a[href='#fix-K7']").count() == 1
     assert page.locator(".eng-bays .eng-tok:not(.eng-empty)").count() == 0  # K7 is drawn once, on its card
@@ -157,3 +158,20 @@ def test_maps_labels_routes_and_toggle(page, site_url, width, height):
     page.click("#map-uae button[data-view='divert']")
     assert page.locator("#map-uae [data-leg='original-truck']").get_attribute("opacity") == "0.2"
     assert "not for navigation" in page.locator("#map-uae .map-info").inner_text()
+
+
+@pytest.mark.parametrize("width,height", SIZES)
+def test_week_sentence_and_diverted_rows(page, site_url, width, height):
+    page.set_viewport_size({"width": width, "height": height})
+    open_ready(page, site_url, details=False)
+    say = page.locator("#wk-say")
+    assert say.inner_text() == "Nothing diverted: K1–K5 wait for the strait and arrive in week 6. K6 and K7 arrive in week 3 regardless."
+    assert page.locator("#twoslot .tl-row.is-diverted").count() == 0
+    page.click(".eng-box[data-id='K5']")
+    assert say.inner_text() == "You diverted K5: it now arrives in week 3 instead of week 6."
+    assert page.locator("#twoslot .tl-row.is-diverted").get_attribute("data-id") == "K5"
+    page.click("#twoslot .eng-answer button:has-text('says no')")
+    assert say.inner_text() == "The carrier said no to K5: it still arrives in week 6."
+    assert page.locator("#twoslot .tl-row.is-diverted").count() == 0
+    now = page.eval_on_selector("#twoslot .tl-now", "e => [getComputedStyle(e).backgroundColor, getComputedStyle(e).borderTopColor]")
+    assert now == ["rgba(0, 124, 131, 0.09)", "rgb(0, 124, 131)"]

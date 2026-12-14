@@ -210,11 +210,29 @@ a { color: #0B6C77; }
 .sw-square { width: .75rem; height: .75rem; background: var(--c); transform: rotate(45deg); }
 .sw-arrow { width: 0; height: 0; border-left: .8rem solid var(--c); border-top: .4rem solid transparent; border-bottom: .4rem solid transparent; }
 .map-route2 { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.map-flow { fill: none; stroke-width: 1.6; stroke-dasharray: 3 14; stroke-linecap: round; opacity: .85; animation: mapflow 1.6s linear infinite; }
+/* Route animation: flowing dashes (and a travelling box). .motion-on is set by maps.js unless reduced motion is asked for and not overridden. */
+.map-flow { fill: none; stroke-width: 1.8; stroke-linecap: round; opacity: .9; display: none; pointer-events: none; }
+.map-flow-sea { stroke-dasharray: 3 14; }
+.map-flow-thin { stroke-width: 1.4; }
+.map-flow-truck { stroke-width: 2.2; stroke-dasharray: 6 9; }
+.map-flow-blocked { stroke-width: 3; opacity: .65; }
+.map-traveller, .map-pulse { display: none; stroke: #fff; stroke-width: 2; }
+.map-pulse { fill: none; stroke: #B84316; transform-box: fill-box; transform-origin: center; }
+.motion-on .map-flow { display: inline; animation: mapflow 1.6s linear infinite; }
+.motion-on .map-flow-truck { animation: mapflow-truck .8s linear infinite; }
+.motion-on .map-traveller { display: inline; }
+.motion-on .is-blocked .map-pulse { display: inline; animation: mappulse 2.4s ease-out infinite; }
+.map-panel:not(.in-view) .map-flow, .map-panel:not(.in-view) .map-pulse { animation-play-state: paused; }
+/* opt-in under reduced motion must outrank the global reduced-motion reset */
+.map-panel.motion-on .map-flow { animation-duration: 1.6s !important; animation-iteration-count: infinite !important; }
+.map-panel.motion-on .map-flow-truck { animation-duration: .8s !important; }
+.map-panel.motion-on .map-pulse { animation-duration: 2.4s !important; animation-iteration-count: infinite !important; }
+.map-route2, .map-casing, .map-arrows { transition: opacity .4s ease; }
+.map-flow-layer { animation: mapfade .4s ease; }
+@keyframes mapfade { from { opacity: 0; } }
 @keyframes mapflow { to { stroke-dashoffset: -34; } }
-@media (prefers-reduced-motion: reduce) {
-.map-flow { animation: none; }
-}
+@keyframes mapflow-truck { to { stroke-dashoffset: -30; } }
+@keyframes mappulse { from { transform: scale(1); opacity: .8; } to { transform: scale(2.1); opacity: 0; } }
 .map-pt.port { fill: #fff; stroke: var(--c-navy); stroke-width: 2.5; }
 .map-pt.choke { fill: var(--c-navy); stroke: #fff; stroke-width: 1.5; }
 .map-pt.importer { fill: var(--c-orange); stroke: var(--c-navy); stroke-width: 2; }
@@ -408,3 +426,13 @@ html { scroll-padding-top: 0; }
   .vg-total { font-size: .6875rem; }
 }
 .vg-word { opacity: 1; color: inherit; }
+/* --scroll-offset is the measured header height (main.js) */
+#two-slots, #two-slots h2, #two-slots h3 { scroll-margin-top: var(--scroll-offset); }
+/* week view: the current week is teal (orange means "diverted by you"), diverted rows stand out, the chip slides */
+.tl-wrap .tl-now { background: rgba(0, 124, 131, .09); border-top-color: #007C83; }
+.tl-wrap .tl-row.is-diverted { background: #FFF1E5; box-shadow: inset 4px 0 0 var(--c-orange); }
+.tl-wrap .tl-row.is-diverted .tl-name { padding-left: .5rem; }
+.tl-wrap .tl-chip { transition: left .3s ease, background-color .3s ease; }
+.wk-say { font-size: 1.0625rem; font-weight: 700; color: var(--c-navy); margin: 0 0 var(--sp-3); }
+@media (max-width: 640px) { .tl-wrap .tl-row.is-fixed .tl-state { display: block; font-size: .6875rem; } }
+.tl-wrap .tl-legend { position: relative; z-index: 1; background: #fff; padding-block: var(--sp-2); }

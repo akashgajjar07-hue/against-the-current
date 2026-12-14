@@ -117,14 +117,15 @@ export async function initEngine() {
     })))));
   // ---------- already decided (fixed movements): arrival weeks come from the export's "arrivals" ----------
   const fixedWeek = (id) => base.arrivals.find((a) => a.id === id).arrival_week;
-  const LOCK = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="7" width="10" height="7.5" rx="1" fill="currentColor"/></svg>';
+  const FIXED_BADGE = { K7: "Carrier’s decision", K6: "Arriving normally" };
   const FIXED_TEXT = { K7: "The carrier is unloading it at Khor Fakkan. It already uses truck slot 1.", K6: "Already inside the Gulf. It stays on its contracted route." };
   const fixed = el("div", { class: "eng-fixed" },
     el("h4", {}, "Already decided — not your choice"),
+    el("p", { class: "fix-note" }, `These two boxes are already on their way. They still deliver stock in ${[...new Set(["K6", "K7"].map(fixedWeek))].map((w) => `week ${w}`).join(" and ")}, but you can’t change them.`),
     el("ul", {}, ["K7", "K6"].map((id) => el("li", { id: `fix-${id}`, class: "fix-card", "data-id": id, "data-week": fixedWeek(id) },
       el("span", { class: "eng-tok eng-tok-sm", html: containerSVG({ skin: "fixed", plate: id }) }),
       el("div", {},
-        el("p", { class: "fix-head" }, el("strong", {}, id), el("span", { class: "fix-lock", html: `${LOCK} Locked` })),
+        el("p", { class: "fix-head" }, el("strong", {}, id), el("span", { class: "fix-badge" }, FIXED_BADGE[id])),
         el("p", {}, FIXED_TEXT[id]),
         el("p", { class: "fix-what" }, `${contents(byId[id])} · arrives week ${fixedWeek(id)}`))))));
 
@@ -139,7 +140,7 @@ export async function initEngine() {
 
   // ---------- timeline ----------
   const tlRows = D.containers.map((c) => el("li", { class: "tl-row", "data-id": c.id },
-    el("span", { class: "tl-name" }, el("strong", {}, c.id), el("span", { class: "tl-ship t-mono" }, c.vessel), c.status === "fixed" ? el("span", { class: "tl-fix" }, "fixed delivery") : "", el("span", { class: "tl-state" })),
+    el("span", { class: "tl-name" }, el("strong", {}, c.id), el("span", { class: "tl-ship t-mono" }, c.vessel), el("span", { class: "tl-state" })),
     el("span", { class: "tl-track" }, el("span", { class: "tl-chip", "data-id": c.id }, c.id))));
   const tlHead = el("div", { class: "tl-head", "aria-hidden": "true" }, el("span", {}), el("span", { class: "tl-weeks" }, Array.from({ length: WEEKS }, (_, i) => el("span", {}, `W${i + 1}`))));
   const timeline = el("div", { class: "tl-wrap" }, tlHead, el("ol", { class: "tl-rows" }, tlRows), el("span", { class: "tl-now", "aria-hidden": "true" }),
@@ -153,6 +154,7 @@ export async function initEngine() {
   const wkPlay = el("button", { class: "btn btn-primary btn-sm", type: "button", "aria-pressed": "false", onclick: () => (S.playing ? stop() : play()) }, "Play");
 
   // ---------- two warehouses ----------
+  const say4 = el("p", { class: "wk-say", id: "wk-say", "aria-live": "polite" });
   const whBase = warehouse({ title: "Original plan", tag: "No additional diversions", compact: true, caps });
   const whYou = warehouse({ title: "Your plan", tag: "", compact: true, caps });
   const costs = el("div", { class: "eng-costs" });
@@ -174,6 +176,7 @@ export async function initEngine() {
         ans)),
     el("section", { class: "eng-run", "aria-labelledby": "eng-run-h" },
       el("h3", { id: "eng-run-h", class: "eng-h" }, "4. Watch the weeks"),
+      say4,
       el("div", { class: "wk-ctl" }, wkBack, el("label", { for: "wk-range", class: "wk-l" }, "Week"), wkRange, wk, wkNext, wkPlay),
       timeline,
       el("div", { class: "eng-whs" }, whBase.el, whYou.el),
@@ -268,12 +271,29 @@ export async function initEngine() {
       chip.classList.toggle("is-arriving", w === S.week && S.week > 0);
       const stateText = gone ? "Refused: waits on its ship" : chosen ? "Diverted to Khor Fakkan" : c.status === "fixed" ? `Fixed delivery · arrives week ${w}` : "Stays on original route";
       chip.closest(".tl-row").querySelector(".tl-state").textContent = stateText;
+      chip.closest(".tl-row").classList.toggle("is-diverted", chosen && !gone);
+      chip.closest(".tl-row").classList.toggle("is-fixed", c.status === "fixed");
       chip.closest(".tl-row").classList.toggle("is-arriving", w === S.week && S.week > 0);
       chip.title = `${c.id}: ${gone ? "refused, waits" : chosen ? "diverted" : c.status === "fixed" ? "fixed" : "waits"}, planned week ${w}`;
       chip.setAttribute("aria-label", chip.title);
     }
+    const sentence = weekSentence();
+    if (say4.textContent !== sentence) say4.textContent = sentence;
     const yourLanded = D.containers.filter((c) => arrivalWeek(c) <= S.week && S.week > 0).map((c) => c.id);
     timeline.dataset.summary = `Week ${S.week}. Landed so far: ${yourLanded.join(", ") || "none"}.`;
+  }
+
+  /** One plain sentence on what the current choice does to arrival weeks, all from the state and the export. */
+  function weekSentence() {
+    const join = (a) => (a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a.at(-1)}`);
+    const boxes = D.containers.filter((c) => c.status === "selectable").map((c) => c.id).sort();
+    const fixedBoxes = D.containers.filter((c) => c.status === "fixed");
+    if (!S.sel.length) return `Nothing diverted: ${boxes[0]}–${boxes.at(-1)} wait for the strait and arrive in week ${PW.WAIT}. ${join(fixedBoxes.map((c) => c.id).sort())} arrive in week ${[...new Set(fixedBoxes.map(arrivalWeek))].join(" and ")} regardless.`;
+    const no = [...S.sel].filter((id) => scen().cancelled.includes(id)).sort(), yes = [...S.sel].filter((id) => !no.includes(id)).sort();
+    const parts = [];
+    if (yes.length) parts.push(`You diverted ${join(yes)}: ${yes.length > 1 ? "they now arrive" : "it now arrives"} in week ${PW.KF} instead of week ${PW.WAIT}.`);
+    if (no.length) parts.push(`The carrier said no to ${join(no)}: ${no.length > 1 ? "they still arrive" : "it still arrives"} in week ${PW.WAIT}.`);
+    return parts.join(" ");
   }
 
   const kpiTotal = (d) => d.components.transport + d.components.holding + d.components.shortage_penalty;

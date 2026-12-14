@@ -70,11 +70,52 @@ function base(host, W, H, proj, geo, label_) {
   return { svg, path };
 }
 
-function route(g, gA, d, colour, width, { dim, dash, stops = [0.5] } = {}) {
-  g.append("path").attr("class", "map-casing").attr("d", d).attr("fill", "none").attr("stroke", "#fff").attr("stroke-width", width + 4).attr("stroke-linecap", "round").attr("opacity", dim ? 0.3 : 1);
-  const ln = g.append("path").attr("class", "map-route2").attr("d", d).attr("fill", "none").attr("stroke", colour).attr("stroke-width", width).attr("stroke-dasharray", dash || null).attr("opacity", dim ? 0.2 : 1);
-  if (!dim) arrows(gA, ln.node(), colour, stops);
+/** A route drawn once and kept: choosing another route only changes opacity (CSS crossfades it) and rebuilds the flow layer. */
+function route(g, gA, d, colour, width, { dash, stops = [0.5] } = {}) {
+  const casing = g.append("path").attr("class", "map-casing").attr("d", d).attr("fill", "none").attr("stroke", "#fff").attr("stroke-width", width + 4).attr("stroke-linecap", "round");
+  const ln = g.append("path").attr("class", "map-route2").attr("d", d).attr("fill", "none").attr("stroke", colour).attr("stroke-width", width).attr("stroke-dasharray", dash || null);
+  const marks = gA.append("g").attr("class", "map-arrows");
+  arrows(marks, ln.node(), colour, stops);
+  ln.setDim = (dim) => { casing.attr("opacity", dim ? 0.3 : 1); ln.attr("opacity", dim ? 0.2 : 1); marks.attr("opacity", dim ? 0 : 1); };
   return ln;
+}
+/** Flowing dashes along a path, in coordinate order (the way the cargo travels). */
+const flow = (g, d, cls, stroke) => (g.select("g.map-flow-layer").node() ? g.select("g.map-flow-layer") : g.append("g").attr("class", "map-flow-layer")).append("path").attr("class", `map-flow ${cls}`).attr("d", d).attr("stroke", stroke);
+/** The sea route up to the closed strait: the same geometry, cut at the vertex nearest Hormuz. */
+function upTo(feature, place) {
+  const c = feature.geometry.coordinates;
+  const i = c.reduce((best, q, k) => (d3.geoDistance(q, [place.lon, place.lat]) < d3.geoDistance(c[best], [place.lon, place.lat]) ? k : best), 0);
+  return { type: "LineString", coordinates: c.slice(0, i + 1) };
+}
+/** One small box travelling sea leg then truck leg, about every 7 s (SMIL, paused with the flow). */
+function traveller(g, sea, truck, colour) {
+  if (!sea || !truck) return;
+  const dot = g.append("circle").attr("class", "map-traveller").attr("r", 5.5).attr("fill", colour);
+  dot.append("animateMotion").attr("dur", "7s").attr("repeatCount", "indefinite").attr("calcMode", "paced").attr("path", sea + truck.replace(/M/g, "L"));
+}
+
+/** Motion is on unless the visitor asks for reduced motion; then they can opt in. It only runs while the map is on screen. */
+let observers = [], motionListener = null;
+function motion(fig, ctl) {
+  const svg = fig.querySelector(".map-stage svg"), query = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let asked = false, visible = false;
+  const btn = el("button", { class: "map-chip map-play", type: "button", "aria-pressed": "false", onclick: () => { asked = !asked; apply(); } });
+  ctl.append(btn);
+  function apply() {
+    const on = !query.matches || asked;
+    btn.hidden = !query.matches;
+    btn.textContent = asked ? "Pause animation" : "Play animation";
+    btn.setAttribute("aria-pressed", String(asked));
+    fig.classList.toggle("motion-on", on);
+    fig.classList.toggle("in-view", visible);
+    if (on && visible) svg.unpauseAnimations(); else svg.pauseAnimations();
+  }
+  const io = new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; apply(); });
+  io.observe(fig.querySelector(".map-stage"));
+  observers.push(io);
+  query.addEventListener("change", apply);
+  motionListener = [...(motionListener || []), () => query.removeEventListener("change", apply)];
+  apply();
 }
 
 let lastArgs = null;
@@ -82,6 +123,7 @@ export function drawMaps(geo, places, routes) {
   if (!lastArgs) document.addEventListener("atc:resize", () => { const w = $("#map").clientWidth; if (w && w !== lastArgs.width) drawMaps(...lastArgs.args); });
   const host = $("#map");
   host.replaceChildren();
+  observers.forEach((o) => o.disconnect()); (motionListener || []).forEach((off) => off()); observers = []; motionListener = null;
   lastArgs = { args: [geo, places, routes], width: host.clientWidth };
   rewind(geo.region); rewind(geo.uae_detail_land);
   const feat = Object.fromEntries(routes.sea_routes.features.map((f) => [f.properties.id, f]));
@@ -113,14 +155,24 @@ export function drawMaps(geo, places, routes) {
   const captions = narrow ? [["Iran", 54.5, 29.6, "land"], ["Saudi Arabia", 48.8, 20.5, "land"], ["Oman", 56.3, 20.5, "land"], ["Arabian Sea", 62, 15.5, "water"]]
     : [["Arabian Sea", 65, 13.5, "water"], ["Red Sea", 38.2, 19.5, "water"], ["Saudi Arabia", 44.5, 24.5, "land"], ["Iran", 54.5, 31.3, "land"], ["Oman", 56.5, 20.3, "land"], ["Yemen", 46.5, 15.6, "land"], ["India", 76.5, 22, "land"], ["Pakistan", 69.5, 29, "land"], ["Egypt", 33, 27, "land"]];
   for (const [t, lon, lat, cls] of captions) { const [x, y] = proj([lon, lat]); label(svg1, x, y, t, { anchor: "middle", cls }); }
-  const gR = svg1.append("g"), gA = svg1.append("g"), gM = svg1.append("g");
+  const gR = svg1.append("g"), gF = svg1.append("g"), gA = svg1.append("g"), gV = svg1.append("g"), gM = svg1.append("g");
   let mode1 = "both";
+  const sea = route(gR, gA, path(feat.sha_jea), C.petrol, 7, { stops: narrow ? [0.82] : [0.3, 0.7] });
+  const alt = route(gR, gA, path(feat.sha_kfk), C.orange, 3, { stops: [0.8] });
+  const altTruck = route(gR, gA, path(line("khor_fakkan", "kezad")), C.orange, 3, { dash: "9 6", stops: [] });
   function render1() {
-    gR.selectAll("*").remove(); gA.selectAll("*").remove();
+    for (const g of [gF, gV]) g.selectAll("*").remove();
     const dim = (m) => mode1 !== "both" && mode1 !== m;
-    route(gR, gA, path(feat.sha_jea), C.petrol, 7, { dim: dim("original"), stops: narrow ? [0.82] : [0.3, 0.7] });
-    route(gR, gA, path(feat.sha_kfk), C.orange, 3, { dim: dim("divert"), stops: [0.8] });
-    route(gR, gA, path(line("khor_fakkan", "kezad")), C.orange, 3, { dim: dim("divert"), dash: "7 5", stops: [] });
+    sea.setDim(dim("original")); alt.setDim(dim("divert")); altTruck.setDim(dim("divert"));
+    if (!dim("original")) flow(gF, path(feat.sha_jea), "map-flow-sea", "#fff");
+    else flow(gF, path(upTo(feat.sha_jea, pl.hormuz)), "map-flow-sea map-flow-blocked", C.petrol);
+    if (!dim("divert")) {
+      flow(gF, path(feat.sha_kfk), "map-flow-sea map-flow-thin", "#fff");
+      flow(gF, path(line("khor_fakkan", "kezad")), "map-flow-truck", "#FFD2AE");
+      traveller(gV, path(feat.sha_kfk), path(line("khor_fakkan", "kezad")), C.orange);
+    }
+    if (mode1 === "original") traveller(gV, path(feat.sha_jea), path(line("jebel_ali", "kezad")), C.petrol);
+    svg1.classed("is-blocked", mode1 === "divert");
     p1.querySelector(".map-info").textContent = `${{ both: "Ships from Asia reach the Gulf through Hormuz; the diversion stops short, on the east coast.",
       original: `Original: through the Strait of Hormuz to Jebel Ali, ${nm("sha_jea")}.`,
       divert: `Diversion: to Khor Fakkan, ${nm("sha_kfk")}, then truck inland.` }[mode1]} ${NOTE}`;
@@ -129,7 +181,7 @@ export function drawMaps(geo, places, routes) {
   { // highlight box around Hormuz
     const [x0, y0] = proj([55.6, 27.4]), [x1, y1] = proj([57.5, 25.9]);
     gM.append("rect").attr("class", "map-highlight").attr("x", x0).attr("y", y0).attr("width", x1 - x0).attr("height", y1 - y0);
-    const [hx, hy] = proj([pl.hormuz.lon, pl.hormuz.lat]); marker(gM, "closed", hx, hy);
+    const [hx, hy] = proj([pl.hormuz.lon, pl.hormuz.lat]); gM.append("circle").attr("class", "map-pulse").attr("cx", hx).attr("cy", hy).attr("r", 12); marker(gM, "closed", hx, hy);
   }
   const badge = (n, lon, lat, dx, dy) => {
     const [x, y] = proj([lon, lat]), k = narrow ? 0.75 : 1;
@@ -167,13 +219,17 @@ export function drawMaps(geo, places, routes) {
   for (const [t, lon, lat, cls] of slim ? [["Persian Gulf", 54.5, 26.2, "water"], ["UAE", 55.3, 23.95, "uae"], ["Iran", 54.6, 26.95, "land"]] : [["Persian Gulf", 52.8, 26.1, "water"], ["Gulf of Oman", 57.05, 24.85, "water"], ["UAE", 53.6, 23.95, "uae"], ["Iran", 53.4, 26.95, "land"], ["Saudi Arabia", 52.2, 23.55, "land"]]) {
     const [x, y] = proj2([lon, lat]); label(svg2, x, y, t, { anchor: "middle", cls });
   }
-  const gC = svg2.append("g"), gS = svg2.append("g"), gAr = svg2.append("g"), gM2 = svg2.append("g");
+  const gC = svg2.append("g"), gS = svg2.append("g"), gF2 = svg2.append("g"), gAr = svg2.append("g"), gV2 = svg2.append("g"), gM2 = svg2.append("g");
   // [place, marker, label dx, dy, anchor, text]; a leader line is drawn when the label sits away from its point.
   const PTS = [["hormuz", "closed", -16, -2, "end", "Strait of Hormuz"], ["khor_fakkan", "port", slim ? -8 : 14, -10, slim ? "end" : "start", "Khor Fakkan"], ["fujairah", "port", 14, 16, "start", "Fujairah"],
     ["jebel_ali", "port", slim ? 9 : 14, 2, "start", "Jebel Ali"], ["khalifa_port", "port", -12, -6, "end", slim ? "Khalifa" : "Khalifa Port"], ["kezad", "importer", slim ? 4 : -26, 46, slim ? "middle" : "end", slim ? "Importer (fictional)" : "Importer at KEZAD (fictional)"]];
   const EXTRA = [["icad", "inland", -22, 30, "end", "ICAD"], ["sohar", "port", 12, 14, "start", "Sohar"]];
+  const orig = route(gS, gAr, path2(feat.sha_jea), C.petrol, 4, { stops: slim ? [0.9] : [0.86, 0.93] });
+  const origTruck = route(gS, gAr, path2(line("jebel_ali", "kezad")), C.petrol, 3, { dash: "9 6", stops: [] }).attr("data-leg", "original-truck");
+  const div = route(gS, gAr, path2(feat.sha_kfk), C.orange, 4, { stops: [0.985] });
+  const divTruck = route(gS, gAr, path2(line("khor_fakkan", "kezad")), C.orange, 4, { dash: "9 6", stops: [0.55] }).attr("data-leg", "divert-truck");
   function render2() {
-    for (const g of [gC, gS, gAr, gM2]) g.selectAll("*").remove();
+    for (const g of [gC, gF2, gV2, gM2]) g.selectAll("*").remove();
     const dim = (m) => mode !== "both" && mode !== m;
     extraKey.hidden = !others;
     if (others) for (const f of routes.inland_corridors.features) {
@@ -181,10 +237,19 @@ export function drawMaps(geo, places, routes) {
       gC.append("path").attr("class", "map-other").attr("d", path2(f)).attr("fill", "none").attr("stroke", C.grey).attr("stroke-width", 1.8).attr("stroke-dasharray", f.properties.status === "operational" ? "6 5" : "1.5 5").attr("stroke-linecap", "round")
         .append("title").text(`${f.properties.label} · ${f.properties.status.replace("_", " ")} as of ${f.properties.as_of} (schematic line)`);
     }
-    route(gS, gAr, path2(feat.sha_jea), C.petrol, 4, { dim: dim("original"), stops: slim ? [0.9] : [0.86, 0.93] });
-    route(gS, gAr, path2(line("jebel_ali", "kezad")), C.petrol, 3, { dim: dim("original"), dash: "6 4", stops: [] }).attr("data-leg", "original-truck");
-    route(gS, gAr, path2(feat.sha_kfk), C.orange, 4, { dim: dim("divert"), stops: [0.985] });
-    route(gS, gAr, path2(line("khor_fakkan", "kezad")), C.orange, 4, { dim: dim("divert"), dash: "9 6", stops: [0.55] }).attr("data-leg", "divert-truck");
+    orig.setDim(dim("original")); origTruck.setDim(dim("original")); div.setDim(dim("divert")); divTruck.setDim(dim("divert"));
+    if (!dim("original")) {
+      flow(gF2, path2(feat.sha_jea), "map-flow-sea", "#fff");
+      flow(gF2, path2(line("jebel_ali", "kezad")), "map-flow-truck", "#9CC3D5");
+    } else flow(gF2, path2(upTo(feat.sha_jea, pl.hormuz)), "map-flow-sea map-flow-blocked", C.petrol);
+    if (!dim("divert")) {
+      flow(gF2, path2(feat.sha_kfk), "map-flow-sea", "#fff");
+      flow(gF2, path2(line("khor_fakkan", "kezad")), "map-flow-truck", "#FFD2AE");
+      traveller(gV2, path2(feat.sha_kfk), path2(line("khor_fakkan", "kezad")), C.orange);
+    }
+    if (mode === "original") traveller(gV2, path2(feat.sha_jea), path2(line("jebel_ali", "kezad")), C.petrol);
+    svg2.classed("is-blocked", mode === "divert");
+    if (mode === "divert") { const [x, y] = proj2([pl.hormuz.lon, pl.hormuz.lat]); gM2.append("circle").attr("class", "map-pulse").attr("cx", x).attr("cy", y).attr("r", 12); }
     for (const [id, kind, dx, dy, an, text] of [...PTS, ...(others ? EXTRA : [])]) {
       const p = pl[id], [x, y] = proj2([p.lon, p.lat]);
       if (Math.hypot(dx, dy) > 24) leader(gM2, x, y, x + (an === "end" ? dx + 4 : an === "start" ? dx - 4 : 0), y + (dy > 0 ? dy - 14 : dy + 3));
@@ -197,4 +262,6 @@ export function drawMaps(geo, places, routes) {
       divert: `Diversion: Shanghai to Khor Fakkan, ${nm("sha_kfk")}, then truck inland. Road distances are not sourced, so none are shown.` }[mode]} ${NOTE}`;
   }
   render2();
+  motion(p1, p1.querySelector(".map-ctl"));
+  motion(p2, ctl2);
 }
