@@ -726,6 +726,5 @@ input[type="range"] { width: 100%; accent-color: var(--c-navy); min-height: 44px
 .about { border-top: 1px solid var(--c-line); padding-block: var(--sp-7); }
 .about-links { list-style: none; margin: var(--sp-3) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); }
 .about-links a { display: inline-flex; align-items: center; min-height: 44px; }
-.about-todo { align-self: center; color: var(--fg-muted); }
 @media (max-width: 420px) { .masthead-by { font-size: .6875rem; } }
 @media (max-width: 900px) { .hero-short { order: 5; margin: 0; } }
