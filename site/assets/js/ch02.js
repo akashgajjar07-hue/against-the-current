@@ -112,7 +112,7 @@ export async function initCh02() {
     { label: `${cmp.id} rule`, render: (c) => chip(c, cmp) },
     { label: "Recommended", render: (c) => chip(c, rec) },
     { label: "Provenance", rowHeader: false, render: (c) => prov(c.provenance) },
-  ], B.containers, `Case B containers · air freight: recommended plan ${rec.id} ${airText(rec.air, names)}; ${cmp.id} rule ${airText(cmp.air, names)}`);
+  ], B.containers, `Main scenario containers · air freight: recommended plan ${rec.id} ${airText(rec.air, names)}; ${cmp.id} rule ${airText(cmp.air, names)}`);
 
   // --- inventory step charts (deterministic, plan dates) ---
   const drawInv = () => inventory($("#inventory-multiples"), rb.data.cases.B.policies, cmp.id, rec.id, names);

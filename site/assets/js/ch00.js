@@ -53,7 +53,7 @@ export async function initCh00() {
     "No optimiser passed the test it set itself before any result was seen (", el("strong", {}, `${nFail} of ${cells.length}`), " failed). ",
     "Its edge over a simple rule of thumb depended on how carriers refuse requests. If a refusal takes out a whole ship, it stayed ",
     el("strong", {}, `${fmt.pct0(Math.min(...corrRel))}–${fmt.pct0(Math.max(...corrRel))}`), " cheaper than the best rule. If each request is refused separately, at ",
-    el("strong", {}, `${fmt.pct0(Math.min(...indepFlat))}–${fmt.pct0(Math.max(...indepFlat))}`), " refusal (Case A), there was no meaningful difference.",
+    el("strong", {}, `${fmt.pct0(Math.min(...indepFlat))}–${fmt.pct0(Math.max(...indepFlat))}`), " refusal (check scenario), there was no meaningful difference.",
   );
 
   // --- finding cards: one large number each, all read from the exports ---

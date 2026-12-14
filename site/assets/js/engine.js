@@ -3,7 +3,7 @@
 // site/data/teaching/illustrative_k5.json (deterministic, DERIVED). Nothing is recomputed here and animation never changes a result.
 import { load, $, el, fmt, table } from "./util.js";
 import { containerSVG } from "./container-art.js";
-import { warehouse, SKUS, capsFrom } from "./warehouse.js";
+import { warehouse, SKUS, capsFrom, scaleNote } from "./warehouse.js";
 
 const NAMES = { A_drill: "drill kits", B_adhes: "bags of tile adhesive", C_LED: "LED panels" };
 const SHORT = { A_drill: "Drill kits", B_adhes: "Tile adhesive", C_LED: "LED panels" };
@@ -56,7 +56,7 @@ export async function initDayDemo() {
     el("li", {}, el("strong", {}, "Tile adhesive"), ` lasts longer: it still has ${fmt.int(open.B_adhes - perDay.B_adhes * 17)} bags left on day 17.`));
   root.replaceChildren(
     el("div", { class: "day-layout" },
-      el("div", { class: "day-stage" }, wh.el),
+      el("div", { class: "day-stage" }, wh.el, el("p", { class: "wh-foot t-small t-muted" }, scaleNote(open))),
       el("div", { class: "day-side" },
         el("p", { class: "day-q" }, "Slide through the days. What is left on the shelves?"),
         el("div", { class: "day-ctl" }, el("label", { for: "day-range" }, "Day"), range, label),
@@ -90,7 +90,10 @@ export async function initEngine() {
   const maxAvoid = D.best_pairs.modelled_cost_avoided;
   const open = Object.fromEntries(SKUS.map((k) => [k.id, D.assumptions.skus[k.id].on_hand]));
   const caps = capsFrom(D);
-  const S = { sel: [], refused: "none", week: 3, playing: false };
+  // the playback controls stick just below the sticky site header
+  const setHdr = () => document.documentElement.style.setProperty("--hdr", `${$(".masthead")?.offsetHeight || 0}px`);
+  setHdr(); window.addEventListener("resize", setHdr);
+  const S = { sel: [], refused: "none", week: 0, playing: false };
   let timer = null;
 
   // ---------- choose boxes, grouped by ship ----------
@@ -144,7 +147,7 @@ export async function initEngine() {
     el("span", { class: "tl-track" }, el("span", { class: "tl-chip", "data-id": c.id }, c.id))));
   const tlHead = el("div", { class: "tl-head", "aria-hidden": "true" }, el("span", {}), el("span", { class: "tl-weeks" }, Array.from({ length: WEEKS }, (_, i) => el("span", {}, `W${i + 1}`))));
   const timeline = el("div", { class: "tl-wrap" }, tlHead, el("ol", { class: "tl-rows" }, tlRows), el("span", { class: "tl-now", "aria-hidden": "true" }),
-    el("ul", { class: "tl-legend", "aria-label": "Key" }, el("li", {}, el("i"), "Original route, still at sea"), el("li", { class: "l-div" }, el("i"), "Diverted by you"), el("li", { class: "l-fix" }, el("i"), "Fixed delivery (K6, K7): arrives in every scenario"), el("li", { class: "l-ref" }, el("i"), "Refused, stays on ship"), el("li", { class: "l-land" }, el("i"), "Has reached the warehouse")));
+    el("ul", { class: "tl-legend", "aria-label": "Key" }, el("li", {}, el("i"), "Original route"), el("li", { class: "l-div" }, el("i"), "Diverted"), el("li", { class: "l-fix" }, el("i"), "Fixed (K6, K7): arrives in every scenario"), el("li", { class: "l-ref" }, el("i"), "Refused"), el("li", { class: "l-land" }, el("i"), "Arrived")));
 
   // ---------- week control ----------
   const wk = el("output", { class: "wk-out", for: "wk-range" });
@@ -157,6 +160,12 @@ export async function initEngine() {
   const say4 = el("p", { class: "wk-say", id: "wk-say", "aria-live": "polite" });
   const whBase = warehouse({ title: "Original plan", tag: "No additional diversions", compact: true, caps });
   const whYou = warehouse({ title: "Your plan", tag: "", compact: true, caps });
+  const whs = el("div", { class: "eng-whs", "data-show": "you" }, whBase.el, whYou.el);
+  const planToggle = el("div", { class: "plan-toggle", role: "group", "aria-label": "Which plan's shelves to show" },
+    [["base", "Original"], ["you", "Yours"]].map(([v, t]) => el("button", { class: "btn btn-secondary btn-sm", type: "button", "data-plan": v, "aria-pressed": String(v === "you"), onclick: () => {
+      whs.dataset.show = v;
+      planToggle.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.plan === v)));
+    } }, t)));
   const costs = el("div", { class: "eng-costs" });
   const why = el("div", { class: "eng-why" });
 
@@ -175,12 +184,15 @@ export async function initEngine() {
         el("h3", { class: "eng-h eng-h2" }, "3. Ask the carrier"),
         ans)),
     el("section", { class: "eng-run", "aria-labelledby": "eng-run-h" },
-      el("h3", { id: "eng-run-h", class: "eng-h" }, "4. Watch the weeks"),
-      say4,
-      el("div", { class: "wk-ctl" }, wkBack, el("label", { for: "wk-range", class: "wk-l" }, "Week"), wkRange, wk, wkNext, wkPlay),
-      timeline,
-      el("div", { class: "eng-whs" }, whBase.el, whYou.el),
-      el("p", { class: "t-small t-muted" }, "Week 0 is the start. Each week, planned arrivals land first and then customers buy. Shelves are drawn to scale, so a fuller shelf means more stock; the exact numbers are written under each one.")),
+      el("div", { class: "playback" },
+        el("div", { class: "wk-bar" },
+          el("h3", { id: "eng-run-h", class: "eng-h" }, "4. Watch the weeks"),
+          el("div", { class: "wk-ctl" }, wkBack, el("div", { class: "wk-slide" }, el("label", { for: "wk-range", class: "wk-l" }, "Week"), wkRange, wk), wkNext, wkPlay)),
+        say4,
+        timeline,
+        planToggle,
+        whs,
+        el("p", { class: "wh-foot t-small t-muted" }, `Each week, arrivals land first and then customers buy. ${scaleNote(caps)}`))),
     el("section", { class: "eng-result", "aria-labelledby": "eng-res-h" },
       el("h3", { id: "eng-res-h", class: "eng-h" }, "5. See the consequences"),
       el("div", { class: "eng-result-grid" }, costs, why)));
@@ -191,10 +203,10 @@ export async function initEngine() {
     if (i >= 0) { S.sel.splice(i, 1); say(`${id} removed. ${free - S.sel.length} slot${free - S.sel.length === 1 ? "" : "s"} free.`); }
     else if (S.sel.length >= free) { say("Both slots are full. Select a chosen box to remove it, or press Reset."); nudge(); return; }
     else { S.sel.push(id); say(`${id} requested. ${free - S.sel.length === 0 ? "All free slots are used." : "One slot is still free."}`); }
-    S.refused = "none";
+    S.refused = "none"; stop(); S.week = 0;
     render(id);
   }
-  function reset() { S.sel = []; S.refused = "none"; stop(); say(`Cleared. You can request up to ${free} diversions.`); render(); }
+  function reset() { S.sel = []; S.refused = "none"; stop(); S.week = 0; say(`Cleared. You can request up to ${free} diversions.`); render(); }
   function say(t) { status.textContent = t; }
   function nudge() { if (reduced()) return; bays.classList.remove("is-nudge"); void bays.offsetWidth; bays.classList.add("is-nudge"); }
   function setWeek(w) { S.week = Math.max(0, Math.min(WEEKS, w)); if (S.week === WEEKS) stop(); renderWeek(); }
@@ -203,6 +215,8 @@ export async function initEngine() {
     S.playing = true; wkPlay.textContent = "Pause"; wkPlay.setAttribute("aria-pressed", "true");
     timer = setInterval(() => setWeek(S.week + 1), reduced() ? 900 : 1100);
     renderWeek();
+    // bring the whole playback on screen
+    root.querySelector(".playback").scrollIntoView({ block: "start", behavior: reduced() ? "auto" : "smooth" });
   }
   function stop() { S.playing = false; clearInterval(timer); wkPlay.textContent = "Play"; wkPlay.setAttribute("aria-pressed", "false"); }
 
@@ -221,7 +235,7 @@ export async function initEngine() {
     const groups = [...new Set(S.sel.map((i) => byId[i].refusal_group))];
     const opts = [["none", "Every request accepted"], ...groups.map((g) => [g, `${g} says no`]), ...(groups.length > 1 ? [["all", "Every request refused"]] : [])];
     if (S.sel.length && !opts.some((o) => o[0] === S.refused)) S.refused = "none";
-    ans.replaceChildren(...(S.sel.length ? opts.map(([v, t]) => el("button", { class: "btn btn-secondary btn-sm", type: "button", "aria-pressed": String(S.refused === v), onclick: () => { S.refused = v; render(); } }, t))
+    ans.replaceChildren(...(S.sel.length ? opts.map(([v, t]) => el("button", { class: "btn btn-secondary btn-sm", type: "button", "aria-pressed": String(S.refused === v), onclick: () => { S.refused = v; stop(); S.week = 0; render(); } }, t))
       : [el("p", { class: "t-small t-muted" }, "Choose a box first. Then you can ask what happens if its carrier refuses.")]));
     left.textContent = String(free - S.sel.length);
     for (const [id, b] of cards) {
@@ -269,8 +283,9 @@ export async function initEngine() {
       chip.classList.toggle("is-refused", gone);
       chip.classList.toggle("is-fixed", c.status === "fixed");
       chip.classList.toggle("is-arriving", w === S.week && S.week > 0);
-      const stateText = gone ? "Refused: waits on its ship" : chosen ? "Diverted to Khor Fakkan" : c.status === "fixed" ? `Fixed delivery · arrives week ${w}` : "Stays on original route";
+      const stateText = gone ? "Refused" : chosen ? "Diverted" : c.status === "fixed" ? "Fixed delivery" : "Original";
       chip.closest(".tl-row").querySelector(".tl-state").textContent = stateText;
+      if (stateText === "Fixed delivery") chip.closest(".tl-row").querySelector(".tl-state").append(el("span", { class: "tl-when" }, ` · arrives week ${w}`));
       chip.closest(".tl-row").classList.toggle("is-diverted", chosen && !gone);
       chip.closest(".tl-row").classList.toggle("is-fixed", c.status === "fixed");
       chip.closest(".tl-row").classList.toggle("is-arriving", w === S.week && S.week > 0);

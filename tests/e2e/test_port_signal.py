@@ -149,12 +149,13 @@ def test_week_controls_keyboard_and_reduced_motion(browser, site_url):
     assert pg.get_attribute("#twoslot .eng-box[data-id='K4']", "aria-pressed") == "true"
     pg.keyboard.press("Enter")
     assert pg.get_attribute("#twoslot .eng-box[data-id='K4']", "aria-pressed") == "false"
+    assert pg.locator(".wk-out").inner_text() == "start"  # week 0 on load
     pg.click("#twoslot >> text=Next week")
-    assert "week 4 of 8" in pg.locator(".wk-out").inner_text()
+    assert "week 1 of 8" in pg.locator(".wk-out").inner_text()
     pg.click("#twoslot >> text=Back")
-    assert "week 3 of 8" in pg.locator(".wk-out").inner_text()
+    assert pg.locator(".wk-out").inner_text() == "start"
     pg.click("#twoslot >> text=Play")
-    pg.wait_for_function("document.querySelector('.wk-out').textContent.includes('week 4')", timeout=4000)
+    pg.wait_for_function("document.querySelector('.wk-out').textContent.includes('week 2')", timeout=4000)
     pg.click("#twoslot >> text=Pause")
     assert pg.evaluate("getComputedStyle(document.querySelector('.tl-chip')).transitionDuration") in ("0s", "0.001s")
     ctx.close()
@@ -252,3 +253,24 @@ def test_summary_page(page, site_url):
     assert "port-signal/hero-" in page.locator("img.model").evaluate("i => i.currentSrc")
     assert page.locator("a[href='../#two-slots']").count() >= 1
     assert watch.problems == []
+
+
+@pytest.mark.parametrize("width,height", [(1440, 900), (390, 844)])
+def test_playback_fits_one_screen_and_restarts_at_week_zero(page, site_url, width, height):
+    page.set_viewport_size({"width": width, "height": height})
+    open_ready(page, site_url, details=False)
+    pick(page, ["K2", "K5"])
+    page.click("#twoslot >> text=Play")
+    page.wait_for_function("+document.querySelector('#wk-range').value >= 2", timeout=8000)
+    page.click("#twoslot >> text=Pause")
+    page.wait_for_timeout(900)
+    r = page.evaluate("(() => { const b = document.querySelector('.playback').getBoundingClientRect(); return [b.top, b.bottom, b.height, document.querySelector('.masthead').getBoundingClientRect().bottom]; })()")
+    assert r[2] <= 760 and r[0] >= r[3] - 2 and r[1] <= height, r
+    shown = page.locator("#twoslot .eng-whs .wh:visible")
+    assert shown.count() == (2 if width > 700 else 1)
+    if width <= 700:
+        assert "Your plan" == shown.get_attribute("aria-label")
+        page.click(".plan-toggle button[data-plan='base']")
+        assert shown.get_attribute("aria-label") == "Original plan"
+    page.click("#twoslot .eng-box[data-id='K2']")  # any change of choice goes back to week 0
+    assert page.locator(".wk-out").inner_text() == "start"

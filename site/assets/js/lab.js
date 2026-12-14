@@ -67,9 +67,9 @@ function compare(R, POL) {
     const trade = a === b ? "Pick two different strategies to see the difference."
       : `${PLAIN[b]}, compared with ${PLAIN[a]}: ${ups.length ? `more demand served from stock for ${ups.join(" and ")}` : "no product served better"}; ${downs.length ? `less for ${downs.join(" and ")}` : "none served worse"}. Demand not served that week waits; it is not treated as a lost sale.`;
     root.replaceChildren(
-      el("p", { class: "ts-scope" }, el("strong", {}, "Same test for every strategy: "), `Case ${cid}, delays correlated, every diversion request accepted (q = 0), the same 10,000 futures. This holds even for the refusal-aware optimiser, which was designed for a 30% refusal world.`),
+      el("p", { class: "ts-scope" }, el("strong", {}, "Same test for every strategy: "), `${cid === "B" ? "Main scenario" : "Check scenario"}, delays correlated, every diversion request accepted  (no requests refused), the same 10,000 futures. This holds even for the optimiser that is told the refusal rate, which was designed for a 30% refusal world.`),
       el("div", { class: "chart-controls", role: "group", "aria-label": "Case" },
-        ["A", "B"].map((c) => el("button", { class: "btn btn-secondary btn-sm", type: "button", "aria-pressed": String(c === cid), onclick: () => { cid = c; draw(); } }, c === "B" ? "Case B · flagship" : "Case A · reproduction"))),
+        ["A", "B"].map((c) => el("button", { class: "btn btn-secondary btn-sm", type: "button", "aria-pressed": String(c === cid), onclick: () => { cid = c; draw(); } }, c === "B" ? "Main scenario: delays move together" : "Check scenario"))),
       el("div", { class: "cmp-pick" }, el("label", {}, "Strategy A ", sel(a, (v) => (a = v), "a")), el("label", {}, "Strategy B ", sel(b, (v) => (b = v), "b"))),
       el("div", { class: "cmp-grid sg-wrap", tabindex: "0", role: "region", "aria-label": "Strategy grid" },
         el("table", { class: "sg" }, el("thead", {}, el("tr", {}, el("td", {}), cols.map((i) => el("th", { scope: "col", class: i === a ? "is-a" : i === b ? "is-b" : "" }, PLAIN[i], i === a ? el("span", { class: "sg-tag" }, "A") : i === b ? el("span", { class: "sg-tag" }, "B") : "")))),
@@ -80,7 +80,7 @@ function compare(R, POL) {
         el("ul", { class: "av-list" }, diffs.map(diffRow)), el("p", {}, trade)),
       el("dl", { class: "cmp-plan" }, [[a, "A"], [b, "B"]].map(([id, k]) => el("div", {}, el("dt", {}, `${k}: ${PLAIN[id]}`),
         el("dd", {}, `Diverts ${meta[id].diverted.length ? meta[id].diverted.join(" + ") : "nothing"}; air freight: ${airText(meta[id].air)}.`)))),
-      a !== b && ["P2+", "P3"].every((x) => [a, b].includes(x)) ? el("p", { class: "t-small" }, "P2+ and P3 score the same in Case B's base test but are different methods, and they pick different adhesive boxes (K2 versus K3). They are not merged.") : "",
+      a !== b && ["P2+", "P3"].every((x) => [a, b].includes(x)) ? el("p", { class: "t-small" }, "P2+ and P3 score the same in the main scenario's base test but are different methods, and they pick different adhesive boxes (K2 versus K3). They are not merged.") : "",
       el("p", { class: "t-small t-muted" }, "Differences between averages are Monte Carlo estimates under assumed inputs, not realised cash."));
   };
   draw();
@@ -101,9 +101,9 @@ function dial(F) {
     const implication = `${share}, the optimiser’s plan is about ${fmt.pct(Math.abs(p.rel_advantage))} (AED ${fmt.int(Math.abs(d.diff_mean))}) ${cheaper ? "cheaper" : "dearer"} than the best simple rule — ${p.label === "no_material_difference" ? "not a meaningful difference" : "a meaningful difference"}.`;
     const plot = el("div", { class: "dial-svg" });
     root.replaceChildren(
-      el("div", { class: "chart-controls", role: "group", "aria-label": "Case" }, ["A", "B"].map((c) => el("button", { class: "btn btn-secondary btn-sm", type: "button", "aria-pressed": String(c === cid), onclick: () => { cid = c; draw(); } }, c === "B" ? "Case B · flagship" : "Case A · reproduction")),
+      el("div", { class: "chart-controls", role: "group", "aria-label": "Case" }, ["A", "B"].map((c) => el("button", { class: "btn btn-secondary btn-sm", type: "button", "aria-pressed": String(c === cid), onclick: () => { cid = c; draw(); } }, c === "B" ? "Main scenario: delays move together" : "Check scenario")),
         Object.keys(MODEL).map((m) => el("button", { class: "btn btn-secondary btn-sm", type: "button", "aria-pressed": String(m === model), onclick: () => { model = m; draw(); } }, m === "independent" ? "Independent refusals" : "Same-ship refusals"))),
-      el("p", { class: "t-small t-muted" }, `${MODEL[model]}. Default view: Case B, independent, 30%. The default shows the trade-off; 30% is not an estimate of any real carrier's behaviour.`),
+      el("p", { class: "t-small t-muted" }, `${MODEL[model]}. Default view: main scenario, independent, 30%. The default shows the trade-off; 30% is not an estimate of any real carrier's behaviour.`),
       el("div", { class: "dial-ctl" }, el("p", { class: "dial-lab" }, "If this share of diversion requests is refused: ", el("strong", { class: "t-mono" }, fmt.pct0(p.q))),
         el("div", { class: "dial-btns", role: "group", "aria-label": "Share of diversion requests refused" }, qs.map((q, i) => el("button", { class: "btn btn-secondary btn-sm", type: "button", "aria-pressed": String(i === qi), "data-i": i, onclick: () => { qi = i; draw(); root.querySelector(`[data-i="${i}"]`).focus(); } }, `${Math.round(q * 100)}%`))),
         el("p", { class: "t-small t-muted" }, "Only these eleven tested points exist. Nothing is drawn or estimated between them.")),
@@ -113,7 +113,7 @@ function dial(F) {
         el("p", { class: "dial-nums" }, `Average modelled cost: best simple rule (${rule}) AED ${fmt.int(A.mean)}; the optimiser that knows the refusal rate AED ${fmt.int(O.mean)}.`),
         el("p", { class: "t-small" }, `The simulation's own margin of error runs from ${fmt.signed(d.ci_low)} to ${fmt.signed(d.ci_high)} AED. It reflects sampling wobble, not real-world uncertainty.`),
         el("details", { class: "research" }, el("summary", {}, "How this was calculated"), el("div", {},
-          el("p", { class: "t-small" }, `Paired difference ${fmt.signed(d.diff_mean)} ± ${fmt.int(d.ci95_half)} AED (95% confidence interval), the optimiser being cheaper in ${fmt.pct0(d.p_better)} of futures. Best rule: ${best}. Optimiser: refusal-aware stochastic MIP assuming ${fmt.pct0(p.q)} refusal.`),
+          el("p", { class: "t-small" }, `Paired difference ${fmt.signed(d.diff_mean)} ± ${fmt.int(d.ci95_half)} AED (95% confidence interval), the optimiser being cheaper in ${fmt.pct0(d.p_better)} of futures. Best rule: ${best}. Optimiser: optimiser told in advance, assuming ${fmt.pct0(p.q)} refusal.`),
           el("p", { class: "t-small" }, `Optimiser plan: diverts ${p.P5r.diverted}; air freight ${airText(p.P5r.air)}. ${rule} diverts and flies what its rule says, because it does not know the refusal rate.`)))),
       plot,
       el("ul", { class: "dot-key", "aria-label": "Chart key" },
@@ -126,7 +126,7 @@ function dial(F) {
         el("li", {}, "At high refusal rates much of the optimiser's edge is extra air freight."),
         el("li", {}, `"Meaningful" means the confidence interval excludes zero and the advantage is at least ${Math.round(mat * 100)}% of the rule's cost. It is not a general quality verdict.`),
         el("li", {}, "Points are not monotone, and that is shown as it is."),
-        cid === "B" ? el("li", {}, "Case B's best diversion pair is a near-tie that flips with the penalty scale and sampling seed; no single pair is uniquely best.") : ""));
+        cid === "B" ? el("li", {}, "The main scenario's best diversion pair is a near-tie that flips with the penalty scale and sampling seed; no single pair is uniquely best.") : ""));
     dotplot(plot, pts, qi);
   };
   // Advantage as a share of the rule's mean cost; up = optimiser cheaper. Estimate and both interval ends use the same transform.
@@ -179,7 +179,7 @@ function emergency(E) {
   root.replaceChildren(el("div", { class: "emg-grid" }, states.map(([t, n, txt, mean], i) => el("div", { class: "emg-card", "data-i": i },
     el("p", { class: "t-kicker" }, `State ${i + 1}`), el("h4", {}, t), el("p", { class: "emg-n t-mono" }, n), el("p", {}, txt),
     mean ? el("p", { class: "t-small t-muted" }, `Average modelled cost with that accounting: AED ${mean}`) : el("p", { class: "t-small t-muted" }, "No purchase cost charged")))),
-    el("p", { class: "t-small t-muted" }, "Case A, average-cost optimiser, each state a separate re-optimised experiment. It does not prove that flying stock only makes sense when it replaces an order. Partial replacement, backlog charges and Case B are in the full results."));
+    el("p", { class: "t-small t-muted" }, "Check scenario, average-cost optimiser, each state a separate re-optimised experiment. It does not prove that flying stock only makes sense when it replaces an order. Partial replacement, backlog charges and main scenario are in the full results."));
 }
 
 // ---------------- verdict ----------------
@@ -198,19 +198,19 @@ function verdict(A) {
   const cols = ["A", "B"].flatMap((cid) => variants.map((pid, i) => ({ cid, pid, n: i + 1, r: A.cases[cid].primary[pid].v2 })));
   const mark = (ok) => [el("span", { class: "vg-mark", "aria-hidden": "true" }, ok ? "✓" : "✗"), el("span", { class: "vg-word" }, ok ? "Pass" : "Fail")];
   root.replaceChildren(
-    el("p", {}, "The tests were fixed before any result was computed. Each column is one optimiser in one case, under the revised protocol (v2)."),
+    el("p", {}, "The tests were fixed before any result was computed. Each column is one optimiser in one case, under the revised rules."),
     el("div", { class: "vg-wrap", tabindex: "0", role: "region", "aria-label": "Verdict grid" }, el("table", { class: "vg" },
       el("colgroup", {}, el("col", { class: "vg-c0" }), cols.map(() => el("col", {})), el("col", { class: "vg-cn" })),
-      el("thead", {}, el("tr", {}, el("td", {}), el("th", { scope: "colgroup", colspan: 4 }, "Case A"), el("th", { scope: "colgroup", colspan: 4 }, "Case B"), el("td", {})),
-        el("tr", {}, el("th", { scope: "col" }, "Test"), cols.map((c) => el("th", { scope: "col", title: `Case ${c.cid}: ${SHORTV[c.n - 1]}` }, String(c.n))), el("th", { scope: "col" }, "Passed"))),
+      el("thead", {}, el("tr", {}, el("td", {}), el("th", { scope: "colgroup", colspan: 4 }, "Check scenario"), el("th", { scope: "colgroup", colspan: 4 }, "Main scenario"), el("td", {})),
+        el("tr", {}, el("th", { scope: "col" }, "Test"), cols.map((c) => el("th", { scope: "col", title: `${c.cid === "B" ? "Main scenario" : "Check scenario"}: ${SHORTV[c.n - 1]}` }, String(c.n))), el("th", { scope: "col" }, "Passed"))),
       el("tbody", {}, tests.map(([k, q]) => el("tr", { "data-test": k }, el("th", { scope: "row" }, q),
         cols.map((c) => el("td", { class: c.r[k].passed ? "is-pass" : "is-fail", "data-case": c.cid, "data-policy": c.pid }, mark(c.r[k].passed))),
         el("td", { class: "vg-total t-mono" }, `${count(k)} of ${v2.length}`)))))),
     el("p", { class: "t-small" }, "✓ pass · ✗ fail. Column numbers:"),
     el("ol", { class: "vg-key" }, SHORTV.map((t) => el("li", {}, t))),
     el("p", { class: "verdict-big" }, el("span", { class: "t-mono" }, `${pass} of ${n}`), " met all four (both protocol versions)."),
-    el("p", { class: "t-small" }, `Closest calls, with no criterion that ranks them: Case B's optimiser that is told the refusal rate passes 3 of 4 revised tests but holds in only ${b["P5r(0.3,independent)"].v2.iv.n_hold} of 4 stress tests (${b["P5r(0.3,independent)"].v2.iv.required} needed). Case B's average-cost optimiser also passes 3 of 4 (it holds in ${b.P5.v2.iv.n_hold}).`),
-    el("p", { class: "t-small" }, "Service nuance: the 70% adhesive floor in Case A is reachable (a service-first plan reaches 77.9%), but none of the tested cost or risk optimisers reached it, and the service-first plan costs more. It was not run through the full test."),
+    el("p", { class: "t-small" }, `Closest calls, with no criterion that ranks them: the main scenario's optimiser that is told the refusal rate passes 3 of 4 revised tests but holds in only ${b["P5r(0.3,independent)"].v2.iv.n_hold} of 4 stress tests (${b["P5r(0.3,independent)"].v2.iv.required} needed). The main scenario's average-cost optimiser also passes 3 of 4 (it holds in ${b.P5.v2.iv.n_hold}).`),
+    el("p", { class: "t-small" }, "Service nuance: the 70% adhesive floor in check scenario is reachable (a service-first plan reaches 77.9%), but none of the tested cost or risk optimisers reached it, and the service-first plan costs more. It was not run through the full test."),
     el("h4", {}, "A planner's checklist before recommending any plan"),
     el("ul", { class: "checklist" }, ["Check current stock and what each box really contains.", "Check whether the carrier will actually accept a change of destination, and on what terms.", "Check truck, port and handling capacity.", "Get real quotes, not the assumed ones used here.", "Test demand and arrival assumptions against your own data.", "Decide the service level each product needs.", "Look at the worst-5% cost, not only the average.", "Write down every assumption; none of this has been validated with practitioners."].map((t) => el("li", {}, t))));
 }

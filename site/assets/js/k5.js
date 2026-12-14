@@ -2,7 +2,7 @@
 // K5 is an ASSUMED manifest row (not a real ship). Values come from teaching/illustrative_k5.json and model/cases.json.
 import { C } from "./charts.js";
 import { load, $, el, fmt } from "./util.js";
-import { warehouse, SKUS, capsFrom } from "./warehouse.js";
+import { warehouse, SKUS, capsFrom, scaleNote } from "./warehouse.js";
 import { box, palette } from "./art.js";
 const ALT = ["Ship N1 waits outside the strait with two containers on board, K1 and K5.", "A crane and a request: the carrier is asked to unload K5 on the east coast.", "Three truck bays stand ready at the port; only two are free for your choice.", "The orange box reaches the warehouse and goes onto the racks.", "Stock on the shelf means customer orders can be filled."];
 
@@ -72,8 +72,9 @@ export async function initK5() {
   const whWait = warehouse({ title: "K5 waits", tag: "Original plan", compact: true, caps });
   const whAlt = warehouse({ title: "K5 diverted", tag: "", compact: true, caps });
   const grid = el("div", { class: "shelf-grid eng-whs" }, whWait.el, whAlt.el);
+  const footnote = el("p", { class: "wh-foot t-small t-muted" }, scaleNote(caps));
   sc.replaceChildren(
-    el("div", { class: "shelf-head" }, el("label", { for: "shelf-week" }, "Week ", el("strong", { id: "shelf-wk-n" }, "3"), " of 8"), wk), weekBtns, grid,
+    el("div", { class: "shelf-head" }, el("label", { for: "shelf-week" }, "Week ", el("strong", { id: "shelf-wk-n" }, "3"), " of 8"), wk), weekBtns, grid, footnote,
     el("p", { class: "t-small t-muted" }, "Shelf stock at the end of the week. Orders that could not be filled are shown as orders waiting. Same demand and arrival dates in both warehouses; only K5's route differs. Planned weeks and average demand, no air freight, no refusals other than the one you chose."));
 
   function markWeek() {

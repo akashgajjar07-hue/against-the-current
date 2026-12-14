@@ -32,6 +32,7 @@
   <div class="masthead-inner">
     <a class="wordmark" href="#00"><span class="wordmark-title">Against the Current</span>
       <span class="wordmark-sub">Project 04 · The Intelligent Chain</span></a>
+    <span class="masthead-by">Built by Akash Gajjar</span>
     <span class="masthead-flag t-mono"><span class="prov prov-simulated"><span class="sr-only">Provenance: </span>Simulated</span> fictional importer</span>
   </div>
   <nav class="chapter-nav" aria-label="Chapters">
@@ -61,6 +62,7 @@
         <h1 id="h-00">The ships are delayed. The shelves are still emptying.</h1>
         <p class="t-lead hero-lead">When ships are delayed, businesses still need to serve their customers. Explore how an importer in the UAE could respond by changing shipping routes, prioritising inventory and managing extra costs.</p>
         <p class="hero-cta"><a class="btn btn-primary" href="#two-slots">Make the call</a> <a class="btn btn-secondary" href="summary/">60-second summary</a></p>
+        <p class="hero-short"><a href="summary/">Short on time? Read the 60-second summary</a></p>
         <ul class="evidence-labels" aria-label="What kind of evidence this is">
           <li><span class="prov prov-real">Real</span> ship counts (IMF PortWatch)</li>
           <li><span class="prov prov-assumed">Assumed</span> the importer and its prices</li>
@@ -150,7 +152,7 @@
       <div class="ps-flag-intro">
         <p class="t-kicker">Your decision</p>
         <h2 id="h-two" class="t-display-2">Every shipment is a decision</h2>
-        <p class="t-lead">Five of the importer's containers are still at sea. A truck slot lets a box skip the queue, but only two slots are left. Choose none, one or two, then watch what reaches the shelves.</p>
+        <p class="t-lead">Five of the importer's containers are still at sea. A truck slot lets a box skip the queue, but only two truck slots are left: three are confirmed for this importer, and the carrier's own unloading of K7 already uses one. Choose none, one or two, then watch what reaches the shelves.</p>
         <p class="ps-howto">Select a box to request its diversion; select it again to take it back. The warehouse, the weekly arrivals and the costs all come from the project's own verified calculation.</p>
       </div>
     </div>
@@ -167,7 +169,7 @@
         <article class="finding prov-block-simulated"><p class="t-kicker"><span class="prov prov-simulated">Simulated</span> It depends</p>
           <p class="finding-num t-mono" id="finding-avg"></p>
           <p class="finding-lead">A cleverer plan can cost a little less on average.</p>
-          <p>That depends on how often carriers refuse a diversion, and nobody has measured that. The figure is the gap to the best simple rule at 30% refusal (Case B). It is a model score under assumed inputs, not a saving.</p></article>
+          <p>That depends on how often carriers refuse a diversion, and nobody has measured that. The figure is the gap to the best simple rule at 30% refusal (main scenario). It is a model score under assumed inputs, not a saving.</p></article>
         <article class="finding prov-block-simulated"><p class="t-kicker"><span class="prov prov-simulated">Simulated</span> The test</p>
           <p class="finding-num t-mono" id="finding-tests"></p>
           <p class="finding-lead">None of the 16 tests met all four requirements.</p>
@@ -350,7 +352,7 @@
     <aside class="span-rail flow">
       <h3>Reading a stage</h3>
       <p>Every stage shows one value, its unit, where it comes from and the formula behind it. Open the assumptions to see each input with its source.</p>
-      <p class="t-small t-muted">Case B is the flagship case: five decidable containers, one already inside the Gulf and one the carrier has discharged at Khor Fakkan.</p>
+      <p class="t-small t-muted">The main scenario (delays move together) has five decidable containers, one already inside the Gulf and one the carrier has discharged at Khor Fakkan.</p>
     </aside>
   </div>
 
@@ -358,7 +360,7 @@
     <div class="span-full flow">
       <h3>The manifest: what can actually be decided</h3>
       <p>Not every box can be rerouted. A container's eligibility depends on where its vessel is and what the carrier has already done.</p>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Case B container manifest"><table id="manifest" class="data-table manifest"></table></div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Main scenario container manifest"><table id="manifest" class="data-table manifest"></table></div>
       <p class="source-line">site/data/model/cases.json (ASSUMED) · policies from domino.json (SIMULATED)</p>
     </div>
   </div>
@@ -369,7 +371,7 @@
         <span class="fig-take">End-of-week net inventory per product, planner rule against the recommended plan. Below zero means orders waiting.</span></figcaption>
       <p class="sim-ribbon">Simulated scenario — not observed data</p>
       <div class="multiples multiples-3" id="inventory-multiples"></div>
-      <p class="source-line">site/data/model/results_base.json · deterministic trajectory on planning dates (Case B)</p>
+      <p class="source-line">site/data/model/results_base.json · deterministic trajectory on planning dates (main scenario)</p>
     </figure>
   </div>
   </details>
@@ -389,9 +391,9 @@
     <div class="span-full flow">
       <h2 class="t-display-4">Cheaper doesn't always mean safer</h2>
       <p class="t-lead">The plan that costs least on average is not the plan that behaves best when things go badly.</p>
-      <div id="safer-chart" class="safer"><p class="t-small">This chart needs JavaScript. Average-cost optimiser against the days-of-cover rule, Case B: AED 10,471 cheaper on average, but AED 22,058 dearer in the worst 5% of simulated outcomes.</p></div>
-      <p class="t-small t-muted">Modelled cost adds transport, storage and an assumed penalty for each customer order left waiting. It is not cash. The average of the worst 5% is known as CVaR95.</p>
-      <p class="source-line"><span class="prov prov-simulated">Simulated</span> site/data/model/results_base.json · Case B · delays move together, every diversion request accepted · 10,000 simulated futures</p>
+      <div id="safer-chart" class="safer"><p class="t-small">This chart needs JavaScript. Average-cost optimiser against the days-of-cover rule, main scenario: AED 10,471 cheaper on average, but AED 22,058 dearer in the worst 5% of simulated outcomes.</p></div>
+      <p class="t-small t-muted">Modelled cost adds transport, storage and an assumed penalty for each customer order left waiting. It is not cash.</p>
+      <p class="source-line"><span class="prov prov-simulated">Simulated</span> site/data/model/results_base.json · main scenario · delays move together, every diversion request accepted · 10,000 simulated futures</p>
     </div>
   </div>
 
@@ -406,7 +408,7 @@
       </ol>
       <p class="t-small">One carrier's public US request form (<a href="https://www.hapag-lloyd.com/en/services-information/offices-localinfo/north-america/usa/local-info/cod-request-form.html" rel="noopener">Hapag-Lloyd, USA</a>) treats a change of destination as an enquiry that needs approval. It is one example for one country, not UAE-wide terms, and the real refusal rate has not been measured.</p>
     </div>
-    <aside class="span-minor flow"><p class="sim-ribbon">Simulated scenario</p><h3>Why only two slots?</h3><p>Three truck slots are confirmed for this importer in the window. The carrier's own unloading of K7 already uses one.</p></aside>
+    <aside class="span-minor flow"><p><a href="#two-slots">Why are there only two free truck slots? See the exercise.</a></p></aside>
   </div>
 
   <div class="grid section">
@@ -430,7 +432,7 @@
     <div class="span-full flow">
       <h2 class="t-display-4">Emergency stock: what does flying it really cost?</h2>
       <div id="emergency" class="emergency"></div>
-      <p class="source-line">site/data/model/economics.json · Case A, average-cost optimiser · simulated</p>
+      <p class="source-line">site/data/model/economics.json · check scenario, average-cost optimiser · simulated</p>
     </div>
   </div>
 
@@ -458,8 +460,8 @@
         <span class="fig-take" id="frontier-take">How much cheaper the optimiser is than the best planner rule, as carriers refuse more diversion requests.</span></figcaption>
       <p class="sim-ribbon">Simulated scenario — not observed data</p>
       <div class="chart-controls" role="group" aria-label="Case">
-        <button class="btn btn-secondary btn-sm" aria-pressed="false" data-case="A">Case A · reproduction</button>
-        <button class="btn btn-secondary btn-sm" aria-pressed="true" data-case="B">Case B · flagship</button>
+        <button class="btn btn-secondary btn-sm" aria-pressed="false" data-case="A">Check scenario</button>
+        <button class="btn btn-secondary btn-sm" aria-pressed="true" data-case="B">Main scenario: delays move together</button>
       </div>
       <div class="frontier-panels" id="frontier"></div>
       <p class="frontier-readout t-mono" id="frontier-readout" aria-live="polite"></p>
@@ -476,7 +478,7 @@
   <div class="grid section">
     <figure class="span-wide chart-figure" id="fig-scatter">
       <figcaption><span class="fig-title">Average modelled cost against worst-5% cost (eight-week totals)</span>
-        <span class="fig-take">Mean = average modelled eight-week total across all simulated futures (it includes assumed holding and shortage penalties, so it is not a cash figure). CVaR95 = average of the most expensive 5% of those eight-week totals; P6 is optimised for CVaR90 but reported here at CVaR95. Lower-left means lower on both.</span></figcaption>
+        <span class="fig-take">Mean = average modelled eight-week total across all simulated futures (it includes assumed holding and shortage penalties, so it is not a cash figure). Worst-5% cost = average of the most expensive 5% of those eight-week totals; P6 is optimised for the worst 10% of outcomes but reported here on the worst 5%. Lower-left means lower on both.</span></figcaption>
       <p class="sim-ribbon">Simulated scenario — not observed data</p>
       <div class="chart" id="scatter"></div>
       <details class="data-toggle"><summary>View data table</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Policy results"><table id="policy-table" class="data-table"></table></div><p><a href="#" class="csv-link" data-csv="policies">Download CSV</a></p></details>
@@ -516,8 +518,8 @@
       <h2 class="t-display-4">What air freight really costs</h2>
       <p id="econ-lead">The base model charges air freight by weight only. These separate experiments add costs the base model leaves out.</p>
       <div class="chart-controls" role="group" aria-label="Economics case">
-        <button class="btn btn-secondary btn-sm" aria-pressed="true" data-econ="A">Case A</button>
-        <button class="btn btn-secondary btn-sm" aria-pressed="false" data-econ="B">Case B</button>
+        <button class="btn btn-secondary btn-sm" aria-pressed="true" data-econ="A">Check scenario</button>
+        <button class="btn btn-secondary btn-sm" aria-pressed="false" data-econ="B">Main scenario</button>
       </div>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Economics experiments"><table id="economics" class="data-table"></table></div>
       <dl class="criteria" id="econ-defs"></dl>
@@ -658,6 +660,17 @@
   </div>
 </details>
 </section>
+  <section class="band about" id="about" aria-labelledby="about-h">
+    <h2 id="about-h" class="t-display-4">About the author</h2>
+    <p>Built by Akash Gajjar, with AI assistance (Claude Code).</p>
+    <!-- TODO: owner to supply the LinkedIn, email and CV links. Do not invent them; until then they stay as plain text. -->
+    <ul class="about-links">
+      <li><a href="https://github.com/akashgajjar07-hue/against-the-current">GitHub repository</a></li>
+      <li class="about-todo" data-todo="linkedin">LinkedIn: link to be added</li>
+      <li class="about-todo" data-todo="email">Email: address to be added</li>
+      <li class="about-todo" data-todo="cv">CV: link to be added</li>
+    </ul>
+  </section>
 </main>
 
 <footer class="site-footer">

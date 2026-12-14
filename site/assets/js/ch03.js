@@ -5,6 +5,8 @@ import { d3, load, $, el, fmt, prov, table, registerCsv, toggleGroup, skuNames }
 const LABEL_TEXT = { optimiser_material: "Optimiser materially cheaper", no_material_difference: "No material difference", heuristic_better: "Rule materially cheaper" };
 const REFUSAL_TEXT = { independent: "Independent refusals", correlated: "Correlated (vessel-level) refusals" };
 
+const plainTerms = (t) => String(t).replace(/CVaR9[05]/g, (m) => (m.endsWith("90") ? "worst-10% cost" : "worst-5% cost")).replace(/\bq ?= ?/g, "refusal rate ");
+
 export async function initCh03() {
   const [rb, fr, acc, econ, pol, names] = await Promise.all([
     load("model/results_base.json"), load("model/frontier.json"), load("model/acceptance.json"),
@@ -17,7 +19,7 @@ export async function initCh03() {
   $("#claim-history").replaceChildren(
     el("strong", {}, "How the claim changed: "),
     `${fmt.pct(-RA.P5.paired.P2.diff_mean / RA.P2.mean)} cheaper than the planner's rule (first comparison, superseded) → `,
-    `${fmt.pct(acc.data.cases.A.primary.P5.v2.i.rel_adv)} against a stronger rule → an advantage that depends on carrier refusals (below). Case A, `, prov("SIMULATED"),
+    `${fmt.pct(acc.data.cases.A.primary.P5.v2.i.rel_adv)} against a stronger rule → an advantage that depends on carrier refusals (below). Check scenario, `, prov("SIMULATED"),
   );
 
   // ---------- intervention point ----------
@@ -34,16 +36,16 @@ export async function initCh03() {
     out.replaceChildren(
       el("p", { class: "sim-ribbon" }, "Simulated scenario — not observed data"),
       el("h4", {}, m.label),
-      el("p", { class: "t-small" }, m.description),
+      el("p", { class: "t-small" }, plainTerms(m.description)),
       el("dl", {},
         el("dt", {}, "Containers diverted"), el("dd", {}, m.diverted.length ? m.diverted.join(", ") : "none"),
         el("dt", {}, "Air freight (units)"), el("dd", {}, Object.keys(m.air).length ? Object.entries(m.air).map(([k, v]) => `${names[k] || k} ${fmt.int(v)}`).join(", ") : "none"),
         el("dt", {}, "Average modelled 8-week cost, all requests accepted"), el("dd", {}, fmt.aed(r.mean)),
-        el("dt", {}, "Worst-5% eight-week cost (average of the most expensive 5% of futures, CVaR95)"), el("dd", {}, fmt.aed(r.cvar95)),
+        el("dt", {}, "Worst-5% eight-week cost (average of the most expensive 5% of futures)"), el("dd", {}, fmt.aed(r.cvar95)),
         el("dt", {}, `Average modelled 8-week cost, ${fmt.pct0(q03?.q)} of requests refused`), el("dd", {}, refused ? fmt.aed(refused.mean) : "not evaluated"),
         el("dt", {}, "Demand served"), el("dd", {}, fmt.pct(r.fill)),
       ),
-      el("p", { class: "source-line" }, `Case B · results_base.json (N=${fmt.int(rb.data.scenario_set.N)} futures) · frontier.json at q=${q03?.q} · `, prov("SIMULATED")),
+      el("p", { class: "source-line" }, `Main scenario · results_base.json (N=${fmt.int(rb.data.scenario_set.N)} futures) · frontier.json at ${fmt.pct0(q03?.q)} refusal · `, prov("SIMULATED")),
     );
   };
   group.replaceChildren(...choiceIds.map((id) => {
@@ -82,14 +84,14 @@ function frontier(F, caseId) {
   const tableRows = [];
   for (const [model, M] of Object.entries(models)) {
     const pts = M.points;
-    const wrap = el("div", { class: "frontier-panel", tabindex: "0", role: "group", "aria-label": `${REFUSAL_TEXT[model]}, Case ${caseId}. Use left and right arrow keys to step through refusal probability.` },
+    const wrap = el("div", { class: "frontier-panel", tabindex: "0", role: "group", "aria-label": `${REFUSAL_TEXT[model]}, ${caseId === "B" ? "Main scenario" : "Check scenario"}. Use left and right arrow keys to step through refusal probability.` },
       el("h4", {}, REFUSAL_TEXT[model]));
     box.append(wrap);
     const w = Math.max(300, wrap.clientWidth || 520), h = Math.round(Math.min(340, Math.max(260, w * 0.62))), m = { t: 16, r: 14, b: 40, l: 78 };
     const x = d3.scaleLinear().domain([0, 1]).range([m.l, w - m.r]);
     const y = d3.scaleLinear().domain(yDom).nice().range([h - m.b, m.t]);
     const svg = d3.select(wrap).append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img")
-      .attr("aria-label", `Refusal frontier, ${model} refusals, Case ${caseId}: ${pts.map((p) => `q ${fmt.pct0(p.q)} ${fmt.signed(p.paired_P5r_vs_best.diff_mean)} AED`).join("; ")}.`);
+      .attr("aria-label", `Refusal frontier, ${model} refusals, ${caseId === "B" ? "Main scenario" : "Check scenario"}: ${pts.map((p) => `refusal ${fmt.pct0(p.q)}: ${fmt.signed(p.paired_P5r_vs_best.diff_mean)} AED`).join("; ")}.`);
     svg.append("rect").attr("class", "panel-bg").attr("x", m.l).attr("y", m.t).attr("width", w - m.l - m.r).attr("height", h - m.t - m.b);
     // regions by label
     const step = pts.length > 1 ? pts[1].q - pts[0].q : 0.1;
@@ -141,7 +143,7 @@ function frontier(F, caseId) {
       qi = i;
       const p = pts[i];
       sel.attr("cx", x(p.q)).attr("cy", y(p.paired_P5r_vs_best.diff_mean));
-      $("#frontier-readout").textContent = `${REFUSAL_TEXT[model]}, Case ${caseId}, q = ${fmt.pct0(p.q)}: P5r(q) ${fmt.signed(p.paired_P5r_vs_best.diff_mean)} AED vs best rule ${p.best_heuristic} (95% CI ${fmt.signed(p.paired_P5r_vs_best.ci_low)} to ${fmt.signed(p.paired_P5r_vs_best.ci_high)}; ${fmt.pct(p.rel_advantage)} of its cost). ${LABEL_TEXT[p.label]}. P5r diverts ${p.P5r.diverted || "none"}, air ${Object.entries(p.P5r.air).map(([k, v]) => `${k} ${v}`).join(" / ")}.`;
+      $("#frontier-readout").textContent = `${REFUSAL_TEXT[model]}, ${caseId === "B" ? "Main scenario" : "Check scenario"}, refusal rate ${fmt.pct0(p.q)}: optimiser told the rate ${fmt.signed(p.paired_P5r_vs_best.diff_mean)} AED vs best rule ${p.best_heuristic} (95% CI ${fmt.signed(p.paired_P5r_vs_best.ci_low)} to ${fmt.signed(p.paired_P5r_vs_best.ci_high)}; ${fmt.pct(p.rel_advantage)} of its cost). ${LABEL_TEXT[p.label]}. P5r diverts ${p.P5r.diverted || "none"}, air ${Object.entries(p.P5r.air).map(([k, v]) => `${k} ${v}`).join(" / ")}.`;
     };
     if (model === "independent") show(qi); else sel.attr("cx", -99);
     wrap.addEventListener("keydown", (e) => {
@@ -170,7 +172,7 @@ function frontier(F, caseId) {
     { label: "Advantage", num: true, render: (r) => fmt.pct(r.rel_advantage) },
     { label: "Label", render: (r) => LABEL_TEXT[r.label] },
     { label: "P5r diverts", render: (r) => r.P5r.diverted || "none" },
-  ], tableRows, `Case ${caseId} · q* (interpolated): independent ${models.independent.q_star_interp ?? "none"}, correlated ${models.correlated.q_star_interp ?? "none"}`);
+  ], tableRows, `${caseId === "B" ? "Main scenario" : "Check scenario"} · break-even refusal rate (interpolated): independent ${models.independent.q_star_interp ?? "none"}, correlated ${models.correlated.q_star_interp ?? "none"}`);
   registerCsv("frontier", ["case", "refusal_model", "q", "best_rule", "diff_mean_aed", "ci_low", "ci_high", "rel_advantage", "label", "p5r_diverted", "p5r_air_drill", "p5r_air_led"], csv);
 }
 
@@ -185,7 +187,7 @@ function scatter(C, meta, caseId) {
   const x = d3.scaleLinear().domain(d3.extent(ids, (id) => P[id].mean)).nice().range([m.l, w - m.r]);
   const y = d3.scaleLinear().domain(d3.extent(ids, (id) => P[id].cvar95)).nice().range([h - m.b, m.t]);
   const svg = d3.select(box).append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img")
-    .attr("aria-label", `Case ${caseId}: average modelled cost against CVaR95 (average of the worst 5% of eight-week totals) for ${ids.length} policies. ${ids.map((id) => `${id} ${fmt.int(P[id].mean)} / ${fmt.int(P[id].cvar95)}`).join("; ")}.`);
+    .attr("aria-label", `${caseId === "B" ? "Main scenario" : "Check scenario"}: average modelled cost against worst-5% cost (average of the worst 5% of eight-week totals) for ${ids.length} policies. ${ids.map((id) => `${id} ${fmt.int(P[id].mean)} / ${fmt.int(P[id].cvar95)}`).join("; ")}.`);
   svg.append("rect").attr("class", "panel-bg").attr("x", m.l).attr("y", m.t).attr("width", w - m.l - m.r).attr("height", h - m.t - m.b);
   svg.append("g").attr("class", "grid-line").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(w - m.l - m.r)).tickFormat(""));
   // place labels with simple collision avoidance
@@ -207,7 +209,7 @@ function scatter(C, meta, caseId) {
   svg.append("g").attr("class", "axis").attr("transform", `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(narrow ? 3 : 6).tickFormat(fmt.int).tickSizeOuter(0));
   svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(fmt.int).tickSizeOuter(0));
   svg.append("text").attr("class", "chart-label").attr("x", (m.l + w - m.r) / 2).attr("y", h - 6).attr("text-anchor", "middle").text("Average modelled 8-week cost, AED");
-  svg.append("text").attr("class", "chart-label").attr("transform", `translate(12,${(m.t + h - m.b) / 2}) rotate(-90)`).attr("text-anchor", "middle").text("Worst-5% average of 8-week totals (CVaR95), AED");
+  svg.append("text").attr("class", "chart-label").attr("transform", `translate(12,${(m.t + h - m.b) / 2}) rotate(-90)`).attr("text-anchor", "middle").text("Worst-5% average of 8-week totals, AED");
   const kx = narrow ? m.l : w - m.r + 12, ky = narrow ? 12 : m.t + 12;
   const keyLines = narrow ? ["□ planner rule   ● optimiser", `P0 off scale: mean ${fmt.int(P.P0.mean)}`]
     : ["□ planner rule", "● optimiser", "", "P0 off scale:", `mean ${fmt.int(P.P0.mean)}`];
@@ -217,11 +219,11 @@ function scatter(C, meta, caseId) {
   table($("#policy-table"), [
     { label: "Policy", render: (r) => r.id },
     { label: "Mean modelled cost", num: true, render: (r) => fmt.int(r.mean) },
-    { label: "CVaR95", num: true, render: (r) => fmt.int(r.cvar95) },
+    { label: "Worst-5% cost", num: true, render: (r) => fmt.int(r.cvar95) },
     { label: "Fill", num: true, render: (r) => fmt.pct(r.fill) },
     { label: "vs P2 (95% CI)", num: true, render: (r) => `${fmt.signed(r.paired.P2.diff_mean)} ± ${fmt.int(r.paired.P2.ci95_half)}` },
     { label: "Cheaper than P2 in", num: true, render: (r) => fmt.pct(r.paired.P2.p_better) },
-  ], rows, `Case ${caseId}, base set (correlated delays, every request accepted)`);
+  ], rows, `${caseId === "B" ? "Main scenario" : "Check scenario"}, base set (correlated delays, every request accepted)`);
   registerCsv("policies", ["case", "policy", "mean", "cvar95", "fill", "diff_vs_p2", "ci95_half", "p_better"], rows.map((r) => [caseId, r.id, r.mean, r.cvar95, r.fill, r.paired.P2.diff_mean, r.paired.P2.ci95_half, r.paired.P2.p_better]));
 }
 
@@ -237,7 +239,7 @@ function paired(C, caseId) {
   const vals = ids.flatMap((id) => [P[id].paired.P2.ci_low, P[id].paired.P2.ci_high, 0]);
   const x = d3.scaleLinear().domain(d3.extent(vals)).nice().range([m.l, w - m.r]);
   const svg = d3.select(box).append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img")
-    .attr("aria-label", `Case ${caseId}: paired cost difference against P2. ${ids.map((id) => `${id} ${fmt.signed(P[id].paired.P2.diff_mean)} AED`).join("; ")}.`);
+    .attr("aria-label", `${caseId === "B" ? "Main scenario" : "Check scenario"}: paired cost difference against P2. ${ids.map((id) => `${id} ${fmt.signed(P[id].paired.P2.diff_mean)} AED`).join("; ")}.`);
   svg.append("rect").attr("class", "panel-bg").attr("x", m.l).attr("y", m.t).attr("width", w - m.l - m.r).attr("height", h - m.t - m.b);
   svg.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", m.t).attr("y2", h - m.b).attr("stroke", C.navy).attr("stroke-width", 1.5);
   ids.forEach((id, i) => {
@@ -248,7 +250,7 @@ function paired(C, caseId) {
     svg.append("text").attr("class", "chart-label-mono").attr("x", w - m.r + 8).attr("y", cy + 4).text(narrow ? fmt.pct0(d.p_better) : `${fmt.pct0(d.p_better)} of futures`);
   });
   svg.append("g").attr("class", "axis").attr("transform", `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(narrow ? 3 : 6).tickFormat(fmt.signed).tickSizeOuter(0));
-  svg.append("text").attr("class", "chart-label").attr("x", (m.l + w - m.r) / 2).attr("y", h - 4).attr("text-anchor", "middle").text(narrow ? `AED vs P2 · right: % of futures cheaper` : `AED vs P2 (Case ${caseId}) · right column: share of futures cheaper than P2`);
+  svg.append("text").attr("class", "chart-label").attr("x", (m.l + w - m.r) / 2).attr("y", h - 4).attr("text-anchor", "middle").text(narrow ? `AED vs P2 · right: % of futures cheaper` : `AED vs P2 (${caseId === "B" ? "Main scenario" : "Check scenario"}) · right column: share of futures cheaper than P2`);
 }
 
 // ---------------------------------------------------------------- fill by SKU
@@ -260,15 +262,15 @@ function fill(C, names, caseId) {
   table(t, [
     { label: "Policy", render: (r) => r.replace(",independent", ", ind.") },
     ...skus.map((s) => ({ label: names[s] || s, num: true, render: (r) => fmt.pct0(C.policies[r].fill_by_sku[s]) })),
-  ], ids, `Case ${caseId}`);
+  ], ids, `${caseId === "B" ? "Main scenario" : "Check scenario"}`);
   box.replaceChildren(el("div", { class: "table-scroll", tabindex: "0", role: "region", "aria-label": "Fill rate by product" }, t));
 }
 
 function policyKey(list, caseId) {
   $("#policy-key").replaceChildren(
     el("h3", {}, "The policies"),
-    el("dl", { class: "criteria" }, list.filter((p) => p.id !== "P5r(0.3,correlated)").map((p) => el("div", {}, el("dt", {}, p.id.replace(",independent", ",ind")), el("dd", {}, `${p.label}. ${p.description}`)))),
-    el("p", { class: "source-line" }, `policies.json · Case ${caseId}`),
+    el("dl", { class: "criteria" }, list.filter((p) => p.id !== "P5r(0.3,correlated)").map((p) => el("div", {}, el("dt", {}, p.id.replace(",independent", ",ind")), el("dd", {}, plainTerms(`${p.label}. ${p.description}`))))),
+    el("p", { class: "source-line" }, `policies.json · ${caseId === "B" ? "Main scenario" : "Check scenario"}`),
   );
 }
 
@@ -278,7 +280,7 @@ function crit(c, key, v) {
   const word = el("span", { class: c.passed ? "pass" : "fail" }, c.passed ? "Pass" : "Fail");
   let n = "";
   if (key === "i") n = c.rel_adv != null ? `adv. ${fmt.pct(c.rel_adv)}` : `${fmt.signed(c.diff_mean)} vs ${fmt.int(c.ref_mean)}`;
-  if (key === "ii") n = `CVaR ratio ${c.ratio.toFixed(3)}`;
+  if (key === "ii") n = `Worst-5% cost ratio ${c.ratio.toFixed(3)}`;
   if (key === "iii") {
     const skus = c.sku || c.by_sku;
     const bad = Object.entries(skus).filter(([, s]) => !s.ok).map(([k, s]) => `${k.split("_")[1]} ${fmt.pct0(s.fill ?? s.policy)}`);
@@ -300,15 +302,15 @@ function acceptance(A) {
   table($("#acceptance"), [
     { label: "Case · policy", render: (r) => `${r.cid} · ${r.pid.replace(",independent", ", ind.")}` },
     ...["i", "ii", "iii", "iv"].map((k) => ({ label: `v1 (${k})`, render: (r) => crit(r.p.v1[k], k, "v1") })),
-    { label: "v1", cls: "verdict", render: (r) => verdict(r.p.v1) },
+    { label: "Original rules", cls: "verdict", render: (r) => verdict(r.p.v1) },
     ...["i", "ii", "iii", "iv"].map((k) => ({ label: `v2 (${k})`, render: (r) => crit(r.p.v2[k], k, "v2") })),
-    { label: "v2", cls: "verdict", render: (r) => verdict(r.p.v2) },
+    { label: "Revised rules", cls: "verdict", render: (r) => verdict(r.p.v2) },
   ], rows, "Pre-registered acceptance, primary analysis (SIMULATED)");
   const defs = $("#criteria");
   defs.replaceChildren(
-    el("div", {}, el("dt", {}, "v1"), el("dd", {}, A.criteria.v1)),
-    el("div", {}, el("dt", {}, "v2"), el("dd", {}, A.criteria.v2)),
-    el("div", {}, el("dt", {}, "S1–S4"), el("dd", {}, Object.entries(A.stresses).map(([k, v]) => `${k} ${v}`).join(" · "))),
+    el("div", {}, el("dt", {}, "Original rules"), el("dd", {}, A.criteria.v1.replace(/CVaR95/g, "worst-5% cost"))),
+    el("div", {}, el("dt", {}, "Revised rules"), el("dd", {}, A.criteria.v2.replace(/CVaR95/g, "worst-5% cost"))),
+    el("div", {}, el("dt", {}, "S1–S4"), el("dd", {}, Object.entries(A.stresses).map(([k, v]) => `${k} ${plainTerms(v)}`).join(" · "))),
   );
 }
 
@@ -326,7 +328,7 @@ function economics(E, caseId, names) {
     { label: "Mean modelled cost (treated)", num: true, render: (r) => fmt.int(r.t.metrics.treated?.mean) },
     { label: "", rowHeader: false, render: () => prov("SIMULATED") },
   ];
-  table($("#economics"), cols, rows.filter((r) => r.eid !== "E-E"), `Case ${caseId} · separate experiments E-A to E-D, each re-optimised`);
+  table($("#economics"), cols, rows.filter((r) => r.eid !== "E-E"), `${caseId === "B" ? "Main scenario" : "Check scenario"} · separate experiments E-A to E-D, each re-optimised`);
   const ee = rows.filter((r) => r.eid === "E-E");
   let det = $("#econ-ee");
   if (!det) {
@@ -334,9 +336,9 @@ function economics(E, caseId, names) {
     $("#economics").parentElement.after(det);
   }
   det.querySelector("summary").textContent = `View the ${ee.length} combined treatments (E-E)`;
-  table(det.querySelector("table"), cols, ee, `Case ${caseId} · E-E combined treatments`);
+  table(det.querySelector("table"), cols, ee, `${caseId === "B" ? "Main scenario" : "Check scenario"} · E-E combined treatments`);
   const ea = rows.filter((r) => r.eid === "E-A");
   const zero = ea.every((r) => r.t.air_units_total === 0);
-  $("#econ-lead").textContent = `The base model charges air freight by weight only. These separate experiments add costs the base model leaves out. When each air-freighted unit is also charged its purchase value (E-A), optimiser air freight ${zero ? "drops to zero" : `falls to ${ea.map((r) => fmt.int(r.t.air_units_total)).join(" and ")} units`} in Case ${caseId}.`;
+  $("#econ-lead").textContent = `The base model charges air freight by weight only. These separate experiments add costs the base model leaves out. When each air-freighted unit is also charged its purchase value (E-A), optimiser air freight ${zero ? "drops to zero" : `falls to ${ea.map((r) => fmt.int(r.t.air_units_total)).join(" and ")} units`} in ${caseId === "B" ? "Main scenario" : "Check scenario"}.`;
   $("#econ-defs").replaceChildren(...Object.entries(E.definitions).map(([k, v]) => el("div", {}, el("dt", {}, k), el("dd", {}, v))));
 }

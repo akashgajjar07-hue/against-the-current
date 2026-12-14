@@ -54,7 +54,7 @@ export async function initBigChart() {
     svg.append("g").attr("class", "grid-line").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(""));
     if (base) {
       svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(base.mean)).attr("y2", y(base.mean)).attr("stroke", C.muted).attr("stroke-dasharray", "6 4");
-      if (W >= 520) svg.append("text").attr("x", W - m.r + 6).attr("y", y(base.mean) + 4).attr("class", "chart-label").text("2019–22 same weeks");
+      if (W >= 520) svg.append("text").attr("x", W - m.r + 6).attr("y", y(base.mean) - 9).attr("class", "chart-label").text("2019–22 same weeks");
     }
     if (closure && closure.date >= since) {
       const cx = x(new Date(`${closure.date}T00:00:00Z`));

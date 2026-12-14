@@ -1,7 +1,7 @@
 // The graphical warehouse: three shelving bays (drill kits, tile adhesive, LED panels).
 // Pure presentation. It is handed stock numbers that come from verified data (teaching export or the day demonstration)
 // and never computes an outcome itself. The shelf is drawn PROPORTIONALLY: the number of products on a bay is
-// round(stock / full-bay quantity x 30). The full-bay quantity is printed under every bay and the exact stock is always in text.
+// round(stock / full-shelf quantity x 10). The full-shelf quantity is footnoted and the exact stock is always in text.
 import { el, fmt } from "./util.js";
 
 export const SKUS = [
@@ -9,8 +9,11 @@ export const SKUS = [
   { id: "B_adhes", name: "Tile adhesive", kind: "adhesive", cols: 5, tiers: 2 },
   { id: "C_LED", name: "LED panels", kind: "led", cols: 10, tiers: 1 },
 ];
-const LEVELS = 3, SLOTS = 30;           // every bay holds 30 products at full scale
-const W = 220, H = 204, BEAM_TOP = [62, 118, 174]; // shelf beam y positions (top of the beam), bottom level last
+const LEVELS = 1, SLOTS = 10;           // one shelf per product; ten products at full scale
+const W = 220, H = 74, BEAM_TOP = [60];  // shelf beam y position (top of the beam)
+
+/** The one footnote that states the drawing scale for a group of shelves. */
+export const scaleNote = (caps) => `Shelves are drawn to scale. A full shelf is ${SKUS.map((k) => `${fmt.int(caps[k.id])} ${k.name === "Tile adhesive" ? "bags of tile adhesive" : k.name.replace("Drill", "drill")}`).join(", ")}.`;
 
 /** A shared "full bay" quantity per product, from the largest stock any scenario shows (rounded up to a tidy number). */
 export function capsFrom(D) {
@@ -50,14 +53,10 @@ const DRAW = { drill, adhesive, led };
 
 /** The static structure of one bay: back wall, light, floor, steel uprights and orange beams. Never changes. */
 function structure() {
-  let s = `<rect x="10" y="4" width="${W - 20}" height="${H - 24}" fill="#E4EEF3"/>
-  <polygon points="10,4 112,4 62,${H - 20} 10,${H - 20}" fill="#EEF5F8"/>`;
-  for (const y of BEAM_TOP) s += `<rect x="10" y="${y + 6}" width="${W - 20}" height="3" fill="#C8D9E1"/>`; // shadow under each beam
-  s += `<rect x="4" y="2" width="8" height="${H - 14}" fill="#123746"/><rect x="${W - 12}" y="2" width="8" height="${H - 14}" fill="#123746"/>
-  <rect x="9" y="2" width="2" height="${H - 14}" fill="#2E6A82"/><rect x="${W - 12}" y="2" width="2" height="${H - 14}" fill="#2E6A82"/>`;
-  for (const y of BEAM_TOP) s += `<rect x="4" y="${y}" width="${W - 8}" height="6" fill="#F97316"/><rect x="4" y="${y}" width="${W - 8}" height="1.6" fill="#FDB87A"/><rect x="4" y="${y + 4.4}" width="${W - 8}" height="1.6" fill="#C25A0E"/>`;
-  s += `<rect x="0" y="${H - 14}" width="${W}" height="14" fill="#B9CFD9"/><rect x="0" y="${H - 14}" width="${W}" height="2" fill="#D7E5EC"/>`;
-  return s;
+  const y = BEAM_TOP[0];
+  return `<rect x="8" y="2" width="${W - 16}" height="${y - 2}" fill="#E4EEF3"/><polygon points="8,2 112,2 86,${y} 8,${y}" fill="#EEF5F8"/>
+  <rect x="4" y="0" width="6" height="${H}" fill="#123746"/><rect x="${W - 10}" y="0" width="6" height="${H}" fill="#123746"/>
+  <rect x="4" y="${y}" width="${W - 8}" height="7" fill="#F97316"/><rect x="4" y="${y}" width="${W - 8}" height="1.8" fill="#FDB87A"/><rect x="4" y="${y + 5}" width="${W - 8}" height="2" fill="#C25A0E"/>`;
 }
 
 /** Position of the i-th product of a bay: fills level 1 (lowest) first, left to right, lower tier before upper tier. */
@@ -78,9 +77,8 @@ export function warehouse({ title, tag = "", compact = false, caps }) {
     const qty = el("p", { class: "wh-qty t-num" });
     const sub = el("p", { class: "wh-sub" });
     const wait = el("p", { class: "wh-wait t-num" });
-    const scale = el("p", { class: "wh-scale" }, `Drawn to scale: a full bay is ${fmt.int(caps[k.id])}`);
     const node = el("div", { class: "wh-bay", "data-sku": k.id },
-      el("h4", { class: "wh-name" }, k.name), el("div", { class: "wh-shelf-wrap", html: svg }), qty, sub, wait, scale);
+      el("h4", { class: "wh-name" }, k.name), el("div", { class: "wh-shelf-wrap", html: svg }), qty, sub, wait);
     return { k, node, qty, sub, wait };
   });
   const head = el("div", { class: "wh-roof" }, el("p", { class: "wh-title" }, title), tag ? el("span", { class: "wh-tag" }, tag) : "");

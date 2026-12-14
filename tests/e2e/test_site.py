@@ -52,7 +52,8 @@ def test_frontier_both_models_and_cases(page, site_url, case):
     assert panels.count() == 2
     labels = [panels.nth(i).get_attribute("aria-label") for i in range(2)]
     assert any(l.startswith("Independent") for l in labels) and any(l.startswith("Correlated") for l in labels)
-    assert all(f"Case {case}" in l for l in labels)
+    name = {"A": "Check scenario", "B": "Main scenario"}[case]  # plain names in chapters 00-03
+    assert all(name in l for l in labels)
     # values come from frontier.json: the table has one row per (model, q)
     fr = json.loads((ROOT / "site/data/model/frontier.json").read_text())["data"]
     n = sum(len(m["points"]) for m in fr["cases"][case]["models"].values())

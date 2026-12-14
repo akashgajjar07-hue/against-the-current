@@ -148,12 +148,11 @@ export function drawMaps(geo, places, routes) {
   const W = Math.max(300, Math.round(stage1.clientWidth || 960)), narrow = W < 900;
   const H = Math.round(W * (W < 640 ? 1.05 : narrow ? 0.8 : 0.58));
   // The view always lies inside the land data (30–80° E, 0–35° N), so no blank strips show at the edges.
-  const [lon0, lon1, latMid] = narrow ? [46, 66, 22] : [30.4, 79.6, 19];
+  const [lon0, lon1, latMid] = narrow ? [50.5, 63.5, 23.6] : [45.5, 68, 23.4]; // the Gulf and the Gulf of Oman
   const proj = d3.geoMercator().center([(lon0 + lon1) / 2, latMid]).scale(W / ((lon1 - lon0) * Math.PI / 180)).translate([W / 2, H / 2]);
   proj.clipExtent([[0, 0], [W, H]]);
   const { svg: svg1, path } = base(stage1, W, H, proj, geo, "Regional map. 1, ships arrive from Asia. 2, the Strait of Hormuz, reported closed from 28 February 2026. 3a, the original route through the strait to the Gulf ports. 3b, the diversion to Khor Fakkan, outside the strait, then by truck inland.");
-  const captions = narrow ? [["Iran", 54.5, 29.6, "land"], ["Saudi Arabia", 48.8, 20.5, "land"], ["Oman", 56.3, 20.5, "land"], ["Arabian Sea", 62, 15.5, "water"]]
-    : [["Arabian Sea", 65, 13.5, "water"], ["Red Sea", 38.2, 19.5, "water"], ["Saudi Arabia", 44.5, 24.5, "land"], ["Iran", 54.5, 31.3, "land"], ["Oman", 56.5, 20.3, "land"], ["Yemen", 46.5, 15.6, "land"], ["India", 76.5, 22, "land"], ["Pakistan", 69.5, 29, "land"], ["Egypt", 33, 27, "land"]];
+  const captions = [["Persian Gulf", 51.6, 27.1, "water"], ["Gulf of Oman", 60.8, 25, "water"], ["Arabian Sea", 61.5, 20, "water"], ["Iran", 54.5, 29.4, "land"], ["Saudi Arabia", 49.6, 22.2, "land"], ["Oman", 56.4, 21.2, "land"]];
   for (const [t, lon, lat, cls] of captions) { const [x, y] = proj([lon, lat]); label(svg1, x, y, t, { anchor: "middle", cls }); }
   const gR = svg1.append("g"), gF = svg1.append("g"), gA = svg1.append("g"), gV = svg1.append("g"), gM = svg1.append("g");
   let mode1 = "both";
@@ -194,10 +193,7 @@ export function drawMaps(geo, places, routes) {
   badge("2", pl.hormuz.lon, pl.hormuz.lat, 62, -48);
   badge("3a", 55.25, 25.65, -84, 50);
   badge("3b", pl.khor_fakkan.lon, pl.khor_fakkan.lat, 66, 40);
-  if (!narrow) {
-    for (const [id, dx, dy, an] of [["suez", 10, 4, "start"], ["salalah", 9, 4, "start"]]) { const [x, y] = proj([pl[id].lon, pl[id].lat]); marker(gM, "port", x, y); label(gM, x + dx, y + dy, pl[id].name, { anchor: an }); }
-    label(svg1, W - 12, H - 12, "To Shanghai and Asia →", { anchor: "end", cls: "route-note" });
-  }
+  label(svg1, W - 12, H - 12, "From Shanghai and Asia →", { anchor: "end", cls: "route-note" });
 
   // ============================================================ 2. UAE diversion
   let mode = "both", others = false;
