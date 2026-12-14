@@ -39,7 +39,41 @@ def _eval(case, sc, diverted, refused_groups=()):
     route = {c: ("KF" if c in diverted else "WAIT") for c in dec}
     s2 = dict(sc)
     s2["acc"] = {c: np.array([case.containers[c]["group"] not in refused_groups]) for c in case.containers}
-    return evaluate(case, dict(route=route, air={}), s2, keep_traj=True)
+    res = evaluate(case, dict(route=route, air={}), s2, keep_traj=True)
+    res["_arrivals"] = _arrivals(case, s2, route)
+    return res
+
+
+def _arrivals(case, sc, route):
+    """Where each of the seven boxes is unloaded and in which week it reaches the warehouse, for this choice.
+
+    Mirrors ``evaluate``: a box asked to go to Khor Fakkan goes there only if its request is accepted; a refused
+    request (or no request) keeps the contracted route. Fixed boxes keep their forced movement."""
+    forced = case.forced()
+    out = []
+    for c in case.containers:
+        if c in forced:
+            opt, why = forced[c], "fixed"
+        elif route.get(c) == "KF":
+            ok = bool(sc["acc"][c][0])
+            opt, why = ("KF", "requested_accepted") if ok else ("WAIT", "requested_refused")
+        else:
+            opt, why = "WAIT", "not_requested"
+        lane = case.containers[c]["lanes"][opt] if "lanes" in case.containers[c] else opt
+        wk = int(sc["wk"][c][opt][0])
+        out.append(dict(id=c, option=opt, lane=lane, status=why, arrival_week=wk))
+    return out
+
+
+def _receipts_from_arrivals(case, arrivals):
+    """Units received per product in weeks 1-8 (derived from the arrival weeks above and the manifest contents).
+    Used as an in-build cross-check of ``_receipts`` (which is recovered from the evaluator's trajectory)."""
+    rec = {s: [0] * 8 for s in case.skus}
+    for a in arrivals:
+        if 1 <= a["arrival_week"] <= 8:
+            for s, q in case.containers[a["id"]]["contents"].items():
+                rec[s][a["arrival_week"] - 1] += int(q)
+    return rec
 
 
 def _receipts(case, traj):
@@ -56,13 +90,16 @@ def _receipts(case, traj):
 
 
 def _outcome(case, res):
+    rec = _receipts(case, res["traj"])
+    assert rec == _receipts_from_arrivals(case, res["_arrivals"]), "arrival weeks disagree with evaluator trajectory"
     return dict(
+        arrivals=res["_arrivals"],
         modelled_cost=round(float(res["total"][0])),
         components=dict(transport=round(float(res["logistics"][0])), holding=round(float(res["hold"][0])),
                         shortage_penalty=round(float(res["pen"][0]))),
         backlog_unit_weeks={s: round(float(res["short_by_sku"][s][0])) for s in case.skus},
         end_of_week_net_stock={s: [round(float(x)) for x in res["traj"][s][0]] for s in case.skus},
-        receipts_by_week=_receipts(case, res["traj"]),
+        receipts_by_week=rec,
     )
 
 
@@ -92,6 +129,12 @@ def build(generated_at: str | None = None) -> dict:
                 e["if_requests_refused"].append(dict(
                     refused_group=g, requests_cancelled=[c for c in div if case.containers[c]["group"] == g],
                     modelled_cost_avoided=round(base_cost - float(r["total"][0])), **_outcome(case, r)))
+            if len(set(groups)) > 1:
+                # Both ships' requests refused: every requested box keeps its contracted route (numbers = baseline).
+                r = _eval(case, sc, div, refused_groups=tuple(dict.fromkeys(groups)))
+                e["if_all_requests_refused"] = dict(
+                    refused_group="+".join(dict.fromkeys(groups)), requests_cancelled=list(div),
+                    modelled_cost_avoided=round(base_cost - float(r["total"][0])), **_outcome(case, r))
         return e
 
     singles = [entry((c,)) for c in decidable]
@@ -159,7 +202,9 @@ def build(generated_at: str | None = None) -> dict:
         best_pairs=dict(ids=best_ids, modelled_cost_avoided=best,
                         extra_vs_days_of_cover_pair=best - cover_pair["modelled_cost_avoided_in_exercise"]),
         method="python -m atc.illustrative; evaluate(Case B, policy, plan_scenario) for 1 + 5 + 10 discretionary choices "
-               "and for the one-group-refused what-ifs; no solver, no random draws.")
+               "and for the one-group-refused what-ifs; no solver, no random draws. 'arrivals' and 'receipts_by_week' "
+               "restate the scenario's planned arrival week for each box (added 2026-12-12 for the warehouse view; "
+               "no evaluated number changed).")
     return dict(meta=meta, data=data)
 
 

@@ -156,6 +156,9 @@ def hand_receipts(diverted, refused_groups=()):
     return arr
 
 
+_hand_receipts = hand_receipts
+
+
 def test_receipts_by_week_match_independent_hand_calculation_everywhere():
     assert D["baseline_no_discretionary_diversion"]["receipts_by_week"] == hand_receipts(())
     n = 0
@@ -174,3 +177,43 @@ def test_receipts_reconcile_with_net_stock():
             for t in range(8):
                 net += e["receipts_by_week"][s][t] - v["weekly_demand"]
                 assert net == e["end_of_week_net_stock"][s][t]
+
+
+def _all_scenarios():
+    yield (), (), D["baseline_no_discretionary_diversion"]
+    for e in D["singles"] + D["pairs"]:
+        yield tuple(e["ids"]), (), e
+        for r in e["if_requests_refused"]:
+            yield tuple(e["ids"]), (r["refused_group"],), r
+        if "if_all_requests_refused" in e:
+            yield tuple(e["ids"]), tuple(e["if_all_requests_refused"]["refused_group"].split("+")), e["if_all_requests_refused"]
+
+
+def test_receipts_and_arrivals_match_independent_manifest_derivation():
+    """Added 2026-12-12 for the warehouse view: receipts restate arrival weeks; no evaluated number changes."""
+    n = 0
+    for div, refused, e in _all_scenarios():
+        assert e["receipts_by_week"] == _hand_receipts(div, refused), (div, refused)
+        # stock identity with the evaluator's own end-of-week net stock (arrivals land before demand)
+        for s, v in SKUS.items():
+            prev = v["on_hand"]
+            for w in range(8):
+                prev = prev + e["receipts_by_week"][s][w] - v["weekly_demand"]
+                assert prev == e["end_of_week_net_stock"][s][w], (div, refused, s, w)
+        st = {a["id"]: a["status"] for a in e["arrivals"]}
+        assert len(st) == 7 and st["K6"] == st["K7"] == "fixed"
+        for c in div:
+            want = "requested_refused" if CONT[c]["refusal_group"] in refused else "requested_accepted"
+            assert st[c] == want
+        n += 1
+    # baseline 1, singles 5, pairs 10, one-ship refusals (5 singles + 2 shared pairs + 8 x 2), both-ships refusals 8
+    assert n == 1 + 5 + 10 + (5 + 2 + 16) + 8
+
+
+def test_all_requests_refused_equals_baseline():
+    base = D["baseline_no_discretionary_diversion"]
+    for e in D["pairs"]:
+        a = e.get("if_all_requests_refused")
+        assert (a is None) == e["shared_refusal_group"]
+        if a:
+            assert a["modelled_cost_avoided"] == 0 and a["end_of_week_net_stock"] == base["end_of_week_net_stock"]

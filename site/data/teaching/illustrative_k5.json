@@ -2,7 +2,7 @@
  "meta": {
   "id": "illustrative_k5",
   "provenance": "DERIVED",
-  "generated_at": "2026-12-11T21:05:35Z",
+  "generated_at": "2026-12-14T12:46:56Z",
   "generator": "engine/atc/illustrative.py",
   "source": "engine/atc/evaluate.py on engine/atc/scenarios.plan_scenario (Case B)",
   "notes": [
@@ -180,6 +180,57 @@
    }
   ],
   "baseline_no_discretionary_diversion": {
+   "arrivals": [
+    {
+     "id": "K1",
+     "option": "WAIT",
+     "lane": "WAIT",
+     "status": "not_requested",
+     "arrival_week": 6
+    },
+    {
+     "id": "K2",
+     "option": "WAIT",
+     "lane": "WAIT",
+     "status": "not_requested",
+     "arrival_week": 6
+    },
+    {
+     "id": "K3",
+     "option": "WAIT",
+     "lane": "WAIT",
+     "status": "not_requested",
+     "arrival_week": 6
+    },
+    {
+     "id": "K4",
+     "option": "WAIT",
+     "lane": "WAIT",
+     "status": "not_requested",
+     "arrival_week": 6
+    },
+    {
+     "id": "K5",
+     "option": "WAIT",
+     "lane": "WAIT",
+     "status": "not_requested",
+     "arrival_week": 6
+    },
+    {
+     "id": "K6",
+     "option": "WAIT",
+     "lane": "INGULF",
+     "status": "fixed",
+     "arrival_week": 3
+    },
+    {
+     "id": "K7",
+     "option": "KF",
+     "lane": "KF",
+     "status": "fixed",
+     "arrival_week": 3
+    }
+   ],
    "modelled_cost": 114056,
    "components": {
     "transport": 26880,
@@ -260,6 +311,57 @@
    {
     "ids": [
      "K1"
+    ],
+    "arrivals": [
+     {
+      "id": "K1",
+      "option": "KF",
+      "lane": "KF",
+      "status": "requested_accepted",
+      "arrival_week": 3
+     },
+     {
+      "id": "K2",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K3",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K4",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K5",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K6",
+      "option": "WAIT",
+      "lane": "INGULF",
+      "status": "fixed",
+      "arrival_week": 3
+     },
+     {
+      "id": "K7",
+      "option": "KF",
+      "lane": "KF",
+      "status": "fixed",
+      "arrival_week": 3
+     }
     ],
     "modelled_cost": 62900,
     "components": {
@@ -345,6 +447,57 @@
        "K1"
       ],
       "modelled_cost_avoided": 0,
+      "arrivals": [
+       {
+        "id": "K1",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "requested_refused",
+        "arrival_week": 6
+       },
+       {
+        "id": "K2",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K3",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K4",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K5",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K6",
+        "option": "WAIT",
+        "lane": "INGULF",
+        "status": "fixed",
+        "arrival_week": 3
+       },
+       {
+        "id": "K7",
+        "option": "KF",
+        "lane": "KF",
+        "status": "fixed",
+        "arrival_week": 3
+       }
+      ],
       "modelled_cost": 114056,
       "components": {
        "transport": 26880,
@@ -426,6 +579,57 @@
    {
     "ids": [
      "K2"
+    ],
+    "arrivals": [
+     {
+      "id": "K1",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K2",
+      "option": "KF",
+      "lane": "KF",
+      "status": "requested_accepted",
+      "arrival_week": 3
+     },
+     {
+      "id": "K3",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K4",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K5",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K6",
+      "option": "WAIT",
+      "lane": "INGULF",
+      "status": "fixed",
+      "arrival_week": 3
+     },
+     {
+      "id": "K7",
+      "option": "KF",
+      "lane": "KF",
+      "status": "fixed",
+      "arrival_week": 3
+     }
     ],
     "modelled_cost": 107720,
     "components": {
@@ -511,6 +715,57 @@
        "K2"
       ],
       "modelled_cost_avoided": 0,
+      "arrivals": [
+       {
+        "id": "K1",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K2",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "requested_refused",
+        "arrival_week": 6
+       },
+       {
+        "id": "K3",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K4",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K5",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K6",
+        "option": "WAIT",
+        "lane": "INGULF",
+        "status": "fixed",
+        "arrival_week": 3
+       },
+       {
+        "id": "K7",
+        "option": "KF",
+        "lane": "KF",
+        "status": "fixed",
+        "arrival_week": 3
+       }
+      ],
       "modelled_cost": 114056,
       "components": {
        "transport": 26880,
@@ -592,6 +847,57 @@
    {
     "ids": [
      "K3"
+    ],
+    "arrivals": [
+     {
+      "id": "K1",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K2",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K3",
+      "option": "KF",
+      "lane": "KF",
+      "status": "requested_accepted",
+      "arrival_week": 3
+     },
+     {
+      "id": "K4",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K5",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K6",
+      "option": "WAIT",
+      "lane": "INGULF",
+      "status": "fixed",
+      "arrival_week": 3
+     },
+     {
+      "id": "K7",
+      "option": "KF",
+      "lane": "KF",
+      "status": "fixed",
+      "arrival_week": 3
+     }
     ],
     "modelled_cost": 107720,
     "components": {
@@ -677,6 +983,57 @@
        "K3"
       ],
       "modelled_cost_avoided": 0,
+      "arrivals": [
+       {
+        "id": "K1",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K2",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K3",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "requested_refused",
+        "arrival_week": 6
+       },
+       {
+        "id": "K4",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K5",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K6",
+        "option": "WAIT",
+        "lane": "INGULF",
+        "status": "fixed",
+        "arrival_week": 3
+       },
+       {
+        "id": "K7",
+        "option": "KF",
+        "lane": "KF",
+        "status": "fixed",
+        "arrival_week": 3
+       }
+      ],
       "modelled_cost": 114056,
       "components": {
        "transport": 26880,
@@ -758,6 +1115,57 @@
    {
     "ids": [
      "K4"
+    ],
+    "arrivals": [
+     {
+      "id": "K1",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K2",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K3",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K4",
+      "option": "KF",
+      "lane": "KF",
+      "status": "requested_accepted",
+      "arrival_week": 3
+     },
+     {
+      "id": "K5",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K6",
+      "option": "WAIT",
+      "lane": "INGULF",
+      "status": "fixed",
+      "arrival_week": 3
+     },
+     {
+      "id": "K7",
+      "option": "KF",
+      "lane": "KF",
+      "status": "fixed",
+      "arrival_week": 3
+     }
     ],
     "modelled_cost": 104360,
     "components": {
@@ -843,6 +1251,57 @@
        "K4"
       ],
       "modelled_cost_avoided": 0,
+      "arrivals": [
+       {
+        "id": "K1",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K2",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K3",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K4",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "requested_refused",
+        "arrival_week": 6
+       },
+       {
+        "id": "K5",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K6",
+        "option": "WAIT",
+        "lane": "INGULF",
+        "status": "fixed",
+        "arrival_week": 3
+       },
+       {
+        "id": "K7",
+        "option": "KF",
+        "lane": "KF",
+        "status": "fixed",
+        "arrival_week": 3
+       }
+      ],
       "modelled_cost": 114056,
       "components": {
        "transport": 26880,
@@ -924,6 +1383,57 @@
    {
     "ids": [
      "K5"
+    ],
+    "arrivals": [
+     {
+      "id": "K1",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K2",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K3",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K4",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K5",
+      "option": "KF",
+      "lane": "KF",
+      "status": "requested_accepted",
+      "arrival_week": 3
+     },
+     {
+      "id": "K6",
+      "option": "WAIT",
+      "lane": "INGULF",
+      "status": "fixed",
+      "arrival_week": 3
+     },
+     {
+      "id": "K7",
+      "option": "KF",
+      "lane": "KF",
+      "status": "fixed",
+      "arrival_week": 3
+     }
     ],
     "modelled_cost": 56184,
     "components": {
@@ -1009,6 +1519,57 @@
        "K5"
       ],
       "modelled_cost_avoided": 0,
+      "arrivals": [
+       {
+        "id": "K1",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K2",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K3",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K4",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K5",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "requested_refused",
+        "arrival_week": 6
+       },
+       {
+        "id": "K6",
+        "option": "WAIT",
+        "lane": "INGULF",
+        "status": "fixed",
+        "arrival_week": 3
+       },
+       {
+        "id": "K7",
+        "option": "KF",
+        "lane": "KF",
+        "status": "fixed",
+        "arrival_week": 3
+       }
+      ],
       "modelled_cost": 114056,
       "components": {
        "transport": 26880,
@@ -1094,6 +1655,57 @@
      "K2",
      "K5"
     ],
+    "arrivals": [
+     {
+      "id": "K1",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K2",
+      "option": "KF",
+      "lane": "KF",
+      "status": "requested_accepted",
+      "arrival_week": 3
+     },
+     {
+      "id": "K3",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K4",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K5",
+      "option": "KF",
+      "lane": "KF",
+      "status": "requested_accepted",
+      "arrival_week": 3
+     },
+     {
+      "id": "K6",
+      "option": "WAIT",
+      "lane": "INGULF",
+      "status": "fixed",
+      "arrival_week": 3
+     },
+     {
+      "id": "K7",
+      "option": "KF",
+      "lane": "KF",
+      "status": "fixed",
+      "arrival_week": 3
+     }
+    ],
     "modelled_cost": 49848,
     "components": {
      "transport": 29568,
@@ -1178,6 +1790,57 @@
        "K2"
       ],
       "modelled_cost_avoided": 57872,
+      "arrivals": [
+       {
+        "id": "K1",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K2",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "requested_refused",
+        "arrival_week": 6
+       },
+       {
+        "id": "K3",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K4",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K5",
+        "option": "KF",
+        "lane": "KF",
+        "status": "requested_accepted",
+        "arrival_week": 3
+       },
+       {
+        "id": "K6",
+        "option": "WAIT",
+        "lane": "INGULF",
+        "status": "fixed",
+        "arrival_week": 3
+       },
+       {
+        "id": "K7",
+        "option": "KF",
+        "lane": "KF",
+        "status": "fixed",
+        "arrival_week": 3
+       }
+      ],
       "modelled_cost": 56184,
       "components": {
        "transport": 28224,
@@ -1260,6 +1923,57 @@
        "K5"
       ],
       "modelled_cost_avoided": 6336,
+      "arrivals": [
+       {
+        "id": "K1",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K2",
+        "option": "KF",
+        "lane": "KF",
+        "status": "requested_accepted",
+        "arrival_week": 3
+       },
+       {
+        "id": "K3",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K4",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K5",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "requested_refused",
+        "arrival_week": 6
+       },
+       {
+        "id": "K6",
+        "option": "WAIT",
+        "lane": "INGULF",
+        "status": "fixed",
+        "arrival_week": 3
+       },
+       {
+        "id": "K7",
+        "option": "KF",
+        "lane": "KF",
+        "status": "fixed",
+        "arrival_week": 3
+       }
+      ],
       "modelled_cost": 107720,
       "components": {
        "transport": 28224,
@@ -1336,12 +2050,197 @@
        ]
       }
      }
-    ]
+    ],
+    "if_all_requests_refused": {
+     "refused_group": "VSL-S1+VSL-N1",
+     "requests_cancelled": [
+      "K2",
+      "K5"
+     ],
+     "modelled_cost_avoided": 0,
+     "arrivals": [
+      {
+       "id": "K1",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "not_requested",
+       "arrival_week": 6
+      },
+      {
+       "id": "K2",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "requested_refused",
+       "arrival_week": 6
+      },
+      {
+       "id": "K3",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "not_requested",
+       "arrival_week": 6
+      },
+      {
+       "id": "K4",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "not_requested",
+       "arrival_week": 6
+      },
+      {
+       "id": "K5",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "requested_refused",
+       "arrival_week": 6
+      },
+      {
+       "id": "K6",
+       "option": "WAIT",
+       "lane": "INGULF",
+       "status": "fixed",
+       "arrival_week": 3
+      },
+      {
+       "id": "K7",
+       "option": "KF",
+       "lane": "KF",
+       "status": "fixed",
+       "arrival_week": 3
+      }
+     ],
+     "modelled_cost": 114056,
+     "components": {
+      "transport": 26880,
+      "holding": 2176,
+      "shortage_penalty": 85000
+     },
+     "backlog_unit_weeks": {
+      "A_drill": 1000,
+      "B_adhes": 2500,
+      "C_LED": 1000
+     },
+     "end_of_week_net_stock": {
+      "A_drill": [
+       100,
+       -100,
+       -100,
+       -300,
+       -500,
+       500,
+       300,
+       100
+      ],
+      "B_adhes": [
+       1500,
+       500,
+       500,
+       -500,
+       -1500,
+       1500,
+       500,
+       -500
+      ],
+      "C_LED": [
+       200,
+       -200,
+       200,
+       -200,
+       -600,
+       1400,
+       1000,
+       600
+      ]
+     },
+     "receipts_by_week": {
+      "A_drill": [
+       0,
+       0,
+       200,
+       0,
+       0,
+       1200,
+       0,
+       0
+      ],
+      "B_adhes": [
+       0,
+       0,
+       1000,
+       0,
+       0,
+       4000,
+       0,
+       0
+      ],
+      "C_LED": [
+       0,
+       0,
+       800,
+       0,
+       0,
+       2400,
+       0,
+       0
+      ]
+     }
+    }
    },
    {
     "ids": [
      "K3",
      "K5"
+    ],
+    "arrivals": [
+     {
+      "id": "K1",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K2",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K3",
+      "option": "KF",
+      "lane": "KF",
+      "status": "requested_accepted",
+      "arrival_week": 3
+     },
+     {
+      "id": "K4",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K5",
+      "option": "KF",
+      "lane": "KF",
+      "status": "requested_accepted",
+      "arrival_week": 3
+     },
+     {
+      "id": "K6",
+      "option": "WAIT",
+      "lane": "INGULF",
+      "status": "fixed",
+      "arrival_week": 3
+     },
+     {
+      "id": "K7",
+      "option": "KF",
+      "lane": "KF",
+      "status": "fixed",
+      "arrival_week": 3
+     }
     ],
     "modelled_cost": 49848,
     "components": {
@@ -1427,6 +2326,57 @@
        "K3"
       ],
       "modelled_cost_avoided": 57872,
+      "arrivals": [
+       {
+        "id": "K1",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K2",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K3",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "requested_refused",
+        "arrival_week": 6
+       },
+       {
+        "id": "K4",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K5",
+        "option": "KF",
+        "lane": "KF",
+        "status": "requested_accepted",
+        "arrival_week": 3
+       },
+       {
+        "id": "K6",
+        "option": "WAIT",
+        "lane": "INGULF",
+        "status": "fixed",
+        "arrival_week": 3
+       },
+       {
+        "id": "K7",
+        "option": "KF",
+        "lane": "KF",
+        "status": "fixed",
+        "arrival_week": 3
+       }
+      ],
       "modelled_cost": 56184,
       "components": {
        "transport": 28224,
@@ -1509,6 +2459,57 @@
        "K5"
       ],
       "modelled_cost_avoided": 6336,
+      "arrivals": [
+       {
+        "id": "K1",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K2",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K3",
+        "option": "KF",
+        "lane": "KF",
+        "status": "requested_accepted",
+        "arrival_week": 3
+       },
+       {
+        "id": "K4",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K5",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "requested_refused",
+        "arrival_week": 6
+       },
+       {
+        "id": "K6",
+        "option": "WAIT",
+        "lane": "INGULF",
+        "status": "fixed",
+        "arrival_week": 3
+       },
+       {
+        "id": "K7",
+        "option": "KF",
+        "lane": "KF",
+        "status": "fixed",
+        "arrival_week": 3
+       }
+      ],
       "modelled_cost": 107720,
       "components": {
        "transport": 28224,
@@ -1585,12 +2586,197 @@
        ]
       }
      }
-    ]
+    ],
+    "if_all_requests_refused": {
+     "refused_group": "VSL-S1+VSL-N1",
+     "requests_cancelled": [
+      "K3",
+      "K5"
+     ],
+     "modelled_cost_avoided": 0,
+     "arrivals": [
+      {
+       "id": "K1",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "not_requested",
+       "arrival_week": 6
+      },
+      {
+       "id": "K2",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "not_requested",
+       "arrival_week": 6
+      },
+      {
+       "id": "K3",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "requested_refused",
+       "arrival_week": 6
+      },
+      {
+       "id": "K4",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "not_requested",
+       "arrival_week": 6
+      },
+      {
+       "id": "K5",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "requested_refused",
+       "arrival_week": 6
+      },
+      {
+       "id": "K6",
+       "option": "WAIT",
+       "lane": "INGULF",
+       "status": "fixed",
+       "arrival_week": 3
+      },
+      {
+       "id": "K7",
+       "option": "KF",
+       "lane": "KF",
+       "status": "fixed",
+       "arrival_week": 3
+      }
+     ],
+     "modelled_cost": 114056,
+     "components": {
+      "transport": 26880,
+      "holding": 2176,
+      "shortage_penalty": 85000
+     },
+     "backlog_unit_weeks": {
+      "A_drill": 1000,
+      "B_adhes": 2500,
+      "C_LED": 1000
+     },
+     "end_of_week_net_stock": {
+      "A_drill": [
+       100,
+       -100,
+       -100,
+       -300,
+       -500,
+       500,
+       300,
+       100
+      ],
+      "B_adhes": [
+       1500,
+       500,
+       500,
+       -500,
+       -1500,
+       1500,
+       500,
+       -500
+      ],
+      "C_LED": [
+       200,
+       -200,
+       200,
+       -200,
+       -600,
+       1400,
+       1000,
+       600
+      ]
+     },
+     "receipts_by_week": {
+      "A_drill": [
+       0,
+       0,
+       200,
+       0,
+       0,
+       1200,
+       0,
+       0
+      ],
+      "B_adhes": [
+       0,
+       0,
+       1000,
+       0,
+       0,
+       4000,
+       0,
+       0
+      ],
+      "C_LED": [
+       0,
+       0,
+       800,
+       0,
+       0,
+       2400,
+       0,
+       0
+      ]
+     }
+    }
    },
    {
     "ids": [
      "K1",
      "K4"
+    ],
+    "arrivals": [
+     {
+      "id": "K1",
+      "option": "KF",
+      "lane": "KF",
+      "status": "requested_accepted",
+      "arrival_week": 3
+     },
+     {
+      "id": "K2",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K3",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K4",
+      "option": "KF",
+      "lane": "KF",
+      "status": "requested_accepted",
+      "arrival_week": 3
+     },
+     {
+      "id": "K5",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K6",
+      "option": "WAIT",
+      "lane": "INGULF",
+      "status": "fixed",
+      "arrival_week": 3
+     },
+     {
+      "id": "K7",
+      "option": "KF",
+      "lane": "KF",
+      "status": "fixed",
+      "arrival_week": 3
+     }
     ],
     "modelled_cost": 53204,
     "components": {
@@ -1676,6 +2862,57 @@
        "K1"
       ],
       "modelled_cost_avoided": 9696,
+      "arrivals": [
+       {
+        "id": "K1",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "requested_refused",
+        "arrival_week": 6
+       },
+       {
+        "id": "K2",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K3",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K4",
+        "option": "KF",
+        "lane": "KF",
+        "status": "requested_accepted",
+        "arrival_week": 3
+       },
+       {
+        "id": "K5",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K6",
+        "option": "WAIT",
+        "lane": "INGULF",
+        "status": "fixed",
+        "arrival_week": 3
+       },
+       {
+        "id": "K7",
+        "option": "KF",
+        "lane": "KF",
+        "status": "fixed",
+        "arrival_week": 3
+       }
+      ],
       "modelled_cost": 104360,
       "components": {
        "transport": 28224,
@@ -1758,6 +2995,57 @@
        "K4"
       ],
       "modelled_cost_avoided": 51156,
+      "arrivals": [
+       {
+        "id": "K1",
+        "option": "KF",
+        "lane": "KF",
+        "status": "requested_accepted",
+        "arrival_week": 3
+       },
+       {
+        "id": "K2",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K3",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K4",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "requested_refused",
+        "arrival_week": 6
+       },
+       {
+        "id": "K5",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K6",
+        "option": "WAIT",
+        "lane": "INGULF",
+        "status": "fixed",
+        "arrival_week": 3
+       },
+       {
+        "id": "K7",
+        "option": "KF",
+        "lane": "KF",
+        "status": "fixed",
+        "arrival_week": 3
+       }
+      ],
       "modelled_cost": 62900,
       "components": {
        "transport": 28224,
@@ -1834,12 +3122,197 @@
        ]
       }
      }
-    ]
+    ],
+    "if_all_requests_refused": {
+     "refused_group": "VSL-N1+VSL-S2",
+     "requests_cancelled": [
+      "K1",
+      "K4"
+     ],
+     "modelled_cost_avoided": 0,
+     "arrivals": [
+      {
+       "id": "K1",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "requested_refused",
+       "arrival_week": 6
+      },
+      {
+       "id": "K2",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "not_requested",
+       "arrival_week": 6
+      },
+      {
+       "id": "K3",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "not_requested",
+       "arrival_week": 6
+      },
+      {
+       "id": "K4",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "requested_refused",
+       "arrival_week": 6
+      },
+      {
+       "id": "K5",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "not_requested",
+       "arrival_week": 6
+      },
+      {
+       "id": "K6",
+       "option": "WAIT",
+       "lane": "INGULF",
+       "status": "fixed",
+       "arrival_week": 3
+      },
+      {
+       "id": "K7",
+       "option": "KF",
+       "lane": "KF",
+       "status": "fixed",
+       "arrival_week": 3
+      }
+     ],
+     "modelled_cost": 114056,
+     "components": {
+      "transport": 26880,
+      "holding": 2176,
+      "shortage_penalty": 85000
+     },
+     "backlog_unit_weeks": {
+      "A_drill": 1000,
+      "B_adhes": 2500,
+      "C_LED": 1000
+     },
+     "end_of_week_net_stock": {
+      "A_drill": [
+       100,
+       -100,
+       -100,
+       -300,
+       -500,
+       500,
+       300,
+       100
+      ],
+      "B_adhes": [
+       1500,
+       500,
+       500,
+       -500,
+       -1500,
+       1500,
+       500,
+       -500
+      ],
+      "C_LED": [
+       200,
+       -200,
+       200,
+       -200,
+       -600,
+       1400,
+       1000,
+       600
+      ]
+     },
+     "receipts_by_week": {
+      "A_drill": [
+       0,
+       0,
+       200,
+       0,
+       0,
+       1200,
+       0,
+       0
+      ],
+      "B_adhes": [
+       0,
+       0,
+       1000,
+       0,
+       0,
+       4000,
+       0,
+       0
+      ],
+      "C_LED": [
+       0,
+       0,
+       800,
+       0,
+       0,
+       2400,
+       0,
+       0
+      ]
+     }
+    }
    },
    {
     "ids": [
      "K1",
      "K5"
+    ],
+    "arrivals": [
+     {
+      "id": "K1",
+      "option": "KF",
+      "lane": "KF",
+      "status": "requested_accepted",
+      "arrival_week": 3
+     },
+     {
+      "id": "K2",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K3",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K4",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K5",
+      "option": "KF",
+      "lane": "KF",
+      "status": "requested_accepted",
+      "arrival_week": 3
+     },
+     {
+      "id": "K6",
+      "option": "WAIT",
+      "lane": "INGULF",
+      "status": "fixed",
+      "arrival_week": 3
+     },
+     {
+      "id": "K7",
+      "option": "KF",
+      "lane": "KF",
+      "status": "fixed",
+      "arrival_week": 3
+     }
     ],
     "modelled_cost": 53828,
     "components": {
@@ -1926,6 +3399,57 @@
        "K5"
       ],
       "modelled_cost_avoided": 0,
+      "arrivals": [
+       {
+        "id": "K1",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "requested_refused",
+        "arrival_week": 6
+       },
+       {
+        "id": "K2",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K3",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K4",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K5",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "requested_refused",
+        "arrival_week": 6
+       },
+       {
+        "id": "K6",
+        "option": "WAIT",
+        "lane": "INGULF",
+        "status": "fixed",
+        "arrival_week": 3
+       },
+       {
+        "id": "K7",
+        "option": "KF",
+        "lane": "KF",
+        "status": "fixed",
+        "arrival_week": 3
+       }
+      ],
       "modelled_cost": 114056,
       "components": {
        "transport": 26880,
@@ -2009,254 +3533,56 @@
      "K1",
      "K2"
     ],
-    "modelled_cost": 56564,
-    "components": {
-     "transport": 29568,
-     "holding": 3996,
-     "shortage_penalty": 23000
-    },
-    "backlog_unit_weeks": {
-     "A_drill": 100,
-     "B_adhes": 500,
-     "C_LED": 1000
-    },
-    "end_of_week_net_stock": {
-     "A_drill": [
-      100,
-      -100,
-      700,
-      500,
-      300,
-      500,
-      300,
-      100
-     ],
-     "B_adhes": [
-      1500,
-      500,
-      2500,
-      1500,
-      500,
-      1500,
-      500,
-      -500
-     ],
-     "C_LED": [
-      200,
-      -200,
-      200,
-      -200,
-      -600,
-      1400,
-      1000,
-      600
-     ]
-    },
-    "receipts_by_week": {
-     "A_drill": [
-      0,
-      0,
-      1000,
-      0,
-      0,
-      400,
-      0,
-      0
-     ],
-     "B_adhes": [
-      0,
-      0,
-      3000,
-      0,
-      0,
-      2000,
-      0,
-      0
-     ],
-     "C_LED": [
-      0,
-      0,
-      800,
-      0,
-      0,
-      2400,
-      0,
-      0
-     ]
-    },
-    "modelled_cost_avoided": 57492,
-    "shared_refusal_group": false,
-    "if_requests_refused": [
+    "arrivals": [
      {
-      "refused_group": "VSL-N1",
-      "requests_cancelled": [
-       "K1"
-      ],
-      "modelled_cost_avoided": 6336,
-      "modelled_cost": 107720,
-      "components": {
-       "transport": 28224,
-       "holding": 2496,
-       "shortage_penalty": 77000
-      },
-      "backlog_unit_weeks": {
-       "A_drill": 1000,
-       "B_adhes": 500,
-       "C_LED": 1000
-      },
-      "end_of_week_net_stock": {
-       "A_drill": [
-        100,
-        -100,
-        -100,
-        -300,
-        -500,
-        500,
-        300,
-        100
-       ],
-       "B_adhes": [
-        1500,
-        500,
-        2500,
-        1500,
-        500,
-        1500,
-        500,
-        -500
-       ],
-       "C_LED": [
-        200,
-        -200,
-        200,
-        -200,
-        -600,
-        1400,
-        1000,
-        600
-       ]
-      },
-      "receipts_by_week": {
-       "A_drill": [
-        0,
-        0,
-        200,
-        0,
-        0,
-        1200,
-        0,
-        0
-       ],
-       "B_adhes": [
-        0,
-        0,
-        3000,
-        0,
-        0,
-        2000,
-        0,
-        0
-       ],
-       "C_LED": [
-        0,
-        0,
-        800,
-        0,
-        0,
-        2400,
-        0,
-        0
-       ]
-      }
+      "id": "K1",
+      "option": "KF",
+      "lane": "KF",
+      "status": "requested_accepted",
+      "arrival_week": 3
      },
      {
-      "refused_group": "VSL-S1",
-      "requests_cancelled": [
-       "K2"
-      ],
-      "modelled_cost_avoided": 51156,
-      "modelled_cost": 62900,
-      "components": {
-       "transport": 28224,
-       "holding": 3676,
-       "shortage_penalty": 31000
-      },
-      "backlog_unit_weeks": {
-       "A_drill": 100,
-       "B_adhes": 2500,
-       "C_LED": 1000
-      },
-      "end_of_week_net_stock": {
-       "A_drill": [
-        100,
-        -100,
-        700,
-        500,
-        300,
-        500,
-        300,
-        100
-       ],
-       "B_adhes": [
-        1500,
-        500,
-        500,
-        -500,
-        -1500,
-        1500,
-        500,
-        -500
-       ],
-       "C_LED": [
-        200,
-        -200,
-        200,
-        -200,
-        -600,
-        1400,
-        1000,
-        600
-       ]
-      },
-      "receipts_by_week": {
-       "A_drill": [
-        0,
-        0,
-        1000,
-        0,
-        0,
-        400,
-        0,
-        0
-       ],
-       "B_adhes": [
-        0,
-        0,
-        1000,
-        0,
-        0,
-        4000,
-        0,
-        0
-       ],
-       "C_LED": [
-        0,
-        0,
-        800,
-        0,
-        0,
-        2400,
-        0,
-        0
-       ]
-      }
+      "id": "K2",
+      "option": "KF",
+      "lane": "KF",
+      "status": "requested_accepted",
+      "arrival_week": 3
+     },
+     {
+      "id": "K3",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K4",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K5",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K6",
+      "option": "WAIT",
+      "lane": "INGULF",
+      "status": "fixed",
+      "arrival_week": 3
+     },
+     {
+      "id": "K7",
+      "option": "KF",
+      "lane": "KF",
+      "status": "fixed",
+      "arrival_week": 3
      }
-    ]
-   },
-   {
-    "ids": [
-     "K1",
-     "K3"
     ],
     "modelled_cost": 56564,
     "components": {
@@ -2342,6 +3668,593 @@
        "K1"
       ],
       "modelled_cost_avoided": 6336,
+      "arrivals": [
+       {
+        "id": "K1",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "requested_refused",
+        "arrival_week": 6
+       },
+       {
+        "id": "K2",
+        "option": "KF",
+        "lane": "KF",
+        "status": "requested_accepted",
+        "arrival_week": 3
+       },
+       {
+        "id": "K3",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K4",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K5",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K6",
+        "option": "WAIT",
+        "lane": "INGULF",
+        "status": "fixed",
+        "arrival_week": 3
+       },
+       {
+        "id": "K7",
+        "option": "KF",
+        "lane": "KF",
+        "status": "fixed",
+        "arrival_week": 3
+       }
+      ],
+      "modelled_cost": 107720,
+      "components": {
+       "transport": 28224,
+       "holding": 2496,
+       "shortage_penalty": 77000
+      },
+      "backlog_unit_weeks": {
+       "A_drill": 1000,
+       "B_adhes": 500,
+       "C_LED": 1000
+      },
+      "end_of_week_net_stock": {
+       "A_drill": [
+        100,
+        -100,
+        -100,
+        -300,
+        -500,
+        500,
+        300,
+        100
+       ],
+       "B_adhes": [
+        1500,
+        500,
+        2500,
+        1500,
+        500,
+        1500,
+        500,
+        -500
+       ],
+       "C_LED": [
+        200,
+        -200,
+        200,
+        -200,
+        -600,
+        1400,
+        1000,
+        600
+       ]
+      },
+      "receipts_by_week": {
+       "A_drill": [
+        0,
+        0,
+        200,
+        0,
+        0,
+        1200,
+        0,
+        0
+       ],
+       "B_adhes": [
+        0,
+        0,
+        3000,
+        0,
+        0,
+        2000,
+        0,
+        0
+       ],
+       "C_LED": [
+        0,
+        0,
+        800,
+        0,
+        0,
+        2400,
+        0,
+        0
+       ]
+      }
+     },
+     {
+      "refused_group": "VSL-S1",
+      "requests_cancelled": [
+       "K2"
+      ],
+      "modelled_cost_avoided": 51156,
+      "arrivals": [
+       {
+        "id": "K1",
+        "option": "KF",
+        "lane": "KF",
+        "status": "requested_accepted",
+        "arrival_week": 3
+       },
+       {
+        "id": "K2",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "requested_refused",
+        "arrival_week": 6
+       },
+       {
+        "id": "K3",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K4",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K5",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K6",
+        "option": "WAIT",
+        "lane": "INGULF",
+        "status": "fixed",
+        "arrival_week": 3
+       },
+       {
+        "id": "K7",
+        "option": "KF",
+        "lane": "KF",
+        "status": "fixed",
+        "arrival_week": 3
+       }
+      ],
+      "modelled_cost": 62900,
+      "components": {
+       "transport": 28224,
+       "holding": 3676,
+       "shortage_penalty": 31000
+      },
+      "backlog_unit_weeks": {
+       "A_drill": 100,
+       "B_adhes": 2500,
+       "C_LED": 1000
+      },
+      "end_of_week_net_stock": {
+       "A_drill": [
+        100,
+        -100,
+        700,
+        500,
+        300,
+        500,
+        300,
+        100
+       ],
+       "B_adhes": [
+        1500,
+        500,
+        500,
+        -500,
+        -1500,
+        1500,
+        500,
+        -500
+       ],
+       "C_LED": [
+        200,
+        -200,
+        200,
+        -200,
+        -600,
+        1400,
+        1000,
+        600
+       ]
+      },
+      "receipts_by_week": {
+       "A_drill": [
+        0,
+        0,
+        1000,
+        0,
+        0,
+        400,
+        0,
+        0
+       ],
+       "B_adhes": [
+        0,
+        0,
+        1000,
+        0,
+        0,
+        4000,
+        0,
+        0
+       ],
+       "C_LED": [
+        0,
+        0,
+        800,
+        0,
+        0,
+        2400,
+        0,
+        0
+       ]
+      }
+     }
+    ],
+    "if_all_requests_refused": {
+     "refused_group": "VSL-N1+VSL-S1",
+     "requests_cancelled": [
+      "K1",
+      "K2"
+     ],
+     "modelled_cost_avoided": 0,
+     "arrivals": [
+      {
+       "id": "K1",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "requested_refused",
+       "arrival_week": 6
+      },
+      {
+       "id": "K2",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "requested_refused",
+       "arrival_week": 6
+      },
+      {
+       "id": "K3",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "not_requested",
+       "arrival_week": 6
+      },
+      {
+       "id": "K4",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "not_requested",
+       "arrival_week": 6
+      },
+      {
+       "id": "K5",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "not_requested",
+       "arrival_week": 6
+      },
+      {
+       "id": "K6",
+       "option": "WAIT",
+       "lane": "INGULF",
+       "status": "fixed",
+       "arrival_week": 3
+      },
+      {
+       "id": "K7",
+       "option": "KF",
+       "lane": "KF",
+       "status": "fixed",
+       "arrival_week": 3
+      }
+     ],
+     "modelled_cost": 114056,
+     "components": {
+      "transport": 26880,
+      "holding": 2176,
+      "shortage_penalty": 85000
+     },
+     "backlog_unit_weeks": {
+      "A_drill": 1000,
+      "B_adhes": 2500,
+      "C_LED": 1000
+     },
+     "end_of_week_net_stock": {
+      "A_drill": [
+       100,
+       -100,
+       -100,
+       -300,
+       -500,
+       500,
+       300,
+       100
+      ],
+      "B_adhes": [
+       1500,
+       500,
+       500,
+       -500,
+       -1500,
+       1500,
+       500,
+       -500
+      ],
+      "C_LED": [
+       200,
+       -200,
+       200,
+       -200,
+       -600,
+       1400,
+       1000,
+       600
+      ]
+     },
+     "receipts_by_week": {
+      "A_drill": [
+       0,
+       0,
+       200,
+       0,
+       0,
+       1200,
+       0,
+       0
+      ],
+      "B_adhes": [
+       0,
+       0,
+       1000,
+       0,
+       0,
+       4000,
+       0,
+       0
+      ],
+      "C_LED": [
+       0,
+       0,
+       800,
+       0,
+       0,
+       2400,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "ids": [
+     "K1",
+     "K3"
+    ],
+    "arrivals": [
+     {
+      "id": "K1",
+      "option": "KF",
+      "lane": "KF",
+      "status": "requested_accepted",
+      "arrival_week": 3
+     },
+     {
+      "id": "K2",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K3",
+      "option": "KF",
+      "lane": "KF",
+      "status": "requested_accepted",
+      "arrival_week": 3
+     },
+     {
+      "id": "K4",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K5",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K6",
+      "option": "WAIT",
+      "lane": "INGULF",
+      "status": "fixed",
+      "arrival_week": 3
+     },
+     {
+      "id": "K7",
+      "option": "KF",
+      "lane": "KF",
+      "status": "fixed",
+      "arrival_week": 3
+     }
+    ],
+    "modelled_cost": 56564,
+    "components": {
+     "transport": 29568,
+     "holding": 3996,
+     "shortage_penalty": 23000
+    },
+    "backlog_unit_weeks": {
+     "A_drill": 100,
+     "B_adhes": 500,
+     "C_LED": 1000
+    },
+    "end_of_week_net_stock": {
+     "A_drill": [
+      100,
+      -100,
+      700,
+      500,
+      300,
+      500,
+      300,
+      100
+     ],
+     "B_adhes": [
+      1500,
+      500,
+      2500,
+      1500,
+      500,
+      1500,
+      500,
+      -500
+     ],
+     "C_LED": [
+      200,
+      -200,
+      200,
+      -200,
+      -600,
+      1400,
+      1000,
+      600
+     ]
+    },
+    "receipts_by_week": {
+     "A_drill": [
+      0,
+      0,
+      1000,
+      0,
+      0,
+      400,
+      0,
+      0
+     ],
+     "B_adhes": [
+      0,
+      0,
+      3000,
+      0,
+      0,
+      2000,
+      0,
+      0
+     ],
+     "C_LED": [
+      0,
+      0,
+      800,
+      0,
+      0,
+      2400,
+      0,
+      0
+     ]
+    },
+    "modelled_cost_avoided": 57492,
+    "shared_refusal_group": false,
+    "if_requests_refused": [
+     {
+      "refused_group": "VSL-N1",
+      "requests_cancelled": [
+       "K1"
+      ],
+      "modelled_cost_avoided": 6336,
+      "arrivals": [
+       {
+        "id": "K1",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "requested_refused",
+        "arrival_week": 6
+       },
+       {
+        "id": "K2",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K3",
+        "option": "KF",
+        "lane": "KF",
+        "status": "requested_accepted",
+        "arrival_week": 3
+       },
+       {
+        "id": "K4",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K5",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K6",
+        "option": "WAIT",
+        "lane": "INGULF",
+        "status": "fixed",
+        "arrival_week": 3
+       },
+       {
+        "id": "K7",
+        "option": "KF",
+        "lane": "KF",
+        "status": "fixed",
+        "arrival_week": 3
+       }
+      ],
       "modelled_cost": 107720,
       "components": {
        "transport": 28224,
@@ -2424,6 +4337,57 @@
        "K3"
       ],
       "modelled_cost_avoided": 51156,
+      "arrivals": [
+       {
+        "id": "K1",
+        "option": "KF",
+        "lane": "KF",
+        "status": "requested_accepted",
+        "arrival_week": 3
+       },
+       {
+        "id": "K2",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K3",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "requested_refused",
+        "arrival_week": 6
+       },
+       {
+        "id": "K4",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K5",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K6",
+        "option": "WAIT",
+        "lane": "INGULF",
+        "status": "fixed",
+        "arrival_week": 3
+       },
+       {
+        "id": "K7",
+        "option": "KF",
+        "lane": "KF",
+        "status": "fixed",
+        "arrival_week": 3
+       }
+      ],
       "modelled_cost": 62900,
       "components": {
        "transport": 28224,
@@ -2500,12 +4464,197 @@
        ]
       }
      }
-    ]
+    ],
+    "if_all_requests_refused": {
+     "refused_group": "VSL-N1+VSL-S1",
+     "requests_cancelled": [
+      "K1",
+      "K3"
+     ],
+     "modelled_cost_avoided": 0,
+     "arrivals": [
+      {
+       "id": "K1",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "requested_refused",
+       "arrival_week": 6
+      },
+      {
+       "id": "K2",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "not_requested",
+       "arrival_week": 6
+      },
+      {
+       "id": "K3",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "requested_refused",
+       "arrival_week": 6
+      },
+      {
+       "id": "K4",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "not_requested",
+       "arrival_week": 6
+      },
+      {
+       "id": "K5",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "not_requested",
+       "arrival_week": 6
+      },
+      {
+       "id": "K6",
+       "option": "WAIT",
+       "lane": "INGULF",
+       "status": "fixed",
+       "arrival_week": 3
+      },
+      {
+       "id": "K7",
+       "option": "KF",
+       "lane": "KF",
+       "status": "fixed",
+       "arrival_week": 3
+      }
+     ],
+     "modelled_cost": 114056,
+     "components": {
+      "transport": 26880,
+      "holding": 2176,
+      "shortage_penalty": 85000
+     },
+     "backlog_unit_weeks": {
+      "A_drill": 1000,
+      "B_adhes": 2500,
+      "C_LED": 1000
+     },
+     "end_of_week_net_stock": {
+      "A_drill": [
+       100,
+       -100,
+       -100,
+       -300,
+       -500,
+       500,
+       300,
+       100
+      ],
+      "B_adhes": [
+       1500,
+       500,
+       500,
+       -500,
+       -1500,
+       1500,
+       500,
+       -500
+      ],
+      "C_LED": [
+       200,
+       -200,
+       200,
+       -200,
+       -600,
+       1400,
+       1000,
+       600
+      ]
+     },
+     "receipts_by_week": {
+      "A_drill": [
+       0,
+       0,
+       200,
+       0,
+       0,
+       1200,
+       0,
+       0
+      ],
+      "B_adhes": [
+       0,
+       0,
+       1000,
+       0,
+       0,
+       4000,
+       0,
+       0
+      ],
+      "C_LED": [
+       0,
+       0,
+       800,
+       0,
+       0,
+       2400,
+       0,
+       0
+      ]
+     }
+    }
    },
    {
     "ids": [
      "K4",
      "K5"
+    ],
+    "arrivals": [
+     {
+      "id": "K1",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K2",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K3",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K4",
+      "option": "KF",
+      "lane": "KF",
+      "status": "requested_accepted",
+      "arrival_week": 3
+     },
+     {
+      "id": "K5",
+      "option": "KF",
+      "lane": "KF",
+      "status": "requested_accepted",
+      "arrival_week": 3
+     },
+     {
+      "id": "K6",
+      "option": "WAIT",
+      "lane": "INGULF",
+      "status": "fixed",
+      "arrival_week": 3
+     },
+     {
+      "id": "K7",
+      "option": "KF",
+      "lane": "KF",
+      "status": "fixed",
+      "arrival_week": 3
+     }
     ],
     "modelled_cost": 58680,
     "components": {
@@ -2591,6 +4740,57 @@
        "K4"
       ],
       "modelled_cost_avoided": 57872,
+      "arrivals": [
+       {
+        "id": "K1",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K2",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K3",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K4",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "requested_refused",
+        "arrival_week": 6
+       },
+       {
+        "id": "K5",
+        "option": "KF",
+        "lane": "KF",
+        "status": "requested_accepted",
+        "arrival_week": 3
+       },
+       {
+        "id": "K6",
+        "option": "WAIT",
+        "lane": "INGULF",
+        "status": "fixed",
+        "arrival_week": 3
+       },
+       {
+        "id": "K7",
+        "option": "KF",
+        "lane": "KF",
+        "status": "fixed",
+        "arrival_week": 3
+       }
+      ],
       "modelled_cost": 56184,
       "components": {
        "transport": 28224,
@@ -2673,6 +4873,57 @@
        "K5"
       ],
       "modelled_cost_avoided": 9696,
+      "arrivals": [
+       {
+        "id": "K1",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K2",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K3",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K4",
+        "option": "KF",
+        "lane": "KF",
+        "status": "requested_accepted",
+        "arrival_week": 3
+       },
+       {
+        "id": "K5",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "requested_refused",
+        "arrival_week": 6
+       },
+       {
+        "id": "K6",
+        "option": "WAIT",
+        "lane": "INGULF",
+        "status": "fixed",
+        "arrival_week": 3
+       },
+       {
+        "id": "K7",
+        "option": "KF",
+        "lane": "KF",
+        "status": "fixed",
+        "arrival_week": 3
+       }
+      ],
       "modelled_cost": 104360,
       "components": {
        "transport": 28224,
@@ -2749,12 +5000,197 @@
        ]
       }
      }
-    ]
+    ],
+    "if_all_requests_refused": {
+     "refused_group": "VSL-S2+VSL-N1",
+     "requests_cancelled": [
+      "K4",
+      "K5"
+     ],
+     "modelled_cost_avoided": 0,
+     "arrivals": [
+      {
+       "id": "K1",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "not_requested",
+       "arrival_week": 6
+      },
+      {
+       "id": "K2",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "not_requested",
+       "arrival_week": 6
+      },
+      {
+       "id": "K3",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "not_requested",
+       "arrival_week": 6
+      },
+      {
+       "id": "K4",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "requested_refused",
+       "arrival_week": 6
+      },
+      {
+       "id": "K5",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "requested_refused",
+       "arrival_week": 6
+      },
+      {
+       "id": "K6",
+       "option": "WAIT",
+       "lane": "INGULF",
+       "status": "fixed",
+       "arrival_week": 3
+      },
+      {
+       "id": "K7",
+       "option": "KF",
+       "lane": "KF",
+       "status": "fixed",
+       "arrival_week": 3
+      }
+     ],
+     "modelled_cost": 114056,
+     "components": {
+      "transport": 26880,
+      "holding": 2176,
+      "shortage_penalty": 85000
+     },
+     "backlog_unit_weeks": {
+      "A_drill": 1000,
+      "B_adhes": 2500,
+      "C_LED": 1000
+     },
+     "end_of_week_net_stock": {
+      "A_drill": [
+       100,
+       -100,
+       -100,
+       -300,
+       -500,
+       500,
+       300,
+       100
+      ],
+      "B_adhes": [
+       1500,
+       500,
+       500,
+       -500,
+       -1500,
+       1500,
+       500,
+       -500
+      ],
+      "C_LED": [
+       200,
+       -200,
+       200,
+       -200,
+       -600,
+       1400,
+       1000,
+       600
+      ]
+     },
+     "receipts_by_week": {
+      "A_drill": [
+       0,
+       0,
+       200,
+       0,
+       0,
+       1200,
+       0,
+       0
+      ],
+      "B_adhes": [
+       0,
+       0,
+       1000,
+       0,
+       0,
+       4000,
+       0,
+       0
+      ],
+      "C_LED": [
+       0,
+       0,
+       800,
+       0,
+       0,
+       2400,
+       0,
+       0
+      ]
+     }
+    }
    },
    {
     "ids": [
      "K2",
      "K4"
+    ],
+    "arrivals": [
+     {
+      "id": "K1",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K2",
+      "option": "KF",
+      "lane": "KF",
+      "status": "requested_accepted",
+      "arrival_week": 3
+     },
+     {
+      "id": "K3",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K4",
+      "option": "KF",
+      "lane": "KF",
+      "status": "requested_accepted",
+      "arrival_week": 3
+     },
+     {
+      "id": "K5",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K6",
+      "option": "WAIT",
+      "lane": "INGULF",
+      "status": "fixed",
+      "arrival_week": 3
+     },
+     {
+      "id": "K7",
+      "option": "KF",
+      "lane": "KF",
+      "status": "fixed",
+      "arrival_week": 3
+     }
     ],
     "modelled_cost": 98024,
     "components": {
@@ -2840,6 +5276,57 @@
        "K2"
       ],
       "modelled_cost_avoided": 9696,
+      "arrivals": [
+       {
+        "id": "K1",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K2",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "requested_refused",
+        "arrival_week": 6
+       },
+       {
+        "id": "K3",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K4",
+        "option": "KF",
+        "lane": "KF",
+        "status": "requested_accepted",
+        "arrival_week": 3
+       },
+       {
+        "id": "K5",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K6",
+        "option": "WAIT",
+        "lane": "INGULF",
+        "status": "fixed",
+        "arrival_week": 3
+       },
+       {
+        "id": "K7",
+        "option": "KF",
+        "lane": "KF",
+        "status": "fixed",
+        "arrival_week": 3
+       }
+      ],
       "modelled_cost": 104360,
       "components": {
        "transport": 28224,
@@ -2922,6 +5409,57 @@
        "K4"
       ],
       "modelled_cost_avoided": 6336,
+      "arrivals": [
+       {
+        "id": "K1",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K2",
+        "option": "KF",
+        "lane": "KF",
+        "status": "requested_accepted",
+        "arrival_week": 3
+       },
+       {
+        "id": "K3",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K4",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "requested_refused",
+        "arrival_week": 6
+       },
+       {
+        "id": "K5",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K6",
+        "option": "WAIT",
+        "lane": "INGULF",
+        "status": "fixed",
+        "arrival_week": 3
+       },
+       {
+        "id": "K7",
+        "option": "KF",
+        "lane": "KF",
+        "status": "fixed",
+        "arrival_week": 3
+       }
+      ],
       "modelled_cost": 107720,
       "components": {
        "transport": 28224,
@@ -2998,12 +5536,197 @@
        ]
       }
      }
-    ]
+    ],
+    "if_all_requests_refused": {
+     "refused_group": "VSL-S1+VSL-S2",
+     "requests_cancelled": [
+      "K2",
+      "K4"
+     ],
+     "modelled_cost_avoided": 0,
+     "arrivals": [
+      {
+       "id": "K1",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "not_requested",
+       "arrival_week": 6
+      },
+      {
+       "id": "K2",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "requested_refused",
+       "arrival_week": 6
+      },
+      {
+       "id": "K3",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "not_requested",
+       "arrival_week": 6
+      },
+      {
+       "id": "K4",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "requested_refused",
+       "arrival_week": 6
+      },
+      {
+       "id": "K5",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "not_requested",
+       "arrival_week": 6
+      },
+      {
+       "id": "K6",
+       "option": "WAIT",
+       "lane": "INGULF",
+       "status": "fixed",
+       "arrival_week": 3
+      },
+      {
+       "id": "K7",
+       "option": "KF",
+       "lane": "KF",
+       "status": "fixed",
+       "arrival_week": 3
+      }
+     ],
+     "modelled_cost": 114056,
+     "components": {
+      "transport": 26880,
+      "holding": 2176,
+      "shortage_penalty": 85000
+     },
+     "backlog_unit_weeks": {
+      "A_drill": 1000,
+      "B_adhes": 2500,
+      "C_LED": 1000
+     },
+     "end_of_week_net_stock": {
+      "A_drill": [
+       100,
+       -100,
+       -100,
+       -300,
+       -500,
+       500,
+       300,
+       100
+      ],
+      "B_adhes": [
+       1500,
+       500,
+       500,
+       -500,
+       -1500,
+       1500,
+       500,
+       -500
+      ],
+      "C_LED": [
+       200,
+       -200,
+       200,
+       -200,
+       -600,
+       1400,
+       1000,
+       600
+      ]
+     },
+     "receipts_by_week": {
+      "A_drill": [
+       0,
+       0,
+       200,
+       0,
+       0,
+       1200,
+       0,
+       0
+      ],
+      "B_adhes": [
+       0,
+       0,
+       1000,
+       0,
+       0,
+       4000,
+       0,
+       0
+      ],
+      "C_LED": [
+       0,
+       0,
+       800,
+       0,
+       0,
+       2400,
+       0,
+       0
+      ]
+     }
+    }
    },
    {
     "ids": [
      "K3",
      "K4"
+    ],
+    "arrivals": [
+     {
+      "id": "K1",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K2",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K3",
+      "option": "KF",
+      "lane": "KF",
+      "status": "requested_accepted",
+      "arrival_week": 3
+     },
+     {
+      "id": "K4",
+      "option": "KF",
+      "lane": "KF",
+      "status": "requested_accepted",
+      "arrival_week": 3
+     },
+     {
+      "id": "K5",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K6",
+      "option": "WAIT",
+      "lane": "INGULF",
+      "status": "fixed",
+      "arrival_week": 3
+     },
+     {
+      "id": "K7",
+      "option": "KF",
+      "lane": "KF",
+      "status": "fixed",
+      "arrival_week": 3
+     }
     ],
     "modelled_cost": 98024,
     "components": {
@@ -3089,6 +5812,57 @@
        "K3"
       ],
       "modelled_cost_avoided": 9696,
+      "arrivals": [
+       {
+        "id": "K1",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K2",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K3",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "requested_refused",
+        "arrival_week": 6
+       },
+       {
+        "id": "K4",
+        "option": "KF",
+        "lane": "KF",
+        "status": "requested_accepted",
+        "arrival_week": 3
+       },
+       {
+        "id": "K5",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K6",
+        "option": "WAIT",
+        "lane": "INGULF",
+        "status": "fixed",
+        "arrival_week": 3
+       },
+       {
+        "id": "K7",
+        "option": "KF",
+        "lane": "KF",
+        "status": "fixed",
+        "arrival_week": 3
+       }
+      ],
       "modelled_cost": 104360,
       "components": {
        "transport": 28224,
@@ -3171,6 +5945,57 @@
        "K4"
       ],
       "modelled_cost_avoided": 6336,
+      "arrivals": [
+       {
+        "id": "K1",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K2",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K3",
+        "option": "KF",
+        "lane": "KF",
+        "status": "requested_accepted",
+        "arrival_week": 3
+       },
+       {
+        "id": "K4",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "requested_refused",
+        "arrival_week": 6
+       },
+       {
+        "id": "K5",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K6",
+        "option": "WAIT",
+        "lane": "INGULF",
+        "status": "fixed",
+        "arrival_week": 3
+       },
+       {
+        "id": "K7",
+        "option": "KF",
+        "lane": "KF",
+        "status": "fixed",
+        "arrival_week": 3
+       }
+      ],
       "modelled_cost": 107720,
       "components": {
        "transport": 28224,
@@ -3247,12 +6072,197 @@
        ]
       }
      }
-    ]
+    ],
+    "if_all_requests_refused": {
+     "refused_group": "VSL-S1+VSL-S2",
+     "requests_cancelled": [
+      "K3",
+      "K4"
+     ],
+     "modelled_cost_avoided": 0,
+     "arrivals": [
+      {
+       "id": "K1",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "not_requested",
+       "arrival_week": 6
+      },
+      {
+       "id": "K2",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "not_requested",
+       "arrival_week": 6
+      },
+      {
+       "id": "K3",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "requested_refused",
+       "arrival_week": 6
+      },
+      {
+       "id": "K4",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "requested_refused",
+       "arrival_week": 6
+      },
+      {
+       "id": "K5",
+       "option": "WAIT",
+       "lane": "WAIT",
+       "status": "not_requested",
+       "arrival_week": 6
+      },
+      {
+       "id": "K6",
+       "option": "WAIT",
+       "lane": "INGULF",
+       "status": "fixed",
+       "arrival_week": 3
+      },
+      {
+       "id": "K7",
+       "option": "KF",
+       "lane": "KF",
+       "status": "fixed",
+       "arrival_week": 3
+      }
+     ],
+     "modelled_cost": 114056,
+     "components": {
+      "transport": 26880,
+      "holding": 2176,
+      "shortage_penalty": 85000
+     },
+     "backlog_unit_weeks": {
+      "A_drill": 1000,
+      "B_adhes": 2500,
+      "C_LED": 1000
+     },
+     "end_of_week_net_stock": {
+      "A_drill": [
+       100,
+       -100,
+       -100,
+       -300,
+       -500,
+       500,
+       300,
+       100
+      ],
+      "B_adhes": [
+       1500,
+       500,
+       500,
+       -500,
+       -1500,
+       1500,
+       500,
+       -500
+      ],
+      "C_LED": [
+       200,
+       -200,
+       200,
+       -200,
+       -600,
+       1400,
+       1000,
+       600
+      ]
+     },
+     "receipts_by_week": {
+      "A_drill": [
+       0,
+       0,
+       200,
+       0,
+       0,
+       1200,
+       0,
+       0
+      ],
+      "B_adhes": [
+       0,
+       0,
+       1000,
+       0,
+       0,
+       4000,
+       0,
+       0
+      ],
+      "C_LED": [
+       0,
+       0,
+       800,
+       0,
+       0,
+       2400,
+       0,
+       0
+      ]
+     }
+    }
    },
    {
     "ids": [
      "K2",
      "K3"
+    ],
+    "arrivals": [
+     {
+      "id": "K1",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K2",
+      "option": "KF",
+      "lane": "KF",
+      "status": "requested_accepted",
+      "arrival_week": 3
+     },
+     {
+      "id": "K3",
+      "option": "KF",
+      "lane": "KF",
+      "status": "requested_accepted",
+      "arrival_week": 3
+     },
+     {
+      "id": "K4",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K5",
+      "option": "WAIT",
+      "lane": "WAIT",
+      "status": "not_requested",
+      "arrival_week": 6
+     },
+     {
+      "id": "K6",
+      "option": "WAIT",
+      "lane": "INGULF",
+      "status": "fixed",
+      "arrival_week": 3
+     },
+     {
+      "id": "K7",
+      "option": "KF",
+      "lane": "KF",
+      "status": "fixed",
+      "arrival_week": 3
+     }
     ],
     "modelled_cost": 109544,
     "components": {
@@ -3339,6 +6349,57 @@
        "K3"
       ],
       "modelled_cost_avoided": 0,
+      "arrivals": [
+       {
+        "id": "K1",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K2",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "requested_refused",
+        "arrival_week": 6
+       },
+       {
+        "id": "K3",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "requested_refused",
+        "arrival_week": 6
+       },
+       {
+        "id": "K4",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K5",
+        "option": "WAIT",
+        "lane": "WAIT",
+        "status": "not_requested",
+        "arrival_week": 6
+       },
+       {
+        "id": "K6",
+        "option": "WAIT",
+        "lane": "INGULF",
+        "status": "fixed",
+        "arrival_week": 3
+       },
+       {
+        "id": "K7",
+        "option": "KF",
+        "lane": "KF",
+        "status": "fixed",
+        "arrival_week": 3
+       }
+      ],
       "modelled_cost": 114056,
       "components": {
        "transport": 26880,
@@ -3504,6 +6565,6 @@
    "modelled_cost_avoided": 64208,
    "extra_vs_days_of_cover_pair": 3980
   },
-  "method": "python -m atc.illustrative; evaluate(Case B, policy, plan_scenario) for 1 + 5 + 10 discretionary choices and for the one-group-refused what-ifs; no solver, no random draws."
+  "method": "python -m atc.illustrative; evaluate(Case B, policy, plan_scenario) for 1 + 5 + 10 discretionary choices and for the one-group-refused what-ifs; no solver, no random draws. 'arrivals' and 'receipts_by_week' restate the scenario's planned arrival week for each box (added 2026-12-12 for the warehouse view; no evaluated number changed)."
  }
 }
