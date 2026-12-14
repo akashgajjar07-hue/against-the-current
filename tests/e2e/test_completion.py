@@ -71,3 +71,12 @@ def test_no_horizontal_overflow(page, site_url, path, width, height):
     page.evaluate("document.querySelectorAll('details').forEach(d => d.open = true)")
     page.wait_for_timeout(400)
     assert page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 0
+
+
+def test_refused_journey_shows_waiting_art(page, site_url):
+    open_ready(page, site_url, details=False)
+    page.click("#k5-journey [data-acc='0']")
+    srcs = page.eval_on_selector_all("#k5-journey .k5-stage img", "els => els.map(e => e.getAttribute('src').slice(-15))")
+    assert srcs[1:4] == ["journey-01.webp"] * 3
+    page.click("#k5-journey [data-acc='1']")
+    assert page.locator("#k5-journey .k5-stage img").nth(1).get_attribute("src").endswith("journey-02.webp")

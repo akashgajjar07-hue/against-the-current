@@ -53,7 +53,9 @@ export async function initK5() {
   function $$btn() { host.querySelectorAll("[data-acc]").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.acc === "1") === accepted))); }
   function go(i) {
     stage = Math.max(0, Math.min(4, i));
-    strip.querySelectorAll(".k5-stage").forEach((n, j) => { n.classList.toggle("is-current", j === stage); n.classList.toggle("is-done", j < stage); n.classList.toggle("is-rejected", !accepted && j >= 1 && j <= 3); });
+    strip.querySelectorAll(".k5-stage").forEach((n, j) => { n.classList.toggle("is-current", j === stage); n.classList.toggle("is-done", j < stage); const no = !accepted && j >= 1 && j <= 3; n.classList.toggle("is-rejected", no);
+      // A refused box is still waiting: show the waiting art, never the acceptance art.
+      const img = n.querySelector("img"); img.src = `assets/img/port-signal/journey-0${no ? 1 : j + 1}.webp`; img.alt = ALT[no ? 0 : j]; });
     marker.style.setProperty("--k5-i", String(stage));
     $("#k5-prev").disabled = stage === 0; $("#k5-next").disabled = stage === 4;
     const [, title, text] = STAGES[stage];
