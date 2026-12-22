@@ -5,7 +5,9 @@ subtitle: "Project 04 of The Intelligent Chain · prepared for Akash Gajjar · r
 
 # Rerouting a UAE importer through Hormuz
 
-**Bottom line.** *Against the Current* is worth building, on a **CONDITIONAL GO**, if you change what it is about. Since **28 February 2026** the Strait of Hormuz has been effectively closed or severely restricted, and it was still not normalised in late November 2026. That makes the strongest version of the project a **planning tool for an importer at a fictional KEZAD distributor whose containers are stuck behind a closed strait**. It should not be a general maritime observatory, and it should not be a terminal-operations optimiser. The real UAE response gives the project a live, defensible anchor: bonded trucking and rail from Khor Fakkan and Fujairah into the Gulf-side markets, carrier-imposed changes of discharge port, and emergency surcharges. Abu Dhabi job advertisements reward **importer-side planning and analytics** (Excel, Power BI, forecasting, inventory, freight operations). They do not reward berth-allocation solvers. Two data sources were actually tested in this research: **IMF PortWatch** and the **`searoute`** package. Both work and both show the Hormuz collapse: 4 transits on 10 October 2026 against 69 a year earlier. PortWatch's newest record was about seven weeks old and its licence is still unconfirmed. Every other public source was **not tested from this environment**. The brief contains one important factual error: **Shanghai→Jebel Ali traffic does not use Suez.** It goes via Malacca and Hormuz, and there is no sea detour around a closed Hormuz. A hand-checkable worked case was actually run, with every number **SIMULATED/ASSUMED**. It shows that a competent rule-based planner already captures most of the available benefit. The stochastic optimiser's edge over that rule is **about 16% of mean modelled cost**, and in the tail it does not beat the rule. That is an honest, interview-worthy finding. It is not evidence of real savings. Coding should wait until six conditions are met (listed at the end): dataset access re-tested from your own Mac, a frozen and dated source snapshot, pre-registered thresholds and policies, a decision on the typography overlap, questions put to real practitioners, and a narrowed scope.
+> **Edited public edition, 23 December 2026.** Career-specific material was removed from the 27 November 2026 report: the job-market section (Section 5), its job-posting sources (Section 27.9), two sentences in the opening summary, one row of the feasibility table in Section 1.3 and one row of the critical review in Section 25. Section numbers are kept so that cross-references still work. Research findings, sources, assumptions, methodology, model results and limitations are unchanged. A complete copy of the original is kept privately.
+
+**Bottom line.** *Against the Current* is worth building, on a **CONDITIONAL GO**, if you change what it is about. Since **28 February 2026** the Strait of Hormuz has been effectively closed or severely restricted, and it was still not normalised in late November 2026. That makes the strongest version of the project a **planning tool for an importer at a fictional KEZAD distributor whose containers are stuck behind a closed strait**. It should not be a general maritime observatory, and it should not be a terminal-operations optimiser. The real UAE response gives the project a live, defensible anchor: bonded trucking and rail from Khor Fakkan and Fujairah into the Gulf-side markets, carrier-imposed changes of discharge port, and emergency surcharges. Two data sources were actually tested in this research: **IMF PortWatch** and the **`searoute`** package. Both work and both show the Hormuz collapse: 4 transits on 10 October 2026 against 69 a year earlier. PortWatch's newest record was about seven weeks old and its licence is still unconfirmed. Every other public source was **not tested from this environment**. The brief contains one important factual error: **Shanghai→Jebel Ali traffic does not use Suez.** It goes via Malacca and Hormuz, and there is no sea detour around a closed Hormuz. A hand-checkable worked case was actually run, with every number **SIMULATED/ASSUMED**. It shows that a competent rule-based planner already captures most of the available benefit. The stochastic optimiser's edge over that rule is **about 16% of mean modelled cost**, and in the tail it does not beat the rule. That is an honest, interview-worthy finding. It is not evidence of real savings. Coding should wait until six conditions are met (listed at the end): dataset access re-tested from your own Mac, a frozen and dated source snapshot, pre-registered thresholds and policies, a decision on the typography overlap, questions put to real practitioners, and a narrowed scope.
 
 > **How to read this report.** Every factual claim carries an inline source link and date. The following labels are used throughout:
 > **[FACT]** documented and sourced · **[ASSUMED]** an explicit modelling assumption · **[HYPOTHESIS]** a testable claim not yet tested · **[REC]** a recommendation by the research team (not industry-documented) · **[UNVERIFIED]** seen only as a headline, a secondary source or prior knowledge, and must be checked before publication · **[SIMULATED]** an output of the worked-case model.
@@ -32,7 +34,6 @@ The proposed "reroute via east-coast port plus road or rail" policy is therefore
 | Is there real, free, current data for the disruption signal? | Yes. IMF PortWatch returned real rows via its ArcGIS REST endpoint without a key ([PortWatch methodology](https://portwatch.imf.org/pages/data-and-methodology)) | High on access; medium on freshness (~7-week lag observed) and licence (unconfirmed) |
 | Is there public shipment-level, inventory or cost data for a UAE importer? | No. It must be simulated and labelled | High |
 | Does an optimiser beat a competent planner? | In the toy case, by about 16% of mean modelled cost, with no tail advantage | Medium (toy case, invented penalties) |
-| Do employers want this? | They want Excel, Power BI, forecasting, inventory and freight skills. An importer-decision framing fits; terminal optimisation does not | Medium (23 fully read adverts, non-random sample) |
 | Is it distinct from *Grounded No More*? | Yes, if it leads with real recurring public data, LP/MIP rather than greedy heuristics, change-point detection, and an evaluated LLM layer. The typography overlap (IBM Plex Mono) needs a decision | High |
 | Is it buildable on a MacBook Air M4? | Yes, as a static site with precomputed outputs. Estimated 110–210 hours for the full scope, 60–110 for a minimum viable version (high uncertainty) | Medium |
 
@@ -284,88 +285,7 @@ Under the Dubai regime, shipping lines request the movement from DP World Logist
 
 ## 5. Employer and job-market analysis
 
-### 5.1 Method and sample
-
-We collected **32 UAE postings** dated mid-2025 to November 2026. Of these, 23 were read in full and 9 were seen as snippets only (the page would not load, so only the search result was available). Six further postings were found and excluded because they were outside the UAE or outside the date window. Many postings had already closed when we looked at them. They still show what employers ask for. The sample is **non-random, because a search engine surfaced it**, so treat the frequencies as indicative only. We could not fetch LinkedIn or Indeed. We found no KEZAD-specific or Etihad Rail freight analyst posting from within the window.
-
-### 5.2 Representative postings
-
-| Role (employer, location) | Date | Experience | Notable requirements |
-|---|---|---|---|
-| Supply Chain Analytics Officer (Etihad Airways, Abu Dhabi) | 26 Jan 2026 | 1.5 yrs | Power BI, SQL, Excel, predictive modelling, KPI scorecards, root-cause analysis ([Etihad careers](https://careers.etihad.com/job/Abu-Dhabi-Supply-Chain-Analytics-Officer/732872622)) |
-| **Analyst – Report (Fujairah Terminals / AD Ports, Fujairah)** | **14 Nov 2026** | 2–4 yrs, "preferably in ports, terminals, shipping, or logistics" | Advanced Excel, Power BI/Tableau; SQL an advantage; Navis N4/TOPS preferred; SAP/Oracle; Arabic an added advantage ([Talentmate](https://www.talentmate.com/jobs/uae/fujairah/analyst-report/2611-4856-717)) |
-| Supply Planner (Agthia, Al Ain) | 15 Jul 2026 | 2–3 yrs | Statistical modelling, MRP, forecast validation, slow-moving/obsolete stock reporting ([Agthia](https://careers.agthia.com/job/Supply-Planner/1415098633/)) |
-| Planner – HomeBox (Landmark, Dubai) | Jan 2026 (ambiguous) | 0–1 yrs | Excel, stock management, Open-to-Buy, ageing stock ([Foundit](https://www.founditgulf.com/job/planner-homebox-landmark-group-dubai-landmark-group-united-arab-emirates-39545668)) |
-| Analyst – Planning (Transguard, Dubai) | 15 Jul 2026 | Associate | TMS, GPS tracking, Power BI, Excel, route planning, KPI reporting ([Talentmate](https://www.talentmate.com/jobs/uae/dubai/analyst-planning/2607-2679-45)) |
-| Demand Planner ME (Pierre Fabre, UAE) | 2 Aug 2025 | "Proven" | Statistical forecasting, variance root cause, Excel, Power BI/Tableau ([Bayt](https://bayt.com/en/uae/jobs/demand-planner-middle-east-based-in-uae-72618828)) |
-| Coordinator – Land Freight (Noatum, Abu Dhabi) | 16 Oct 2026 (reposted Aug 2025, Jun, Aug 2026) | 3–4 yrs | TMS, route planning, mode selection, shipment tracking ([Talentmate](https://www.talentmate.com/jobs/uae/abu-dhabi/coordinator-land-freight/2610-4856-609)) |
-| Logistics Planner (Noatum, Abu Dhabi) | 11 Jun 2026 | 4–5 yrs | Import/export scheduling, container flow, documentation ([Talentmate](https://www.talentmate.com/jobs/uae/abu-dhabi/Logistics_Planner/2606-4856-337)) |
-| Demand & Supply Planner (Al-Futtaim Retail, Dubai) | n/d | 3+ yrs | SAP, JDA, forecasting "including AI and machine learning techniques", S&OP ([GulfTalent](https://www.gulftalent.com/uae/jobs/demand-supply-planner-retail-657358)) |
-| Analyst Logistics Performance (talabat, Dubai) | n/d | 3–5 yrs | SQL, Tableau, geographic analysis ([Delivery Hero](https://careers.deliveryhero.com/job/analyst-logistics-performance-in-dubai-uae-jid-7170)) |
-| Terminal Planning Superintendent (Gulftainer, Khor Fakkan) | n/d | 5+ yrs | Navis N4/Tideworks, berth, stowage and yard planning; **AED 8,000–20,000/month** ([JobsAisle](https://www.jobsaisle.com/job/terminal-planning-superintendent-urgent-hiring-gulftainer-a0383483)) |
-| Manager Cargo Analytics (Etihad, Abu Dhabi) | 16 Feb 2026 | 5+ yrs | Predictive modelling, forecasting and optimisation ([Etihad](https://careers.etihad.com/job/Abu-Dhabi-Manager-Cargo-Analytics/732930422)) |
-| Supply Chain Analyst (Jobgether aggregator, remote UAE) | 9 Sep 2026 | 1–3 yrs | The only posting naming Python, TensorFlow/PyTorch and cloud ([Foundit](https://www.founditgulf.com/job/supply-chain-analyst-jobgether-united-arab-emirates-65760485)) |
-
-Experience bands across all 32 postings: about 7 are 0–3 years (including borderline 2–4), the modal band is 3–5 years, and about 10 ask for 5+ years. **Entry-level analytical roles exist, but they are a minority.**
-
-### 5.3 Requirement frequency (23 fully read postings)
-
-| Requirement | Count | Comment |
-|---|---|---|
-| Excel (explicit) | 9 | Most frequently named tool |
-| Power BI / Tableau | 8 | Plus ~8 asking for KPI dashboards/reporting |
-| Forecasting / statistical or predictive modelling | 8 | Planner and analyst roles |
-| Inventory / replenishment / slow-moving and obsolete stock / Open-to-Buy | 6 | Retail and FMCG |
-| Freight ops / documentation / customs | 5 | Forwarders, Etihad |
-| SQL | 4 | Differentiator |
-| ERP (SAP/Oracle) | 4 | Do not claim experience you lack |
-| Transport planning / routing | 4 | Transguard, Noatum, K+N, Veolia |
-| TMS/WMS (incl. CargoWise) | 3 | |
-| Commercial / pricing analysis | 3 | |
-| AI / ML / digital integration | 3 | One aggregator, one 3+ yr retail role, one EDI/API |
-| Optimisation (explicit) | 2–3 | Senior cargo roles |
-| TOS (Navis N4 etc.) | 2 | Preferred (Fujairah), required (Gulftainer superintendent) |
-| **Python** | **1** | Aggregator remote role only |
-| Certifications (CSCP/CIPS/APICS) | 0 | |
-| Arabic | 0 required; 3 "advantage" | |
-
-Source for all counts: the postings in Section 5.2 and the full inventory behind them.
-
-### 5.4 Nationality and salary constraints
-
-The AD Ports Group careers page lists Planner and Analyst – Report vacancies. Its graduate programme, *Voyage of Discovery*, is **for Emirati graduates aged 21–26 only, with a minimum GPA of 3.0** ([AD Ports careers](https://www.adportsgroup.com/en/careers)), so you are not eligible. Amazon's "Data Analyst, UAE National, Supply Chain Planning" ([Foundit](https://www.founditgulf.com/job/data-analyst-uae-national-supply-chain-planning-amazon-dubai-67743136)) and EDGE's "(Emirati Talent)" role ([EDGE](https://careers.edgegroup.ae/job/Abu-Dhabi-Senior-Supply-Chain-Planning-Engineer/733085222/)) are also restricted.
-
-The 2026 Emiratisation rules require firms with 50+ employees to raise Emirati skilled headcount by 2% a year, with a fine of AED 108,000 per unfilled position ([Mondaq](https://www.mondaq.com/contracts-and-commercial-law/1779100/uae-emiratization-key-changes-update-note-2026)). Many postings nonetheless state "any nationality" or give no restriction (Al-Futtaim, Veolia, Pierre Fabre).
-
-**No reliable entry-level salary band was found.** PayScale's UAE page is dated 2018 ([PayScale](https://www.payscale.com/research/AE/Job=Supply_Chain_Analyst/Salary/dc149a24/Entry-Level)), and the USD 45–60k figure on one site is the site's own estimate ([ZeroTaxJobs](https://zerotaxjobs.com/jobs/supply-chain-analyst-b9t4ib00)).
-
-### 5.5 Job-requirement to project-feature matrix
-
-| Employer requirement (frequency) | Project capability that demonstrates it | Priority |
-|---|---|---|
-| Advanced Excel (9/23) | **Excel workbook** replicating the worked case: inventory balance, option costs, what-if table, Solver version of the allocation | **High** |
-| Power BI / KPI reporting (8/23; ~8) | **Power BI dashboard** over the exported tables: chokepoint z-score, days of cover, policy comparison, fill rate by SKU | **High** |
-| Forecasting / statistical modelling (8/23) | Seasonal baseline + robust z-score detection; stochastic lead-time distributions; forecast-error style scoring of detection (lead time, false alarms) | **High** |
-| Inventory / replenishment (6/23) | Days of cover, time-to-survive, safety stock under disrupted lead times, backlog by SKU | **High** |
-| SQL (4/23) | DuckDB SQL layer: PortWatch cleaning, weekly aggregation, policy results views; published `.sql` files | **High** |
-| Freight ops / landed cost (5/23) | Option cost build-up: change-of-destination fee, bonded truck, storage-in-transit after free time, emergency surcharge treated as common cost | **Medium-High** |
-| Transport planning (4/23) | Truck-slot allocation; inland mode choice (truck vs rail) as an option set | **Medium** |
-| ERP/SAP (4/23) | SAP-like table design (material, PO, goods receipt) in the data dictionary; **do not claim SAP experience** | **Medium** |
-| TMS milestones (3/23) | ETD/ETA/ATA milestone fields in the simulated container table | **Low-Medium** |
-| Commercial analysis (3/23) | Cost-per-protected-service metric; cash vs operating-cost report | **Medium** |
-| Stakeholder communication (majority) | Two-page decision memo; 3-minute walkthrough video; grounded brief evaluation | **High** |
-| TOS / Navis (2/23) | Correct port-KPI vocabulary (berth, dwell, waiting) in the Observatory; no TOS simulation | **Low** |
-| Python (1/23) | Pipeline language, but **not the headline**; outputs (Excel, Power BI, memo) lead | Enabler |
-
-### 5.6 Impressive but irrelevant for your realistic targets
-
-- **Berth allocation, quay-crane or yard-stacking optimisation.** This work happens inside a terminal operating system and is done by superintendents with 5+ years. The port analyst role at Fujairah asks for TOS *data familiarity*, not solvers.
-- **Deep reinforcement learning or deep-learning ETA models.** No posting in the sample asks for either.
-- **RAG chatbots or LLM fine-tuning.** Not requested anywhere. The LLM layer is justified only as an **evaluation study** (Section 15).
-- **Real-time AIS streaming, cloud MLOps, Kubernetes.** One aggregator posting mentions cloud. None asks for AIS streaming.
-- **Global network-design MILP.** Only senior cargo and commercial roles mention optimisation.
-
-**[REC] Implication.** The project should finish on **importer decisions**: inventory cover, landed cost, which container goes where, and what to tell the operations manager. It should not finish on terminal optimisation. The Python/MIP work is still worth doing, because it is what lets you explain *why* the Excel answer is right. But the portfolio page should open with the decision and the Excel/Power BI artefacts.
+*Removed from this public edition on 23 December 2026 because it was personal career research. It held no maritime data, model input or result. References to Section 5 elsewhere in this report point to that removed section.*
 
 ---
 
@@ -1897,7 +1817,6 @@ This template can be reused across all seven projects. The maritime answers belo
 | Perspective | Criticism | Mitigation | Resolve before development? |
 |---|---|---|---|
 | AD Ports Group hiring manager | "This looks like a dashboard about our ports built on no access to our data. Does it suggest it knows our operations?" | Fictional importer; real port names as geography only; persistent "no operator data" statement; port panels limited to PortWatch calls | **Yes** (copy and labelling rules) |
-| AD Ports Group hiring manager | "Your target roles are reporting/planning analysts. Where are Excel and Power BI?" | Excel workbook and Power BI file promoted to core deliverables | **Yes** (scope) |
 | Container terminal planner | "Your KF delay distribution ignores how berth windows and yard density actually work." | Labelled ASSUMED; congestion stress test; terminal internals explicitly out of scope | No (disclose) |
 | Freight-forwarding ops manager | "A change of destination isn't a button. It needs the B/L, carrier approval and prepayment, and documents tied to the destination break it. In 2026 most changes were carrier-imposed." | COD modelled with refusal probability, fee and document-infeasibility flags; carrier changes exogenous; practitioner question 1 | **Yes** (model structure) |
 | Freight-forwarding ops manager | "AED 2,800 for a truck and AED 1,800 for a COD: where are these from?" | No public figures; labelled ASSUMED; sensitivity ranges; practitioner question 4 | No (disclose; seek data) |
@@ -2142,34 +2061,7 @@ Status key: **F** = fetched and read. **T** = tested as a data endpoint. **H** =
 
 ### 27.9 Job postings and labour-market sources
 
-- Etihad, Supply Chain Analytics Officer (26 Jan 2026), F: https://careers.etihad.com/job/Abu-Dhabi-Supply-Chain-Analytics-Officer/732872622
-- Fujairah Terminals, Analyst – Report (14 Nov 2026), F: https://www.talentmate.com/jobs/uae/fujairah/analyst-report/2611-4856-717
-- Agthia, Supply Planner (15 Jul 2026), F: https://careers.agthia.com/job/Supply-Planner/1415098633/
-- Landmark, Planner – HomeBox, F: https://www.founditgulf.com/job/planner-homebox-landmark-group-dubai-landmark-group-united-arab-emirates-39545668
-- Kuehne+Nagel, Air Logistics Aerospace Operational Care Specialist, F: https://www.founditgulf.com/job/air-logistics-aerospace-operational-care-specialist-abu-dhabi-kuehne-nagel-logistics-business-united-arab-emirates-56728702
-- Jobgether, Supply Chain Analyst (remote), F: https://www.founditgulf.com/job/supply-chain-analyst-jobgether-united-arab-emirates-65760485
-- Unnamed, Supply Chain Analyst Abu Dhabi (7 May 2026), F: https://zerotaxjobs.com/jobs/supply-chain-analyst-b9t4ib00
-- Transguard, Analyst – Planning (15 Jul 2026), F: https://www.talentmate.com/jobs/uae/dubai/analyst-planning/2607-2679-45
-- Pierre Fabre, Demand Planner ME (2 Aug 2025), F: https://bayt.com/en/uae/jobs/demand-planner-middle-east-based-in-uae-72618828
-- Noatum, Coordinator – Land Freight (Oct, Jun, Aug 2026), F: https://www.talentmate.com/jobs/uae/abu-dhabi/coordinator-land-freight/2610-4856-609 ; https://www.talentmate.com/jobs/uae/abu-dhabi/coordinator-land-freight/2606-4856-384 ; https://www.talentmate.com/jobs/uae/abu-dhabi/coordinator-land-freight/2608-4856-554
-- Noatum, Logistics Planner (11 Jun 2026), F: https://www.talentmate.com/jobs/uae/abu-dhabi/Logistics_Planner/2606-4856-337
-- Noatum, Specialist Pricing and Tender Management (31 Jul 2025), F: https://www.talentmate.com/jobs/uae/abu-dhabi/specialist-pricing-and-tender-management/2507-4856-7
-- Al-Futtaim Retail, Demand & Supply Planner, F: https://www.gulftalent.com/uae/jobs/demand-supply-planner-retail-657358
-- Al-Futtaim Automotive, Demand Planner, F: https://www.gulftalent.com/uae/jobs/demand-planner-630091
-- talabat, Analyst Logistics Performance, F: https://careers.deliveryhero.com/job/analyst-logistics-performance-in-dubai-uae-jid-7170
-- Kuehne+Nagel, Transport Planning Specialist (31 Jul 2025), F: https://www.talentmate.com/jobs/uae/dubai/contract-logistics-distribution-transport-planning-specialist/2507-3139-7
-- Veolia, Transport Planner, F: https://www.gulftalent.com/uae/jobs/transport-planner-571036
-- DSV, Senior Analyst (24 May 2025), F: https://www.dsv.com/en/careers/job-openings/ae/senior-analyst-implementation-client-application-jebel-ali-95466-engb
-- Gulftainer, Terminal Planning Superintendent, F: https://www.jobsaisle.com/job/terminal-planning-superintendent-urgent-hiring-gulftainer-a0383483
-- Etihad, Manager Cargo Analytics (16 Feb 2026), F: https://careers.etihad.com/job/Abu-Dhabi-Manager-Cargo-Analytics/732930422
-- Etihad, Cargo Officer – Narrowbody Optimisation (13 Mar 2026), F: https://careers.etihad.com/job/Abu-Dhabi-Cargo-Officer-Narrowbody-Optimisation/732838122
-- Etihad, Logistics Officer (22 Jan 2026), F: https://careers.etihad.com/job/Abu-Dhabi-Logistics-Officer/732862122
-- Etihad, Load Planner (20 Aug 2025), F: https://careers.etihad.com/job/Abu-Dhabi-Load-Planner/732438022
-- Snippet-only postings, H: Lulu Center https://www.naukrigulf.com/junior-strategic-analyst-inventory-management-jobs-in-abu-dhabi-uae-in-lulu-center-sole-proprietorship-llc-3-to-5-years-n-cd-208467-jid-160326000537 ; Pinar Arabia https://www.naukrigulf.com/junior-procurement-analyst-jobs-in-abu-dhabi-uae-in-pinar-arabia-2-to-4-years-n-cd-207147-jid-030226001151 ; Gulftainer Planning Supervisor https://arabic.naukrigulf.com/planning-supervisor-jobs-in-sharjah-uae-in-gulftainer-company-limited-3-to-7-years-m-cd-56412-jid-180326000335 ; MAF Senior Manager Demand Planning https://www.naukrigulf.com/senior-manager-demand-planning-jobs-in-dubai-uae-in-majid-al-futtaim-10-to-15-years-n-cd-20010198-jid-051225500143 ; MAF Replenishment Manager https://www.naukrigulf.com/replenishment-manager-jobs-in-dubai-uae-in-majid-al-futtaim-5-to-7-years-n-cd-20010198-jid-221225500919 ; Solstice https://www.naukrigulf.com/logistics-analyst-jobs-in-uae-in-solstice-advanced-materials-5-to-7-years-n-cd-40004844-jid-260326500582 ; Amazon UAE National https://www.founditgulf.com/job/data-analyst-uae-national-supply-chain-planning-amazon-dubai-67743136 and https://aijobs.net/job/564203-data-analyst-sc-uae-national-amet-supply-chain ; EDGE https://careers.edgegroup.ae/job/Abu-Dhabi-Senior-Supply-Chain-Planning-Engineer/733085222/ ; Michael Page https://www.michaelpage.ae/job-detail/procurement-operations-analyst/ref/jn-102026-7124333 ; ADNOC L&S https://jobxdubai.com/jobs/li-4440589651-coordinator-logistics-planning.md
-- Excluded postings: DP World Mumbai https://www.dpworld.com/en/careers/vacancies/executive-regional-data-analytics-express-logistics-orc-req-26487 ; DP World NL https://www.dpworld.com/en/careers/vacancies/business-support-analyst-orc-req-27694 ; Etihad Rail https://careers.etihadrail.ae/job/Performance-Analyst/731754822 and https://careers.etihadrail.ae/job/Logistics-Officer/731927622 ; Aramex https://careers.aramex.com/job/Supply-Chain-Analyst/7733-en_US and https://careers.aramex.com/job/Dubai-Senior-Operations-Performance-Analyst/1175780501 ; DSV https://jobs.dsv.com/job/Jebel-Ali-Data-Analyst%2C-Excel-Expert-Duba-644305/1081850601
-- Careers pages: AD Ports Group https://www.adportsgroup.com/en/careers ; DP World https://www.dpworld.com/en/careers/vacancies ; GulfTalent aggregate https://www.gulftalent.com/uae/jobs/title/logistics-analyst
-- Emiratisation, Mondaq 2026 update, F: https://www.mondaq.com/contracts-and-commercial-law/1779100/uae-emiratization-key-changes-update-note-2026
-- PayScale UAE entry-level SCA (dated 2018; unreliable), F: https://www.payscale.com/research/AE/Job=Supply_Chain_Analyst/Salary/dc149a24/Entry-Level
+*Removed from this public edition on 23 December 2026, together with Section 5.*
 
 ### 27.10 Local computations (not public sources)
 
