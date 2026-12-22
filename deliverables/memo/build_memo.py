@@ -257,34 +257,6 @@ fully replace a future order.
 """
 
 
-def linkedin_md(f: dict) -> str:
-    return f"""# LinkedIn post: DRAFT, NOT PUBLISHED
-
-> Status: draft for Akash Gajjar to edit and decide on. It has not been posted and must not be posted by any
-> automated process. Check every number against `engine/RESULTS.md` before use.
-
----
-
-When a trade route breaks, should an importer trust an optimiser or a planner's rule of thumb?
-
-For *Against the Current* I built a decision model for a fictional UAE importer facing the 2026 Strait of Hormuz
-disruption: which containers to divert to Khor Fakkan, what to air-freight, and what happens when carriers say no.
-
-What I found (importer FICTIONAL, inputs ASSUMED, results SIMULATED; not savings):
-- With every diversion request accepted, a stochastic optimiser beat the better planner rule by {f['a_q0_adv']} in mean simulated cost.
-- If carriers refuse requests independently, that edge was no longer material from roughly q = {f['a_qstar']} (Case A).
-- If they refuse per vessel, it stayed materially better (about {f['a_corr']} in Case A).
-- Against tests I registered before seeing any result, no optimiser passed: {f['n_fail']} of {f['n_cells']} primary cells failed.
-
-The most useful question for a real importer turned out not to be "which algorithm?" but "how does your carrier decide
-on change-of-destination requests?"
-
-Maritime data: Source: International Monetary Fund, PortWatch, https://portwatch.imf.org (AIS data via the UN Global Platform). Produced with AI assistance (Claude Code).
-
-[TODO(Akash): link to the site and repository]
-"""
-
-
 # ---------------------------------------------------------------- tiny Markdown -> HTML for our own documents
 def inline(s: str) -> str:
     s = html.escape(s, quote=False)
@@ -419,7 +391,6 @@ def main() -> int:
     docs = {
         HERE / "management-memo.md": memo_md(f),
         DOCS / "interview-guide.md": interview_md(f),
-        DOCS / "linkedin-draft.md": linkedin_md(f),
     }
     bad = {p.name: unmatched_numbers(t) for p, t in docs.items()}
     bad = {k: v for k, v in bad.items() if v}

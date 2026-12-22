@@ -56,6 +56,4 @@ GATE 4 (final): print the live URL, the repo URL, the latest CI status, the repr
 ```
 
 ## Part 3 — After it's live (you, not Claude)
-- Fill in `deliverables/docs/contributions.md` yourself. Interviewers will ask what *you* decided.
-- Send `deliverables/docs/practitioner-outreach.md` to 3–5 UAE freight or import-planning professionals.
 - Work through `deliverables/docs/interview-guide.md` until you can redo every calculation by hand.

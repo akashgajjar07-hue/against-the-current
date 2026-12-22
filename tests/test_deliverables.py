@@ -103,27 +103,16 @@ def test_memo_exists_two_pages_and_current():
     assert md.read_text(encoding="utf-8") == bm.memo_md(bm.facts()), "memo is stale: run build_memo.py"
 
 
-@pytest.mark.parametrize("rel", ["memo/management-memo.md", "docs/interview-guide.md", "docs/linkedin-draft.md"])
+@pytest.mark.parametrize("rel", ["memo/management-memo.md", "docs/interview-guide.md"])
 def test_quoted_numbers_match_results_md(rel):
     text = (DELIV / rel).read_text(encoding="utf-8")
     assert bm.unmatched_numbers(text) == []
 
 
-def test_contributions_has_todo_fields_only():
-    text = (DELIV / "docs" / "contributions.md").read_text(encoding="utf-8")
-    assert text.count("TODO(Akash)") >= 10
-
-
-def test_linkedin_is_unpublished_draft():
-    text = (DELIV / "docs" / "linkedin-draft.md").read_text(encoding="utf-8")
-    assert "NOT PUBLISHED" in text
-
-
-def test_outreach_asks_refusal_first():
-    text = (DELIV / "docs" / "practitioner-outreach.md").read_text(encoding="utf-8").lower()
-    first_q = text.index("first question")
-    assert "change a box's" in text[first_q:first_q + 400] and "refused" in text[first_q:first_q + 400]
-    assert text.index("refus") < text.index("truck")
+@pytest.mark.parametrize("rel", ["contributions.md", "linkedin-draft.md", "practitioner-outreach.md"])
+def test_private_templates_stay_out_of_the_public_repo(rel):
+    """Unfinished personal templates were moved to a private archive on 23 December 2026."""
+    assert not (DELIV / "docs" / rel).exists()
 
 
 def _deliverable_texts():
